@@ -1,0 +1,234 @@
+// rea decompile_all
+// name: FUN_1003a8764
+// address: 0x1003a8764
+// body: available
+// range: 0x1003a8764-0x1003a8b6f inclusive
+// non_contiguous: false
+// provider: Ghidra 12.1.4 (ghidra)
+// analysis_profile: 066f9d6c56d7a436e2061afaa7f68aa9085572cd83e3172cf52ecd30a6101bae
+// limitations: The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.; The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.; Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.; Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.; Ghidra Listing reports a terminal call at 0x1003a8b68 to 0x10059d9cc _swift_task_switch (external=false, thunk=true, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.; Ghidra Listing reports a terminal call at 0x1003a8b6c to 0x10059ceb0 ___stack_chk_fail (external=false, thunk=true, hasNoReturn=true); fallthrough is excluded by Ghidra's flow model. This records Ghidra's FunctionManager flag, not an independent verification that the callee cannot return.; macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.; Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.; External functions and functions without an analyzable body return null; other decompiler failures remain explicit.
+// pseudocode: provider-specific; not original source
+
+
+void FUN_1003a8764(undefined8 param_1,undefined1 param_2,undefined8 param_3,undefined8 param_4,
+                  undefined8 param_5)
+
+{
+  SHA512Digest SVar1;
+  ulong uVar2;
+  SHA384Digest SVar3;
+  SHA256Digest SVar4;
+  SHA1Digest SVar5;
+  ulong uVar6;
+  PublicKey PVar7;
+  PublicKey PVar8;
+  PublicKey PVar9;
+  undefined *puVar10;
+  long lVar11;
+  long lVar12;
+  undefined8 unaff_x20;
+  long unaff_x22;
+  
+  lVar11 = *(long *)PTR____stack_chk_guard_1006fe318;
+  *(undefined8 *)(unaff_x22 + 0x4e8) = unaff_x20;
+  *(undefined8 *)(unaff_x22 + 0x4e0) = param_5;
+  *(undefined8 *)(unaff_x22 + 0x4d8) = param_4;
+  *(undefined8 *)(unaff_x22 + 0x4d0) = param_3;
+  *(undefined1 *)(unaff_x22 + 0x7b4) = param_2;
+  *(undefined8 *)(unaff_x22 + 0x4c8) = param_1;
+  SVar1 = CryptoKit::SHA512Digest::typeMetadataAccessor();
+  *(undefined **)(unaff_x22 + 0x4f0) = SVar1.unknown;
+  lVar12 = *(long *)(SVar1.unknown + -8);
+  *(long *)(unaff_x22 + 0x4f8) = lVar12;
+  uVar2 = *(long *)(lVar12 + 0x40) + 0xfU & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x500) = uVar2;
+  SVar3 = CryptoKit::SHA384Digest::typeMetadataAccessor();
+  *(undefined **)(unaff_x22 + 0x508) = SVar3.unknown;
+  lVar12 = *(long *)(SVar3.unknown + -8);
+  *(long *)(unaff_x22 + 0x510) = lVar12;
+  uVar2 = *(long *)(lVar12 + 0x40) + 0xfU & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x518) = uVar2;
+  SVar4 = CryptoKit::SHA256Digest::typeMetadataAccessor();
+  *(undefined **)(unaff_x22 + 0x520) = SVar4.unknown;
+  lVar12 = *(long *)(SVar4.unknown + -8);
+  *(long *)(unaff_x22 + 0x528) = lVar12;
+  uVar2 = *(long *)(lVar12 + 0x40) + 0xfU & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x530) = uVar2;
+  SVar5 = CryptoKit::Insecure::SHA1Digest::typeMetadataAccessor();
+  *(undefined **)(unaff_x22 + 0x538) = SVar5.unknown;
+  lVar12 = *(long *)(SVar5.unknown + -8);
+  *(long *)(unaff_x22 + 0x540) = lVar12;
+  uVar2 = *(long *)(lVar12 + 0x40) + 0xfU & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x548) = uVar2;
+  lVar12 = 0;
+  FUN_100370c14();
+  *(long *)(unaff_x22 + 0x550) = lVar12;
+  uVar2 = *(long *)(*(long *)(lVar12 + -8) + 0x40) + 0xf;
+  uVar6 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x558) = uVar6;
+  uVar6 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x560) = uVar6;
+  uVar2 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x568) = uVar2;
+  PVar7 = CryptoKit::P521::Signing::PublicKey::typeMetadataAccessor();
+  *(undefined **)(unaff_x22 + 0x570) = PVar7.unknown;
+  lVar12 = *(long *)(PVar7.unknown + -8);
+  *(long *)(unaff_x22 + 0x578) = lVar12;
+  uVar2 = *(long *)(lVar12 + 0x40) + 0xf;
+  uVar6 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x580) = uVar6;
+  uVar6 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x588) = uVar6;
+  uVar2 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x590) = uVar2;
+  PVar8 = CryptoKit::P384::Signing::PublicKey::typeMetadataAccessor();
+  *(undefined **)(unaff_x22 + 0x598) = PVar8.unknown;
+  lVar12 = *(long *)(PVar8.unknown + -8);
+  *(long *)(unaff_x22 + 0x5a0) = lVar12;
+  uVar2 = *(long *)(lVar12 + 0x40) + 0xf;
+  uVar6 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x5a8) = uVar6;
+  uVar6 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x5b0) = uVar6;
+  uVar2 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x5b8) = uVar2;
+  PVar9 = CryptoKit::P256::Signing::PublicKey::typeMetadataAccessor();
+  *(undefined **)(unaff_x22 + 0x5c0) = PVar9.unknown;
+  lVar12 = *(long *)(PVar9.unknown + -8);
+  *(long *)(unaff_x22 + 0x5c8) = lVar12;
+  uVar2 = *(long *)(lVar12 + 0x40) + 0xf;
+  uVar6 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x5d0) = uVar6;
+  uVar6 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x5d8) = uVar6;
+  uVar2 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x5e0) = uVar2;
+  lVar12 = 0;
+  FUN_10034cbe8();
+  *(long *)(unaff_x22 + 0x5e8) = lVar12;
+  uVar2 = *(long *)(*(long *)(lVar12 + -8) + 0x40) + 0xf;
+  uVar6 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x5f0) = uVar6;
+  uVar6 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x5f8) = uVar6;
+  uVar6 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x600) = uVar6;
+  uVar6 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x608) = uVar6;
+  uVar2 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x610) = uVar2;
+  puVar10 = &DAT_1007744a8;
+  FUN_1001be828();
+  *(undefined **)(unaff_x22 + 0x618) = puVar10;
+  uVar2 = *(long *)(*(long *)(puVar10 + -8) + 0x40) + 0xfU & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x620) = uVar2;
+  lVar12 = 0;
+  FUN_10034cc84();
+  uVar2 = *(long *)(*(long *)(lVar12 + -8) + 0x40) + 0xf;
+  uVar6 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x628) = uVar6;
+  uVar6 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x630) = uVar6;
+  uVar2 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x638) = uVar2;
+  puVar10 = &DAT_100774750;
+  FUN_1001be828();
+  uVar2 = *(long *)(*(long *)(puVar10 + -8) + 0x40) + 0xf;
+  uVar6 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x640) = uVar6;
+  uVar2 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x648) = uVar2;
+  puVar10 = &DAT_1007751c8;
+  FUN_1001be828();
+  uVar2 = *(long *)(*(long *)(puVar10 + -8) + 0x40) + 0xf;
+  uVar6 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x650) = uVar6;
+  uVar2 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x658) = uVar2;
+  lVar12 = 0;
+  FUN_100413790();
+  *(long *)(unaff_x22 + 0x660) = lVar12;
+  lVar12 = *(long *)(lVar12 + -8);
+  *(long *)(unaff_x22 + 0x668) = lVar12;
+  uVar2 = *(long *)(lVar12 + 0x40) + 0xf;
+  uVar6 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x670) = uVar6;
+  uVar6 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x678) = uVar6;
+  uVar6 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x680) = uVar6;
+  uVar6 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x688) = uVar6;
+  uVar2 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x690) = uVar2;
+  lVar12 = 0;
+  FUN_1003f04d4();
+  uVar2 = *(long *)(*(long *)(lVar12 + -8) + 0x40) + 0xfU & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x698) = uVar2;
+  lVar12 = 0;
+  FUN_100344010();
+  *(long *)(unaff_x22 + 0x6a0) = lVar12;
+  lVar12 = *(long *)(lVar12 + -8);
+  *(long *)(unaff_x22 + 0x6a8) = lVar12;
+  uVar2 = *(long *)(lVar12 + 0x40) + 0xf;
+  uVar6 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x6b0) = uVar6;
+  uVar6 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x6b8) = uVar6;
+  uVar6 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x6c0) = uVar6;
+  uVar6 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x6c8) = uVar6;
+  uVar6 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x6d0) = uVar6;
+  uVar2 = uVar2 & 0xfffffffffffffff0;
+  _swift_task_alloc();
+  *(ulong *)(unaff_x22 + 0x6d8) = uVar2;
+  if (*(long *)PTR____stack_chk_guard_1006fe318 == lVar11) {
+    _swift_task_switch(FUN_1003a8b70,0,0);
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+

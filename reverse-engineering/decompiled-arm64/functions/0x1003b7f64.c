@@ -1,0 +1,35 @@
+// rea decompile_all
+// name: FUN_1003b7f64
+// address: 0x1003b7f64
+// body: available
+// range: 0x1003b7f64-0x1003b7f97 inclusive
+// non_contiguous: false
+// provider: Ghidra 12.1.4 (ghidra)
+// analysis_profile: 066f9d6c56d7a436e2061afaa7f68aa9085572cd83e3172cf52ecd30a6101bae
+// limitations: The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.; The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.; Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.; Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.; Ghidra Listing reports a terminal call at 0x1003b7f94 to 0x10059d9cc _swift_task_switch (external=false, thunk=true, hasNoReturn=false); fallthrough is excluded by Ghidra's flow model. The reason for the terminal flow is not established by this observation.; macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.; Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.; External functions and functions without an analyzable body return null; other decompiler failures remain explicit.
+// pseudocode: provider-specific; not original source
+
+
+void FUN_1003b7f64(void)
+
+{
+  code *pcVar1;
+  long unaff_x20;
+  long unaff_x22;
+  undefined1 auVar2 [16];
+  
+  *(long *)(unaff_x22 + 0xe8) = unaff_x20;
+  if (unaff_x20 == 0) {
+    auVar2 = NEON_ext(*(undefined1 (*) [16])(unaff_x22 + 0x68),
+                      *(undefined1 (*) [16])(unaff_x22 + 0x68),8,1);
+    *(long *)(unaff_x22 + 0xf8) = auVar2._8_8_;
+    *(long *)(unaff_x22 + 0xf0) = auVar2._0_8_;
+    pcVar1 = FUN_1003b7f98;
+  }
+  else {
+    pcVar1 = FUN_1003b800c;
+  }
+  _swift_task_switch(pcVar1,0,0);
+  return;
+}
+

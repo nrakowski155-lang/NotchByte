@@ -1,0 +1,632 @@
+[
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_AuthorizationCopyRights",
+    "demangled": "_AuthorizationCopyRights"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_AuthorizationCreate",
+    "demangled": "_AuthorizationCreate"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_AuthorizationFree",
+    "demangled": "_AuthorizationFree"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_AuthorizationRightGet",
+    "demangled": "_AuthorizationRightGet"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_AuthorizationRightSet",
+    "demangled": "_AuthorizationRightSet"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_CFBundleCopyInfoDictionaryInDirectory",
+    "demangled": "_CFBundleCopyInfoDictionaryInDirectory"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_CFErrorGetCode",
+    "demangled": "_CFErrorGetCode"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_CFRelease",
+    "demangled": "_CFRelease"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_CGImageDestinationAddImageFromSource",
+    "demangled": "_CGImageDestinationAddImageFromSource"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_CGImageDestinationCreateWithURL",
+    "demangled": "_CGImageDestinationCreateWithURL"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_CGImageDestinationFinalize",
+    "demangled": "_CGImageDestinationFinalize"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_CGImageSourceCopyPropertiesAtIndex",
+    "demangled": "_CGImageSourceCopyPropertiesAtIndex"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_CGImageSourceCreateWithURL",
+    "demangled": "_CGImageSourceCreateWithURL"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_CGImageSourceGetCount",
+    "demangled": "_CGImageSourceGetCount"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSCocoaErrorDomain",
+    "demangled": "_NSCocoaErrorDomain"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSFileGroupOwnerAccountID",
+    "demangled": "_NSFileGroupOwnerAccountID"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSFileModificationDate",
+    "demangled": "_NSFileModificationDate"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSFileOwnerAccountID",
+    "demangled": "_NSFileOwnerAccountID"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSFileType",
+    "demangled": "_NSFileType"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSFileTypeDirectory",
+    "demangled": "_NSFileTypeDirectory"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSHomeDirectory",
+    "demangled": "_NSHomeDirectory"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSHomeDirectoryForUser",
+    "demangled": "_NSHomeDirectoryForUser"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSLocalizedDescriptionKey",
+    "demangled": "_NSLocalizedDescriptionKey"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSPOSIXErrorDomain",
+    "demangled": "_NSPOSIXErrorDomain"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSTemporaryDirectory",
+    "demangled": "_NSTemporaryDirectory"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSUserName",
+    "demangled": "_NSUserName"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSArray",
+    "demangled": "_OBJC_CLASS_$_NSArray"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSAssertionHandler",
+    "demangled": "_OBJC_CLASS_$_NSAssertionHandler"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSBundle",
+    "demangled": "_OBJC_CLASS_$_NSBundle"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSData",
+    "demangled": "_OBJC_CLASS_$_NSData"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSDate",
+    "demangled": "_OBJC_CLASS_$_NSDate"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSDictionary",
+    "demangled": "_OBJC_CLASS_$_NSDictionary"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSError",
+    "demangled": "_OBJC_CLASS_$_NSError"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSFileManager",
+    "demangled": "_OBJC_CLASS_$_NSFileManager"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSMutableArray",
+    "demangled": "_OBJC_CLASS_$_NSMutableArray"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSMutableDictionary",
+    "demangled": "_OBJC_CLASS_$_NSMutableDictionary"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSNumber",
+    "demangled": "_OBJC_CLASS_$_NSNumber"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSObject",
+    "demangled": "_OBJC_CLASS_$_NSObject"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSString",
+    "demangled": "_OBJC_CLASS_$_NSString"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSURL",
+    "demangled": "_OBJC_CLASS_$_NSURL"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSXPCInterface",
+    "demangled": "_OBJC_CLASS_$_NSXPCInterface"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSXPCListener",
+    "demangled": "_OBJC_CLASS_$_NSXPCListener"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_METACLASS_$_NSObject",
+    "demangled": "_OBJC_METACLASS_$_NSObject"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_SCDynamicStoreCopyConsoleUser",
+    "demangled": "_SCDynamicStoreCopyConsoleUser"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_SMJobRemove",
+    "demangled": "_SMJobRemove"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_SMJobSubmit",
+    "demangled": "_SMJobSubmit"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_UTTypePNG",
+    "demangled": "_UTTypePNG"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "__Block_object_assign",
+    "demangled": "__Block_object_assign"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "__NSConcreteGlobalBlock",
+    "demangled": "__NSConcreteGlobalBlock"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "__NSConcreteStackBlock",
+    "demangled": "__NSConcreteStackBlock"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "___CFConstantStringClassReference",
+    "demangled": "___CFConstantStringClassReference"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "___NSDictionary0__",
+    "demangled": "___NSDictionary0__"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "___assert_rtn",
+    "demangled": "___assert_rtn"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "___bzero",
+    "demangled": "___bzero"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "___error",
+    "demangled": "___error"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "___stack_chk_fail",
+    "demangled": "___stack_chk_fail"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "___stack_chk_guard",
+    "demangled": "___stack_chk_guard"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "__availability_version_check",
+    "demangled": "__availability_version_check"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "__dispatch_main_q",
+    "demangled": "__dispatch_main_q"
+  },
+  {
+    "address": "0x0000000100000000",
+    "kind": "T",
+    "name": "__mh_execute_header",
+    "demangled": "__mh_execute_header"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "__objc_empty_cache",
+    "demangled": "__objc_empty_cache"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "__os_log_error_impl",
+    "demangled": "__os_log_error_impl"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "__os_log_impl",
+    "demangled": "__os_log_impl"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_close",
+    "demangled": "_close"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_dispatch_async",
+    "demangled": "_dispatch_async"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_dispatch_once",
+    "demangled": "_dispatch_once"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_dispatch_once_f",
+    "demangled": "_dispatch_once_f"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_dlsym",
+    "demangled": "_dlsym"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_fchown",
+    "demangled": "_fchown"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_fclose",
+    "demangled": "_fclose"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_fopen",
+    "demangled": "_fopen"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_fread",
+    "demangled": "_fread"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_free",
+    "demangled": "_free"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_fseek",
+    "demangled": "_fseek"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_ftell",
+    "demangled": "_ftell"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_geteuid",
+    "demangled": "_geteuid"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_getxattr",
+    "demangled": "_getxattr"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_kCFBundleIdentifierKey",
+    "demangled": "_kCFBundleIdentifierKey"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_kCGImagePropertyPixelHeight",
+    "demangled": "_kCGImagePropertyPixelHeight"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_kCGImagePropertyPixelWidth",
+    "demangled": "_kCGImagePropertyPixelWidth"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_kSMDomainSystemLaunchd",
+    "demangled": "_kSMDomainSystemLaunchd"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_kSMDomainUserLaunchd",
+    "demangled": "_kSMDomainUserLaunchd"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_kUTTypePNG",
+    "demangled": "_kUTTypePNG"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_malloc",
+    "demangled": "_malloc"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_mkdtemp",
+    "demangled": "_mkdtemp"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_mkstemps",
+    "demangled": "_mkstemps"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_alloc",
+    "demangled": "_objc_alloc"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_autorelease",
+    "demangled": "_objc_autorelease"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_autoreleaseReturnValue",
+    "demangled": "_objc_autoreleaseReturnValue"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_enumerationMutation",
+    "demangled": "_objc_enumerationMutation"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_msgSend",
+    "demangled": "_objc_msgSend"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_msgSendSuper2",
+    "demangled": "_objc_msgSendSuper2"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_release",
+    "demangled": "_objc_release"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_retain",
+    "demangled": "_objc_retain"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_retainAutorelease",
+    "demangled": "_objc_retainAutorelease"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_retainAutoreleasedReturnValue",
+    "demangled": "_objc_retainAutoreleasedReturnValue"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_storeStrong",
+    "demangled": "_objc_storeStrong"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_open",
+    "demangled": "_open"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_os_log_create",
+    "demangled": "_os_log_create"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_os_log_type_enabled",
+    "demangled": "_os_log_type_enabled"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_removexattr",
+    "demangled": "_removexattr"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_rewind",
+    "demangled": "_rewind"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_sscanf",
+    "demangled": "_sscanf"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_strlen",
+    "demangled": "_strlen"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "dyld_stub_binder",
+    "demangled": "dyld_stub_binder"
+  }
+]

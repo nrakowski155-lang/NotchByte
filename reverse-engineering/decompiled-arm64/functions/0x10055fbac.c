@@ -1,0 +1,244 @@
+// rea decompile_all
+// name: FUN_10055fbac
+// address: 0x10055fbac
+// body: available
+// range: 0x10055fbac-0x10056002f inclusive
+// non_contiguous: false
+// provider: Ghidra 12.1.4 (ghidra)
+// analysis_profile: 066f9d6c56d7a436e2061afaa7f68aa9085572cd83e3172cf52ecd30a6101bae
+// limitations: The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.; The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.; Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.; Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.; macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.; Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.; External functions and functions without an analyzable body return null; other decompiler failures remain explicit.
+// pseudocode: provider-specific; not original source
+
+
+/* WARNING: Heritage AFTER dead removal. Example location: x0 : 0x00010055fe2c */
+/* WARNING: Restarted to delay deadcode elimination for space: register */
+
+void FUN_10055fbac(long param_1,undefined8 *param_2)
+
+{
+  ObservedObject OVar1;
+  undefined *puVar2;
+  undefined *puVar3;
+  long lVar4;
+  long lVar5;
+  byte bVar6;
+  undefined8 uVar7;
+  undefined8 *puVar8;
+  Wrapper WVar9;
+  Wrapper dynamicMember;
+  VerticalAlignment VVar10;
+  undefined *puVar11;
+  undefined8 uVar12;
+  ulong uVar13;
+  undefined8 *puVar14;
+  long extraout_x8;
+  long extraout_x8_00;
+  long lVar15;
+  ulong uVar16;
+  long extraout_x12;
+  long extraout_x12_00;
+  ObservedObject<undefined> OVar17;
+  undefined *puVar18;
+  undefined8 *puVar19;
+  undefined8 auStack_1f0 [2];
+  uint local_1dc;
+  undefined *local_1d8;
+  undefined8 *local_1d0;
+  ulong local_1c8;
+  undefined *local_1c0;
+  long local_1b8;
+  long local_1b0;
+  long local_1a8;
+  undefined8 *local_1a0;
+  long local_198;
+  undefined *local_190;
+  undefined8 uStack_188;
+  undefined4 local_180;
+  undefined4 uStack_17c;
+  undefined *local_178;
+  undefined8 local_170;
+  ulong uStack_168;
+  undefined8 *puStack_160;
+  undefined *local_158;
+  ulong local_150;
+  undefined *puStack_148;
+  undefined8 uStack_140;
+  undefined *local_138;
+  undefined8 uStack_130;
+  undefined4 local_128;
+  undefined4 uStack_124;
+  undefined1 uStack_120;
+  undefined7 uStack_11f;
+  undefined1 uStack_118;
+  undefined7 uStack_117;
+  char local_110;
+  undefined7 uStack_10f;
+  undefined8 *puStack_108;
+  undefined *local_100;
+  ulong uStack_f8;
+  undefined *local_f0;
+  undefined8 uStack_e8;
+  undefined4 local_df;
+  undefined1 uStack_dc;
+  undefined3 uStack_db;
+  byte local_d8;
+  undefined8 local_d0;
+  undefined8 uStack_c8;
+  undefined8 uStack_c0;
+  undefined2 uStack_b8;
+  undefined6 local_b6;
+  undefined2 uStack_b0;
+  undefined8 uStack_ae;
+  undefined *local_a0;
+  undefined8 uStack_98;
+  char cStack_78;
+  
+  puVar18 = &DAT_100781458;
+  local_1b8 = param_1;
+  FUN_1001be828();
+  (*(code *)PTR____chkstk_darwin_1006fe2d8)(*(undefined8 *)(*(long *)(puVar18 + -8) + 0x40));
+  lVar15 = (long)auStack_1f0 - (extraout_x8 + 0xfU & 0xfffffffffffffff0);
+  local_1a8 = lVar15;
+  (*(code *)PTR____chkstk_darwin_1006fe2d8)();
+  puVar19 = (undefined8 *)(lVar15 - extraout_x12);
+  puVar18 = &DAT_100781460;
+  FUN_1001be828();
+  (*(code *)PTR____chkstk_darwin_1006fe2d8)(*(undefined8 *)(*(long *)(puVar18 + -8) + 0x40));
+  lVar15 = (long)puVar19 - (extraout_x8_00 + 0xfU & 0xfffffffffffffff0);
+  local_1b0 = lVar15;
+  (*(code *)PTR____chkstk_darwin_1006fe2d8)();
+  lVar15 = lVar15 - extraout_x12_00;
+  OVar1.unknown = (undefined *)*param_2;
+  puVar2 = (undefined *)param_2[1];
+  uVar7 = 0;
+  FUN_100579388();
+  puVar8 = &DAT_10077fe18;
+  FUN_100002a04(&DAT_10077fe18,FUN_100579388,&TargetProtocolConformanceDescriptor_1006801d8);
+  puVar14 = puVar8;
+  local_1c8 = uVar7;
+  WVar9 = SwiftUI::ObservedObject::_get_projectedValue(OVar1);
+  dynamicMember.unknown = &DAT_10067ee70;
+  _swift_getKeyPath();
+  local_1d0 = puVar8;
+  SwiftUI::ObservedObject::Wrapper::_get_subscript(dynamicMember);
+  _swift_release(dynamicMember.unknown);
+  _swift_release(WVar9.unknown);
+  uVar7 = uStack_130;
+  VVar10.unknown = local_138;
+  uVar13 = (ulong)(byte)local_128;
+  local_198 = lVar15;
+  FUN_100561af0(lVar15,local_138,uStack_130);
+  _swift_release(uVar7);
+  _swift_release();
+  VVar10 = SwiftUI::VerticalAlignment::get_center(VVar10);
+  *puVar19 = VVar10.unknown;
+  puVar19[1] = 0;
+  *(undefined1 *)(puVar19 + 2) = 1;
+  puVar18 = &DAT_100781468;
+  FUN_1001be828();
+  VVar10.unknown = puVar2;
+  local_1a0 = puVar19;
+  FUN_100560030((long)puVar19 + (long)*(int *)(puVar18 + 0x2c));
+  local_1c0 = (undefined *)SwiftUI::VerticalAlignment::get_center(VVar10);
+  local_d8 = 1;
+  uVar12 = 1;
+  puVar11 = puVar2;
+  FUN_100561f6c();
+  uStack_c8 = param_2[3];
+  local_d0 = param_2[2];
+  uStack_c0 = param_2[4];
+  uStack_b8 = (undefined2)param_2[5];
+  uStack_ae = *(undefined8 *)((long)param_2 + 0x32);
+  local_b6 = (undefined6)*(undefined8 *)((long)param_2 + 0x2a);
+  uStack_b0 = (undefined2)((ulong)*(undefined8 *)((long)param_2 + 0x2a) >> 0x30);
+  FUN_100018308(&local_d0,FUN_100556134);
+  FUN_100554954(&local_138);
+  FUN_100018308(&local_d0,FUN_100556180);
+  uStack_98 = uStack_130;
+  local_a0 = local_138;
+  cStack_78 = local_110;
+  FUN_10055d52c(&local_a0);
+  puVar18 = (undefined *)0x0;
+  OVar17.unknown = (undefined *)0x0;
+  uVar7 = 0;
+  if (cStack_78 == '\x01') {
+    puVar18 = &DAT_100780938;
+    FUN_1001be828();
+    _swift_initStaticObject();
+    _swift_retain(puVar2);
+    OVar17 = SwiftUI::ObservedObject::init(puVar18,local_1c8,local_1d0);
+    uVar7 = local_1c8;
+  }
+  uVar16 = (ulong)(cStack_78 == '\x01');
+  local_1d8 = puVar18;
+  local_1d0 = (undefined8 *)OVar17.unknown;
+  local_1c8 = uVar16;
+  FUN_100561514(puVar11,uVar12,uVar13,puVar14);
+  FUN_100561514(puVar18,uVar16,OVar17.unknown,uVar7);
+  FUN_100561540(puVar18,uVar16,OVar17.unknown,uVar7);
+  FUN_100561540(puVar11,uVar12,uVar13,puVar14);
+  bVar6 = local_d8;
+  lVar4 = local_1b0;
+  local_1dc = (uint)local_d8;
+  FUN_10023643c(local_198,local_1b0,&DAT_100781460);
+  lVar5 = local_1a8;
+  auStack_1f0[1] = uVar12;
+  FUN_10023643c(local_1a0,local_1a8,&DAT_100781458);
+  lVar15 = local_1b8;
+  FUN_10023643c(lVar4,local_1b8,&DAT_100781460);
+  puVar18 = &DAT_100781470;
+  FUN_1001be828();
+  FUN_10023643c(lVar5,lVar15 + *(int *)(puVar18 + 0x30),&DAT_100781458);
+  puVar3 = local_1c0;
+  uVar16 = local_1c8;
+  puVar19 = local_1d0;
+  puVar2 = local_1d8;
+  puVar8 = (undefined8 *)(lVar15 + *(int *)(puVar18 + 0x40));
+  local_190 = local_1c0;
+  uStack_188 = 0;
+  local_180 = CONCAT31((int3)local_df,bVar6);
+  uStack_17c = CONCAT31(uStack_db,uStack_dc);
+  local_158 = local_1d8;
+  local_150 = local_1c8;
+  puStack_148 = (undefined *)local_1d0;
+  puVar8[1] = 0;
+  *puVar8 = local_1c0;
+  puVar8[3] = puVar11;
+  puVar8[2] = CONCAT44(uStack_17c,local_180);
+  puVar8[10] = uVar7;
+  puVar8[7] = local_1d8;
+  puVar8[6] = puVar14;
+  puVar8[9] = local_1d0;
+  puVar8[8] = local_1c8;
+  puVar8[5] = uVar13;
+  puVar8[4] = uVar12;
+  local_178 = puVar11;
+  local_170 = uVar12;
+  uStack_168 = uVar13;
+  puStack_160 = puVar14;
+  uStack_140 = uVar7;
+  FUN_100137398(&local_190,FUN_100561514);
+  FUN_10024dacc(local_1a0,&DAT_100781458);
+  FUN_10024dacc(local_198,&DAT_100781460);
+  local_138 = puVar3;
+  uStack_130 = 0;
+  local_128._1_3_ = (undefined3)local_df;
+  local_128 = CONCAT31(local_128._1_3_,(char)local_1dc);
+  uStack_124 = CONCAT31(uStack_db,uStack_dc);
+  uStack_120 = SUB81(puVar11,0);
+  uStack_11f = (undefined7)((ulong)puVar11 >> 8);
+  uStack_118 = (undefined1)auStack_1f0[1];
+  uStack_117 = (undefined7)((ulong)auStack_1f0[1] >> 8);
+  local_110 = (char)uVar13;
+  uStack_10f = (undefined7)(uVar13 >> 8);
+  local_100 = puVar2;
+  uStack_f8 = uVar16;
+  local_f0 = (undefined *)puVar19;
+  puStack_108 = puVar14;
+  uStack_e8 = uVar7;
+  FUN_100137398(&local_138,FUN_100561540);
+  FUN_10024dacc(local_1a8,&DAT_100781458);
+  FUN_10024dacc(local_1b0,&DAT_100781460);
+  return;
+}
+

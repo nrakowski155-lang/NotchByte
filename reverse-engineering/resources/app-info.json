@@ -1,0 +1,86 @@
+{
+  "path": "/Users/nathanaelrakowski/Downloads/NotchNook.app/Contents/Info.plist",
+  "sha256": "9b5b0cd56b5249f913e22d638571aef280f6a62c806b7ca94994b7607868a9a2",
+  "plist": {
+    "BuildMachineOSBuild": "24E247",
+    "CFBundleDevelopmentRegion": "en",
+    "CFBundleDisplayName": "NotchNook",
+    "CFBundleDocumentTypes": [
+      {
+        "CFBundleTypeIconSystemGenerated": 0,
+        "CFBundleTypeName": "NotchNook Pipeline Installer",
+        "CFBundleTypeRole": "Editor",
+        "LSHandlerRank": "Default",
+        "LSItemContentTypes": [
+          "lo.cafe.NotchNook.pipeline-installer"
+        ]
+      }
+    ],
+    "CFBundleExecutable": "NotchNook",
+    "CFBundleIconFile": "AppIcon",
+    "CFBundleIconName": "AppIcon",
+    "CFBundleIdentifier": "lo.cafe.NotchNook",
+    "CFBundleInfoDictionaryVersion": "6.0",
+    "CFBundleName": "NotchNook",
+    "CFBundlePackageType": "APPL",
+    "CFBundleShortVersionString": "1.5.5",
+    "CFBundleSupportedPlatforms": [
+      "MacOSX"
+    ],
+    "CFBundleVersion": "41",
+    "DTCompiler": "com.apple.compilers.llvm.clang.1_0",
+    "DTPlatformBuild": "24F74",
+    "DTPlatformName": "macosx",
+    "DTPlatformVersion": "15.5",
+    "DTSDKBuild": "24F74",
+    "DTSDKName": "macosx15.5",
+    "DTXcode": "1640",
+    "DTXcodeBuild": "16F6",
+    "LSApplicationCategoryType": "public.app-category.utilities",
+    "LSMinimumSystemVersion": "14.6",
+    "LSUIElement": true,
+    "NSAppleEventsUsageDescription": "This app requires access to accessibility features to handle keyboard events.",
+    "NSAppleMusicUsageDescription": "This app needs access to Apple Music to display your currently playing track.",
+    "NSBluetoothAlwaysUsageDescription": "NotchNook needs Bluetooth access to show your connected devices",
+    "NSBluetoothPeripheralUsageDescription": "NotchNook needs Bluetooth access to show your connected devices",
+    "NSCalendarsFullAccessUsageDescription": "NotchNook needs Calendar access to power the calendar widget and LA.",
+    "NSCalendarsWriteOnlyAccessUsageDescription": "NotchNook needs Calendar access to power the calendar widget and LA.",
+    "NSCameraUsageDescription": "Used for the Mirror widget in the Nook.",
+    "NSMicrophoneUsageDescription": "Used for the Mirror widget in the Nook.",
+    "SUEnableAutomaticChecks": true,
+    "SUFeedURL": "https://lo.cafe/notchnook-files/appcast.xml",
+    "SUPublicEDKey": "3DhmF9fTgJEvwxALa0MoAMflZtjyhtSaVg/UAB0Q2PA=",
+    "SUScheduledCheckInterval": 86400,
+    "UIApplicationSceneManifest": {
+      "UIApplicationSupportsMultipleScenes": true,
+      "UISceneConfigurations": {}
+    },
+    "UTExportedTypeDeclarations": [
+      {
+        "UTTypeConformsTo": [
+          "public.zip-archive",
+          "public.data",
+          "public.content"
+        ],
+        "UTTypeDescription": "NotchNook Pipeline Installer",
+        "UTTypeIcons": {},
+        "UTTypeIdentifier": "lo.cafe.NotchNook.pipeline-installer",
+        "UTTypeTagSpecification": {
+          "public.filename-extension": [
+            "nookpipeline"
+          ]
+        }
+      },
+      {
+        "UTTypeConformsTo": [
+          "public.folder",
+          "public.package"
+        ],
+        "UTTypeDescription": "NotchNook Resources File",
+        "UTTypeIcons": {},
+        "UTTypeIdentifier": "lo.cafe.NotchNook.resources-file",
+        "UTTypeTagSpecification": {}
+      }
+    ]
+  }
+}

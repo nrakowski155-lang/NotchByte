@@ -1,0 +1,238 @@
+// rea decompile_all
+// name: FUN_1000b4038
+// address: 0x1000b4038
+// body: available
+// range: 0x1000b4038-0x1000b4503 inclusive
+// non_contiguous: false
+// provider: Ghidra 12.1.4 (ghidra)
+// analysis_profile: 066f9d6c56d7a436e2061afaa7f68aa9085572cd83e3172cf52ecd30a6101bae
+// limitations: The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.; The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.; Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.; Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.; macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.; Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.; External functions and functions without an analyzable body return null; other decompiler failures remain explicit.
+// pseudocode: provider-specific; not original source
+
+
+void FUN_1000b4038(void)
+
+{
+  int iVar1;
+  undefined1 uVar2;
+  ColorRenderingMode CVar3;
+  undefined7 extraout_var;
+  long lVar5;
+  undefined *puVar6;
+  undefined *puVar7;
+  HorizontalAlignment HVar8;
+  Animation AVar9;
+  Set SVar10;
+  undefined *puVar11;
+  undefined *puVar12;
+  undefined *puVar13;
+  undefined *puVar14;
+  undefined *puVar15;
+  UUID UVar16;
+  long lVar17;
+  long extraout_x8;
+  long lVar18;
+  long lVar19;
+  long extraout_x8_00;
+  long lVar20;
+  long extraout_x8_01;
+  long lVar21;
+  long extraout_x12;
+  undefined *unaff_x20;
+  ulong uVar22;
+  long lVar23;
+  long lVar24;
+  code *pcVar25;
+  ulong uVar26;
+  double dVar27;
+  String SVar28;
+  undefined8 local_228 [10];
+  undefined *local_1d8;
+  undefined *local_1d0;
+  undefined8 uStack_1c8;
+  undefined1 local_1c0;
+  undefined7 uStack_1bf;
+  undefined *local_1b8;
+  undefined8 local_1b0;
+  undefined8 uStack_1a8;
+  undefined8 local_1a0;
+  undefined8 uStack_198;
+  undefined8 local_190;
+  undefined1 uStack_188;
+  undefined7 uStack_187;
+  undefined *local_180;
+  double local_178;
+  undefined1 local_170;
+  undefined7 uStack_16f;
+  undefined8 uStack_168;
+  undefined8 uStack_160;
+  undefined1 local_158;
+  undefined7 uStack_157;
+  undefined1 uStack_150;
+  undefined7 uStack_14f;
+  undefined1 local_148;
+  undefined1 local_138;
+  undefined *local_130;
+  undefined8 uStack_128;
+  undefined8 local_120;
+  undefined *local_118;
+  undefined8 local_110;
+  undefined8 uStack_108;
+  undefined8 local_100;
+  undefined8 uStack_f8;
+  undefined8 local_f0;
+  undefined8 uStack_e8;
+  undefined *local_e0;
+  double dStack_d8;
+  undefined8 uStack_d0;
+  undefined8 uStack_c8;
+  undefined8 local_c0;
+  undefined1 uStack_b8;
+  undefined7 uStack_b7;
+  undefined1 uStack_b0;
+  undefined8 uStack_af;
+  long lVar4;
+  
+  CVar3 = SwiftUI::ColorRenderingMode::typeMetadataAccessor();
+  lVar4 = CONCAT71(extraout_var,CVar3.value);
+  lVar17 = *(long *)(lVar4 + -8);
+  (*(code *)PTR____chkstk_darwin_1006fe2d8)(*(undefined8 *)(lVar17 + 0x40));
+  lVar18 = (long)local_228 + (-8 - (extraout_x8 + 0xfU & 0xfffffffffffffff0));
+  lVar5 = 0;
+  FUN_1000b3f84();
+  lVar24 = *(long *)(lVar5 + -8);
+  lVar5 = *(long *)(lVar24 + 0x40);
+  (*(code *)PTR____chkstk_darwin_1006fe2d8)();
+  lVar23 = lVar18 - (extraout_x12 + 0xfU & 0xfffffffffffffff0);
+  puVar6 = &DAT_100763f58;
+  FUN_1000025c4();
+  lVar19 = *(long *)(puVar6 + -8);
+  (*(code *)PTR____chkstk_darwin_1006fe2d8)(*(undefined8 *)(lVar19 + 0x40));
+  lVar20 = lVar23 - (extraout_x8_00 + 0xfU & 0xfffffffffffffff0);
+  puVar7 = &DAT_100763f60;
+  FUN_1000025c4();
+  HVar8.unknown = puVar7;
+  (*(code *)PTR____chkstk_darwin_1006fe2d8)(*(undefined8 *)(*(long *)(puVar7 + -8) + 0x40));
+  lVar21 = lVar20 - (extraout_x8_01 + 0xfU & 0xfffffffffffffff0);
+  HVar8 = SwiftUI::HorizontalAlignment::get_leading(HVar8);
+  local_1d0 = (undefined *)((ulong)local_1d0 & 0xffffffffffffff00);
+  AVar9.unknown = unaff_x20;
+  FUN_1000b4504(&local_130);
+  uVar2 = local_1d0._0_1_;
+  AVar9 = SwiftUI::Animation::spring(0.5,1.0,0.0,AVar9);
+  SVar10.unknown = (undefined *)0x0;
+  FUN_10006ca48();
+  dVar27 = *(double *)(unaff_x20 + *(int *)(SVar10.unknown + 0x1c));
+  SVar10 = SwiftUI::Edge::Set::get_all(SVar10);
+  local_138 = 0;
+  uStack_1c8 = 0xc000000000000000;
+  local_1c0 = uVar2;
+  local_1b8 = local_130;
+  local_1b0 = uStack_128;
+  uStack_1a8 = local_120;
+  local_1a0 = local_118;
+  uStack_198 = local_110;
+  local_190 = uStack_108;
+  uStack_188 = (undefined1)local_100;
+  local_170 = SUB81(SVar10.unknown,0);
+  uStack_160 = 0x4024000000000000;
+  uStack_168 = 0x4032000000000000;
+  uStack_150 = 0;
+  uStack_14f = 0x40240000000000;
+  local_158 = 0;
+  uStack_157 = 0x402e0000000000;
+  local_148 = 0;
+  UVar16.unknown = &DAT_10075ee30;
+  local_1d0 = HVar8.unknown;
+  local_180 = AVar9.unknown;
+  local_178 = dVar27;
+  FUN_1000025c4();
+  _swift_allocObject();
+  *(undefined8 *)(UVar16.unknown + 0x18) = 4;
+  *(undefined8 *)(UVar16.unknown + 0x10) = 2;
+  SVar28 = Foundation::UUID::get_uuidString(UVar16);
+  *(String *)(UVar16.unknown + 0x20) = SVar28;
+  local_130 = (undefined *)0x0;
+  uStack_128 = 0xe000000000000000;
+  double::_write((undefined *)&local_130,dVar27);
+  *(undefined **)(UVar16.unknown + 0x30) = local_130;
+  *(undefined8 *)(UVar16.unknown + 0x38) = uStack_128;
+  local_1d8 = UVar16.unknown;
+  FUN_1000b48ec();
+  uVar26 = (ulong)*(byte *)(lVar24 + 0x50);
+  uVar22 = uVar26 + 0x10 & (uVar26 ^ 0xffffffffffffffff);
+  puVar11 = &DAT_10070bab8;
+  _swift_allocObject(&DAT_10070bab8,uVar22 + lVar5,uVar26 | 7);
+  FUN_1000b4934(lVar23,puVar11 + uVar22);
+  puVar12 = &DAT_100763f68;
+  FUN_1000025c4(&DAT_100763f68);
+  puVar13 = &DAT_100761b60;
+  FUN_1000025c4(&DAT_100761b60);
+  puVar14 = puVar13;
+  FUN_1000b49c4();
+  puVar15 = puVar14;
+  FUN_10006e60c();
+  (extension_SwiftUI)::SwiftUI::View::_onChange
+            (lVar20,&local_1d8,0,FUN_1000b4978,puVar11,puVar12,puVar13,puVar14,puVar15);
+  _swift_bridgeObjectRelease(UVar16.unknown);
+  _swift_release(puVar11);
+  uStack_d0 = CONCAT71(uStack_16f,local_170);
+  uStack_e8 = CONCAT71(uStack_187,uStack_188);
+  dStack_d8 = local_178;
+  local_e0 = local_180;
+  uStack_c8 = uStack_168;
+  uStack_b8 = local_158;
+  local_c0 = uStack_160;
+  uStack_af = CONCAT17(local_148,uStack_14f);
+  uStack_b7 = uStack_157;
+  uStack_b0 = uStack_150;
+  uStack_108 = uStack_1a8;
+  local_110 = local_1b0;
+  uStack_f8 = uStack_198;
+  local_100 = local_1a0;
+  local_f0 = local_190;
+  local_120 = CONCAT71(uStack_1bf,local_1c0);
+  uStack_128 = uStack_1c8;
+  local_130 = local_1d0;
+  local_118 = local_1b8;
+  FUN_1000b4ad4(&local_130);
+  FUN_1000b48ec(unaff_x20,lVar23);
+  puVar11 = &DAT_10070bae0;
+  _swift_allocObject(&DAT_10070bae0,uVar22 + lVar5,uVar26 | 7);
+  FUN_1000b4934(lVar23,puVar11 + uVar22);
+  lVar5 = lVar21 + *(int *)(puVar7 + 0x24);
+  UVar16 = Foundation::UUID::typeMetadataAccessor();
+  pcVar25 = *(code **)(*(long *)(UVar16.unknown + -8) + 0x10);
+  (*pcVar25)(lVar5,unaff_x20,UVar16.unknown);
+  puVar7 = &DAT_100761ba8;
+  FUN_1000025c4();
+  iVar1 = *(int *)(puVar7 + 0x30);
+  local_1d8 = (undefined *)0x0;
+  _swift_retain(puVar11);
+  puVar12 = &DAT_100761bb0;
+  FUN_1000025c4(&DAT_100761bb0);
+  SwiftUI::State::init(&local_1d0,&local_1d8,puVar12);
+  ((undefined8 *)(lVar5 + iVar1))[1] = uStack_1c8;
+  *(undefined8 *)(lVar5 + iVar1) = local_1d0;
+  (*pcVar25)(lVar5 + *(int *)(puVar7 + 0x24),lVar5,UVar16.unknown);
+  *(undefined8 *)(lVar5 + *(int *)(puVar7 + 0x28)) = 0x3fe0000000000000;
+  iVar1 = *(int *)(puVar7 + 0x2c);
+  *(undefined8 *)(lVar5 + iVar1) = FUN_1000b4bb8;
+  ((undefined8 *)(lVar5 + iVar1))[1] = puVar11;
+  puVar7 = &DAT_100761bb8;
+  FUN_1000025c4();
+  *(undefined8 *)(lVar5 + *(int *)(puVar7 + 0x1c)) = 0;
+  (**(code **)(lVar19 + 0x10))(lVar21,lVar20,puVar6);
+  _swift_release(puVar11);
+  (**(code **)(lVar19 + 8))(lVar20,puVar6);
+  (**(code **)(lVar17 + 0x68))
+            (lVar18,*(undefined4 *)
+                     PTR___enum_case_for_SwiftUI_ColorRenderingMode_nonLinear_SwiftUI_ColorRenderingMode_Type___>_SwiftUI_ColorRenderingMode_1006ffce0
+             ,lVar4);
+  FUN_1000b4bf4();
+  (extension_SwiftUI)::SwiftUI::View::_drawingGroup(false,(ColorRenderingMode)(__int8)lVar18);
+  (**(code **)(lVar17 + 8))(lVar18,lVar4);
+  FUN_1000b4cc8(lVar21);
+  return;
+}
+

@@ -1,0 +1,1117 @@
+0x1006812ac enum __C.CBManagerAuthorization : 
+0x1006812cc enum __C.EKAuthorizationStatus : 
+0x1006812ec class __C.CFDictionary : 
+0x10068131c class __C.CFBundle : 
+0x10068134c class __C.CVDisplayLink : 
+0x10068137c class __C.CFRunLoop : 
+0x1006813ac class __C.CGEvent : 
+0x1006813dc enum __C.CGEventType : 
+0x1006813fc class __C.CFRunLoopSource : 
+0x10068142c class __C.CFMachPort : 
+0x10068145c struct __C.CGRect : origin, size
+0x10068147c struct __C.CGPoint : x, y
+0x10068149c struct __C.CGSize : width, height
+0x1006814bc struct __C.NSDeviceDescriptionKey : _rawValue
+0x100681500 struct __C.CFRunLoopMode : rawValue
+0x100681520 class __C.AXValue : 
+0x100681550 class __C.AXUIElement : 
+0x100681580 struct __C.Key : _rawValue
+0x1006815a0 class __C.CGPath : 
+0x1006815d0 class __C.CGImage : 
+0x100681600 struct __C.URLResourceKey : _rawValue
+0x100681620 struct __C.FileAttributeKey : _rawValue
+0x100681640 struct __C.PasteboardType : _rawValue
+0x10068166c enum __C.Material : 
+0x10068168c class __C.CFString : 
+0x1006816bc struct __C.DeviceType : _rawValue
+0x1006816dc struct __C.ReadingOptionKey : _rawValue
+0x100681708 class __C.CFNull : 
+0x100681738 struct __C.CIContextOption : _rawValue
+0x100681758 struct __C._NSRange : location, length
+0x100681798 struct NotchNook.<context-kind-2>.FocusFrontmostWindowKey : 
+0x1006817b4 struct NotchNook.BindStatesStyle : _pressing, _hovering
+0x1006817f8 class NotchNook.SilentState : wrappedValue
+0x100681868 struct NotchNook.TrayFileView : file, isSelected, _isHovering, _fileName, _isTextFieldFocused, _tray, _enableTextEditingForWindowWith, _updateEditingTextStateFor, _displayKitId, _makeKeyWindow
+0x1006818b8 struct NotchNook.NotchGesturer : state, _notchNook, _closeNotch, _hideNotch, _openNotch, _gestureControlSettings
+0x1006818fc struct NotchNook.RoundedTriangle : cornerRadius
+0x100681918 struct NotchNook.BrightnessIndicatorValueView : brightnessValue, overflowAmount, glowColor, curve
+0x100681974 struct NotchNook.<context-kind-1>.Configuration : frame, backingScaleFactor, colorSpace
+0x100681990 struct NotchNook.NotchShape : notchSize, isWidthFineTuning
+0x1006819ac class NotchNook.SwiftUIWindow : viewBuilder, onClose
+0x100681a48 class NotchNook.SwiftUIAnimatedWindow : viewBuilder, visibleFrame, openingOrigin
+0x100681afc struct NotchNook.LiveActivityView : side, activeActivities, _liveActivitiesSettings, _mediaLiveActivitySettings, _calendarLiveActivitySettings, _batteryStatus, activitiesManager
+0x100681b24 enum NotchNook.LiveActivityView.ActivitySide : left, right
+0x100681b68 struct NotchNook.NotesWidgetView : arrayPosition, internalPadding, _prefs, _notes, _selectedNoteId, _modelContext, _ns
+0x100681bc0 struct NotchNook.<context-kind-2>.SparkleManagerKey : 
+0x100681bdc struct NotchNook.DynStack : direction, spacing, content
+0x100681c54 struct NotchNook.<context-kind-2>.NotchNookKey : 
+0x100681c70 struct NotchNook.GIFImageView : _settings, url, isPlaying
+0x100681ca0 struct NotchNook.<context-kind-2>.MakeKeyWindowKey : 
+0x100681cbc struct NotchNook.StartButton : _intro, _license, _trialInitialTime
+0x100681d00 struct NotchNook.Pipeline : id, label, icon, allowedFileTypes, action
+0x100681d1c struct NotchNook.UpdateAppIconView : enableQuickPeek, _sparkleManager, _notchNook
+0x100681d60 struct NotchNook.PipelinesSettingsTabView : 
+0x100681da4 class NotchNook.ActiveLiveActivitiesManager : __activeLiveActivities, _liveActivitiesSettingsCache, _task, _$observationRegistrar
+0x100681ea4 struct NotchNook.RichToolbarButtonConfiguration : foregroundColor, font, size, backgroundColor, backgroundMaterial, cornerRadius, contentShape
+0x100681ecc struct NotchNook.MultipleSettingsPicker : elements, _activeElements, _selectedElement, _contentSize, disableItem, preview, settings
+0x100681f40 struct NotchNook.<context-kind-2>.ElementsListView : elements, selectElement, disableItem, _selectedElement, _activeElements
+0x100681fc8 struct NotchNook.HDivider : color
+0x100682004 struct NotchNook.<context-kind-2>.MultipleSettingsPickerItemView : element, selected, select, disabled, _isOn, _showingPermissionAlert
+0x1006820d0 struct NotchNook.CalendarEventView : event, width, selectedDate, isLastEvent, _meeting, _hovering, _openURL
+0x100682128 struct NotchNook.<context-kind-2>.TrayKey : 
+0x100682144 struct <indirect>.ShapeModifier : noteId, hovering, selected, downScaled, widgetArrPosition, ns, _generalSettings
+0x100682188 struct NotchNook.NoteView : note, isSelected, width, widgetArrPosition, ns, _showControls, _downScaled, _hovering, _expandedNoteManager, _notchNook, _enableTextEditingForWindowWith, _updateEditingTextStateFor, _displayKitId, _makeKeyWindow, _settings
+0x1006821d8 struct NotchNook.NookSettings : enabled, size, enabledWidgets, showDividers, widgetsPadding
+0x1006821fc enum NotchNook.NookSettings.<context-kind-2>.CodingKeys : enabled, size, enabledWidgets, showDividers, widgetsPadding
+0x100682220 struct NotchNook.<context-kind-2>.MediaLiveActivitySettingsKey : 
+0x100682244 struct NotchNook.<context-kind-2>.CalendarLiveActivitySettingsKey : 
+0x100682260 class NotchNook.FullscreenMonitor : _fullScreenStateDict, workspaceNotificationCenter, _$observationRegistrar
+0x100682320 struct NotchNook.<context-kind-2>.HideNotchKey : 
+0x10068233c class NotchNook.AudioSpectrographNSView : id, barsCount, minHeight, maxHeight, barsSpacing, barsThickness, barLayers, displayLinkHandler, targetHeights, currentHeights, boundsWidth, animating, isAnimatingBackTimer, isBeingDeallocated, isPlaying, volume, color
+0x1006824d0 struct NotchNook.AudioSpectrographView : isPlaying, volume, color
+0x1006824ec struct NotchNook.TheMarquee : width, secsBeforeLooping, speedPtsPerSec, marqueeAlignment, nonMovingAlignment, spacingBetweenElements, horizontalPadding, fadeLength, content, _contentSize, _containerSize, _offset, _animating
+0x10068255c enum NotchNook.MediaKey : playPause, previous, next, rewind, fastForward, brightnessUp, brightnessDown, volumeUp, volumeDown, mute
+0x100682578 enum NotchNook.KeyPressMode : keyDown, keyUp, keyDownAndUp
+0x100682594 struct NotchNook.KeyEvent : keycode, keyFlags, keyPressed, keyRepeat
+0x1006825dc class NotchNook.MediaKeyTap : delegate, internals, keyPressMode, observeBuiltIn, keysToWatch, interceptMediaKeys
+0x1006826fc class NotchNook.MediaKeyTapInternals : delegate, keyEventPort, runLoopSource, callback, runLoopQueue, runLoop
+0x100682800 enum NotchNook.EventTapError : eventTapCreationFailure, runLoopSourceCreationFailure
+0x10068281c struct NotchNook.ScaleAndBlurEffect : blur, isActive, anchor
+0x100682860 class NotchNook.FolderMonitor : monitorSource, fileDescriptor, queue
+0x1006828e4 struct NotchNook.<context-kind-2>.IsKeyWindowKey : 
+0x100682900 struct NotchNook.ActualSizeCurrentWallpaperView : 
+0x100682944 class NotchNook.IntegerTextField.Coordinator : parent
+0x1006829b0 struct NotchNook.IntegerTextField : _value, minVal, maxVal
+0x1006829cc struct NotchNook.VisualEffectViews : material
+0x1006829e8 struct NotchNook.NotesWidgetSettingsView : _notesWidgetSettings, _nookSettings
+0x100682a2c struct NotchNook.NonHyphenatingText : text, maxWidth
+0x100682a48 struct NotchNook.ArrowForPanningView : x, right, inverted, counter, _isAnimating
+0x100682a94 struct NotchNook.<context-kind-2>.TrialOverKey : 
+0x100682ab0 struct NotchNook.ShowIndicatorKey : 
+0x100682acc struct NotchNook.TrayFileDragPreviewView : draggedFile, _tray
+0x100682b10 struct NotchNook.TopBarTabsView : collapsed, _notchNook, _generalSettings
+0x100682b2c struct NotchNook.TopBarTabView : icon, label, active, round
+0x100682b98 struct NotchNook.LockedIndicatorView : locked, toggleLock, typing, _showKeyboardIcon, _pressing, _mousePos, _timer, _animateLottie, _resignFirstResponder
+0x100682be4 struct NotchNook.<context-kind-2>.DropAreaCoordPreferenceKey : 
+0x100682c00 class NotchNook.FileDropView.Coordinator : parent
+0x100682c74 class NotchNook.FileDropView.DropAreaView : dropDelegate
+0x100682cc0 struct NotchNook.FileDropView : dropEntered, dropUpdated, performDrop, dropExited
+0x100682cdc struct NotchNook.MediaControlsView : mediaControls
+0x100682d20 class NotchNook.MediaManager : _isPlaying, _track, _preferredMediaSource, _mediaController, _appRunningCheckTimer, _lastTrackUpdate, _lastAppCheck, _scriptCooldowns, _throttledTrackUpdate, _lastReceivedTrackInfo, trackUpdateInterval, appCheckInterval, scriptCooldownInterval, _$observationRegistrar
+0x100682ff0 struct NotchNook.BrightnessIndicatorSunView : brightnessValue, overflowAmount, glowColor, _appeared
+0x100683034 class NotchNook.CameraPreview.VideoPreviewView : videoPreviewLayer
+0x1006830ac enum NotchNook.MirrorWidgetView.Mode : stopped, loading, mirroring
+0x1006830c8 struct NotchNook.MirrorWidgetView : _mode, _widgetID, arrayPosition, isSettingsPreview, _nookSettings, _cameraManager, _generalSettings, _mirrorCameraInputWhenAvail
+0x100683090 struct NotchNook.CameraPreview : session, mirrorVideo
+0x10068310c class NotchNook.LiveActivitySelectionManager : _activitiesByPriority, _$observationRegistrar
+0x10068322c class NotchNook.SystemIntegrationHelper : 
+0x100683268 struct NotchNook.LiveActivitiesGeneralSettingsTabView : _liveActivitiesSettings, _generalSettings, _disableHUDToggle
+0x1006832b4 struct NotchNook.<context-kind-2>.OpenNotchKey : 
+0x1006832d0 struct NotchNook.MirrorWidgetSettings : size
+0x1006832f4 enum NotchNook.MirrorWidgetSettings.<context-kind-2>.CodingKeys : size
+0x100683310 struct NotchNook.WidthFineTuningView : fineTuningValue, _notchSize
+0x100683354 struct NotchNook.CalendarWidgetSettingsView : _settings, _availableCalendars, _selectedCalendars
+0x1006833a0 struct NotchNook.<context-kind-2>.DisplayKitIdKey : 
+0x1006833bc class NotchNook.LanguageDetector : supportedLanguages, regexWeight, analysisWindowSize, cache, lastAnalyzedWords
+0x100683440 struct NotchNook.Indicator : id, kind, icon, value
+0x100683468 enum NotchNook.Indicator.Kind : brightness, volume
+0x100683484 struct NotchNook.BrightnessIndicatorView : indicator, _overflowAmount
+0x1006834d4 struct NotchNook.AboutSettingsView : _sparkleManager, _showChangelog
+0x100683518 struct NotchNook.CalendarWidgetView : _selectedDateIndex, _offset, _calendarManager, _displayedDates, _dragDirection, _settings, _openURL
+0x100683568 struct NotchNook.NoteRichEditor : note, _prefs, _expandedNoteManager, _localRichText, _updateTrigger
+0x1006835b8 class NotchNook.CustomScrollView : 
+0x1006835e4 struct NotchNook.MiniPlayerView : 
+0x100683628 struct NotchNook.MultilineTextField : _text, _height, _isFocused, _selectedRange, minHeight, maxHeight
+0x100683644 struct NotchNook.ViewHeightKey : 
+0x100683688 enum NotchNook.ShortcutsScripting : application, folder, shortcut
+0x1006836a4 enum NotchNook.ShortcutsSaveOptions : 
+0x1006836c0 enum NotchNook.ShortcutsPrintingErrorHandling : 
+0x1006836dc struct NotchNook.NoteCodeEditor : note, detector, _prefs, _expandedNoteManager, _localCodeText, _localLanguage, _updateTrigger
+0x10068372c struct NotchNook.CRichTextEditor : _text, context, format, initialScrollPos, onScrollChange, viewConfiguration
+0x100683754 class NotchNook.CRichTextCoordinator : onScrollChange
+0x1006837c8 class NotchNook.CustomLayoutManager : 
+0x100683818 class NotchNook.SparkleManager : _updaterController, _cancellables, __automaticallyChecksForUpdates, __automaticallyDownloadsUpdates, __canCheckForUpdates, _feedURL, _hostBundle, __httpHeaders, __lastUpdateCheckDate, __sendsSystemProfile, __sessionInProgress, __systemProfileArray, __updateCheckInterval, __userAgentString, _$observationRegistrar
+0x100683c50 enum NotchNook.VideoConferenceService : googleMeet, zoom, microsoftTeams, webex
+0x100683c6c struct NotchNook.Meeting : url, service
+0x100683c88 struct NotchNook.LiveActivitiesCustomizeSettingsTabView : _liveActivitiesSettings
+0x100683ccc class NotchNook.BrightnessCoordinator : $defaultActor
+0x100683d08 enum NotchNook.BrightnessCoordinator.BrightnessError : standardMethodFailed, alternateMethodFailed, allMethodsFailed
+0x100683d24 struct NotchNook.EventIconView : eventTitle, startDate, endDate, enableQuickPeek, _getNow, _notchNook
+0x100683d74 class NotchNook.WaveNSView : volume, color, isPlaying, middlePoints, movementTimer, blurFilter, $__lazy_storage_$_shapeLayers, isBeingDeallocated
+0x100683ed8 struct NotchNook.WaveNSView.<context-kind-2>.MiddlePoint : control, direction1, direction2
+0x100683ef4 struct NotchNook.WaveView : volume, color, isPlaying
+0x100683f10 struct NotchNook.QuickAppsWidgetSettings : size
+0x100683f34 enum NotchNook.QuickAppsWidgetSettings.<context-kind-2>.CodingKeys : size
+0x100683f50 struct NotchNook.BlankView : message
+0x100683f9c struct NotchNook.<context-kind-2>.CheckTrialOverKey : 
+0x100683fb8 struct NotchNook.SunShape : raysLength
+0x100683fdc struct NotchNook.<context-kind-2>.NamespaceKey : 
+0x100683ff8 struct NotchNook.GeneralSettingsView : _generalSettings, _gestureControlSettings
+0x100684044 struct NotchNook.<context-kind-2>.IsEditingTextKey : 
+0x100684060 struct NotchNook.VolumeIndicatorValueView : volumeValue, overflowAmount, baseColor
+0x1006840a4 struct NotchNook.LiveActivitiesSettingsView : _selectedTab
+0x1006840e8 struct NotchNook.ToolbarButtonStyle : hovering, active, styleKind
+0x10068412c class NotchNook.VolumeAndBrightnessListener : mediaKeyTap, sideEffects, HUDCloseWorkItem, HUDCloseTimer, lock, systemWakeUpMonitor, screenWakeUpMonitor
+0x100684238 struct NotchNook.TopBarSpacerView : _notchSize, _generalSettings, height
+0x10068427c class NotchNook.Note : _richText, _codeText, _codeLanguage, _createdAt, _updatedAt, _icon, _scrollPos, _isCodeMode, _$backingData, _$observationRegistrar
+0x1006842cc class NotchNook.NSAttributedStringTransformer : 
+0x1006842f8 struct NotchNook.Note._SwiftDataNoType : 
+0x100684314 struct NotchNook.ExpandedNoteView : note, isCodeMode, _expandedNoteManager, _isExporting
+0x100684360 struct NotchNook.<context-kind-2>.ExpandedNoteManagerKey : 
+0x10068437c struct NotchNook.ScrollableDaysView : displayedDates, _selectedDateIndex, _offset, events
+0x1006843c0 struct NotchNook.DropAreaTrayTargetView : hovered, _tray
+0x100684404 struct NotchNook.ScrollableDaysMonthOverlayView : monthName, action
+0x100684448 struct NotchNook.VolumeIndicatorSpeakerWaveShape : 
+0x100684464 class NotchNook.BetterWindow : whileClosing, onClose, _disableConstrainedWindow, fakeFullscreenScreenshotWindow, fakeFullscreenScreenshotWindowLayer, openTransactions
+0x100684598 class NotchNook.AnimatableWindowContentView : 
+0x1006845cc struct NotchNook.<context-kind-2>.CanBecomeKeyBindingKey : 
+0x1006845e8 struct NotchNook.NoMediaAppsView : _installedApps, _preventNextFocusFrontmostWindow, _openURL
+0x100684638 struct NotchNook.NookGeneralSettingsTabView : _nookSettings
+0x10068467c struct NotchNook.LicenseStateView : _license, _trialInitialTime, _nookSettings, _openSettings, _trialOver, _notchSize
+0x1006846c8 struct NotchNook.<context-kind-2>.EnableQuickPeekKey : 
+0x1006846e4 struct NotchNook.EventTimeView : event, startDate, endDate, _isHovering, _prefs, _openURL, _getNow, _notchNook, _enableQuickPeek
+0x100684734 struct NotchNook.MediaWidgetSettings : size
+0x100684758 enum NotchNook.MediaWidgetSettings.<context-kind-2>.CodingKeys : size
+0x100684774 struct NotchNook.LiveActivitiesSettings : enabled, hiddenInNonNotchedScreens, inactivityTimeoutInSecs, enabledLiveActivities, interactive, enableQuickPeek, enableHUDReplacement, HUDReplacementShouldShowInAllScreens, disableColorsOnAudioHUDReplacement, unhideAutomatically, quickPeekEvent
+0x100684798 enum NotchNook.LiveActivitiesSettings.<context-kind-2>.CodingKeys : enabled, hiddenInNonNotchedScreens, inactivityTimeoutInSecs, enabledLiveActivities, interactive, enableQuickPeek, enableHUDReplacement, HUDReplacementShouldShowInAllScreens, disableColorsOnAudioHUDReplacement, unhideAutomatically, quickPeekEvent
+0x1006847b4 struct NotchNook.DropAreaTargetView : action, hovered
+0x1006847f8 class NotchNook.DisplayLinkHandler : target, displayLink, updateBlock, lastUpdate, interval
+0x100684894 struct NotchNook.MediaPlayerWidgetView : arrayPosition, _nookSettings, _prefs
+0x1006848d8 struct NotchNook.VolumeIndicatorView : indicator, disableColors, _overflowAmount
+0x100684928 struct NotchNook.NoteDocument : note
+0x100684944 struct NotchNook.CustomLabeled : title, icon, description, content
+0x1006849b4 struct NotchNook.VolumeIndicatorSpeakerView : volumeValue, overflowAmount, baseColor
+0x1006849f8 struct NotchNook.NoteIconView : noteId, icon, downScaled, ns, color
+0x100684a3c struct NotchNook.IntroView : _tutorial, _notchSize, _intro, _trialInitialTime, _license
+0x100684a80 struct NotchNook.TraySettingsView : _traySettings, _nookSettings
+0x100684acc struct NotchNook.<context-kind-2>.GeneralSettingsKey : 
+0x100684af0 struct NotchNook.<context-kind-2>.GestureControlSettingsKey : 
+0x100684b14 struct NotchNook.<context-kind-2>.LiveActivitiesSettingsKey : 
+0x100684b38 struct NotchNook.<context-kind-2>.NookSettingsKey : 
+0x100684b5c struct NotchNook.<context-kind-2>.TraySettingsKey : 
+0x100684b80 struct NotchNook.<context-kind-2>.DropAreaSettingsKey : 
+0x100684b9c struct NotchNook.ShadowedNotchShapeView : isShadowed, transparentHandle, fineTuning, _notchSize, _generalSettings
+0x100684be0 struct <indirect>.ShapeModifier : state, _intro, _generalSettings, _liveActivitiesSettings, _notchNook, _closeNotch, _hideNotch, _openNotch, _notchSize, _tray, _ns
+0x100684c24 struct NotchNook.GesturesSettingsView : _gestureControlSettings
+0x100684c68 struct NotchNook.MiniAlbumCoverView : enableQuickPeek, quickPeekEvent, albumCornerRadius, _ns, _notchNook, _preventNextFocusFrontmostWindow, _quickPeekTimer
+0x100684cac struct NotchNook.NotchView : _viewModel, _isFullScreen, _rawNotchSize, _screenSize, screen, _notchNook, _generalSettings, _intro, _license, _trialInitialTime, _showIndicator
+0x100684cf8 struct NotchNook.<context-kind-2>.MediaWidgetSettingsKey : 
+0x100684d1c struct NotchNook.<context-kind-2>.ShortcutsWidgetSettingsKey : 
+0x100684d40 struct NotchNook.<context-kind-2>.MirrorWidgetSettingsKey : 
+0x100684d64 struct NotchNook.<context-kind-2>.CalendarWidgetSettingsKey : 
+0x100684d88 struct NotchNook.<context-kind-2>.TodoListWidgetSettingsKey : 
+0x100684dac struct NotchNook.<context-kind-2>.QuickAppsWidgetSettingsKey : 
+0x100684dd0 struct NotchNook.<context-kind-2>.NotesWidgetSettingsKey : 
+0x100684df4 struct NotchNook.<context-kind-2>.GetNowKey : 
+0x100684e10 struct NotchNook.HelloView : _tutorial, _step
+0x100684e54 class NotchNook.NotchNookState : _hidden, _hiddenTimer, _indicator, _indicatorTimer, _locked, __quickPeek, _mode, _$observationRegistrar
+0x10068501c enum NotchNook.NotchNookState.NotchMode : closed, nook, tray, dragging
+0x100685038 struct NotchNook.NotchNookState.QuickPeek : id, icon, text, iconColor, anchor
+0x100685060 struct NotchNook.UpdateButtonIconView : _playbackMode, _hovered, _sparkleManager
+0x1006850b0 struct NotchNook.NookSettingsView : _selectedTab
+0x1006850f4 struct NotchNook.TimeCounter : initialDate, maxTimeInHours
+0x100685138 class NotchNook.SoundCoordinator : $defaultActor
+0x100685174 enum NotchNook.SoundError : failed
+0x100685190 enum NotchNook.MirrorWidgetSettingsView.Mode : stopped, loading, mirroring
+0x1006851ac struct NotchNook.MirrorWidgetSettingsView : _mode, _cameraManager, _mirrorCameraInputWhenAvail
+0x1006851f0 enum NotchNook.MusicEKnd : 
+0x10068520c enum NotchNook.MusicEnum : 
+0x100685228 enum NotchNook.MusicEPlS : 
+0x100685244 enum NotchNook.MusicERpt : 
+0x100685260 enum NotchNook.MusicEShM : 
+0x10068527c enum NotchNook.MusicESrc : 
+0x100685298 enum NotchNook.MusicESrA : 
+0x1006852b4 enum NotchNook.MusicESpK : 
+0x1006852d0 enum NotchNook.MusicEMdK : 
+0x1006852ec enum NotchNook.MusicERtK : 
+0x100685308 enum NotchNook.MusicEAPD : 
+0x100685324 enum NotchNook.MusicEClS : 
+0x100685340 class NotchNook.TrayFile : _url, _inode, _nameTruncated, _name, image, addedAt, isImage, _fileSystemSource, _fileDescriptor, _$observationRegistrar
+0x1006854e8 struct NotchNook.NoteExpandedMsgView : 
+0x10068552c class NotchNook.AVLooperPlayer : looper
+0x100685580 struct NotchNook.VPlayer : player
+0x10068559c struct NotchNook.CalendarLiveActivitySettings : preEventWindow, onlyEventsWithMeetings, showEventTimeLapsed, showEventTimeRemaining, appearanceMode
+0x1006855c0 enum NotchNook.CalendarLiveActivitySettings.<context-kind-2>.CodingKeys : preEventWindow, onlyEventsWithMeetings, showEventTimeLapsed, showEventTimeRemaining, appearanceMode
+0x1006855dc enum NotchNook.CalendarLiveActivitySettings.AppearanceMode : periodic, constant
+0x100685600 enum NotchNook.CalendarLiveActivitySettings.AppearanceMode.<context-kind-2>.CodingKeys : constant, periodic
+0x100685624 enum NotchNook.CalendarLiveActivitySettings.AppearanceMode.<context-kind-2>.ConstantCodingKeys : 
+0x100685648 enum NotchNook.CalendarLiveActivitySettings.AppearanceMode.<context-kind-2>.PeriodicCodingKeys : interval
+0x10068566c struct NotchNook.<context-kind-2>.ScreenSizeKey : 
+0x100685688 struct NotchNook.CalendarEventsView : events, selectedDate, _scrollOffset, id
+0x1006856e0 struct NotchNook.<context-kind-2>.CloseWindowKey : 
+0x1006856fc class NotchNook.PowerMonitor : _timer, _runLoopSource, _status, _$observationRegistrar
+0x1006857fc struct NotchNook.PowerMonitor.BatteryStatus : percentage, isCharging, minutesUntilEmpty, minutesUntilFull
+0x100685818 struct NotchNook.BrightnessIndicatorCometView : brightnessValue, overflowAmount, glowColor, minTrailingHeight, maxTrailingHeight
+0x10068585c struct NotchNook.TrayFilesCountView : _tray
+0x1006858a0 class NotchNook.CustomDraggableView : onSelect, onDropCompleted, selectedURLs, dragPreview, hitTestBlock, initialMouseDownLocation, minimumDragDistance
+0x1006859ac struct NotchNook.FileDraggableView : onSelect, onDropCompleted, selectedURLs, dragPreview
+0x100685a2c struct NotchNook.TimeLeftView : batteryStatus
+0x100685a70 class NotchNook.WindowsManager : displayKits, settingsWindowController, settingsPanes, sparkleManager, changelogViewWindow, preventNextFocusFrontmostWindow, expandedNoteManager, expandedNoteWindowController, updateWindowsWorkItem, lastKnownScreenConfigurations
+0x100685c04 class NotchNook.AcceptingFirstClickHostingView : 
+0x100685c70 struct NotchNook.WindowsManager.DisplayKit : id, windowController, screen, notchSize, notchNook
+0x100685c98 struct NotchNook.WidgetsSettingsTabView : _calendarWidgetSettings, _mediaWidgetSettings, _mirrorWidgetSettings, _shortcutsWidgetSettings, _notesWidgetSettings, _quickAppsWidgetSettings, _todoListWidgetSettings, _nookSettings
+0x100685cdc struct NotchNook.LoCafeLogoView : _letterOActive, _letterFEActive, _lettersActive, _decreasedDelay, _timer
+0x100685d20 class NotchNook.UpdaterDelegate : 
+0x100685d64 struct NotchNook.ShortcutsWidgetSettingsView : _shortcutsWidgetSettings, _nookSettings
+0x100685d80 struct NotchNook.ShortcutItemView : shortcut, buttonLabel, hidden, buttonAction
+0x100685dec struct NotchNook.HeightFineTuningView : fineTuningValue, _notchSize
+0x100685e30 class NotchNook.InMemoryDefault : key, value, task
+0x100685e8c class NotchNook.VibratingCircleNSView : color, isPlaying, displayLinkHandler, startTime, updateInterval, lastUpdateTime, amplitude, frequency, blur, velocity, lineWidth, noiseGenerator, layerCount, layers
+0x100685fc0 struct NotchNook.VibratingCircleView : color, isPlaying
+0x100685fdc struct NotchNook.AlbumCoverView : id, artwork, cornerRadius, _displayedArtwork, _rotation
+0x100686020 struct NotchNook.DebouncedOnChangeModifier : _debouncedValue, value, delay, action, _workItem
+0x1006860b0 struct NotchNook.GestureControlSettings : allowGestures, controlMedia, controlOpenState, invertMediaGestures
+0x1006860d4 enum NotchNook.GestureControlSettings.<context-kind-2>.CodingKeys : allowGestures, controlMedia, controlOpenState, invertMediaGestures
+0x1006860f0 struct NotchNook.IndicatorValueView : value
+0x100686134 enum NotchNook.MediaSource : appleMusic, spotify, systemWide
+0x100686150 struct NotchNook.ShortcutsWidgetView : arrayPosition, _openSettings, _nookSettings, _prefs
+0x10068616c struct NotchNook.ShortcutsRowView : widgetArrayPosition, arrayPosition, shortcuts, btnWidth, spacingBetweenBtns
+0x1006861b0 struct NotchNook.ShortcutView : roundCornerForArrayPosition, shortcut, _bounce, _generalSettings
+0x100686284 struct NotchNook.TrayFilesGridPreviewView : files, iconsSize, gridSpacing
+0x1006862c8 struct NotchNook.Track : title, artist, album, appName, loved, mediaApp, albumArt, browserBundleId, appBundleId
+0x1006862e4 struct NotchNook.CalendarDayView : date, eventsCount, selected
+0x100686334 struct NotchNook.MockTopBar : activity, _notchSize, _mediaLiveActivitySettings, _gestureControlSettings, _liveActivitiesSettings, _calendarLiveActivitySettings, _nookSettings, _traySettings, _fakeNow
+0x100686384 class NotchNook.NotchViewModel : _droppingCoords, _availableActions, _targetsCoords, _pressing, _hovering, _cancelPan, _panRawPadding, _panGestureCounter, _notchState, _scaleDown, _animatingBack, _trialOver, _showIntro, _$observationRegistrar
+0x100686664 enum NotchNook.NotchState : fineTuningWidth, fineTuningHeight, disabled, showingIntro, standardContent
+0x100686680 struct NotchNook.NookGrid.Point : value
+0x10068669c struct NotchNook.NookGrid : 
+0x1006866b8 struct NotchNook.NookGrid.Size : width, height
+0x1006866dc enum NotchNook.NookGrid.Point.<context-kind-2>.CodingKeys : value
+0x100686700 enum NotchNook.NookGrid.Size.<context-kind-2>.CodingKeys : width, height
+0x10068671c struct NotchNook.CalendarLiveActivitySettingsView : _calendarLiveActivitySettings
+0x100686760 struct NotchNook.IndicatorView : indicator, _notchSize, _liveActivitiesSettings
+0x1006867b0 struct NotchNook.SliderPlusNegative : _value, range, rangeManual, step, maxWidth, useTickMarks
+0x1006867cc struct NotchNook.SliderPlus : _value, range, rangeManual, step, maxWidth, useTickMarks
+0x100686838 struct NotchNook.BrightnessIndicatorBarWrapperView : brightnessValue, overflowAmount, glowColor
+0x10068687c class NotchNook.MediaControls : _isPlaying, _track, bundle, MRMediaRemoteGetNowPlayingInfo, MRMediaRemoteRegisterForNowPlayingNotifications, MRMediaRemoteSendCommand, MRMediaRemoteGetNowPlayingApplicationIsPlaying, MRMediaRemoteGetNowPlayingApplicationPlaybackState, MRMediaRemoteGetNowPlayingApplicationPID, _$observationRegistrar
+0x1006869bc struct NotchNook.BrightnessDownOnClick : cornerRadius
+0x100686a00 struct NotchNook.RichToolbarView : _context, _hovering, buttonStyle
+0x100686a1c enum NotchNook.ToolbarButtonStyleKind : widget, expanded
+0x100686a60 class NotchNook.MediaManagerPerApp : SPOTIFY_BUNDLE_ID, MUSIC_BUNDLE_ID, _isPlaying, _track, _musicApp, _spotifyApp, _currentApp, _notificationObservers, _musicPollingTimer, musicPollingInterval, _$observationRegistrar
+0x100686ca8 class NotchNook.<context-kind-2>.ArtworkCache : cache
+0x100686d0c struct NotchNook.TraySettings : size
+0x100686d30 enum NotchNook.TraySettings.<context-kind-2>.CodingKeys : size
+0x100686d4c class NotchNook.VolumeMonitor : _volume, _$observationRegistrar
+0x100686df4 class NotchNook.ForceFocusableWindow : becomeKeyCb, resignedKeyCb, firstResponderCb, canThisWindowBecomeKeyWindow
+0x100686ea0 struct NotchNook.SystemAppMeta : bundleId, name, icon
+0x100686ebc struct NotchNook.ViewSizeKey : 
+0x100686ee0 struct NotchNook.<context-kind-2>.NookWidgetsWidthKey : 
+0x100686efc struct NotchNook.TutorialView : 
+0x100686f18 struct NotchNook.TutorialItemView : animation, description, rotate
+0x100686f84 struct NotchNook.NotesWidgetSettings : size, showScrollIndicator, codeMode, defaultCodeModeLanguage, fadeScrollEdges
+0x100686fa8 enum NotchNook.NotesWidgetSettings.<context-kind-2>.CodingKeys : size, showScrollIndicator, codeMode, defaultCodeModeLanguage, fadeScrollEdges
+0x100686fc4 struct NotchNook.SubToAllWidgetsSettingsChangesModifier : animation, _mediaWidgetSettings, _mirrorWidgetSettings, _shortcutsWidgetSettings, _calendarWidgetSettings, _notesWidgetSettings, _quickAppsWidgetSettings, _todoListWidgetSettings
+0x100687008 class NotchNook.ShortcutsManager : _shortcuts, _$observationRegistrar
+0x1006870a0 class NotchNook.TimersManager : timersDict, dispatchQueue
+0x100687104 struct NotchNook.QuickPeeksView : quickPeeks, _notchSize, _generalSettings
+0x100687120 struct NotchNook.QuickPeekView : quickPeek
+0x100687198 enum NotchNook.LiveActivity : media, tray, calendar, updateAvailable, bluetoothDevice, batteryVisualizer
+0x1006871b4 struct NotchNook.DropAreaGeneralSettingsTabView : _dropAreaSettings
+0x1006871f8 struct NotchNook.VolumeIndicatorBarView : totalWidth, volumeValue, overflowAmount, baseColor, barsHeight, barsWidth, barsSpacing, disableColors, _localVolumeLastBar, _timer
+0x10068723c struct NotchNook.RootView : displayKitId, enableTextEditingForWindowWith, updateEditingTextStateFor, canBecomeKey, showSettings, screenSize, screen, sparkleManager, showChangelog, notchSize, notchNook, focusFrontmostWindow, makeKeyWindow, resignFirstResponder, preventNextFocusFrontmostWindow, isEditingText, isKeyWindow, expandedNoteManager, showIndicator, _defaultBecomeKeyWindow, _defaultCanBecomeKey, _generalSettings, _gestureControlSettings, _liveActivitiesSettings, _nookSettings, _traySettings, _dropAreaSettings, _mediaLiveActivitySettings, _calendarLiveActivitySettings, _mediaWidgetSettings, _shortcutsWidgetSettings, _mirrorWidgetSettings, _calendarWidgetSettings, _notesWidgetSettings, _todoListWidgetSettings, _quickAppsWidgetSettings, sharedModelContainer
+0x10068728c struct NotchNook.ReorderWidgetsView : _widgets, _dragSize, _mediaWidgetSettings, _mirrorWidgetSettings, _shortcutsWidgetSettings, _calendarWidgetSettings, _notesWidgetSettings, _quickAppsWidgetSettings, _todoListWidgetSettings, _nookSettings, spacing
+0x1006872b0 struct NotchNook.<context-kind-2>.ReorderWidgetDragView : _hovering, widget, moveLeft, moveRight
+0x10068731c struct NotchNook.TrayFilesScrollView : _tray, files, selectedFiles, selectFile
+0x100687368 struct NotchNook.<context-kind-2>.CameraManagerKey : 
+0x100687384 struct NotchNook.TrayEmptyView : hovered, centered
+0x1006873c8 struct NotchNook.LicenseSettingsView : _email, _key, _loading, _error, _errorStr, _successMessage, _isEmailValid, _license, _trialInitialTime, _openURL, _trialOver
+0x100687418 class NotchNook.CameraManager : _allDevices, _selectedDevice, _sessions, _$observationRegistrar
+0x100687528 struct NotchNook.NoBtnStyle : 
+0x10068756c class NotchNook.PerlinNoiseGenerator : permutation, gradients
+0x1006875c8 struct NotchNook.MockLiveAcitivitiesView : activity, _notchSize
+0x10068760c struct NotchNook.TodoListWidgetSettings : size
+0x100687630 enum NotchNook.TodoListWidgetSettings.<context-kind-2>.CodingKeys : size
+0x10068764c struct NotchNook.NookEvent : id, startDate, endDate, title, notes
+0x100687674 enum NotchNook.GIFScalingQuality : pixelPerfect, interpolated
+0x100687690 struct NotchNook.CalendarWidgetSettings : size, shouldShowTodayPastEvents, shouldShowAllDayEvents, shouldShowMultiDayEvents, numberOfDaysBehindToDisplay, numberOfDaysAheadToDisplay, selectedCalendars
+0x1006876b4 enum NotchNook.CalendarWidgetSettings.<context-kind-2>.CodingKeys : size, shouldShowTodayPastEvents, shouldShowAllDayEvents, shouldShowMultiDayEvents, numberOfDaysBehindToDisplay, numberOfDaysAheadToDisplay, selectedCalendars
+0x1006876d0 struct <indirect>.SideEffectsModifier : viewModel, showIndicator, screen, _intro, _lastVersionNumber, _liveActivitiesSettings, _generalSettings, _notchNook, _sparkleManager, _showChangelog, _closeNotch, _isEditingText, _checkTrialOver, _isKeyWindow, _notchSize, _isAnimating
+0x10068771c struct NotchNook.<context-kind-2>.NotchSizeKey : 
+0x100687738 class NotchNook.FixedWidthTextField.Coordinator : parent
+0x100687794 struct NotchNook.FixedWidthTextField : _text, placeholder, isSecure
+0x1006877b0 struct <indirect>.EnvironmentsModifier : state, _mediaWidgetSettings, _notesWidgetSettings, _mirrorWidgetSettings, _calendarWidgetSettings, _shortcutsWidgetSettings, _todoListWidgetSettings, _quickAppsWidgetSettings, _nookSettings, _trialInitialTime, _license, _ns, _generalSettings, _notchNook, _canBecomeKey, _makeKeyWindow, _resignFirstResponder, _focusFrontmostWindow, _isEditingText, _preventNextFocusFrontmostWindow
+0x1006877f4 struct NotchNook.MediaLiveActivitySettings : isAutomaticallyColored, albumCornerRadius, effect, gifVerticalOffset, gifHorizontalOffset, customGifURL, gifScale, gifScalingQuality, selectedGIF
+0x100687824 enum NotchNook.MediaLiveActivitySettings.<context-kind-2>.CodingKeys : isAutomaticallyColored, albumCornerRadius, effect, gifVerticalOffset, gifHorizontalOffset, customGifURL, gifScale, gifScalingQuality, selectedGIF
+0x100687840 enum NotchNook.CalendarManagerError : mapFromError, eventAuthorizationStatus, unableToAccessCalendar, invalidEvent
+0x10068785c class NotchNook.CurrentWallpaperManager : _currentWallpaper, _$observationRegistrar
+0x1006878ec struct NotchNook.TrackButtonView : direction, iconSize, _hovering, _isAnimating, _animationCount
+0x100687908 enum NotchNook.TrackButtonView.Direction : next, previous
+0x10068794c struct NotchNook.ShortcutsWidgetSettings : size, shortcutsToDisplay, shortcutButtonWidth
+0x100687970 enum NotchNook.ShortcutsWidgetSettings.<context-kind-2>.CodingKeys : size, shortcutsToDisplay, shortcutButtonWidth
+0x10068798c enum NotchNook.MediaLiveActivityEffectEnum : audioSpectrograph, waves, vibratingCircle, gif
+0x1006879b0 struct NotchNook.<context-kind-2>.CloseNotchKey : 
+0x1006879cc struct NotchNook.BluetoothDeviceIconView : _iconName
+0x100687a10 struct NotchNook.TopBarContentView : isLeft, scaleX, scaleY, _notchNook, _notchSize, _liveActivitiesSettings, _traySettings, _nookWidgetsWidth, _openSettings, _nookSettings
+0x100687a54 struct NotchNook.SettingsLinkBtn : url, inline, content, _openURL, _hovering
+0x100687ac4 class NotchNook.LicenseManager : _timer, _activeTasks, _$observationRegistrar
+0x100687b9c struct NotchNook.NNJWTPayload : valid, message, error, iat
+0x100687bc4 struct NotchNook.License : email, key
+0x100687be0 enum NotchNook.LicenseManager.CheckLicenseResult : invalid, noDeviceID, networkError, valid
+0x100687c04 enum NotchNook.License.<context-kind-2>.CodingKeys : email, key
+0x100687c28 enum NotchNook.NNJWTPayload.<context-kind-2>.CodingKeys : valid, message, error, iat
+0x100687c44 struct NotchNook.BluetoothConnectDisconnectView : 
+0x100687c88 class NotchNook.AppDelegate : windowController, windowsManager, nsMenu, appInitialized, updaterDelegate, updaterController
+0x100687d44 struct NotchNook.NookView : _nookSettings
+0x100687d60 struct NotchNook.VDivider : color
+0x100687dcc struct <indirect>.LockedIndicatorModifier : state, _notchNook, _isEditingText
+0x100687e10 enum NotchNook.SpotifyEPlS : 
+0x100687e2c enum NotchNook.SpotifyScripting : application, track
+0x100687e50 struct NotchNook.<context-kind-2>.OpenSettingsKey : 
+0x100687e6c struct NotchNook.DropAreaSettingsView : 
+0x100687eb0 struct NotchNook.VolumeIndicatorBarCapsuleView : color, active
+0x100687ef4 struct NotchNook.HorizontalCometShape : leadingScale, trailingScale, smoothing, smoothingLength
+0x100687f18 struct NotchNook.<context-kind-2>.ResignFirstResponderKey : 
+0x100687f34 struct NotchNook.TrayLiveActivitySettingsView : 
+0x100687f78 struct NotchNook.MediaLiveAcitivitySettingsView : _mediaLiveActivitySettings
+0x100687fbc struct NotchNook.ColoredToggleStyle : color
+0x100688000 struct NotchNook.TopBarView : panGestureCounter, scaleX, scaleY, panPadding, isHidden, isDisabledDueToFullscreen, _notchSize, _trialOver, _notchNook, _liveActivitiesSettings, _generalSettings
+0x100688044 enum NotchNook.ArrayPosition : first, middle, last, single
+0x100688060 struct NotchNook.GIFView : _settings, isPlaying
+0x1006880b0 struct NotchNook.AudioAnimationView : altIsPlaying, _isHovering, _userPrefs
+0x100688100 class NotchNook.Tray : _editingFile, _tempDirectory, _folderMonitor, _flagsChangedMonitor, _keyDownMonitor, _keyDownMonitorID, _isMonitoring, activitiesManager, _files, _selectedFiles, _baseFileIndex, _lastSelectedIndex, _pressedKeysEvent, _$observationRegistrar
+0x100688468 enum NotchNook.FullscreenOption : allMonitors, notchedScreens, never
+0x100688484 class NotchNook.SettingsInnerPath : _tabIndex, _$observationRegistrar
+0x10068850c struct NotchNook.TrayFileIconView : file
+0x100688550 struct NotchNook.ChangelogView : _airdropPlayer, _mediaPlayer, _closeWindow
+0x10068856c struct NotchNook.ChangelogItem : icon, text
+0x1006885d8 struct <indirect>.GesturesModifier : state, disableNotchNook, _notchNook, _isEditingText, _resignFirstResponder, _openSettings, _openNotch, _makeKeyWindow, _closeNotch, _tray, _checkTrialOver, _nookSettings, _generalSettings, _license
+0x10068861c class NotchNook.ExpandedNoteManager : _activeNote, _isExpanded, _windowOrigin, _richTextContext, _buttonsOrigins, _openWindow, _$observationRegistrar
+0x1006887b4 struct NotchNook.EnableTextEditingForWindowWithKey : 
+0x1006887d0 struct NotchNook.UpdateEditingTextStateForKey : 
+0x1006887ec struct NotchNook.VolumeIndicatorBarWrapperView : volumeValue, overflowAmount, baseColor, disableColors
+0x100688830 struct NotchNook.NoOptionsSettingsView : 
+0x100688874 class NotchNook.BluetoothManager : _currentDeviceIcon, _currentDeviceBattery, _currentDevice, _centralManager, _authorizationStatus, _isInitialized, appleDeviceIconMap, _allConnectedDevices, _appleDevices, _appleDevicesActivelyConnected, _$observationRegistrar
+0x1006888ac enum NotchNook.BluetoothManager.BluetoothError : permissionDenied, deviceNotFound, connectionFailed, bluetoothUnavailable
+0x1006888c8 struct NotchNook.RichToolbarButtonView : icon, tooltip, action, active, _hovering, buttonStyle
+0x10068890c struct NotchNook.MediaPlayerView : track, _ns, _preventNextFocusFrontmostWindow
+0x100688950 struct NotchNook.VideoFeatureView : player, title, description, videoHeight
+0x100688994 enum NotchNook.NookWidget : calendar, media, shortcuts, mirror, notes, quickApps, todoList
+0x1006889b8 struct NotchNook.<context-kind-2>.ShowChangelogKey : 
+0x1006889d4 struct NotchNook.TopBarBackgroundView : isLeft, panGestureCounter, scaleX, scaleY, panPadding, _gestureControlSettings, _notchNook
+0x100688a18 struct NotchNook.BatteryIconView : _isCircleJiggling, _angle, batteryStatus
+0x100688a5c struct NotchNook.NoteMiniatureView : note, codeMode, _fontSize
+0x100688aa0 struct NotchNook.GeneralSettings : demoMode, showInFullscreen, preferRoundButtons, notchWidthFineTune, notchHeightFineTune, alwaysOpenNotchOnHover, transluscent, handleSize, contentPadding, transparentHandle, disableHaptics, enableOnNonNotchScreens, preventUnhoverCloseWhenTyping, lockNNWhenTyping, preferredMediaSource
+0x100688ac4 enum NotchNook.GeneralSettings.<context-kind-2>.CodingKeys : demoMode, showInFullscreen, preferRoundButtons, notchWidthFineTune, notchHeightFineTune, alwaysOpenNotchOnHover, transluscent, handleSize, contentPadding, transparentHandle, disableHaptics, enableOnNonNotchScreens, preventUnhoverCloseWhenTyping, lockNNWhenTyping, preferredMediaSource
+0x100688ae0 struct NotchNook.CircleButton : icon, iconSize, fade, bgColor, action, _hovering
+0x100688b24 struct NotchNook.LiveActivityIconView : liveActivity
+0x100688b68 class NotchNook.ScrollWheelNSView : onDragChanged, onDragEnded, initialScrollEvent, cumulativeTranslation, smoothedScrollDelta, smoothingFactor
+0x100688c24 struct NotchNook.ScrollWheelViewRepresentable : onDragChanged, onDragEnded, content
+0x100688c68 struct NotchNook.<context-kind-2>.PreventNextFocusFrontmostWindowKey : 
+0x100688c84 struct NotchNook.ActionButton : 
+0x100688cc8 struct NotchNook.TrayView : hovered, full, _traySettings, _tray
+0x100688d0c struct NotchNook.ShrinkOnClick : minSize
+0x100688d50 struct <indirect>.AnimationsModifier : disableNotchNook, _intro, _nookSettings
+0x100688d94 struct NotchNook.DropArea : _targetsCoords, availableActions, hoveredDropTargetID, _dropAreaSettings
+0x100688dd8 enum NotchNook.PredefinedGIF : gunter, snoopy, lisa, michael
+0x100688df4 struct NotchNook.DropAreaSettings : size
+0x100688e18 enum NotchNook.DropAreaSettings.<context-kind-2>.CodingKeys : size
+0x100688e34 class NotchNook.CalendarManager : _eventsDatesDict, _events, _authorizationStatus, _selectedCalendars, _eventStore, _dailyTimer, _liveActivitiesTimers, _defaultsTask, _$observationRegistrar
+0x100689094 class NotchNook.<context-kind-2>.ResourceBundleClass : 
+0x1006890e8 enum DynamicColor.<context-kind-1>.ContrastDisplayContext : standard, standardLargeText, enhanced, enhancedLargeText
+0x100689104 enum DynamicColor.DynamicColorSpace : rgb, hsl, hsb, lab
+0x100689120 class DynamicColor.DynamicGradient : colors
+0x10068915c enum DynamicColor.GrayscalingMode : luminance, lightness, average, value
+0x100689184 struct Algorithms.AdjacentPairsSequence : base
+0x1006891c0 struct Algorithms.AdjacentPairsSequence.Iterator : base, previousElement
+0x1006891fc struct Algorithms.AdjacentPairsCollection : base, secondBaseIndex
+0x100689238 struct Algorithms.AdjacentPairsCollection.Index : first, second
+0x100689274 struct Algorithms.Chain2Sequence : base1, base2
+0x1006892c8 struct Algorithms.Chain2Sequence.Iterator : iterator1, iterator2
+0x100689358 struct Algorithms.<context-kind-1>.Index : position
+0x1006893ac enum Algorithms.<context-kind-1>.Index.Representation : first, second
+0x100689400 struct Algorithms.ChunkedByCollection : base, projection, belongInSameGroup, endOfFirstChunk
+0x10068943c struct Algorithms.ChunkedByCollection.Index : baseRange
+0x100689478 struct Algorithms.ChunkedOnCollection : chunked
+0x1006894c0 struct Algorithms.EvenlyChunkedCollection : base, numberOfChunks, baseCount, firstUpperBound
+0x1006894fc struct Algorithms.EvenlyChunkedCollection.Index : baseRange, offset
+0x100689538 struct Algorithms.ChunksOfCountCollection : base, chunkCount, endOfFirstChunk
+0x100689574 struct Algorithms.ChunksOfCountCollection.Index : baseRange
+0x1006895b0 struct Algorithms.CombinationsSequence : base, baseCount, kRange
+0x1006895ec struct Algorithms.CombinationsSequence.Iterator : base, kRange, indexes
+0x100689628 struct Algorithms.CompactedSequence : base
+0x100689670 struct Algorithms.CompactedSequence.Iterator : base
+0x1006896b8 struct Algorithms.CompactedCollection : base, startIndex
+0x100689700 struct Algorithms.CompactedCollection.Index : base
+0x100689748 struct Algorithms.CycledSequence : base
+0x100689784 struct Algorithms.CycledSequence.Iterator : base, current
+0x1006897c0 struct Algorithms.CycledTimesCollection : product
+0x1006897fc struct Algorithms.CycledTimesCollection.Index : productIndex
+0x100689838 enum Algorithms.Either : left, right
+0x100689868 enum Algorithms.EitherSequence : left, right
+0x1006898bc struct Algorithms.EitherSequence.Iterator : left, right
+0x100689910 struct Algorithms.FlattenCollection : base, indexOfFirstNonEmptyElement
+0x100689958 struct Algorithms.FlattenCollection.Index : outer, inner
+0x1006899a0 struct Algorithms.IndexedCollection : base
+0x1006899dc struct Algorithms.InterspersedSequence : base, separator
+0x100689a18 struct Algorithms.InterspersedSequence.Iterator : iterator, separator, state
+0x100689a54 enum Algorithms.InterspersedSequence.Iterator.State : element, start, separator
+0x100689ab4 struct Algorithms.<context-kind-1>.Index : representation
+0x100689af0 enum Algorithms.<context-kind-1>.Index.Representation : element, separator
+0x100689b2c struct Algorithms.InterspersedMapSequence : base, transform, separator
+0x100689b68 struct Algorithms.InterspersedMapSequence.Iterator : base, transform, separator, state
+0x100689ba4 enum Algorithms.InterspersedMapSequence.Iterator.State : element, separator, start
+0x100689c04 struct Algorithms.<context-kind-1>.Index : representation
+0x100689c40 enum Algorithms.<context-kind-1>.Index.Representation : element, separator
+0x100689c7c struct Algorithms.JoinedBySequence : inner
+0x100689cdc struct Algorithms.JoinedBySequence.Iterator : inner
+0x100689d3c struct Algorithms.JoinedByClosureSequence : inner
+0x100689d9c struct Algorithms.JoinedByClosureSequence.Iterator : inner
+0x100689dfc struct Algorithms.JoinedByCollection : inner
+0x100689e5c struct Algorithms.JoinedByCollection.Index : inner
+0x100689ebc struct Algorithms.JoinedByClosureCollection : inner
+0x100689f1c struct Algorithms.JoinedByClosureCollection.Index : inner
+0x100689f7c struct Algorithms.PermutationsSequence : base, baseCount, kRange
+0x100689fb8 struct Algorithms.PermutationsSequence.Iterator : base, baseCount, kRange, indexes
+0x100689ff4 struct Algorithms.UniquePermutationsSequence : base, indexes, kRange
+0x10068a030 struct Algorithms.UniquePermutationsSequence.Iterator : base, indexes, lengths, initial
+0x10068a06c struct Algorithms.Product2Sequence : base1, base2
+0x10068a0b4 struct Algorithms.Product2Sequence.Iterator : i1, i2, element1, base2
+0x10068a12c struct Algorithms.<context-kind-1>.Index : i1, i2
+0x10068a174 struct Algorithms.ExclusiveReductionsSequence : base, initial, transform
+0x10068a1b0 struct Algorithms.ExclusiveReductionsSequence.Iterator : iterator, current, transform
+0x10068a210 struct Algorithms.<context-kind-1>.Index : representation
+0x10068a24c enum Algorithms.<context-kind-1>.Index.Representation : base, end
+0x10068a288 struct Algorithms.InclusiveReductionsSequence : base, transform
+0x10068a2c4 struct Algorithms.InclusiveReductionsSequence.Iterator : iterator, element, transform
+0x10068a324 struct Algorithms.<context-kind-1>.Index : base, result
+0x10068a360 struct Algorithms.SplitSequence : base, isSeparator, maxSplits, omittingEmptySubsequences
+0x10068a39c struct Algorithms.SplitSequence.Iterator : base, isSeparator, maxSplits, omittingEmptySubsequences, splitCount, sequenceLength
+0x10068a3d8 struct Algorithms.SplitCollection : base, isSeparator, maxSplits, omittingEmptySubsequences, _startIndex
+0x10068a414 struct Algorithms.SplitCollection.Index : baseRange, sequenceLength, splitCount
+0x10068a450 struct Algorithms.StridingSequence : base, stride
+0x10068a48c struct Algorithms.StridingSequence.Iterator : iterator, stride, striding
+0x10068a4c8 struct Algorithms.StridingCollection : base, stride
+0x10068a504 struct Algorithms.StridingCollection.Index : base
+0x10068a540 struct Algorithms.UniquedSequence : base, projection
+0x10068a588 struct Algorithms.UniquedSequence.Iterator : base, projection, seen
+0x10068a5d0 struct Algorithms.WindowsOfCountCollection : base, windowSize, endOfFirstWindow
+0x10068a60c struct Algorithms.WindowsOfCountCollection.Index : lowerBound, upperBound
+0x10068a698 enum RealModule.Augmented : 
+0x10068a86c class FluidGradient.BlobLayer : 
+0x10068a8d4 class __C.CGColor : 
+0x10068a904 struct FluidGradient.FluidGradient : blobs, highlights, speed, blur, _blurValue
+0x10068a920 class FluidGradient.FluidGradient.Coordinator : blobs, highlights, speed, blurValue, view
+0x10068aa14 struct FluidGradient.FluidGradient.Representable : blobs, highlights, speed, _blurValue
+0x10068aa30 class FluidGradient.FluidGradientView : speed, baseLayer, highlightLayer, cancellables, delegate
+0x10068aaf8 class FluidGradient.ResizableLayer : 
+0x10068ab30 class _LottieStub.LottieStub : 
+0x10068ab78 struct JWTKit.AudienceClaim : value
+0x10068aba0 enum __C.ComparisonResult : 
+0x10068abc0 struct JWTKit.BoolClaim : value
+0x10068abdc struct JWTKit.ExpirationClaim : value
+0x10068ac04 struct JWTKit.GoogleHostedDomainClaim : value
+0x10068ac20 struct JWTKit.IDClaim : value
+0x10068ac3c struct JWTKit.IssuedAtClaim : value
+0x10068ac64 struct JWTKit.IssuerClaim : value
+0x10068add0 struct JWTKit.<context-kind-2>.CollectionOfOneDecoder : value, currentIndex, codingPath, userInfo, count
+0x10068ae74 struct JWTKit.LocaleClaim : value
+0x10068ae9c struct JWTKit.NotBeforeClaim : value
+0x10068aec4 struct JWTKit.SubjectClaim : value
+0x10068aee0 struct JWTKit.TenantIDClaim : value
+0x10068aefc enum JWTKit.ECDSA : 
+0x10068af5c struct JWTKit.ECDSA.PublicKey : curve, backing
+0x10068af98 struct JWTKit.ECDSA.PrivateKey : curve, backing
+0x10068afd4 struct JWTKit.ECDSACurve : backing
+0x10068aff0 enum JWTKit.ECDSACurve.Backing : p256, p384, p521
+0x10068b088 enum JWTKit.ECDSAError : newKeyByCurveFailure, generateKeyFailure, signFailure, noPublicKey, noPrivateKey
+0x10068b204 struct JWTKit.ECDSASigner : privateKey, publicKey, algorithm, name
+0x10068b274 struct JWTKit.<context-kind-1>.SigningAlgorithm : 
+0x10068b29c enum JWTKit.<context-kind-1>.SigningAlgorithm : 
+0x10068b2c4 enum JWTKit.<context-kind-1>.SigningAlgorithm : 
+0x10068b2e0 enum JWTKit.EdDSA : 
+0x10068b314 struct JWTKit.EdDSA.PublicKey : keyPair, curve
+0x10068b330 struct JWTKit.EdDSA.PrivateKey : keyPair, curve
+0x10068b34c struct JWTKit.EdDSA.PrivateKey.OctetKeyPair : x, d
+0x10068b368 struct JWTKit.EdDSA.PublicKey.OctetKeyPair : x
+0x10068b384 struct JWTKit.EdDSACurve : backing
+0x10068b3a0 enum JWTKit.EdDSACurve.Backing : ed25519
+0x10068b3bc enum JWTKit.EdDSAError : publicAndPrivateKeyMissing, privateKeyMissing, publicKeyMissing
+0x10068b3d8 struct JWTKit.EdDSASigner : publicKey, privateKey, name
+0x10068b3f4 struct JWTKit.HMACKey : key
+0x10068b41c struct JWTKit.HMACSigner : key, name
+0x10068b458 enum JWTKit.Insecure : 
+0x10068b474 struct JWTKit.JWK : keyType, algorithm, keyIdentifier, modulus, exponent, privateExponent, x, y, curve
+0x10068b490 struct JWTKit.JWK.Curve : backing
+0x10068b4ac struct JWTKit.JWK.KeyType : backing
+0x10068b4c8 struct JWTKit.JWK.Algorithm : backing
+0x10068b4e4 enum JWTKit.JWK.Curve.Backing : ecdsa, eddsa
+0x10068b508 enum JWTKit.JWK.<context-kind-2>.CodingKeys : keyType, algorithm, keyIdentifier, modulus, exponent, privateExponent, curve, x, y
+0x10068b524 enum JWTKit.JWK.Algorithm.Backing : rs256, rs384, rs512, ps256, ps384, ps512, es256, es384, es512, eddsa
+0x10068b540 enum JWTKit.JWK.KeyType.Backing : rsa, ecdsa, octetKeyPair
+0x10068b564 enum JWTKit.JWK.Curve.Backing.<context-kind-2>.CodingKeys : ecdsa, eddsa
+0x10068b588 enum JWTKit.JWK.Curve.Backing.<context-kind-2>.EcdsaCodingKeys : _0
+0x10068b5ac enum JWTKit.JWK.Curve.Backing.<context-kind-2>.EddsaCodingKeys : _0
+0x10068b5c8 struct JWTKit.JWKIdentifier : string
+0x10068b5e4 struct JWTKit.JWKS : keys
+0x10068b608 enum JWTKit.JWKS.<context-kind-2>.CodingKeys : keys
+0x10068b624 struct JWTKit.JWKSigner : jwk, parser, serializer
+0x10068b670 struct JWTKit.JWTError : backing
+0x10068b68c struct JWTKit.JWTError.ErrorType : base
+0x10068b6a8 enum JWTKit.JWTError.ErrorType.Base : claimVerificationFailure, signingAlgorithmFailure, malformedToken, signatureVerifictionFailed, missingKIDHeader, unknownKID, invalidJWK, invalidBool, noKeyProvided, missingX5CHeader, invalidX5CChain, invalidHeaderField, unsupportedCurve, generic
+0x10068b6cc struct JWTKit.JWTError.<context-kind-2>.Backing : errorType, name, reason, underlying, kid, identifier, failedClaim, curve
+0x10068b6e8 struct JWTKit.JWTHeader : fields
+0x10068b70c enum JWTKit.JWTHeader.<context-kind-2>.CodingKeys : custom
+0x10068b728 enum JWTKit.JWTHeaderField : bool, int, decimal, string, array, object, null
+0x10068b744 class JWTKit.JWTKeyCollection : $defaultActor, storage, default, defaultJWTParser, defaultJWTSerializer
+0x10068b810 enum JWTKit.JWTKeyCollection.<context-kind-2>.Signer : jwt, jwk
+0x10068b864 struct JWTKit.DefaultJWTParser : jsonDecoder
+0x10068b8f0 struct JWTKit.DefaultJWTSerializer : jsonEncoder
+0x10068b90c class JWTKit.JWTSigner : algorithm, parser, serializer
+0x10068b948 struct JWTKit.UnsecuredNoneSigner : 
+0x10068b964 enum <indirect>.RSA : 
+0x10068b998 struct <indirect>.RSA.PublicKey : backing
+0x10068b9b4 struct <indirect>.RSA.PrivateKey : backing
+0x10068b9d0 enum JWTKit.RSAError : signFailure, privateKeyRequired, publicKeyRequired, keyInitializationFailure, keySizeTooSmall
+0x10068b9ec struct <indirect>.ASN1 : version, modulus, publicExponent, privateExponent, prime1, prime2, exponent1, exponent2, coefficient
+0x10068ba08 struct <indirect>.ASN1 : modulus, publicExponent
+0x10068ba24 struct JWTKit.RSASigner : publicKey, privateKey, algorithm, name, padding
+0x10068ba40 struct JWTKit.DigestAlgorithm : backing
+0x10068ba7c enum JWTKit.DigestAlgorithm.Backing : sha256, sha384, sha512
+0x10068bad8 struct JWTKit.AppleIdentityToken : issuer, audience, expires, issuedAt, subject, nonceSupported, nonce, email, orgId, emailVerified, isPrivateEmail, realUserStatus
+0x10068bb00 struct JWTKit.AppleIdentityToken.UserDetectionStatus : rawValue
+0x10068bb24 enum JWTKit.AppleIdentityToken.UserDetectionStatus.<context-kind-2>.Status : unsupported, unknown, likelyReal
+0x10068bb40 enum JWTKit.AppleIdentityToken.CodingKeys : nonce, email, issuer, subject, audience, issuedAt, expires, emailVerified, isPrivateEmail, nonceSupported, orgId, realUserStatus
+0x10068bb5c struct JWTKit.GoogleIdentityToken : issuer, subject, audience, authorizedPresenter, issuedAt, expires, atHash, hostedDomain, email, emailVerified, name, picture, profile, givenName, familyName, locale, nonce
+0x10068bb84 enum JWTKit.GoogleIdentityToken.CodingKeys : email, name, picture, locale, nonce, profile, issuer, subject, audience, authorizedPresenter, issuedAt, expires, hostedDomain, emailVerified, givenName, familyName, atHash
+0x10068bba0 struct JWTKit.MicrosoftIdentityToken : audience, issuer, issuedAt, identityProvider, notBefore, expires, codeHash, accessTokenHash, preferredUsername, email, name, nonce, objectId, roles, subject, tenantId, uniqueName, version
+0x10068bbc8 enum JWTKit.MicrosoftIdentityToken.CodingKeys : nonce, email, name, roles, audience, issuer, issuedAt, identityProvider, notBefore, expires, codeHash, accessTokenHash, preferredUsername, objectId, subject, tenantId, uniqueName, version
+0x10068bc18 struct JWTKit.X5CVerifier : trustedStore
+0x10068bc48 class Crypto.<context-kind-2>.BundleFinder : 
+0x10068bc98 class _CryptoExtras.<context-kind-2>.BundleFinder : 
+0x10068bce0 struct __C.bignum_st : d, width, dmax, neg, flags
+0x10068bd00 class __C.CFString : 
+0x10068bd30 class __C.CFError : 
+0x10068bd60 class __C.SecKey : 
+0x10068bda8 enum _CryptoExtras.<context-kind-1>._CBC : 
+0x10068bdc4 struct _CryptoExtras.<context-kind-1>._CBC.IV : ivBytes
+0x10068bde0 enum _CryptoExtras.<context-kind-1>._CFB : 
+0x10068bdfc struct _CryptoExtras.<context-kind-1>._CFB.IV : ivBytes
+0x10068be18 enum _CryptoExtras.<context-kind-1>._CTR : 
+0x10068be34 struct _CryptoExtras.<context-kind-1>._CTR.Nonce : nonceBytes
+0x10068be5c enum _CryptoExtras.<context-kind-1>._SIV : 
+0x10068be78 struct _CryptoExtras.<context-kind-1>._SIV.Nonce : bytes
+0x10068be94 struct _CryptoExtras.<context-kind-1>._SIV.SealedBox : combined
+0x10068beb0 struct _CryptoExtras.<context-kind-1>.Block : blockBytes
+0x10068becc enum _CryptoExtras.OpenSSLAESCFBImpl : 
+0x10068bee8 enum _CryptoExtras.OpenSSLAESCFBImpl.Mode : encrypt, decrypt
+0x10068bf04 enum _CryptoExtras.OpenSSLAESCTRImpl : 
+0x10068bf2c enum _CryptoExtras.<context-kind-1>.ChaCha20CTR : 
+0x10068bf48 struct _CryptoExtras.<context-kind-1>.ChaCha20CTR.Nonce : bytes
+0x10068bf64 struct _CryptoExtras.<context-kind-1>.ChaCha20CTR.Counter : counter
+0x10068bf80 enum <indirect>.BlindSigning : 
+0x10068bf9c struct <indirect>.BlindSigning.PublicKey : backing, parameters
+0x10068bfd8 struct <indirect>.BlindSigning.PrivateKey : backing, parameters
+0x10068c014 struct <indirect>.BlindSigning.BlindSignature : rawRepresentation
+0x10068c030 struct <indirect>.BlindSigning.Parameters : padding, preparation
+0x10068c06c struct <indirect>.BlindSigning.PreparedMessage : rawRepresentation
+0x10068c088 struct <indirect>.BlindSigning.BlindingInverse : rawRepresentation
+0x10068c0a4 struct <indirect>.BlindSigning.BlindingResult : blindedMessage, inverse
+0x10068c0c0 enum <indirect>.BlindSigning.Parameters.Preparation : identity, randomized
+0x10068c0fc enum <indirect>.BlindSigning.Parameters.Padding : PSS, PSSZERO
+0x10068c138 enum _CryptoExtras._RSA : 
+0x10068c154 enum _CryptoExtras._RSA.Signing : 
+0x10068c170 enum _CryptoExtras._RSA.Encryption : 
+0x10068c18c struct _CryptoExtras._RSA.Signing.PublicKey : backing
+0x10068c1a8 struct _CryptoExtras._RSA.Signing.PrivateKey : backing
+0x10068c1c4 struct _CryptoExtras._RSA.Signing.RSASignature : rawRepresentation
+0x10068c1e0 struct _CryptoExtras._RSA.Signing.Padding : backing
+0x10068c1fc struct _CryptoExtras._RSA.Signing.KeySize : bitCount
+0x10068c218 struct _CryptoExtras._RSA.Encryption.PublicKey : backing
+0x10068c234 struct _CryptoExtras._RSA.Encryption.PrivateKey : backing
+0x10068c250 struct _CryptoExtras._RSA.Encryption.Padding : backing
+0x10068c26c enum _CryptoExtras._RSA.Encryption.Padding.Backing : pkcs1_oaep
+0x10068c288 enum _CryptoExtras._RSA.Signing.Padding.Backing : pkcs1v1_5, pss, pssZero
+0x10068c2a4 enum _CryptoExtras._RSA.Encryption.Digest : sha1, sha256
+0x10068c2c8 class _CryptoExtras.BoringSSLRSAPublicKey.<context-kind-2>.Backing : pointer
+0x10068c32c class _CryptoExtras.BoringSSLRSAPrivateKey.<context-kind-2>.Backing : pointer
+0x10068c388 struct _CryptoExtras.BoringSSLRSAPrivateKey : backing
+0x10068c3a4 struct _CryptoExtras.BoringSSLRSAPublicKey : backing
+0x10068c3c0 struct _CryptoExtras.SecurityRSAPrivateKey : backing
+0x10068c3dc struct _CryptoExtras.SecurityRSAPublicKey : backing
+0x10068c3f8 enum _CryptoExtras._CryptoRSAError : invalidPEMDocument
+0x10068c414 struct _CryptoExtras.ArbitraryPrecisionInteger : _backing
+0x10068c430 class _CryptoExtras.ArbitraryPrecisionInteger.BackingStorage : _backing
+0x10068c484 class _CryptoExtras.FiniteFieldArithmeticContext : fieldSize, bnCtx
+0x10068c504 class CryptoBoringWrapper.<context-kind-2>.BundleFinder : 
+0x10068c54c struct __C.evp_aead_ctx_st : aead, state, tag_len
+0x10068c56c struct __C.evp_aead_ctx_st_state : 
+0x10068c58c enum CryptoBoringWrapper.BoringSSLAEAD : aes128gcm, aes192gcm, aes256gcm, aes128gcmsiv, aes256gcmsiv, chacha20
+0x10068c5a8 class CryptoBoringWrapper.BoringSSLAEAD.AEADContext : context
+0x10068c5fc enum CryptoBoringWrapper.CryptoBoringWrapperError : underlyingCoreCryptoError
+0x10068c618 struct <indirect>.Attribute : oid, values
+0x10068c64c enum X509.<context-kind-1>.CSRAttributes : 
+0x10068c674 struct __C.in6_addr : __u6_addr
+0x10068c694 struct __C.in_addr : s_addr
+0x10068c6b4 struct __C.in6_addr.__Unnamed_union___u6_addr : 
+0x10068c6d4 struct <indirect>.Attributes : _attributes
+0x10068c6f0 struct <indirect>.Version : rawValue
+0x10068c70c struct X509.CertificateSigningRequest : info, signatureAlgorithm, signature, infoBytes, signatureAlgorithmBytes, signatureBytes
+0x10068c734 struct X509.CertificationRequestInfo : version, subject, publicKey, attributes
+0x10068c75c struct X509.ExtensionRequest : extensions
+0x10068c778 struct X509.ExtensionRequestAttribute : extensions
+0x10068c794 struct X509.Certificate : tbsCertificate, tbsCertificateBytes, signature, signatureAlgorithm, signatureBytes, signatureAlgorithmBytes
+0x10068c7bc struct <indirect>.PrivateKey : backing
+0x10068c7e4 enum <indirect>.PrivateKey.BackingPrivateKey : p256, p384, p521, rsa, secureEnclaveP256
+0x10068c80c struct <indirect>.PublicKey : backing
+0x10068c834 enum <indirect>.PublicKey.BackingPublicKey : p256, p384, p521, rsa
+0x10068c85c struct <indirect>.SerialNumber : bytes
+0x10068c878 struct <indirect>.Version : rawValue
+0x10068c894 struct X509.CMSAttribute : attrType, attrValues
+0x10068c8b0 struct X509.CMSContentInfo : contentType, content
+0x10068c8cc struct X509.CMSEncapsulatedContentInfo : eContentType, eContent
+0x10068c8e8 struct X509.CMSIssuerAndSerialNumber : issuer, serialNumber
+0x10068c904 enum X509.CMS : 
+0x10068c920 enum X509.CMS.Error : incorrectCMSVersionUsed, unexpectedCMSType
+0x10068c93c struct X509.CMS.Valid : signer
+0x10068c964 enum X509.CMS.VerificationError : unableToValidateSigner, invalidCMSBlock
+0x10068c98c struct X509.CMS.VerificationError.SignerValidationFailure : validationFailures, signer
+0x10068c9b4 struct X509.CMS.VerificationError.InvalidCMSBlock : reason
+0x10068c9d0 struct X509.CMSSignature : base
+0x10068c9ec struct X509.CMSSignature.Signer : certificate, signingTime
+0x10068ca14 struct X509.CMSSignedData : version, digestAlgorithms, encapContentInfo, certificates, signerInfos
+0x10068ca30 enum X509.CMSSignerIdentifier : issuerAndSerialNumber, subjectKeyIdentifier
+0x10068ca4c struct X509.CMSSignerInfo : version, signerIdentifier, digestAlgorithm, signedAttrs, signatureAlgorithm, signature, unsignedAttrs
+0x10068ca68 enum X509.CMSSignerInfo.Error : versionAndSignerIdentifierMismatch
+0x10068ca84 struct X509.CMSVersion : rawValue
+0x10068caa0 enum X509.Digest : insecureSHA1, sha256, sha384, sha512
+0x10068cac8 struct X509.DistinguishedName : rdns
+0x10068cae4 struct X509.CommonName : name
+0x10068cb00 struct X509.CountryName : name
+0x10068cb1c struct X509.DistinguishedNameBuilder : 
+0x10068cb58 struct X509.LocalityName : name
+0x10068cb74 struct X509.OrganizationName : name
+0x10068cb90 struct X509.OrganizationalUnitName : name
+0x10068cbac struct X509.StateOrProvinceName : name
+0x10068cbc8 struct X509.StreetAddress : name
+0x10068cbe4 struct X509.CertificateError : backing
+0x10068cc00 struct X509.CertificateError.ErrorCode : backingCode
+0x10068cc1c class X509.CertificateError.Backing : code, reason, file, line
+0x10068cc60 enum X509.CertificateError.ErrorCode.<context-kind-2>.BackingCode : unsupportedSignatureAlgorithm, unsupportedPublicKeyAlgorithm, invalidSignatureForCertificate, incorrectOIDForExtension, unsupportedDigestAlgorithm, unsupportedPrivateKey, incorrectOIDForAttribute, invalidCSRAttribute, duplicateOID, failedToLoadSystemTrustStore
+0x10068cc7c struct X509.AuthorityInformationAccess : descriptions
+0x10068cc98 struct X509.AuthorityInformationAccess.AccessDescription : method, location
+0x10068ccb4 struct X509.AuthorityInformationAccess.AccessDescription.AccessMethod : backing
+0x10068ccd0 enum X509.AuthorityInformationAccess.AccessDescription.AccessMethod.Backing : unknownType, ocspServer, issuingCA
+0x10068ccec struct X509.AuthorityInfoAccessSyntax : descriptions
+0x10068cd08 struct X509.AIAAccessDescription : accessMethod, accessLocation
+0x10068cd24 enum X509.<context-kind-1>.AccessMethodIdentifiers : 
+0x10068cd40 struct X509.AuthorityKeyIdentifier : keyIdentifier, authorityCertIssuer, authorityCertSerialNumber
+0x10068cd5c struct X509.AuthorityKeyIdentifierValue : keyIdentifier, authorityCertIssuer, authorityCertSerialNumber
+0x10068cd78 enum X509.BasicConstraints : isCertificateAuthority, notCertificateAuthority
+0x10068cd94 struct X509.BasicConstraintsValue : isCA, pathLenConstraint
+0x10068cdb0 struct X509.ExtendedKeyUsage : usages
+0x10068cdcc struct X509.ExtendedKeyUsage.Usage : backing
+0x10068cde8 enum X509.ExtendedKeyUsage.Usage.Backing : unknown, serverAuth, clientAuth, codeSigning, emailProtection, timeStamping, ocspSigning, any, certificateTransparency
+0x10068ce04 enum X509.<context-kind-1>.ExtendedKeyUsage : 
+0x10068ce20 struct X509.ASN1ExtendedKeyUsage : usages
+0x10068ce3c enum X509.<context-kind-1>.X509ExtensionID : 
+0x10068ce58 struct X509.KeyUsage : rawValue
+0x10068ce74 struct X509.NameConstraints : permittedSubtrees, excludedSubtrees
+0x10068ce90 struct X509.NameConstraints.DNSNames : subtrees
+0x10068ceac struct X509.NameConstraints.DNSNames.Index : wrapped
+0x10068cec8 struct X509.NameConstraints.IPRanges : subtrees
+0x10068cee4 struct X509.NameConstraints.IPRanges.Index : wrapped
+0x10068cf00 struct X509.NameConstraints.EmailAddresses : subtrees
+0x10068cf1c struct X509.NameConstraints.EmailAddresses.Index : wrapped
+0x10068cf38 struct X509.NameConstraints.URIDomains : subtrees
+0x10068cf54 struct X509.NameConstraints.URIDomains.Index : wrapped
+0x10068cf70 struct X509.NameConstraintsValue : permittedSubtrees, excludedSubtrees
+0x10068cf8c struct X509.GeneralSubtrees : base
+0x10068d078 struct X509.SubjectAlternativeNames : names
+0x10068d094 struct X509.SubjectKeyIdentifier : keyIdentifier
+0x10068d0b0 struct <indirect>.Extension : oid, critical, value
+0x10068d0cc struct <indirect>.Extensions : _extensions
+0x10068d0e8 struct X509.ExtensionsBuilder : 
+0x10068d124 struct X509.Critical : base
+0x10068d160 enum X509.GeneralName : otherName, rfc822Name, dnsName, x400Address, directoryName, ediPartyName, uniformResourceIdentifier, ipAddress, registeredID
+0x10068d17c struct X509.GeneralName.OtherName : typeID, value
+0x10068d198 struct X509.GeneralNames : names
+0x10068d1b4 class X509.LockedValueBox : _lock, _value
+0x10068d204 enum X509.ResponderID : byName, byKey
+0x10068d220 struct X509.BasicOCSPResponse : responseData, responseDataBytes, signatureAlgorithm, signature, certs
+0x10068d23c enum X509.DirectoryString : teletexString, printableString, universalString, utf8String, bmpString
+0x10068d258 struct X509.OCSPCertID : hashAlgorithm, issuerNameHash, issuerKeyHash, serialNumber
+0x10068d274 struct X509.OCSPRevokedInfo : revocationTime, revocationReason
+0x10068d290 struct X509.CRLReason : rawValue
+0x10068d2ac enum X509.OCSPCertStatus : revoked, good, unknown
+0x10068d2c8 struct X509.OCSPNonce : rawValue
+0x10068d304 struct X509.OCSPRequesterQueryResult : storage
+0x10068d320 enum X509.OCSPRequesterQueryResult.Storage : success, nonTerminal, terminal
+0x10068d33c struct X509.OCSPFailureMode : storage
+0x10068d358 struct X509.OCSPVerifierPolicy : verifyingCriticalExtensions, storage
+0x10068d394 enum X509.OCSPFailureMode.Storage : soft, hard
+0x10068d3b0 struct X509.OCSPVerifierPolicy.Storage : failureMode, requester, requestHashAlgorithm, maxDuration, validationTime, nonceExtensionEnabled
+0x10068d3ec struct X509.OCSPResponderSigningPolicy : verifyingCriticalExtensions, issuer
+0x10068d414 enum X509.OCSPRequestHashAlgorithm : insecureSha1, sha256
+0x10068d44c struct X509.OCSPResponseBytes : responseType, response
+0x10068d468 struct X509.OCSPResponseData : version, responderID, producedAt, responses, responseExtensions
+0x10068d484 enum X509.OCSPResponseStatus : successful, malformedRequest, internalError, tryLater, sigRequired, unauthorized
+0x10068d4a0 struct X509.OCSPSingleRequest : certID, singleRequestExtensions
+0x10068d4bc struct X509.OCSPSingleResponse : certID, certStatus, thisUpdate, nextUpdate, extensions
+0x10068d4d8 struct X509.OCSPVersion : rawValue
+0x10068d4f4 struct X509.PKCS8PrivateKey : algorithm, privateKey
+0x10068d510 class X509.Promise : state
+0x10068d58c enum X509.Promise.<context-kind-2>.State : unfulfilled, fulfilled
+0x10068d5c8 struct <indirect>.Attribute : type, value
+0x10068d5e4 struct <indirect>.Attribute.Value : storage
+0x10068d600 enum <indirect>.Attribute.Value.Storage : printable, utf8, any
+0x10068d61c enum X509.<context-kind-1>.RDNAttributeType : 
+0x10068d638 struct X509.RelativeDistinguishedName : attributes
+0x10068d654 struct X509.SEC1PrivateKey : algorithm, privateKey, publicKey
+0x10068d670 struct <indirect>.Signature : backing
+0x10068d68c enum <indirect>.Signature.BackingSignature : ecdsa, rsa
+0x10068d6a8 struct <indirect>.SignatureAlgorithm : _algorithmIdentifier
+0x10068d6c4 struct X509.AllOfPolicies : policy
+0x10068d700 struct X509.AnyPolicy : policy
+0x10068d71c struct X509.CertificateStore : systemTrustStore, additionalTrustRoots
+0x10068d738 struct X509.CertificateStore.Resolved : systemTrustRoots, additionalTrustRoots
+0x10068d754 struct X509.OneOfPolicyBuilder : 
+0x10068d770 struct X509.OneOfPolicyBuilder.Empty : 
+0x10068d78c struct X509.OneOfPolicyBuilder.Tuple2 : first, second
+0x10068d7d4 struct X509.OneOfPolicyBuilder.WrappedOptional : wrapped
+0x10068d810 struct X509.OneOfPolicies : policy
+0x10068d934 struct X509.PolicyBuilder : 
+0x10068d950 struct X509.PolicyBuilder.Empty : 
+0x10068d96c struct X509.PolicyBuilder.Tuple2 : first, second
+0x10068d9b4 struct X509.PolicyBuilder.WrappedOptional : wrapped
+0x10068d9f0 struct X509.PolicyBuilder._Either : storage
+0x10068da38 enum X509.PolicyBuilder._Either.Storage : first, second
+0x10068da80 struct X509.PolicyBuilder.CachedVerifyingCriticalExtensions : verifyingCriticalExtensions, wrapped
+0x10068dbf8 struct X509.BasicConstraintsPolicy : verifyingCriticalExtensions
+0x10068dc14 struct X509.ReverseDNSLabelSequence : base
+0x10068dc30 struct X509.ReverseDNSLabelSequence.Iterator : base
+0x10068dc58 enum X509.<context-kind-1>.LabelContents : allASCII, nonASCII
+0x10068dc74 struct X509.ExpiryPolicy : verifyingCriticalExtensions, validationTime
+0x10068dc90 struct X509.NameConstraintsPolicy : verifyingCriticalExtensions
+0x10068dcac struct <indirect>.NameSequence : subject, alternativeNames
+0x10068dcc8 struct <indirect>.NameSequence.Iterator : subject, alternativeNames
+0x10068dce4 struct X509.RFC5280Policy : verifyingCriticalExtensions, versionPolicy, expiryPolicy, basicConstraintsPolicy, nameConstraintsPolicy
+0x10068dd00 struct X509.VersionPolicy : 
+0x10068dd1c struct X509.ServerIdentityPolicy : serverHostname, serverIP
+0x10068dd38 enum X509.ServerIdentityPolicy.IPAddress : v4, v6
+0x10068dd54 enum X509.ServerIdentityPolicy.LazyIPAddress : ipAddress, string
+0x10068dd70 enum X509.ServerIdentityPolicy.LazyServerHostname : string, prepared
+0x10068dd8c struct X509.ServerIdentityPolicy.PreparedServerHostname : bytes, firstPeriodIndex
+0x10068dda8 struct X509.UnverifiedCertificateChain : certificates
+0x10068ddc4 struct X509.VerificationDiagnostic : storage
+0x10068de20 struct X509.VerificationDiagnostic.IssuerIsAlreadyInTheChain : partialChain, issuer
+0x10068de48 struct X509.VerificationDiagnostic.IssuerHasNotSignedCertificate : issuer, partialChain
+0x10068de70 struct X509.VerificationDiagnostic.IssuerHasUnhandledCriticalExtension : issuer, partialChain, handledCriticalExtensions
+0x10068de98 struct X509.VerificationDiagnostic.LeafCertificateHasUnhandledCriticalExtensions : leafCertificate, handledCriticalExtensions
+0x10068dec0 struct X509.VerificationDiagnostic.LeafCertificateIsInTheRootStoreButDoesNotMeetPolicy : leafCertificate, failsToMeetPolicyReason
+0x10068dee8 enum X509.VerificationDiagnostic.Storage : leafCertificateHasUnhandledCriticalExtension, leafCertificateIsInTheRootStoreButDoesNotMeetPolicy, chainFailsToMeetPolicy, issuerHashUnhandledCriticalExtension, issuerHasNotSignedCertificate, searchingForIssuerOfPartialChain, foundCandidateIssuersOfPartialChainInRootStore, foundCandidateIssuersOfPartialChainInIntermediateStore, foundValidCertificateChain, couldNotValidateLeafCertificate, issuerIsAlreadyInTheChain, loadingTrustRootsFailed
+0x10068df10 struct X509.VerificationDiagnostic.LoadingTrustRootsFailed : error
+0x10068df2c struct X509.VerificationDiagnostic.CouldNotValidateLeafCertificate : leaf
+0x10068df54 struct X509.VerificationDiagnostic.FoundValidCertificateChain : validCertificateChain
+0x10068df70 struct X509.VerificationDiagnostic.FoundCandidateIssuersOfPartialChainInIntermediateStore : partialChain, issuersInIntermediateStore
+0x10068df8c struct X509.VerificationDiagnostic.FoundCandidateIssuersOfPartialChainInRootStore : partialChain, issuersInRootStore
+0x10068dfa8 struct X509.VerificationDiagnostic.SearchingForIssuerOfPartialChain : partialChain
+0x10068dfc4 struct X509.VerificationDiagnostic.ChainFailsToMeetPolicy : chain, failsToMeetPolicyReason
+0x10068dfe0 struct X509.Verifier : rootCertificates, policy
+0x10068e01c enum X509.VerificationResult : validCertificate, couldNotValidate
+0x10068e038 struct X509.VerificationResult.PolicyFailure : chain, policyFailureReason
+0x10068e054 struct X509.CandidatePartialChain : chain, currentTip
+0x10068e0a4 enum X509.PolicyEvaluationResult : failsToMeetPolicy, meetsPolicy
+0x10068e0c0 struct X509.PolicyFailureReason : storage
+0x10068e0dc struct X509.AlgorithmIdentifier : algorithm, parameters
+0x10068e0f8 struct X509.ECDSASignature : r, s
+0x10068e114 struct X509.RSAPKCS1PublicKey : modulus, publicExponent
+0x10068e130 struct X509.SubjectPublicKeyInfo : algorithmIdentifier, key
+0x10068e14c struct X509.TBSCertificate : version, serialNumber, signature, issuer, validity, subject, publicKey, issuerUniqueID, subjectUniqueID, extensions
+0x10068e174 enum X509.Time : utcTime, generalTime
+0x10068e190 struct X509.Validity : notBefore, notAfter
+0x10068e1b8 struct _CertificateInternals._TinyArray : storage
+0x10068e1e8 enum _CertificateInternals._TinyArray.Storage : one, arbitrary
+0x10068e224 enum SwiftASN1.ASN1 : 
+0x10068e240 enum SwiftASN1.ASN1.EncodingRules : basic, distinguished
+0x10068e25c struct SwiftASN1.ASN1.ParserNode : identifier, depth, isConstructed, encodedBytes, dataBytes
+0x10068e278 struct SwiftASN1.ASN1.ParseResult : nodes
+0x10068e294 struct SwiftASN1.ASN1.LazySetOfSequence : wrapped
+0x10068e2c4 struct SwiftASN1.ASN1.LazySetOfSequence.Iterator : wrapped
+0x10068e2f4 struct SwiftASN1.ASN1NodeCollection : _nodes, _depth
+0x10068e310 struct SwiftASN1.ASN1NodeCollection.Iterator : _nodes, _depth
+0x10068e32c struct SwiftASN1.ASN1Node : identifier, content, encodedBytes
+0x10068e348 enum SwiftASN1.ASN1Node.Content : constructed, primitive
+0x10068e388 enum SwiftASN1.<context-kind-1>.ASN1Length : definite, indefinite
+0x10068e3c4 enum SwiftASN1.BER : 
+0x10068e49c struct SwiftASN1.ASN1Any : _serializedBytes
+0x10068e4b8 struct SwiftASN1.ASN1BitString : bytes, paddingBits
+0x10068e4d4 struct SwiftASN1.ASN1Identifier : tagNumber, tagClass
+0x10068e4f0 enum SwiftASN1.ASN1Identifier.TagClass : universal, application, contextSpecific, private
+0x10068e580 struct SwiftASN1.IntegerBytesCollection : integer
+0x10068e5bc struct SwiftASN1.IntegerBytesCollection.Index : _byteNumber
+0x10068e5f8 struct SwiftASN1.ASN1Null : 
+0x10068e614 struct SwiftASN1.ASN1OctetString : bytes
+0x10068e630 struct SwiftASN1.ASN1UTF8String : bytes
+0x10068e64c struct SwiftASN1.ASN1TeletexString : bytes
+0x10068e668 struct SwiftASN1.ASN1PrintableString : bytes
+0x10068e684 struct SwiftASN1.ASN1UniversalString : bytes
+0x10068e6a0 struct SwiftASN1.ASN1BMPString : bytes
+0x10068e6bc struct SwiftASN1.ASN1IA5String : bytes
+0x10068e6d8 struct SwiftASN1.GeneralizedTime : _year, _month, _day, _hours, _minutes, _seconds, _fractionalSeconds, _rawFractionalSeconds
+0x10068e6f4 struct SwiftASN1.ASN1ObjectIdentifier : bytes
+0x10068e710 enum SwiftASN1.ASN1ObjectIdentifier.NamedCurves : 
+0x10068e72c enum SwiftASN1.ASN1ObjectIdentifier.AlgorithmIdentifier : 
+0x10068e748 enum SwiftASN1.ASN1ObjectIdentifier.NameAttributes : 
+0x10068e764 enum SwiftASN1.ASN1ObjectIdentifier.OCSP : 
+0x10068e7f8 struct SwiftASN1.PEMDocument : discriminator, derBytes
+0x10068e814 enum SwiftASN1.TimeUtilities : 
+0x10068e830 struct SwiftASN1.UTCTime : _year, _month, _day, _hours, _minutes, _seconds
+0x10068e84c enum SwiftASN1.DER : 
+0x10068e868 struct SwiftASN1.DER.Serializer : _serializedBytes
+0x10068e91c struct SwiftASN1.ASN1Error : backing
+0x10068e938 struct SwiftASN1.ASN1Error.ErrorCode : backingCode
+0x10068e954 class SwiftASN1.ASN1Error.Backing : code, reason, file, line
+0x10068e998 enum SwiftASN1.ASN1Error.ErrorCode.<context-kind-2>.BackingCode : unexpectedFieldType, invalidASN1Object, invalidASN1IntegerEncoding, truncatedASN1Field, unsupportedFieldLength, invalidPEMDocument, invalidStringRepresentation, tooFewOIDComponents
+0x10068e9c0 struct BigInt.BigInt : magnitude, sign
+0x10068e9dc enum BigInt.BigInt.Sign : plus, minus
+0x10068e9f8 struct BigInt.BigUInt : kind, storage
+0x10068ea14 enum BigInt.BigUInt.Kind : inline, slice, array
+0x10068ea30 struct BigInt.Units : words
+0x10068ea90 struct <indirect>.Words : value
+0x10068eaac struct <indirect>.Words : value, decrementLimit
+0x10068ead4 enum LaunchAtLogin.LaunchAtLogin : 
+0x10068eaf0 class LaunchAtLogin.LaunchAtLogin.Observable : 
+0x10068eb2c struct LaunchAtLogin.LaunchAtLogin.Toggle : _launchAtLogin, label
+0x10068ebb0 class Defaults.<context-kind-2>.BundleFinder : 
+0x10068ebf8 struct __C.os_unfair_lock_s : _os_unfair_lock_opaque
+0x10068ec18 enum __C.NSKeyValueChange : 
+0x10068ec44 struct __C.NSKeyValueChangeKey : _rawValue
+0x10068ec64 struct <indirect>.AnySerializable : value
+0x10068ec80 struct <indirect>.TopLevelCodableBridge : 
+0x10068ecc8 struct <indirect>.RawRepresentableCodableBridge : 
+0x10068ed1c struct <indirect>.CodableNSSecureCodingBridge : 
+0x10068ed7c struct <indirect>.URLBridge : 
+0x10068ed98 struct <indirect>.RawRepresentableBridge : 
+0x10068edd4 struct <indirect>.NSSecureCodingBridge : 
+0x10068ee1c struct <indirect>.OptionalBridge : 
+0x10068ee58 struct <indirect>.ArrayBridge : 
+0x10068ee94 struct <indirect>.DictionaryBridge : 
+0x10068eee8 struct <indirect>.SetBridge : 
+0x10068ef30 struct <indirect>.SetAlgebraBridge : 
+0x10068ef78 struct <indirect>.CollectionBridge : 
+0x10068efc0 struct <indirect>.UUIDBridge : 
+0x10068efdc struct <indirect>.RangeBridge : 
+0x10068f024 struct <indirect>.ColorBridge : 
+0x10068f040 struct <indirect>.AnyBridge : 
+0x10068f2f4 enum <indirect>.iCloud : 
+0x10068f310 class Defaults.iCloudSynchronizer : cancellables, defaultsSyncKey, remoteStorage, backgroundQueue, _keys, _remoteSyncingKeys, $__lazy_storage_$_localKeysMonitor
+0x10068f368 enum Defaults.Defaults : 
+0x10068f384 class Defaults.Defaults._AnyKey : name, suite
+0x10068f3c8 class Defaults.Defaults.Key : defaultValueGetter
+0x10068f43c class <indirect>.DefaultsSubscription : subscriber, observation, options
+0x10068f4a4 struct <indirect>.DefaultsPublisher : suite, key, options
+0x10068f4fc enum <indirect>.ObservationOption : initial, prior
+0x10068f518 struct <indirect>.KeyChange : kind, indexes, isPrior, newValue, oldValue
+0x10068f554 class <indirect>.SuiteKeyPair : suite, key
+0x10068f590 class <indirect>.DefaultsObservation : suite, name, callback, isObserving, lock
+0x10068f5d4 class <indirect>.DefaultsObservationWithLifeTime : observation, lifetimeAssociation
+0x10068f618 class <indirect>.CompositeDefaultsObservation : observations, callback, lifetimeAssociation
+0x10068f6d0 struct <indirect>.BaseChange : kind, indexes, isPrior, newValue, oldValue
+0x10068f6f8 class <indirect>.Observable : cancellable, task, key
+0x10068f754 struct Defaults.Default : key, _observable
+0x10068f790 struct <indirect>.Toggle : _onChange, label, _observable
+0x10068f7cc class Defaults.<context-kind-2>.ViewStorage.ValueBox : value
+0x10068f864 struct Defaults.<context-kind-2>.ViewStorage : _valueBox
+0x10068f894 class Defaults.ObjectAssociation : 
+0x10068f8e4 class Defaults.LifetimeAssociation : wrappedObject, owner
+0x10068f928 class Defaults.LifetimeAssociation.<context-kind-2>.ObjectLifetimeTracker : object, deinitHandler
+0x10068f9c8 class Defaults.Lock : 
+0x10068fa14 class Defaults.Lock.UnfairLock : _lock
+0x10068fa78 class Defaults.Lock.AllocatedUnfairLock : _lock
+0x10068fadc class Defaults.TaskQueue : queueContinuation, lock
+0x10068fb24 class Defaults._DefaultsAtomic : lock, _value
+0x10068fb88 class Settings.<context-kind-2>.BundleFinder : 
+0x10068fbd0 struct __C.Identifier : _rawValue
+0x10068fbfc struct __C.Key : _rawValue
+0x10068fc1c struct __C.TransitionOptions : rawValue
+0x10068fc3c enum __C.EventType : 
+0x10068fc68 struct <indirect>.SectionBuilder : 
+0x10068fc84 struct <indirect>.Container : sectionBuilder, contentWidth, minimumLabelWidth, _maximumLabelWidth
+0x10068fcdc enum Settings.<context-kind-1>.<context-kind-2>.SettingsSectionLabelAlignment : 
+0x10068fd18 struct <indirect>.Pane : identifier, title, toolbarIcon, content
+0x10068fd54 class <indirect>.PaneHostingController : paneIdentifier, paneTitle, toolbarItemIcon
+0x10068fed0 struct <indirect>.Section : label, content, bottomDivider, verticalAlignment
+0x10068ff14 struct <indirect>.Section.LabelWidthModifier : _maximumWidth
+0x10068ff38 struct <indirect>.Section.<context-kind-2>.LabelOverlay : 
+0x10068ff5c struct <indirect>.Section.<context-kind-2>.LabelWidthPreferenceKey : 
+0x10068ffc8 class Settings.SegmentedControlStyleViewController : delegate, panes
+0x100690004 enum Settings.Settings : 
+0x100690020 struct <indirect>.PaneIdentifier : rawValue
+0x100690108 class Settings.SettingsTabViewController : activeTab, panes, style, settingsStyleController, isAnimated, activeChildViewConstraints
+0x100690134 class Settings.SettingsWindowController : tabViewController, hidesToolbarForSingleItem
+0x100690170 enum <indirect>.Style : toolbarItems, segmentedControl
+0x10069018c class Settings.ToolbarItemStyleViewController : toolbar, centerToolbarItems, panes, delegate, previousSelectedItemIdentifier
+0x1006901c8 class Settings.UserInteractionPausableWindow : isUserInteractionEnabled, onClose
+0x100690240 enum __C.UnitsStyle : 
+0x100690260 struct __C.Unit : rawValue
+0x100690280 enum __C.UnitsStyle : 
+0x1006902a0 enum __C.DateTimeStyle : 
+0x1006902c0 enum __C.Style : 
+0x1006902e0 struct __C.ZeroFormattingBehavior : rawValue
+0x100690318 enum SwiftDate.DateComparisonType : isSameDay, isSameWeek, isSameMonth, isSameYear, isEarlier, isLater, isToday, isTomorrow, isYesterday, isThisWeek, isNextWeek, isLastWeek, isThisMonth, isNextMonth, isLastMonth, isThisYear, isNextYear, isLastYear, isInTheFuture, isInThePast, isWeekday, isWeekend, isMorning, isAfternoon, isEvening, isNight, isInDST
+0x100690334 struct SwiftDate.DateInRegion : date, region, customFormatter
+0x10069035c enum SwiftDate.DateInRegion.CodingKeys : date, region
+0x100690378 struct SwiftDate.Region : calendar
+0x1006903a0 enum SwiftDate.Region.CodingKeys : calendar, locale, timezone
+0x1006905a4 class SwiftDate.DOTNETParser : 
+0x1006905e0 class SwiftDate.DOTNETFormatter : 
+0x10069065c enum SwiftDate.DateToStringStyles : iso, date, time, dateTime, dateTimeMixed, custom, relative, extended, rss, altRSS, dotNet, httpHeader, sql, standard
+0x100690678 enum SwiftDate.StringToDateStyles : iso, strict, custom, extended, rss, altRSS, dotNet, sql, httpHeader, standard
+0x100690694 class SwiftDate.ISOFormatter : 
+0x1006906d0 struct SwiftDate.ISOFormatter.Options : rawValue
+0x1006906ec enum SwiftDate.ISO8601ParserError : eof, notDigit, notDouble, invalid
+0x100690708 class SwiftDate.ISOParser : srcCalendar, date, string, cIdx, eIdx, length, hyphens, now_cmps, options, date_components, parsedDate, parsedTimeZone
+0x100690928 struct SwiftDate.ISOParser.Options : time_separator, strict
+0x100690944 struct SwiftDate.ISOParser.ParsedDate : year, month_or_week, day, hour, minute, seconds, nanoseconds, weekday, tz_hour, tz_minute, type, timezone
+0x10069096c enum SwiftDate.ISOParser.ParsedDate.DateStyle : monthAndDate, week, dateOnly
+0x1006909e4 struct SwiftDate.<context-kind-1>.ComponentsFormatterOptions : allowsFractionalUnits, allowedUnits, collapsesLargestUnit, maximumUnitCount, zeroFormattingBehavior, unitsStyle, calendar
+0x100690a14 class SwiftDate.<context-kind-2>.AssociatedValue : _weakValue, _value
+0x100690ab0 enum SwiftDate.SymbolFormatStyle : default, defaultStandalone, short, veryShort, standaloneShort, standaloneVeryShort
+0x100690acc struct SwiftDate.DateFormats : 
+0x100690ae8 enum SwiftDate.RoundDateMode : toMins, toCeilMins, toFloorMins, to5Mins, to10Mins, to30Mins, toCeil5Mins, toCeil10Mins, toCeil30Mins, toFloor5Mins, toFloor10Mins, toFloor30Mins
+0x100690b04 enum SwiftDate.DateRelatedType : nearestMinute, nearestHour, nextWeekday, startOfDay, endOfDay, startOfWeek, endOfWeek, startOfMonth, endOfMonth, tomorrow, tomorrowAtStart, yesterday, yesterdayAtStart, nextDSTDate, prevMonth, nextMonth, prevWeek, nextWeek, nextYear, prevYear, nextDSTTransition
+0x100690b20 struct SwiftDate.TimeCalculationOptions : matchingPolicy, repeatedTimePolicy, direction
+0x100690b50 class SwiftDate.<context-kind-2>.BundleFinder : 
+0x100690bac enum SwiftDate.Locales : current, autoUpdating, afrikaans, afrikaansNamibia, afrikaansSouthAfrica, aghem, aghemCameroon, akan, akanGhana, albanian, albanianAlbania, albanianKosovo, albanianMacedonia, amharic, amharicEthiopia, arabic, arabicAlgeria, arabicBahrain, arabicChad, arabicComoros, arabicDjibouti, arabicEgypt, arabicEritrea, arabicIraq, arabicIsrael, arabicJordan, arabicKuwait, arabicLebanon, arabicLibya, arabicMauritania, arabicMorocco, arabicOman, arabicPalestinianTerritories, arabicQatar, arabicSaudiArabia, arabicSomalia, arabicSouthSudan, arabicSudan, arabicSyria, arabicTunisia, arabicUnitedArabEmirates, arabicWesternSahara, arabicWorld, arabicYemen, armenian, armenianArmenia, assamese, assameseIndia, asu, asuTanzania, azerbaijani, azerbaijaniAzerbaijan, azerbaijaniCyrillic, azerbaijaniCyrillicAzerbaijan, bafia, bafiaCameroon, bambara, bambaraMali, basaa, basaaCameroon, basque, basqueSpain, belarusian, belarusianBelarus, bemba, bembaZambia, bena, benaTanzania, bengali, bengaliBangladesh, engaliIndia, bodo, bodoIndia, bosnian, bosnianBosniaHerzegovina, bosnianCyrillic, bosnianCyrillicBosniaHerzegovina, breton, bretonFrance, bulgarian, bulgarianBulgaria, burmese, burmeseMyanmarBurma, catalan, catalanAndorra, catalanFrance, catalanItaly, catalanSpain, centralAtlasTamazight, centralAtlasTamazightMorocco, centralKurdish, centralKurdishIran, centralKurdishIraq, cherokee, cherokeeUnitedStates, chiga, chigaUganda, chinese, chineseChina, chineseHongKongSarChina, chineseMacauSarChina, chineseSimplified, chineseSimplifiedHongKongSarChina, chineseSimplifiedMacauSarChina, chineseSingapore, chineseTaiwan, chineseTraditional, colognian, colognianGermany, cornish, cornishUnitedKingdom, croatian, croatianBosniaHerzegovina, croatianCroatia, czech, czechCzechRepublic, danish, danishDenmark, danishGreenland, duala, dualaCameroon, dutch, dutchAruba, dutchBelgium, dutchCaribbeanNetherlands, dutchCuraao, dutchNetherlands, dutchSintMaarten, dutchSuriname, dzongkha, dzongkhaBhutan, embu, embuKenya, english, englishAlbania, englishAmericanSamoa, englishAndorra, englishAnguilla, englishAntiguaBarbuda, englishAustralia, englishAustria, englishBahamas, englishBarbados, englishBelgium, englishBelize, englishBermuda, englishBosniaHerzegovina, englishBotswana, englishBritishIndianOceanTerritory, englishBritishVirginIslands, englishCameroon, englishCanada, englishCaymanIslands, englishChristmasIsland, englishCocosKeelingIslands, englishCookIslands, englishCroatia, englishCyprus, englishCzechRepublic, englishDenmark, englishDiegoGarcia, englishDominica, englishEritrea, englishEstonia, englishEurope, englishFalklandIslands, englishFiji, englishFinland, englishFrance, englishGambia, englishGermany, englishGhana, englishGibraltar, englishGreece, englishGrenada, englishGuam, englishGuernsey, englishGuyana, englishHongKongSarChina, englishHungary, englishIceland, englishIndia, englishIreland, englishIsleOfMan, englishIsrael, englishItaly, englishJamaica, englishJersey, englishKenya, englishKiribati, englishLatvia, englishLesotho, englishLiberia, englishLithuania, englishLuxembourg, englishMacauSarChina, englishMadagascar, englishMalawi, englishMalaysia, englishMalta, englishMarshallIslands, englishMauritius, englishMicronesia, englishMontenegro, englishMontserrat, englishNamibia, englishNauru, englishNetherlands, englishNewZealand, englishNigeria, englishNiue, englishNorfolkIsland, englishNorthernMarianaIslands, englishNorway, englishPakistan, englishPalau, englishPapuaNewGuinea, englishPhilippines, englishPitcairnIslands, englishPoland, englishPortugal, englishPuertoRico, englishRomania, englishRussia, englishRwanda, englishSamoa, englishSeychelles, englishSierraLeone, englishSingapore, englishSintMaarten, englishSlovakia, englishSlovenia, englishSolomonIslands, englishSouthAfrica, englishSouthSudan, englishSpain, englishStHelena, englishStKittsNevis, englishStLucia, englishStVincentGrenadines, englishSudan, englishSwaziland, englishSweden, englishSwitzerland, englishTanzania, englishTokelau, englishTonga, englishTrinidadTobago, englishTurkey, englishTurksCaicosIslands, englishTuvalu, englishUSOutlyingIslands, englishUSVirginIslands, englishUganda, englishUnitedKingdom, englishUnitedStates, englishUnitedStatesComputer, englishVanuatu, englishWorld, englishZambia, englishZimbabwe, esperanto, estonian, estonianEstonia, ewe, eweGhana, eweTogo, ewondo, ewondoCameroon, faroese, faroeseFaroeIslands, filipino, filipinoPhilippines, finnish, finnishFinland, french, frenchAlgeria, frenchBelgium, frenchBenin, frenchBurkinaFaso, frenchBurundi, frenchCameroon, frenchCanada, frenchCentralAfricanRepublic, frenchChad, frenchComoros, frenchCongoBrazzaville, frenchCongoKinshasa, frenchCteDivoire, frenchDjibouti, frenchEquatorialGuinea, frenchFrance, frenchFrenchGuiana, frenchFrenchPolynesia, frenchGabon, frenchGuadeloupe, frenchGuinea, frenchHaiti, frenchLuxembourg, frenchMadagascar, frenchMali, frenchMartinique, frenchMauritania, frenchMauritius, frenchMayotte, frenchMonaco, frenchMorocco, frenchNewCaledonia, frenchNiger, frenchRunion, frenchRwanda, frenchSenegal, frenchSeychelles, frenchStBarthlemy, frenchStMartin, frenchStPierreMiquelon, frenchSwitzerland, frenchSyria, frenchTogo, frenchTunisia, frenchVanuatu, frenchWallisFutuna, friulian, friulianItaly, fulah, fulahCameroon, fulahGuinea, fulahMauritania, fulahSenegal, galician, galicianSpain, ganda, gandaUganda, georgian, georgianGeorgia, german, germanAustria, germanBelgium, germanGermany, germanLiechtenstein, germanLuxembourg, germanSwitzerland, greek, greekCyprus, greekGreece, gujarati, gujaratiIndia, gusii, gusiiKenya, hausa, hausaGhana, hausaNiger, hausaNigeria, hawaiian, hawaiianUnitedStates, hebrew, hebrewIsrael, hindi, hindiIndia, hungarian, hungarianHungary, icelandic, icelandicIceland, igbo, igboNigeria, inariSami, inariSamiFinland, indonesian, indonesianIndonesia, inuktitut, inuktitutUnifiedCanadianAboriginalSyllabics, inuktitutUnifiedCanadianAboriginalSyllabicsCanada, irish, irishIreland, italian, italianItaly, italianSanMarino, italianSwitzerland, japanese, japaneseJapan, jolaFonyi, jolaFonyiSenegal, kabuverdianu, kabuverdianuCapeVerde, kabyle, kabyleAlgeria, kako, kakoCameroon, kalaallisut, kalaallisutGreenland, kalenjin, kalenjinKenya, kamba, kambaKenya, kannada, kannadaIndia, kashmiri, kashmiriArabic, kashmiriArabicIndia, kazakh, kazakhKazakhstan, khmer, khmerCambodia, kikuyu, kikuyuKenya, kinyarwanda, kinyarwandaRwanda, konkani, konkaniIndia, korean, koreanNorthKorea, koreanSouthKorea, koyraChiini, koyraChiiniMali, koyraboroSenni, koyraboroSenniMali, kwasio, kwasioCameroon, kyrgyz, kyrgyzKyrgyzstan, lakota, lakotaUnitedStates, langi, langiTanzania, lao, laoLaos, latvian, latvianLatvia, lingala, lingalaAngola, lingalaCentralAfricanRepublic, lingalaCongoBrazzaville, lingalaCongoKinshasa, lithuanian, lithuanianLithuania, lowerSorbian, lowerSorbianGermany, lubaKatanga, lubaKatangaCongoKinshasa, luo, luoKenya, luxembourgish, luxembourgishLuxembourg, luyia, luyiaKenya, macedonian, macedonianMacedonia, machame, machameTanzania, makhuwaMeetto, makhuwaMeettoMozambique, makonde, makondeTanzania, malagasy, malagasyMadagascar, malay, malayArabic, malayArabicBrunei, malayArabicMalaysia, malayBrunei, malayMalaysia, malaySingapore, malayalam, malayalamIndia, maltese, malteseMalta, manx, manxIsleOfMan, marathi, marathiIndia, masai, masaiKenya, masaiTanzania, meru, meruKenya, meta, metaCameroon, mongolian, mongolianMongolia, morisyen, morisyenMauritius, mundang, mundangCameroon, nama, namaNamibia, nepali, nepaliIndia, nepaliNepal, ngiemboon, ngiemboonCameroon, ngomba, ngombaCameroon, northNdebele, northNdebeleZimbabwe, northernSami, northernSamiFinland, northernSamiNorway, northernSamiSweden, norwegianBokml, norwegianBokmlNorway, norwegianBokmlSvalbardJanMayen, norwegianNynorsk, norwegianNynorskNorway, nuer, nuerSudan, nyankole, nyankoleUganda, oriya, oriyaIndia, oromo, oromoEthiopia, oromoKenya, ossetic, osseticGeorgia, osseticRussia, pashto, pashtoAfghanistan, persian, persianAfghanistan, persianIran, polish, polishPoland, portuguese, portugueseAngola, portugueseBrazil, portugueseCapeVerde, portugueseGuineaBissau, portugueseMacauSarChina, portugueseMozambique, portuguesePortugal, portugueseSoTomPrncipe, portugueseTimorLeste, punjabi, punjabiArabic, punjabiArabicPakistan, punjabiIndia, quechua, quechuaBolivia, quechuaEcuador, quechuaPeru, romanian, romanianMoldova, romanianRomania, romansh, romanshSwitzerland, rombo, romboTanzania, rundi, rundiBurundi, russian, russianBelarus, russianKazakhstan, russianKyrgyzstan, russianMoldova, russianRussia, russianUkraine, rwa, rwaTanzania, sakha, sakhaRussia, samburu, samburuKenya, sango, sangoCentralAfricanRepublic, sangu, sanguTanzania, scottishGaelic, scottishGaelicUnitedKingdom, sena, senaMozambique, serbian, serbianBosniaHerzegovina, serbianKosovo, serbianLatin, serbianLatinBosniaHerzegovina, serbianLatinKosovo, serbianLatinMontenegro, serbianLatinSerbia, serbianMontenegro, serbianSerbia, shambala, shambalaTanzania, shona, shonaZimbabwe, sichuanYi, sichuanYiChina, sinhala, sinhalaSriLanka, slovak, slovakSlovakia, slovenian, slovenianSlovenia, soga, sogaUganda, somali, somaliDjibouti, somaliEthiopia, somaliKenya, somaliSomalia, spanish, spanishArgentina, spanishBolivia, spanishCanaryIslands, spanishCeutaMelilla, spanishChile, spanishColombia, spanishCostaRica, spanishCuba, spanishDominicanRepublic, spanishEcuador, spanishElSalvador, spanishEquatorialGuinea, spanishGuatemala, spanishHonduras, spanishLatinAmerica, spanishMexico, spanishNicaragua, spanishPanama, spanishParaguay, spanishPeru, spanishPhilippines, spanishPuertoRico, spanishSpain, spanishUnitedStates, spanishUruguay, spanishVenezuela, standardMoroccanTamazight, standardMoroccanTamazightMorocco, swahili, swahiliCongoKinshasa, swahiliKenya, swahiliTanzania, swahiliUganda, swedish, swedishlandIslands, swedishFinland, swedishSweden, swissGerman, swissGermanFrance, swissGermanLiechtenstein, swissGermanSwitzerland, tachelhit, tachelhitMorocco, tachelhitTifinagh, tachelhitTifinaghMorocco, taita, taitaKenya, tajik, tajikTajikistan, tamil, tamilIndia, tamilMalaysia, tamilSingapore, tamilSriLanka, tasawaq, tasawaqNiger, telugu, teluguIndia, teso, tesoKenya, tesoUganda, thai, thaiThailand, tibetan, tibetanChina, tibetanIndia, tigrinya, tigrinyaEritrea, tigrinyaEthiopia, tongan, tonganTonga, turkish, turkishCyprus, turkishTurkey, turkmen, turkmenTurkmenistan, ukrainian, ukrainianUkraine, upperSorbian, upperSorbianGermany, urdu, urduIndia, urduPakistan, uyghur, uyghurArabic, uyghurArabicChina, uzbek, uzbekArabic, uzbekArabicAfghanistan, uzbekLatin, uzbekLatinUzbekistan, uzbekUzbekistan, vai, vaiLatin, vaiLatinLiberia, vaiLiberia, vietnamese, vietnameseVietnam, vunjo, vunjoTanzania, walser, walserSwitzerland, welsh, welshUnitedKingdom, westernFrisian, westernFrisianNetherlands, yangben, yangbenCameroon, yiddish, yiddishWorld, yoruba, yorubaBenin, yorubaNigeria, zarma, zarmaNiger, zulu, zuluSouthAfrica
+0x100690bc8 enum SwiftDate.WeekDay : sunday, monday, tuesday, wednesday, thursday, friday, saturday
+0x100690be4 struct SwiftDate.Year : year
+0x100690c00 enum SwiftDate.Month : january, february, march, april, may, june, july, august, september, october, november, december
+0x100690c3c enum SwiftDate.Zones : current, autoUpdating, africaAbidjan, africaAccra, africaAddisAbaba, africaAlgiers, africaAsmara, africaBamako, africaBangui, africaBanjul, africaBissau, africaBlantyre, africaBrazzaville, africaBujumbura, africaCairo, africaCasablanca, africaCeuta, africaConakry, africaDakar, africaDarEsSalaam, africaDjibouti, africaDouala, africaElAaiun, africaFreetown, africaGaborone, africaHarare, africaJohannesburg, africaJuba, africaKampala, africaKhartoum, fricaKigali, africaKinshasa, africaLagos, africaLibreville, africaLome, africaLuanda, africaLubumbashi, africaLusaka, africaMalabo, africaMaputo, africaMaseru, africaMbabane, africaMogadishu, africaMonrovia, africaNairobi, africaNdjamena, africaNiamey, africaNouakchott, africaOuagadougou, africaPortoNovo, africaSaoTome, africaTripoli, africaTunis, africaWindhoek, americaAdak, americaAnchorage, americaAnguilla, americaAntigua, americaAraguaina, americaArgentinaBuenosAires, americaArgentinaCatamarca, americaArgentinaCordoba, americaArgentinaJujuy, americaArgentinaLaRioja, americaArgentinaMendoza, americaArgentinaRioGallegos, americaArgentinaSalta, americaArgentinaSanJuan, americaArgentinaSanLuis, americaArgentinaTucuman, americaArgentinaUshuaia, americaAruba, americaAsuncion, americaAtikokan, americaBahia, americaBahiaBanderas, americaBarbados, americaBelem, americaBelize, americaBlancSablon, americaBoaVista, americaBogota, americaBoise, americaCambridgeBay, americaCampoGrande, americaCancun, americaCaracas, americaCayenne, americaCayman, americaChicago, americaChihuahua, americaCostaRica, americaCreston, americaCuiaba, americaCuracao, americaDanmarkshavn, americaDawson, americaDawsonCreek, americaDenver, americaDetroit, americaDominica, americaEdmonton, americaEirunepe, americaElSalvador, americaFortNelson, americaFortaleza, americaGlaceBay, americaGodthab, americaGooseBay, americaGrandTurk, americaGrenada, americaGuadeloupe, americaGuatemala, americaGuayaquil, americaGuyana, americaHalifax, americaHavana, americaHermosillo, americaIndianaIndianapolis, americaIndianaKnox, americaIndianaMarengo, americaIndianaPetersburg, americaIndianaTellCity, americaIndianaVevay, americaIndianaVincennes, americaIndianaWinamac, americaInuvik, americaIqaluit, americaJamaica, americaJuneau, americaKentuckyLouisville, americaKentuckyMonticello, americaKralendijk, americaLaPaz, americaLima, americaLosAngeles, americaLowerPrinces, americaMaceio, americaManagua, americaManaus, americaMarigot, americaMartinique, americaMatamoros, americaMazatlan, americaMenominee, americaMerida, americaMetlakatla, americaMexicoCity, americaMiquelon, americaMoncton, americaMonterrey, americaMontevideo, americaMontreal, americaMontserrat, americaNassau, americaNewYork, americaNipigon, americaNome, americaNoronha, americaNorthDakotaBeulah, americaNorthDakotaCenter, americaNorthDakotaNewSalem, americaOjinaga, americaPanama, americaPangnirtung, americaParamaribo, americaPhoenix, americaPortAuPrince, americaPortOfSpain, americaPortoVelho, americaPuertoRico, americaRainyRiver, americaRankinInlet, americaRecife, americaRegina, americaResolute, americaRioBranco, americaSantaIsabel, americaSantarem, americaSantiago, americaSantoDomingo, americaSaoPaulo, americaScoresbysund, americaShiprock, americaSitka, americaStBarthelemy, americaStJohns, americaStKitts, americaStLucia, americaStThomas, americaStVincent, americaSwiftCurrent, americaTegucigalpa, americaThule, americaThunderBay, americaTijuana, americaToronto, americaTortola, americaVancouver, americaWhitehorse, americaWinnipeg, americaYakutat, americaYellowknife, antarcticaCasey, antarcticaDavis, antarcticaDumontdurville, antarcticaMacquarie, antarcticaMawson, antarcticaMcmurdo, antarcticaPalmer, antarcticaRothera, antarcticaSouthPole, antarcticaSyowa, antarcticaTroll, antarcticaVostok, arcticLongyearbyen, asiaAden, asiaAlmaty, asiaAmman, asiaAnadyr, asiaAqtau, asiaAqtobe, asiaAshgabat, asiaBaghdad, asiaBahrain, asiaBaku, asiaBangkok, asiaBeirut, asiaBishkek, asiaBrunei, asiaChita, asiaChoibalsan, asiaChongqing, asiaColombo, asiaDamascus, asiaDhaka, asiaDili, asiaDubai, asiaDushanbe, asiaGaza, asiaHarbin, asiaHebron, asiaHoChiMinh, asiaSaigon, asiaHongKong, asiaHovd, asiaIrkutsk, asiaJakarta, asiaJayapura, asiaJerusalem, asiaKabul, asiaKamchatka, asiaKarachi, asiaKashgar, asiaKathmandu, asiaKatmandu, asiaKhandyga, asiaKolkata, asiaKrasnoyarsk, asiaKualaLumpur, asiaKuching, asiaKuwait, asiaMacau, asiaMagadan, asiaMakassar, asiaManila, asiaMuscat, asiaNicosia, asiaNovokuznetsk, asiaNovosibirsk, asiaOmsk, asiaOral, asiaPhnomPenh, asiaPontianak, asiaPyongyang, asiaQatar, asiaQyzylorda, asiaRangoon, asiaRiyadh, asiaSakhalin, asiaSamarkand, asiaSeoul, asiaShanghai, asiaSingapore, asiaSrednekolymsk, asiaTaipei, asiaTashkent, asiaTbilisi, asiaTehran, asiaThimphu, asiaTokyo, asiaUlaanbaatar, asiaUrumqi, asiaUstNera, asiaVientiane, asiaVladivostok, asiaYakutsk, asiaYekaterinburg, asiaYerevan, atlanticAzores, atlanticBermuda, atlanticCanary, atlanticCapeVerde, atlanticFaroe, atlanticMadeira, atlanticReykjavik, atlanticSouthGeorgia, atlanticStHelena, atlanticStanley, australiaAdelaide, australiaBrisbane, australiaBrokenHill, australiaCurrie, australiaDarwin, australiaEucla, australiaHobart, australiaLindeman, australiaLordHowe, australiaMelbourne, australiaPerth, australiaSydney, europeAmsterdam, europeAndorra, europeAthens, europeBelgrade, europeBerlin, europeBratislava, europeBrussels, europeBucharest, europeBudapest, europeBusingen, europeChisinau, europeCopenhagen, europeDublin, europeGibraltar, europeGuernsey, europeHelsinki, europeIsleOfMan, europeIstanbul, europeJersey, europeKaliningrad, europeKiev, europeLisbon, europeLjubljana, europeLondon, europeLuxembourg, europeMadrid, europeMalta, europeMariehamn, europeMinsk, europeMonaco, europeMoscow, europeOslo, europeParis, europePodgorica, europePrague, europeRiga, europeRome, europeSamara, europeSanMarino, europeSarajevo, europeSimferopol, europeSkopje, europeSofia, europeStockholm, europeTallinn, europeTirane, europeUzhgorod, europeVaduz, europeVatican, europeVienna, europeVilnius, europeVolgograd, europeWarsaw, europeZagreb, europeZaporozhye, europeZurich, gmt, indianAntananarivo, indianChagos, indianChristmas, indianCocos, indianComoro, indianKerguelen, indianMahe, indianMaldives, indianMauritius, indianMayotte, indianReunion, pacificApia, pacificAuckland, pacificBougainville, pacificChatham, pacificChuuk, pacificEaster, pacificEfate, pacificEnderbury, pacificFakaofo, pacificFiji, pacificFunafuti, pacificGalapagos, pacificGambier, pacificGuadalcanal, pacificGuam, pacificHonolulu, pacificJohnston, pacificKiritimati, pacificKosrae, pacificKwajalein, pacificMajuro, pacificMarquesas, pacificMidway, pacificNauru, pacificNiue, pacificNorfolk, pacificNoumea, pacificPagoPago, pacificPalau, pacificPitcairn, pacificPohnpei, pacificPonape, pacificPortMoresby, pacificRarotonga, pacificSaipan, pacificTahiti, pacificTarawa, pacificTongatapu, pacificTruk, pacificWake, pacificWallis
+0x100690c58 struct SwiftDate.SwiftDate : 
+0x100690c74 class SwiftDate.TimePeriodChain : 
+0x100690d28 enum SwiftDate.SortMode : ascending, descending
+0x100690d44 enum SwiftDate.SortType : start, end, duration, custom
+0x100690d60 class SwiftDate.TimePeriodCollection : 
+0x100690e48 class SwiftDate.TimePeriodGroup : periods, start, end
+0x100690f20 enum SwiftDate.TimePeriodRelation : after, startTouching, startInside, insideStartTouching, enclosingStartTouching, enclosing, enclosingEndTouching, exactMatch, inside, insideEndTouching, endInside, endTouching, before, none
+0x100690f3c enum SwiftDate.IntervalType : open, closed
+0x100690f58 enum SwiftDate.TimePeriodAnchor : beginning, center, end
+0x100690f74 class SwiftDate.TimePeriod : start, end
+0x100691088 struct SmoothGradient.CubicBezierCurve : p1, p2, a, b, c
+0x1006910b0 struct __C.CGPoint : x, y
+0x1006910f0 struct SmoothGradient.GradientInterpolator : curve, color1, color2
+0x10069110c struct SmoothGradient.SmoothLinearGradient : from, to, startPoint, endPoint, curve, steps
+0x100691140 struct CodeEditor.CodeEditor : source, selection, fontSize, language, themeName, flags, indentStyle, autoPairs, inset, allowsUndo, autoscroll, backgroundColor, bottomOverscroll, hasVerticalScroller
+0x10069115c struct CodeEditor.CodeEditor.Flags : rawValue
+0x100691178 enum CodeEditor.CodeEditor.IndentStyle : softTab, system
+0x1006911c8 struct __C.CGSize : width, height
+0x1006911e8 struct <indirect>.Language : rawValue
+0x100691204 struct <indirect>.ThemeName : rawValue
+0x1006912cc class CodeEditor.UXCodeTextView : botPad, topPad, highlightr, customBackgroundColor, isSmartIndentEnabled, indentStyle, autoPairCompletion, themeName
+0x10069133c class CodeEditor.UXCodeTextViewRepresentable.Coordinator : parent
+0x100691380 class CodeEditor.UXCodeTextViewRepresentable.<context-kind-2>.ReferenceTypeBool : value
+0x1006913d4 struct CodeEditor.UXCodeTextViewRepresentable : source, selection, fontSize, customBackgroundColor, language, themeName, flags, indentStyle, inset, allowsUndo, autoPairs, autoscroll, bottomOverscroll, hasVerticalScroller, _isCurrentlyUpdatingView
+0x100691404 class Highlightr.<context-kind-2>.BundleFinder : 
+0x10069144c struct __C.AttributeName : _rawValue
+0x10069146c struct __C.DocumentType : _rawValue
+0x10069148c struct __C.DocumentReadingOptionKey : _rawValue
+0x1006914ac struct __C.Key : _rawValue
+0x1006914e4 struct __C._NSRange : location, length
+0x100691504 class Highlightr.CodeAttributedString : stringStorage, highlightr, highlightDelegate, language
+0x100691580 class Highlightr.HTMLUtils : 
+0x1006915cc class Highlightr.Highlightr : theme, themeChanged, ignoreIllegals, hljs, bundle, htmlStart, spanStart, spanStartClose, spanEnd, htmlEscape
+0x100691680 class Highlightr.Theme : theme, lightTheme, codeFont, boldCodeFont, italicCodeFont, themeDict, strippedTheme, themeBackgroundColor
+0x1006917b8 class RichTextKit.<context-kind-2>.BundleFinder : 
+0x100691800 enum __C.SearchPathDirectory : 
+0x100691820 enum __C.NSTextAlignment : 
+0x100691840 struct __C.PasteboardType : _rawValue
+0x100691860 struct __C._NSRange : location, length
+0x100691880 struct __C.CGSize : width, height
+0x1006918a0 struct __C.PropertyKey : _rawValue
+0x1006918c0 struct __C.Key : _rawValue
+0x1006918f8 struct __C.DocumentReadingOptionKey : _rawValue
+0x100691918 struct __C.DocumentType : _rawValue
+0x100691938 struct __C.DocumentAttributeKey : _rawValue
+0x100691958 struct __C.JobDisposition : _rawValue
+0x100691978 struct __C.AttributeKey : _rawValue
+0x100691998 struct <indirect>.Button : action, fillVertically, _context
+0x1006919dc struct <indirect>.ButtonGroup : actions, isGreedy, _context
+0x100691a20 struct <indirect>.ButtonStack : actions, spacing, _context
+0x100691a64 struct <indirect>.KeyboardShortcutModifier : action
+0x100691b20 enum RichTextKit.RichTextAction : pasteImage, pasteImages, pasteText, selectRange, setAlignment, setAttributedString, setColor, setHighlightedRange, setHighlightingStyle, setStyle, stepFontSize, stepIndent, stepLineSpacing, stepSuperscript, toggleStyle, copy, dismissKeyboard, print, redoLatestChange, undoLatestChange
+0x100691b90 struct RichTextKit.RichTextInsertion : content, index, moveCursor
+0x100691bcc struct <indirect>.KeyboardShortcutModifier : alignment
+0x100691c64 struct <indirect>.Picker : values, _selection
+0x100691ca8 enum RichTextKit.RichTextAlignment : left, center, justified, right
+0x100691d30 struct <indirect>.Picker : type, icon, quickColors, _value, spacing, _colorScheme
+0x100691d88 struct RichTextKit.<context-kind-2>.ColorButtonStyle : 
+0x100691dcc enum RichTextKit.RichTextColor : foreground, background, strikethrough, stroke, underline
+0x100691de8 struct <indirect>.ActionButton : action, _context
+0x100691e38 struct <indirect>.ActionButtonGroup : actions, step
+0x100691e7c struct <indirect>.FormatMenu : submenus, additionalActions, _context
+0x100691ea4 enum <indirect>.FormatMenu.SubMenu : font, text, indent, lineSpacing, superscript
+0x100691f10 struct <indirect>.ShareMenu : shareFormats, exportFormats, isEnabled, formatShareAction, pdfShareAction, formatNSSharingAction, pdfNSSharingAction, formatExportAction, pdfExportAction, printAction
+0x100691f54 struct RichTextKit.RichTextCommand : 
+0x1006920b8 enum RichTextKit.RichTextDataError : invalidArchivedData, invalidPlainTextData, invalidData
+0x1006920d4 struct <indirect>.Menu : title, icon, formats, formatAction, pdfAction
+0x100692118 enum RichTextKit.RichTextDataFormat : vendorArchivedData, archivedData, plainText, rtf
+0x10069216c enum RichTextKit.RichTextExportError : cantCreateFile, cantCreateFileUrl
+0x100692194 struct RichTextKit.RichTextExportMenu : menu
+0x10069223c class RichTextKit.StandardRichTextExportService : urlResolver, directory
+0x100692288 struct <indirect>.ForEachPicker : _selection, _config
+0x1006922cc struct <indirect>.ListPicker : _selection, _config
+0x100692310 struct <indirect>.Picker : _selectedFont, _selection, _config
+0x100692354 struct <indirect>.PickerConfig : fonts, fontSize, dismissAfterPick, moveSelectionTopmost
+0x1006923cc struct <indirect>.PickerConfig.<context-kind-2>.Key : 
+0x1006923e8 struct <indirect>.PickerFont : fontName, fontDisplayName
+0x100692404 struct <indirect>.PickerItem : font, fontSize, isSelected
+0x100692448 struct <indirect>.SizePicker : _selection, _config
+0x10069248c struct <indirect>.SizePickerConfig : values
+0x100692504 struct <indirect>.SizePickerConfig.<context-kind-2>.Key : 
+0x100692520 struct <indirect>.SizePickerStack : step, _context
+0x100692564 struct RichTextKit.RichTextFont : 
+0x1006925a0 class RichTextKit.<context-kind-2>.StandardFontSizeProviderStorage : 
+0x1006925dc struct <indirect>.Sheet : _context, _config, _style, _dismiss, _horizontalSizeClass
+0x1006926dc struct <indirect>.<context-kind-2>.Key : 
+0x100692700 struct <indirect>.<context-kind-2>.Key : 
+0x10069271c struct <indirect>.Sidebar : _context, _config, _style
+0x100692828 struct RichTextKit.<context-kind-2>.SidebarSection : content, _style
+0x10069286c struct <indirect>.<context-kind-2>.Key : 
+0x100692890 struct <indirect>.<context-kind-2>.Key : 
+0x1006928e0 struct <indirect>.Toolbar : _context, _config, _style, _horizontalSizeClass
+0x100692930 struct <indirect>.ToolbarConfig : alignments, colorPickers, colorPickersDisclosed, fontPicker, fontSizePicker, indentButtons, lineSpacingPicker, styles, superscriptButtons
+0x1006929a8 struct <indirect>.ToolbarConfig.<context-kind-2>.Key : 
+0x1006929c4 struct <indirect>.ToolbarStyle : padding, spacing
+0x100692a3c struct <indirect>.ToolbarStyle.<context-kind-2>.Key : 
+0x100692a58 struct RichTextKit.RichTextFormat : 
+0x100692ab0 class RichTextKit.RichTextImageAttachment : 
+0x100692b08 enum RichTextKit.RichTextImageAttachmentSize : points, frame
+0x100692b24 struct RichTextKit.RichTextImageConfiguration : dropConfiguration, maxImageSize, pasteConfiguration
+0x100692b40 enum RichTextKit.RichTextImageInsertConfiguration : disabledWithWarning, disabled, enabled
+0x100692b5c struct RichTextKit.RichTextKeyboardToolbarConfig : alwaysDisplayToolbar, leadingActions, trailingActions
+0x100692bd4 struct RichTextKit.RichTextKeyboardToolbarConfig.<context-kind-2>.Key : 
+0x100692bf0 struct RichTextKit.RichTextKeyboardToolbarStyle : toolbarHeight, itemSpacing, shadowColor, shadowRadius
+0x100692c68 struct RichTextKit.RichTextKeyboardToolbarStyle.<context-kind-2>.Key : 
+0x100692c84 struct RichTextKit.RichTextKeyboardToolbar : leadingButtons, trailingButtons, formatSheet, _context, _isFormatSheetPresented, _horizontalSizeClass, _config, _style
+0x100692d24 struct <indirect>.SpacingPicker : _selection, _config
+0x100692d68 struct <indirect>.SpacingPickerConfig : values
+0x100692de0 struct <indirect>.SpacingPickerConfig.<context-kind-2>.Key : 
+0x100692dfc struct <indirect>.SpacingPickerStack : step, _context
+0x100692e40 struct RichTextKit.RichTextLine : 
+0x100692e70 class RichTextKit.<context-kind-1>.<context-kind-2>.BundleFinder : 
+0x100692eac enum RichTextKit.RTKL10n : done, more, font, fontSize, fontSizeIncrease, fontSizeIncreaseDescription, fontSizeDecrease, fontSizeDecreaseDescription, color, foregroundColor, backgroundColor, underlineColor, strikethroughColor, strokeColor, actionCopy, actionDismissKeyboard, actionPrint, actionRedoLatestChange, actionUndoLatestChange, fileFormatRtk, fileFormatPdf, fileFormatRtf, fileFormatTxt, indent, indentIncrease, indentIncreaseDescription, indentDecrease, indentDecreaseDescription, lineSpacing, lineSpacingIncrease, lineSpacingIncreaseDescription, lineSpacingDecrease, lineSpacingDecreaseDescription, menuExport, menuExportAs, menuFormat, menuPrint, menuSave, menuSaveAs, menuShare, menuShareAs, menuText, highlightedRange, highlightingStyle, pasteImage, pasteImages, pasteText, selectRange, setAttributedString, styleBold, styleItalic, styleStrikethrough, styleUnderlined, superscript, superscriptIncrease, superscriptIncreaseDescription, superscriptDecrease, superscriptDecreaseDescription, textAlignment, textAlignmentLeft, textAlignmentRight, textAlignmentCentered, textAlignmentJustified
+0x100692ef0 enum RichTextKit.PdfDataError : unsupportedPlatform
+0x100692f0c struct RichTextKit.PdfPageConfiguration : pageSize, pageMargins
+0x100692f28 struct RichTextKit.PdfPageMargins : top, left, bottom, right
+0x100692f70 class RichTextKit.RichTextContext : attributedString, selectedRange, _isEditable, _isEditingText, _textAlignment, _fontName, _fontSize, _lineSpacing, _canCopy, _canRedoLatestChange, _canUndoLatestChange, _colors, _highlightingStyle, _paragraphStyle, _styles, actionPublisher, highlightedRange
+0x100693270 struct <indirect>.FocusedValueKey : 
+0x1006932e8 struct <indirect>.<context-kind-2>.Key : 
+0x100693360 struct <indirect>.<context-kind-2>.Key : 
+0x10069337c struct RichTextKit.RichTextEditor : _context, text, format, viewConfiguration, _config, _style, scrollView
+0x1006933c8 struct <indirect>.Configuration : isScrollingEnabled, isContinuousSpellCheckingEnabled
+0x1006933e4 struct <indirect>.Theme : font, fontColor, backgroundColor
+0x100693400 class RichTextKit.RichTextView : configuration, theme, highlightingStyle, imageConfiguration, bottomOverscroll
+0x1006934ec struct RichTextKit.RichTextViewer : text, context
+0x100693530 struct RichTextKit.RichTextNSSharingMenu : title, icon, formats, formatAction, pdfAction
+0x100693574 struct RichTextKit.RichTextShareMenu : menu
+0x1006935ec class RichTextKit.StandardRichTextShareService : urlResolver, directory
+0x100693638 struct RichTextKit.RichTextHighlightingStyle : backgroundColor, foregroundColor
+0x100693654 struct <indirect>.Button : style, value, fillVertically
+0x100693698 struct <indirect>.Toggle : style, value, fillVertically
+0x1006936dc struct <indirect>.ToggleGroup : styles, isGreedy, _context
+0x100693720 struct <indirect>.ToggleStack : styles, spacing, _context
+0x100693764 enum RichTextKit.RichTextStyle : bold, italic, underlined, strikethrough
+0x1006937d4 struct RichTextKit.ForEachPicker : items, selection, animatedSelection, dismissAfterPick, listItem, _dismiss
+0x10069385c struct RichTextKit.ListPicker : sections, selection, animatedSelection, dismissAfterPick, listItem
+0x10069393c struct RichTextKit.ListPickerSection : id, title, items
+0x100693a0c class RichTextKit.RichTextCoordinator : context, text, textView, cancellables, shouldDelaySyncContextWithTextView, highlightedRangeOriginalBackgroundColor, highlightedRangeOriginalForegroundColor

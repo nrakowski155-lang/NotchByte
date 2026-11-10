@@ -1,0 +1,1388 @@
+[
+  {
+    "section": "__cstring",
+    "address": "0xbca0",
+    "slice_file_offset": 48288,
+    "container_file_offset": 64672,
+    "value": "toggle_play_pause"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbcb2",
+    "slice_file_offset": 48306,
+    "container_file_offset": 64690,
+    "value": "title"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbcb8",
+    "slice_file_offset": 48312,
+    "container_file_offset": 64696,
+    "value": "artist"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbcbf",
+    "slice_file_offset": 48319,
+    "container_file_offset": 64703,
+    "value": "album"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbcc5",
+    "slice_file_offset": 48325,
+    "container_file_offset": 64709,
+    "value": "isPlaying"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbccf",
+    "slice_file_offset": 48335,
+    "container_file_offset": 64719,
+    "value": "durationMicros"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbce0",
+    "slice_file_offset": 48352,
+    "container_file_offset": 64736,
+    "value": "elapsedTimeMicros"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbcf2",
+    "slice_file_offset": 48370,
+    "container_file_offset": 64754,
+    "value": "applicationName"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbd10",
+    "slice_file_offset": 48400,
+    "container_file_offset": 64784,
+    "value": "bundleIdentifier"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbd30",
+    "slice_file_offset": 48432,
+    "container_file_offset": 64816,
+    "value": "artworkDataBase64"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbd42",
+    "slice_file_offset": 48450,
+    "container_file_offset": 64834,
+    "value": "artworkMimeType"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbd60",
+    "slice_file_offset": 48480,
+    "container_file_offset": 64864,
+    "value": "timestampEpochMicros"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbd80",
+    "slice_file_offset": 48512,
+    "container_file_offset": 64896,
+    "value": "_TtC18MediaRemoteAdapterP33_E905C42E2F9E194A1826B313492BE3CA12BundleFinder"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbdd0",
+    "slice_file_offset": 48592,
+    "container_file_offset": 64976,
+    "value": "MediaRemoteAdapter/resource_bundle_accessor.swift"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbe02",
+    "slice_file_offset": 48642,
+    "container_file_offset": 65026,
+    "value": "Fatal error"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbe10",
+    "slice_file_offset": 48656,
+    "container_file_offset": 65040,
+    "value": "unable to find bundle named MediaRemoteAdapter_MediaRemoteAdapter"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbe60",
+    "slice_file_offset": 48736,
+    "container_file_offset": 65120,
+    "value": "MediaRemoteAdapter_MediaRemoteAdapter.bundle"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbe90",
+    "slice_file_offset": 48784,
+    "container_file_offset": 65168,
+    "value": "Listener process is already running."
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbec0",
+    "slice_file_offset": 48832,
+    "container_file_offset": 65216,
+    "value": "Failed to start listening process: "
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbef0",
+    "slice_file_offset": 48880,
+    "container_file_offset": 65264,
+    "value": "v16@?0@\"NSTask\"8"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbf10",
+    "slice_file_offset": 48912,
+    "container_file_offset": 65296,
+    "value": "v16@?0@\"NSFileHandle\"8"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbf27",
+    "slice_file_offset": 48935,
+    "container_file_offset": 65319,
+    "value": "v8@?0"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbf30",
+    "slice_file_offset": 48944,
+    "container_file_offset": 65328,
+    "value": "v16@?0@\"NSTimer\"8"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbf50",
+    "slice_file_offset": 48976,
+    "container_file_offset": 65360,
+    "value": "_TtC18MediaRemoteAdapter15MediaController"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbf7a",
+    "slice_file_offset": 49018,
+    "container_file_offset": 65402,
+    "value": "v16@0:8"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbf90",
+    "slice_file_offset": 49040,
+    "container_file_offset": 65424,
+    "value": "listeningProcess"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbfa2",
+    "slice_file_offset": 49058,
+    "container_file_offset": 65442,
+    "value": "dataBuffer"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbfad",
+    "slice_file_offset": 49069,
+    "container_file_offset": 65453,
+    "value": "playbackTimer"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbfbb",
+    "slice_file_offset": 49083,
+    "container_file_offset": 65467,
+    "value": "playbackInfo"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbfd0",
+    "slice_file_offset": 49104,
+    "container_file_offset": 65488,
+    "value": "currentTrackIdentifier"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xbff1",
+    "slice_file_offset": 49137,
+    "container_file_offset": 65521,
+    "value": "seekTimer"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc000",
+    "slice_file_offset": 49152,
+    "container_file_offset": 65536,
+    "value": "onTrackInfoReceived"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc020",
+    "slice_file_offset": 49184,
+    "container_file_offset": 65568,
+    "value": "onListenerTerminated"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc035",
+    "slice_file_offset": 49205,
+    "container_file_offset": 65589,
+    "value": "onDecodingError"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc050",
+    "slice_file_offset": 49232,
+    "container_file_offset": 65616,
+    "value": "onPlaybackTimeUpdate"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc070",
+    "slice_file_offset": 49264,
+    "container_file_offset": 65648,
+    "value": "Perl script not found."
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc090",
+    "slice_file_offset": 49296,
+    "container_file_offset": 65680,
+    "value": "Dynamic library path not found."
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc0b0",
+    "slice_file_offset": 49328,
+    "container_file_offset": 65712,
+    "value": "kMRMediaRemoteNowPlayingInfoDidChangeNotification"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc0e2",
+    "slice_file_offset": 49378,
+    "container_file_offset": 65762,
+    "value": "kMRMediaRemoteNowPlayingApplicationIsPlayingDidChangeNotification"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc124",
+    "slice_file_offset": 49444,
+    "container_file_offset": 65828,
+    "value": "kMRMediaRemoteNowPlayingApplicationPIDUserInfoKey"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc156",
+    "slice_file_offset": 49494,
+    "container_file_offset": 65878,
+    "value": "kMRMediaRemoteNowPlayingApplicationIsPlayingUserInfoKey"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc18e",
+    "slice_file_offset": 49550,
+    "container_file_offset": 65934,
+    "value": "kMRMediaRemoteNowPlayingInfoAlbum"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc1b0",
+    "slice_file_offset": 49584,
+    "container_file_offset": 65968,
+    "value": "kMRMediaRemoteNowPlayingInfoArtist"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc1d3",
+    "slice_file_offset": 49619,
+    "container_file_offset": 66003,
+    "value": "kMRMediaRemoteNowPlayingInfoArtworkData"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc1fb",
+    "slice_file_offset": 49659,
+    "container_file_offset": 66043,
+    "value": "kMRMediaRemoteNowPlayingInfoArtworkMIMEType"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc227",
+    "slice_file_offset": 49703,
+    "container_file_offset": 66087,
+    "value": "kMRMediaRemoteNowPlayingInfoDuration"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc24c",
+    "slice_file_offset": 49740,
+    "container_file_offset": 66124,
+    "value": "kMRMediaRemoteNowPlayingInfoElapsedTime"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc274",
+    "slice_file_offset": 49780,
+    "container_file_offset": 66164,
+    "value": "kMRMediaRemoteNowPlayingInfoTimestamp"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc29a",
+    "slice_file_offset": 49818,
+    "container_file_offset": 66202,
+    "value": "kMRMediaRemoteNowPlayingInfoTitle"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc2bc",
+    "slice_file_offset": 49852,
+    "container_file_offset": 66236,
+    "value": "/System/Library/PrivateFrameworks/MediaRemote.framework/MediaRemote"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc300",
+    "slice_file_offset": 49920,
+    "container_file_offset": 66304,
+    "value": "MRMediaRemoteSendCommand"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc319",
+    "slice_file_offset": 49945,
+    "container_file_offset": 66329,
+    "value": "MRMediaRemoteSetElapsedTime"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc335",
+    "slice_file_offset": 49973,
+    "container_file_offset": 66357,
+    "value": "MRMediaRemoteRegisterForNowPlayingNotifications"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc365",
+    "slice_file_offset": 50021,
+    "container_file_offset": 66405,
+    "value": "MRMediaRemoteUnregisterForNowPlayingNotifications"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc397",
+    "slice_file_offset": 50071,
+    "container_file_offset": 66455,
+    "value": "MRMediaRemoteGetNowPlayingInfo"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc3b6",
+    "slice_file_offset": 50102,
+    "container_file_offset": 66486,
+    "value": "MRMediaRemoteGetNowPlayingApplicationPID"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc3df",
+    "slice_file_offset": 50143,
+    "container_file_offset": 66527,
+    "value": "MRMediaRemoteGetNowPlayingApplicationIsPlaying"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc40e",
+    "slice_file_offset": 50190,
+    "container_file_offset": 66574,
+    "value": "mediaremote-adapter"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc422",
+    "slice_file_offset": 50210,
+    "container_file_offset": 66594,
+    "value": "MEDIAREMOTEADAPTER_bundle_identifier"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc447",
+    "slice_file_offset": 50247,
+    "container_file_offset": 66631,
+    "value": "v16@?0@\"NSNotification\"8"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc460",
+    "slice_file_offset": 50272,
+    "container_file_offset": 66656,
+    "value": "MEDIAREMOTE_SET_TIME"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc475",
+    "slice_file_offset": 50293,
+    "container_file_offset": 66677,
+    "value": "v12@?0i8"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc47e",
+    "slice_file_offset": 50302,
+    "container_file_offset": 66686,
+    "value": "v12@?0C8"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc487",
+    "slice_file_offset": 50311,
+    "container_file_offset": 66695,
+    "value": "v16@?0^{__CFDictionary=}8"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc4a1",
+    "slice_file_offset": 50337,
+    "container_file_offset": 66721,
+    "value": "v24@?0@8@16"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc4ad",
+    "slice_file_offset": 50349,
+    "container_file_offset": 66733,
+    "value": "v24@?0@8@?<@@?>16"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc4bf",
+    "slice_file_offset": 50367,
+    "container_file_offset": 66751,
+    "value": "@8@?0"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc4c5",
+    "slice_file_offset": 50373,
+    "container_file_offset": 66757,
+    "value": "type"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc4ca",
+    "slice_file_offset": 50378,
+    "container_file_offset": 66762,
+    "value": "data"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc4cf",
+    "slice_file_offset": 50383,
+    "container_file_offset": 66767,
+    "value": "diff"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc4d4",
+    "slice_file_offset": 50388,
+    "container_file_offset": 66772,
+    "value": "payload"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc4dc",
+    "slice_file_offset": 50396,
+    "container_file_offset": 66780,
+    "value": "Failed for serialize data: %@"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc4fa",
+    "slice_file_offset": 50426,
+    "container_file_offset": 66810,
+    "value": "%s\n"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc4fe",
+    "slice_file_offset": 50430,
+    "container_file_offset": 66814,
+    "value": "%@ (%@:%ld)"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc50a",
+    "slice_file_offset": 50442,
+    "container_file_offset": 66826,
+    "value": "swift_getObjCClassMetadata"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc525",
+    "slice_file_offset": 50469,
+    "container_file_offset": 66853,
+    "value": "_TtCs12_SwiftObject"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc539",
+    "slice_file_offset": 50489,
+    "container_file_offset": 66873,
+    "value": "swift_getTypeContextDescriptor"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc558",
+    "slice_file_offset": 50520,
+    "container_file_offset": 66904,
+    "value": "objc_addLoadImageFunc"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc56e",
+    "slice_file_offset": 50542,
+    "container_file_offset": 66926,
+    "value": "__TEXT"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc575",
+    "slice_file_offset": 50549,
+    "container_file_offset": 66933,
+    "value": "__swift5_proto"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc584",
+    "slice_file_offset": 50564,
+    "container_file_offset": 66948,
+    "value": "future reported an error, but wait cannot throw"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc5b4",
+    "slice_file_offset": 50612,
+    "container_file_offset": 66996,
+    "value": "swift_task_escalate"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc5c8",
+    "slice_file_offset": 50632,
+    "container_file_offset": 67016,
+    "value": "_Z19voucher_needs_adoptP9voucher_s"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc5eb",
+    "slice_file_offset": 50667,
+    "container_file_offset": 67051,
+    "value": "__tsan_acquire"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc5fa",
+    "slice_file_offset": 50682,
+    "container_file_offset": 67066,
+    "value": "__tsan_release"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc609",
+    "slice_file_offset": 50697,
+    "container_file_offset": 67081,
+    "value": "'%s' failed with error '%s'(%d)\n"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc62a",
+    "slice_file_offset": 50730,
+    "container_file_offset": 67114,
+    "value": "pthread_cond_init(&condition, nullptr)"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc651",
+    "slice_file_offset": 50769,
+    "container_file_offset": 67153,
+    "value": "pthread_cond_destroy(&condition)"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc672",
+    "slice_file_offset": 50802,
+    "container_file_offset": 67186,
+    "value": "pthread_cond_signal(&condition)"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc692",
+    "slice_file_offset": 50834,
+    "container_file_offset": 67218,
+    "value": "pthread_cond_broadcast(&condition)"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc6b5",
+    "slice_file_offset": 50869,
+    "container_file_offset": 67253,
+    "value": "pthread_cond_wait(&condition, &mutex)"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc6db",
+    "slice_file_offset": 50907,
+    "container_file_offset": 67291,
+    "value": "pthread_mutexattr_init(&attr)"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc6f9",
+    "slice_file_offset": 50937,
+    "container_file_offset": 67321,
+    "value": "pthread_mutexattr_settype(&attr, kind)"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc720",
+    "slice_file_offset": 50976,
+    "container_file_offset": 67360,
+    "value": "pthread_mutex_init(&mutex, &attr)"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc742",
+    "slice_file_offset": 51010,
+    "container_file_offset": 67394,
+    "value": "pthread_mutexattr_destroy(&attr)"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc763",
+    "slice_file_offset": 51043,
+    "container_file_offset": 67427,
+    "value": "pthread_mutex_destroy(&mutex)"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc781",
+    "slice_file_offset": 51073,
+    "container_file_offset": 67457,
+    "value": "pthread_mutex_lock(&mutex)"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc79c",
+    "slice_file_offset": 51100,
+    "container_file_offset": 67484,
+    "value": "pthread_mutex_unlock(&mutex)"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc7b9",
+    "slice_file_offset": 51129,
+    "container_file_offset": 67513,
+    "value": "pthread_mutex_trylock(&mutex)"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc7d7",
+    "slice_file_offset": 51159,
+    "container_file_offset": 67543,
+    "value": "pthread_rwlock_init(&rwlock, nullptr)"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc7fd",
+    "slice_file_offset": 51197,
+    "container_file_offset": 67581,
+    "value": "pthread_rwlock_destroy(&rwlock)"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc81d",
+    "slice_file_offset": 51229,
+    "container_file_offset": 67613,
+    "value": "pthread_rwlock_rdlock(&rwlock)"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc83c",
+    "slice_file_offset": 51260,
+    "container_file_offset": 67644,
+    "value": "pthread_rwlock_tryrdlock(&rwlock)"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc85e",
+    "slice_file_offset": 51294,
+    "container_file_offset": 67678,
+    "value": "pthread_rwlock_wrlock(&rwlock)"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc87d",
+    "slice_file_offset": 51325,
+    "container_file_offset": 67709,
+    "value": "pthread_rwlock_trywrlock(&rwlock)"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc89f",
+    "slice_file_offset": 51359,
+    "container_file_offset": 67743,
+    "value": "pthread_rwlock_unlock(&rwlock)"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc8be",
+    "slice_file_offset": 51390,
+    "container_file_offset": 67774,
+    "value": "EINVAL"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc8c5",
+    "slice_file_offset": 51397,
+    "container_file_offset": 67781,
+    "value": "EPERM"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc8cb",
+    "slice_file_offset": 51403,
+    "container_file_offset": 67787,
+    "value": "EDEADLK"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc8d3",
+    "slice_file_offset": 51411,
+    "container_file_offset": 67795,
+    "value": "ENOMEM"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc8da",
+    "slice_file_offset": 51418,
+    "container_file_offset": 67802,
+    "value": "EAGAIN"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc8e1",
+    "slice_file_offset": 51425,
+    "container_file_offset": 67809,
+    "value": "EBUSY"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc8e7",
+    "slice_file_offset": 51431,
+    "container_file_offset": 67815,
+    "value": "<unknown>"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc8f1",
+    "slice_file_offset": 51441,
+    "container_file_offset": 67825,
+    "value": "swift_task_enterThreadLocalContext"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc914",
+    "slice_file_offset": 51476,
+    "container_file_offset": 67860,
+    "value": "swift_task_exitThreadLocalContext"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc936",
+    "slice_file_offset": 51510,
+    "container_file_offset": 67894,
+    "value": "swift_getFunctionTypeMetadataGlobalActor"
+  },
+  {
+    "section": "__cstring",
+    "address": "0xc95f",
+    "slice_file_offset": 51551,
+    "container_file_offset": 67935,
+    "value": "swift_getFunctionTypeMetadataGlobalActorStandalone"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd404",
+    "slice_file_offset": 54276,
+    "container_file_offset": 70660,
+    "value": "base64EncodedStringWithOptions:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd424",
+    "slice_file_offset": 54308,
+    "container_file_offset": 70692,
+    "value": "addObserverForName:object:queue:usingBlock:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd450",
+    "slice_file_offset": 54352,
+    "container_file_offset": 70736,
+    "value": "handleTimerTick"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd460",
+    "slice_file_offset": 54368,
+    "container_file_offset": 70752,
+    "value": "bundleIdentifier"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd471",
+    "slice_file_offset": 54385,
+    "container_file_offset": 70769,
+    "value": "numberWithBool:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd481",
+    "slice_file_offset": 54401,
+    "container_file_offset": 70785,
+    "value": "UTF8String"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd48c",
+    "slice_file_offset": 54412,
+    "container_file_offset": 70796,
+    "value": "bundleForClass:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd49c",
+    "slice_file_offset": 54428,
+    "container_file_offset": 70812,
+    "value": "availableData"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd4aa",
+    "slice_file_offset": 54442,
+    "container_file_offset": 70826,
+    "value": "isValid"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd4b2",
+    "slice_file_offset": 54450,
+    "container_file_offset": 70834,
+    "value": "bundleURL"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd4bc",
+    "slice_file_offset": 54460,
+    "container_file_offset": 70844,
+    "value": "code"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd4c1",
+    "slice_file_offset": 54465,
+    "container_file_offset": 70849,
+    "value": "copy"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd4c6",
+    "slice_file_offset": 54470,
+    "container_file_offset": 70854,
+    "value": "count"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd4cc",
+    "slice_file_offset": 54476,
+    "container_file_offset": 70860,
+    "value": "dataWithJSONObject:options:error:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd4ee",
+    "slice_file_offset": 54510,
+    "container_file_offset": 70894,
+    "value": "defaultCenter"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd4fc",
+    "slice_file_offset": 54524,
+    "container_file_offset": 70908,
+    "value": "dictionary"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd507",
+    "slice_file_offset": 54535,
+    "container_file_offset": 70919,
+    "value": "dictionaryWithObjects:forKeys:count:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd52c",
+    "slice_file_offset": 54572,
+    "container_file_offset": 70956,
+    "value": "domain"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd533",
+    "slice_file_offset": 54579,
+    "container_file_offset": 70963,
+    "value": "doubleValue"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd53f",
+    "slice_file_offset": 54591,
+    "container_file_offset": 70975,
+    "value": "executablePath"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd54e",
+    "slice_file_offset": 54606,
+    "container_file_offset": 70990,
+    "value": "fileHandleForReading"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd563",
+    "slice_file_offset": 54627,
+    "container_file_offset": 71011,
+    "value": "init"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd568",
+    "slice_file_offset": 54632,
+    "container_file_offset": 71016,
+    "value": "initWithData:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd576",
+    "slice_file_offset": 54646,
+    "container_file_offset": 71030,
+    "value": "initWithData:encoding:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd58d",
+    "slice_file_offset": 54669,
+    "container_file_offset": 71053,
+    "value": "initWithURL:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd59a",
+    "slice_file_offset": 54682,
+    "container_file_offset": 71066,
+    "value": "intValue"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd5a3",
+    "slice_file_offset": 54691,
+    "container_file_offset": 71075,
+    "value": "invalidate"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd5ae",
+    "slice_file_offset": 54702,
+    "container_file_offset": 71086,
+    "value": "isEqual:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd5b7",
+    "slice_file_offset": 54711,
+    "container_file_offset": 71095,
+    "value": "launchAndReturnError:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd5cd",
+    "slice_file_offset": 54733,
+    "container_file_offset": 71117,
+    "value": "length"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd5d4",
+    "slice_file_offset": 54740,
+    "container_file_offset": 71124,
+    "value": "localizedDescription"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd5e9",
+    "slice_file_offset": 54761,
+    "container_file_offset": 71145,
+    "value": "localizedName"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd5f7",
+    "slice_file_offset": 54775,
+    "container_file_offset": 71159,
+    "value": "mainBundle"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd602",
+    "slice_file_offset": 54786,
+    "container_file_offset": 71170,
+    "value": "null"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd607",
+    "slice_file_offset": 54791,
+    "container_file_offset": 71175,
+    "value": "numberWithDouble:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd619",
+    "slice_file_offset": 54809,
+    "container_file_offset": 71193,
+    "value": "objectForKeyedSubscript:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd632",
+    "slice_file_offset": 54834,
+    "container_file_offset": 71218,
+    "value": "pathForResource:ofType:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd64a",
+    "slice_file_offset": 54858,
+    "container_file_offset": 71242,
+    "value": "readDataToEndOfFile"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd65e",
+    "slice_file_offset": 54878,
+    "container_file_offset": 71262,
+    "value": "resourceURL"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd66a",
+    "slice_file_offset": 54890,
+    "container_file_offset": 71274,
+    "value": "runningApplicationWithProcessIdentifier:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd693",
+    "slice_file_offset": 54931,
+    "container_file_offset": 71315,
+    "value": "scheduledTimerWithTimeInterval:repeats:block:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd6c1",
+    "slice_file_offset": 54977,
+    "container_file_offset": 71361,
+    "value": "setArguments:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd6cf",
+    "slice_file_offset": 54991,
+    "container_file_offset": 71375,
+    "value": "setExecutableURL:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd6e1",
+    "slice_file_offset": 55009,
+    "container_file_offset": 71393,
+    "value": "setObject:forKey:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd6f3",
+    "slice_file_offset": 55027,
+    "container_file_offset": 71411,
+    "value": "setObject:forKeyedSubscript:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd710",
+    "slice_file_offset": 55056,
+    "container_file_offset": 71440,
+    "value": "setReadabilityHandler:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd727",
+    "slice_file_offset": 55079,
+    "container_file_offset": 71463,
+    "value": "setStandardError:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd739",
+    "slice_file_offset": 55097,
+    "container_file_offset": 71481,
+    "value": "setStandardOutput:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd74c",
+    "slice_file_offset": 55116,
+    "container_file_offset": 71500,
+    "value": "setTerminationHandler:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd763",
+    "slice_file_offset": 55139,
+    "container_file_offset": 71523,
+    "value": "stringWithFormat:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd775",
+    "slice_file_offset": 55157,
+    "container_file_offset": 71541,
+    "value": "stringWithUTF8String:"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd78b",
+    "slice_file_offset": 55179,
+    "container_file_offset": 71563,
+    "value": "terminate"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd795",
+    "slice_file_offset": 55189,
+    "container_file_offset": 71573,
+    "value": "terminationStatus"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd7a7",
+    "slice_file_offset": 55207,
+    "container_file_offset": 71591,
+    "value": "timeIntervalSince1970"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd7bd",
+    "slice_file_offset": 55229,
+    "container_file_offset": 71613,
+    "value": "userInfo"
+  },
+  {
+    "section": "__objc_methname",
+    "address": "0xd7c6",
+    "slice_file_offset": 55238,
+    "container_file_offset": 71622,
+    "value": "waitUntilExit"
+  },
+  {
+    "section": "__swift5_reflstr",
+    "address": "0xd890",
+    "slice_file_offset": 55440,
+    "container_file_offset": 71824,
+    "value": "listeningProcess"
+  },
+  {
+    "section": "__swift5_reflstr",
+    "address": "0xd8a1",
+    "slice_file_offset": 55457,
+    "container_file_offset": 71841,
+    "value": "dataBuffer"
+  },
+  {
+    "section": "__swift5_reflstr",
+    "address": "0xd8ac",
+    "slice_file_offset": 55468,
+    "container_file_offset": 71852,
+    "value": "playbackTimer"
+  },
+  {
+    "section": "__swift5_reflstr",
+    "address": "0xd8ba",
+    "slice_file_offset": 55482,
+    "container_file_offset": 71866,
+    "value": "playbackInfo"
+  },
+  {
+    "section": "__swift5_reflstr",
+    "address": "0xd8d0",
+    "slice_file_offset": 55504,
+    "container_file_offset": 71888,
+    "value": "currentTrackIdentifier"
+  },
+  {
+    "section": "__swift5_reflstr",
+    "address": "0xd8e7",
+    "slice_file_offset": 55527,
+    "container_file_offset": 71911,
+    "value": "isPlaying"
+  },
+  {
+    "section": "__swift5_reflstr",
+    "address": "0xd8f1",
+    "slice_file_offset": 55537,
+    "container_file_offset": 71921,
+    "value": "seekTimer"
+  },
+  {
+    "section": "__swift5_reflstr",
+    "address": "0xd900",
+    "slice_file_offset": 55552,
+    "container_file_offset": 71936,
+    "value": "onTrackInfoReceived"
+  },
+  {
+    "section": "__swift5_reflstr",
+    "address": "0xd920",
+    "slice_file_offset": 55584,
+    "container_file_offset": 71968,
+    "value": "onListenerTerminated"
+  },
+  {
+    "section": "__swift5_reflstr",
+    "address": "0xd935",
+    "slice_file_offset": 55605,
+    "container_file_offset": 71989,
+    "value": "onDecodingError"
+  },
+  {
+    "section": "__swift5_reflstr",
+    "address": "0xd950",
+    "slice_file_offset": 55632,
+    "container_file_offset": 72016,
+    "value": "onPlaybackTimeUpdate"
+  },
+  {
+    "section": "__swift5_reflstr",
+    "address": "0xd970",
+    "slice_file_offset": 55664,
+    "container_file_offset": 72048,
+    "value": "bundleIdentifier"
+  },
+  {
+    "section": "__swift5_reflstr",
+    "address": "0xd990",
+    "slice_file_offset": 55696,
+    "container_file_offset": 72080,
+    "value": "payload"
+  },
+  {
+    "section": "__swift5_reflstr",
+    "address": "0xd998",
+    "slice_file_offset": 55704,
+    "container_file_offset": 72088,
+    "value": "title"
+  },
+  {
+    "section": "__swift5_reflstr",
+    "address": "0xd99e",
+    "slice_file_offset": 55710,
+    "container_file_offset": 72094,
+    "value": "artist"
+  },
+  {
+    "section": "__swift5_reflstr",
+    "address": "0xd9a5",
+    "slice_file_offset": 55717,
+    "container_file_offset": 72101,
+    "value": "album"
+  },
+  {
+    "section": "__swift5_reflstr",
+    "address": "0xd9ab",
+    "slice_file_offset": 55723,
+    "container_file_offset": 72107,
+    "value": "isPlaying"
+  },
+  {
+    "section": "__swift5_reflstr",
+    "address": "0xd9b5",
+    "slice_file_offset": 55733,
+    "container_file_offset": 72117,
+    "value": "durationMicros"
+  },
+  {
+    "section": "__swift5_reflstr",
+    "address": "0xd9d0",
+    "slice_file_offset": 55760,
+    "container_file_offset": 72144,
+    "value": "elapsedTimeMicros"
+  },
+  {
+    "section": "__swift5_reflstr",
+    "address": "0xd9e2",
+    "slice_file_offset": 55778,
+    "container_file_offset": 72162,
+    "value": "applicationName"
+  },
+  {
+    "section": "__swift5_reflstr",
+    "address": "0xda00",
+    "slice_file_offset": 55808,
+    "container_file_offset": 72192,
+    "value": "bundleIdentifier"
+  },
+  {
+    "section": "__swift5_reflstr",
+    "address": "0xda20",
+    "slice_file_offset": 55840,
+    "container_file_offset": 72224,
+    "value": "artworkDataBase64"
+  },
+  {
+    "section": "__swift5_reflstr",
+    "address": "0xda32",
+    "slice_file_offset": 55858,
+    "container_file_offset": 72242,
+    "value": "artworkMimeType"
+  },
+  {
+    "section": "__swift5_reflstr",
+    "address": "0xda50",
+    "slice_file_offset": 55888,
+    "container_file_offset": 72272,
+    "value": "timestampEpochMicros"
+  },
+  {
+    "section": "__swift5_reflstr",
+    "address": "0xda65",
+    "slice_file_offset": 55909,
+    "container_file_offset": 72293,
+    "value": "RawValue"
+  }
+]

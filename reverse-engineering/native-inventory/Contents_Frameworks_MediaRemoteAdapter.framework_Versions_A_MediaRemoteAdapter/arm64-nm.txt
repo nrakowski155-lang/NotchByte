@@ -1,0 +1,845 @@
+000000000000460c t -[_TtC18MediaRemoteAdapter15MediaController handleTimerTick]
+00000000000013d8 t <redacted function 0>
+00000000000054d0 t <redacted function 114>
+00000000000054d4 t <redacted function 115>
+00000000000054d8 t <redacted function 116>
+0000000000001b58 t <redacted function 11>
+0000000000001ba0 t <redacted function 12>
+0000000000005514 t <redacted function 131>
+0000000000005518 t <redacted function 132>
+000000000000560c t <redacted function 135>
+0000000000001be8 t <redacted function 13>
+0000000000005844 t <redacted function 148>
+0000000000005858 t <redacted function 149>
+0000000000001c28 t <redacted function 14>
+000000000000585c t <redacted function 150>
+00000000000059dc t <redacted function 151>
+0000000000005a60 t <redacted function 152>
+0000000000005ac0 t <redacted function 153>
+0000000000005b00 t <redacted function 154>
+0000000000005b5c t <redacted function 155>
+0000000000005b88 t <redacted function 156>
+0000000000005bb0 t <redacted function 157>
+0000000000005bc8 t <redacted function 158>
+0000000000005bec t <redacted function 159>
+0000000000001c44 t <redacted function 15>
+0000000000005bf8 t <redacted function 160>
+0000000000005c04 t <redacted function 161>
+0000000000005c2c t <redacted function 162>
+0000000000005f24 t <redacted function 165>
+0000000000005f38 t <redacted function 166>
+0000000000005f40 t <redacted function 167>
+0000000000005f80 t <redacted function 168>
+0000000000005fa4 t <redacted function 169>
+0000000000005fe0 t <redacted function 170>
+0000000000005ff8 t <redacted function 171>
+000000000000607c t <redacted function 172>
+0000000000006088 t <redacted function 173>
+00000000000060b0 t <redacted function 174>
+00000000000062bc t <redacted function 177>
+0000000000006314 t <redacted function 178>
+0000000000006370 t <redacted function 179>
+0000000000001e0c t <redacted function 17>
+0000000000006b80 t <redacted function 181>
+0000000000006bc0 t <redacted function 182>
+0000000000006c00 t <redacted function 183>
+0000000000006c40 t <redacted function 184>
+0000000000006cc8 t <redacted function 185>
+0000000000006eb4 t <redacted function 188>
+0000000000006ee0 t <redacted function 189>
+0000000000006ee4 t <redacted function 190>
+0000000000006f34 t <redacted function 191>
+0000000000006f38 t <redacted function 192>
+0000000000007014 t <redacted function 193>
+0000000000007018 t <redacted function 194>
+000000000000715c t <redacted function 195>
+0000000000007160 t <redacted function 196>
+000000000000722c t <redacted function 197>
+0000000000007230 t <redacted function 198>
+000000000000728c t <redacted function 199>
+0000000000001e94 t <redacted function 19>
+00000000000013e8 t <redacted function 1>
+0000000000007290 t <redacted function 200>
+0000000000007328 t <redacted function 204>
+0000000000007378 t <redacted function 205>
+00000000000073f8 t <redacted function 207>
+0000000000007414 t <redacted function 209>
+00000000000074a4 t <redacted function 210>
+0000000000007554 t <redacted function 211>
+000000000000755c t <redacted function 212>
+0000000000007564 t <redacted function 213>
+0000000000007574 t <redacted function 214>
+0000000000007578 t <redacted function 215>
+00000000000075b8 t <redacted function 216>
+00000000000075bc t <redacted function 217>
+00000000000075fc t <redacted function 218>
+0000000000007600 t <redacted function 219>
+0000000000007640 t <redacted function 220>
+0000000000007644 t <redacted function 221>
+0000000000007684 t <redacted function 222>
+0000000000007688 t <redacted function 223>
+00000000000076c8 t <redacted function 224>
+00000000000076cc t <redacted function 225>
+000000000000772c t <redacted function 227>
+000000000000776c t <redacted function 228>
+00000000000077f4 t <redacted function 229>
+00000000000077f8 t <redacted function 230>
+00000000000077fc t <redacted function 231>
+0000000000007800 t <redacted function 232>
+0000000000007804 t <redacted function 233>
+0000000000007808 t <redacted function 234>
+000000000000780c t <redacted function 235>
+0000000000007810 t <redacted function 236>
+00000000000020bc t <redacted function 27>
+0000000000001404 t <redacted function 2>
+0000000000002b40 t <redacted function 37>
+0000000000002c44 t <redacted function 38>
+0000000000002d2c t <redacted function 39>
+0000000000001924 t <redacted function 3>
+0000000000003430 t <redacted function 40>
+00000000000034a8 t <redacted function 41>
+00000000000034ac t <redacted function 42>
+0000000000003534 t <redacted function 43>
+0000000000003538 t <redacted function 44>
+00000000000036f0 t <redacted function 45>
+0000000000003854 t <redacted function 48>
+0000000000003894 t <redacted function 50>
+0000000000003b04 t <redacted function 55>
+0000000000003e10 t <redacted function 57>
+0000000000003e5c t <redacted function 58>
+00000000000040a8 t <redacted function 59>
+0000000000004198 t <redacted function 60>
+0000000000004414 t <redacted function 61>
+0000000000004528 t <redacted function 62>
+00000000000046b8 t <redacted function 66>
+0000000000004834 t <redacted function 67>
+0000000000004934 t <redacted function 68>
+0000000000004a3c t <redacted function 70>
+0000000000004a60 t <redacted function 71>
+0000000000004a68 t <redacted function 72>
+0000000000004a88 t <redacted function 75>
+0000000000004acc t <redacted function 76>
+0000000000004aec t <redacted function 77>
+0000000000004b30 t <redacted function 78>
+0000000000004bc0 t <redacted function 80>
+0000000000004be0 t <redacted function 81>
+0000000000004c00 t <redacted function 82>
+0000000000004c20 t <redacted function 83>
+0000000000004c40 t <redacted function 84>
+0000000000004c60 t <redacted function 85>
+0000000000004c84 t <redacted function 86>
+0000000000004c90 t <redacted function 87>
+0000000000004cd0 t <redacted function 88>
+0000000000004ce8 t <redacted function 89>
+0000000000004cf4 t <redacted function 90>
+00000000000052e8 t <redacted function 91>
+0000000000005328 t <redacted function 92>
+0000000000005330 t <redacted function 93>
+0000000000005370 t <redacted function 94>
+00000000000053b0 t <redacted function 95>
+00000000000053f0 t <redacted function 96>
+0000000000005424 t <redacted function 97>
+0000000000005430 t <redacted function 98>
+000000000000548c t <redacted function 99>
+0000000000001af4 t <redacted function 9>
+000000000000ca54 s GCC_except_table16
+                 U _$s10Foundation11JSONDecoderC6decode_4fromxxm_AA4DataVtKSeRzlFTj
+                 U _$s10Foundation11JSONDecoderCACycfc
+                 U _$s10Foundation11JSONDecoderCMa
+                 U _$s10Foundation12CharacterSetV22whitespacesAndNewlinesACvgZ
+                 U _$s10Foundation12CharacterSetVMa
+                 U _$s10Foundation12DataProtocolPAAE10firstRange2ofSny5IndexQzGSgqd___tAaBRd__lF
+                 U _$s10Foundation22_convertNSErrorToErrorys0E0_pSo0C0CSgF
+                 U _$s10Foundation3URLV15fileURLWithPathACSSh_tcfC
+                 U _$s10Foundation3URLV19_bridgeToObjectiveCSo5NSURLCyF
+                 U _$s10Foundation3URLV22appendingPathComponentyACSSF
+                 U _$s10Foundation3URLV36_unconditionallyBridgeFromObjectiveCyACSo5NSURLCSgFZ
+                 U _$s10Foundation3URLVMa
+                 U _$s10Foundation3URLVMn
+                 U _$s10Foundation4DataV13base64Encoded7optionsACSgSSh_So27NSDataBase64DecodingOptionsVtcfC
+                 U _$s10Foundation4DataV15_RepresentationO15replaceSubrange_4with5countySnySiG_SVSgSitF
+                 U _$s10Foundation4DataV19_bridgeToObjectiveCSo6NSDataCyF
+                 U _$s10Foundation4DataV36_unconditionallyBridgeFromObjectiveCyACSo6NSDataCSgFZ
+                 U _$s10Foundation4DataV6appendyyACF
+                 U _$s10Foundation4DataV7subdata2inACSnySiG_tF
+                 U _$s10Foundation4DataVAA0B8ProtocolAAMc
+                 U _$s10Foundation4DataVMn
+                 U _$s10Foundation4DataVN
+                 U _$s10Foundation4DateV21timeIntervalSince1970Sdvg
+                 U _$s10Foundation4DateVACycfC
+                 U _$s10Foundation4DateVMa
+0000000000001ac4 T _$s18MediaRemoteAdapter0A10ControllerC10dataBuffer33_C7688F149269C3C335E79E5BEDF86F1DLL10Foundation4DataVvpfi
+0000000000001ad0 T _$s18MediaRemoteAdapter0A10ControllerC12playbackInfo33_C7688F149269C3C335E79E5BEDF86F1DLLSd8baseTime_Sd0O9TimestamptSgvpfi
+0000000000001abc T _$s18MediaRemoteAdapter0A10ControllerC13playbackTimer33_C7688F149269C3C335E79E5BEDF86F1DLLSo7NSTimerCSgvpfi
+0000000000003adc T _$s18MediaRemoteAdapter0A10ControllerC13previousTrackyyF
+000000000000bf60 S _$s18MediaRemoteAdapter0A10ControllerC13previousTrackyyFTq
+0000000000003808 T _$s18MediaRemoteAdapter0A10ControllerC13stopListeningyyF
+000000000000bf38 S _$s18MediaRemoteAdapter0A10ControllerC13stopListeningyyFTq
+0000000000002390 T _$s18MediaRemoteAdapter0A10ControllerC14startListeningyyF
+000000000000bf30 S _$s18MediaRemoteAdapter0A10ControllerC14startListeningyyFTq
+000000000000208c T _$s18MediaRemoteAdapter0A10ControllerC15onDecodingErrorys0G0_p_10Foundation4DataVtcSgvM
+000000000000bee0 S _$s18MediaRemoteAdapter0A10ControllerC15onDecodingErrorys0G0_p_10Foundation4DataVtcSgvMTq
+0000000000001fc8 T _$s18MediaRemoteAdapter0A10ControllerC15onDecodingErrorys0G0_p_10Foundation4DataVtcSgvg
+000000000000bed0 S _$s18MediaRemoteAdapter0A10ControllerC15onDecodingErrorys0G0_p_10Foundation4DataVtcSgvgTq
+000000000000ad00 S _$s18MediaRemoteAdapter0A10ControllerC15onDecodingErrorys0G0_p_10Foundation4DataVtcSgvpMV
+000000000000ad50 S _$s18MediaRemoteAdapter0A10ControllerC15onDecodingErrorys0G0_p_10Foundation4DataVtcSgvpWvd
+0000000000001ae0 T _$s18MediaRemoteAdapter0A10ControllerC15onDecodingErrorys0G0_p_10Foundation4DataVtcSgvpfi
+0000000000002014 T _$s18MediaRemoteAdapter0A10ControllerC15onDecodingErrorys0G0_p_10Foundation4DataVtcSgvs
+000000000000bed8 S _$s18MediaRemoteAdapter0A10ControllerC15onDecodingErrorys0G0_p_10Foundation4DataVtcSgvsTq
+0000000000003ab4 T _$s18MediaRemoteAdapter0A10ControllerC15togglePlayPauseyyF
+000000000000bf50 S _$s18MediaRemoteAdapter0A10ControllerC15togglePlayPauseyyFTq
+000000000000227c T _$s18MediaRemoteAdapter0A10ControllerC16bundleIdentifierACSSSg_tcfC
+000000000000bf18 S _$s18MediaRemoteAdapter0A10ControllerC16bundleIdentifierACSSSg_tcfCTq
+0000000000002310 T _$s18MediaRemoteAdapter0A10ControllerC16bundleIdentifierACSSSg_tcfc
+000000000000224c T _$s18MediaRemoteAdapter0A10ControllerC16bundleIdentifierSSSgvM
+000000000000bf10 S _$s18MediaRemoteAdapter0A10ControllerC16bundleIdentifierSSSgvMTq
+00000000000021b4 T _$s18MediaRemoteAdapter0A10ControllerC16bundleIdentifierSSSgvg
+000000000000bf00 S _$s18MediaRemoteAdapter0A10ControllerC16bundleIdentifierSSSgvgTq
+000000000000ad00 S _$s18MediaRemoteAdapter0A10ControllerC16bundleIdentifierSSSgvpMV
+000000000000ad60 S _$s18MediaRemoteAdapter0A10ControllerC16bundleIdentifierSSSgvpWvd
+0000000000001ae0 T _$s18MediaRemoteAdapter0A10ControllerC16bundleIdentifierSSSgvpfi
+00000000000021fc T _$s18MediaRemoteAdapter0A10ControllerC16bundleIdentifierSSSgvs
+000000000000bf08 S _$s18MediaRemoteAdapter0A10ControllerC16bundleIdentifierSSSgvsTq
+0000000000001abc T _$s18MediaRemoteAdapter0A10ControllerC16listeningProcess33_C7688F149269C3C335E79E5BEDF86F1DLLSo6NSTaskCSgvpfi
+0000000000001ea4 T _$s18MediaRemoteAdapter0A10ControllerC19onTrackInfoReceivedyAA0fG0VcSgvM
+000000000000beb0 S _$s18MediaRemoteAdapter0A10ControllerC19onTrackInfoReceivedyAA0fG0VcSgvMTq
+0000000000001dc0 T _$s18MediaRemoteAdapter0A10ControllerC19onTrackInfoReceivedyAA0fG0VcSgvg
+000000000000bea0 S _$s18MediaRemoteAdapter0A10ControllerC19onTrackInfoReceivedyAA0fG0VcSgvgTq
+000000000000ad00 S _$s18MediaRemoteAdapter0A10ControllerC19onTrackInfoReceivedyAA0fG0VcSgvpMV
+000000000000ad40 S _$s18MediaRemoteAdapter0A10ControllerC19onTrackInfoReceivedyAA0fG0VcSgvpWvd
+0000000000001ae0 T _$s18MediaRemoteAdapter0A10ControllerC19onTrackInfoReceivedyAA0fG0VcSgvpfi
+0000000000001e1c T _$s18MediaRemoteAdapter0A10ControllerC19onTrackInfoReceivedyAA0fG0VcSgvs
+000000000000bea8 S _$s18MediaRemoteAdapter0A10ControllerC19onTrackInfoReceivedyAA0fG0VcSgvsTq
+0000000000001f98 T _$s18MediaRemoteAdapter0A10ControllerC20onListenerTerminatedyycSgvM
+000000000000bec8 S _$s18MediaRemoteAdapter0A10ControllerC20onListenerTerminatedyycSgvMTq
+0000000000001ed4 T _$s18MediaRemoteAdapter0A10ControllerC20onListenerTerminatedyycSgvg
+000000000000beb8 S _$s18MediaRemoteAdapter0A10ControllerC20onListenerTerminatedyycSgvgTq
+000000000000ad00 S _$s18MediaRemoteAdapter0A10ControllerC20onListenerTerminatedyycSgvpMV
+000000000000ad48 S _$s18MediaRemoteAdapter0A10ControllerC20onListenerTerminatedyycSgvpWvd
+0000000000001ae0 T _$s18MediaRemoteAdapter0A10ControllerC20onListenerTerminatedyycSgvpfi
+0000000000001f20 T _$s18MediaRemoteAdapter0A10ControllerC20onListenerTerminatedyycSgvs
+000000000000bec0 S _$s18MediaRemoteAdapter0A10ControllerC20onListenerTerminatedyycSgvsTq
+0000000000002184 T _$s18MediaRemoteAdapter0A10ControllerC20onPlaybackTimeUpdateySdcSgvM
+000000000000bef8 S _$s18MediaRemoteAdapter0A10ControllerC20onPlaybackTimeUpdateySdcSgvMTq
+00000000000020c0 T _$s18MediaRemoteAdapter0A10ControllerC20onPlaybackTimeUpdateySdcSgvg
+000000000000bee8 S _$s18MediaRemoteAdapter0A10ControllerC20onPlaybackTimeUpdateySdcSgvgTq
+000000000000ad00 S _$s18MediaRemoteAdapter0A10ControllerC20onPlaybackTimeUpdateySdcSgvpMV
+000000000000ad58 S _$s18MediaRemoteAdapter0A10ControllerC20onPlaybackTimeUpdateySdcSgvpWvd
+0000000000001ae0 T _$s18MediaRemoteAdapter0A10ControllerC20onPlaybackTimeUpdateySdcSgvpfi
+000000000000210c T _$s18MediaRemoteAdapter0A10ControllerC20onPlaybackTimeUpdateySdcSgvs
+000000000000bef0 S _$s18MediaRemoteAdapter0A10ControllerC20onPlaybackTimeUpdateySdcSgvsTq
+0000000000001ae0 T _$s18MediaRemoteAdapter0A10ControllerC22currentTrackIdentifier33_C7688F149269C3C335E79E5BEDF86F1DLLSSSgvpfi
+0000000000003840 T _$s18MediaRemoteAdapter0A10ControllerC4playyyF
+000000000000bf40 S _$s18MediaRemoteAdapter0A10ControllerC4playyyFTq
+0000000000003af0 T _$s18MediaRemoteAdapter0A10ControllerC4stopyyF
+000000000000bf68 S _$s18MediaRemoteAdapter0A10ControllerC4stopyyFTq
+0000000000003880 T _$s18MediaRemoteAdapter0A10ControllerC5pauseyyF
+000000000000bf48 S _$s18MediaRemoteAdapter0A10ControllerC5pauseyyFTq
+0000000000003b78 T _$s18MediaRemoteAdapter0A10ControllerC7setTime7secondsySd_tF
+000000000000bf70 S _$s18MediaRemoteAdapter0A10ControllerC7setTime7secondsySd_tFTq
+0000000000001aec T _$s18MediaRemoteAdapter0A10ControllerC9isPlaying33_C7688F149269C3C335E79E5BEDF86F1DLLSbvpfi
+0000000000003ac8 T _$s18MediaRemoteAdapter0A10ControllerC9nextTrackyyF
+000000000000bf58 S _$s18MediaRemoteAdapter0A10ControllerC9nextTrackyyFTq
+0000000000001abc T _$s18MediaRemoteAdapter0A10ControllerC9seekTimer33_C7688F149269C3C335E79E5BEDF86F1DLLSo7NSTimerCSgvpfi
+0000000000004a1c T _$s18MediaRemoteAdapter0A10ControllerCMa
+0000000000014d38 D _$s18MediaRemoteAdapter0A10ControllerCMm
+000000000000bdbc S _$s18MediaRemoteAdapter0A10ControllerCMn
+0000000000014d78 D _$s18MediaRemoteAdapter0A10ControllerCN
+0000000000004698 T _$s18MediaRemoteAdapter0A10ControllerCfD
+0000000000004634 T _$s18MediaRemoteAdapter0A10ControllerCfd
+0000000000006248 T _$s18MediaRemoteAdapter9TrackInfoV4fromACs7Decoder_p_tKcfC
+00000000000060d8 T _$s18MediaRemoteAdapter9TrackInfoV6encode2toys7Encoder_p_tKF
+00000000000056cc T _$s18MediaRemoteAdapter9TrackInfoV7PayloadV14durationMicrosSdSgvg
+000000000000ae40 S _$s18MediaRemoteAdapter9TrackInfoV7PayloadV14durationMicrosSdSgvpMV
+00000000000056e4 T _$s18MediaRemoteAdapter9TrackInfoV7PayloadV15applicationNameSSSgvg
+000000000000ae40 S _$s18MediaRemoteAdapter9TrackInfoV7PayloadV15applicationNameSSSgvpMV
+0000000000005768 T _$s18MediaRemoteAdapter9TrackInfoV7PayloadV15artworkMimeTypeSSSgvg
+000000000000ae40 S _$s18MediaRemoteAdapter9TrackInfoV7PayloadV15artworkMimeTypeSSSgvpMV
+0000000000005710 T _$s18MediaRemoteAdapter9TrackInfoV7PayloadV16bundleIdentifierSSSgvg
+000000000000ae40 S _$s18MediaRemoteAdapter9TrackInfoV7PayloadV16bundleIdentifierSSSgvpMV
+000000000000551c T _$s18MediaRemoteAdapter9TrackInfoV7PayloadV16uniqueIdentifierSSvg
+000000000000ae40 S _$s18MediaRemoteAdapter9TrackInfoV7PayloadV16uniqueIdentifierSSvpMV
+000000000000573c T _$s18MediaRemoteAdapter9TrackInfoV7PayloadV17artworkDataBase64SSSgvg
+000000000000ae40 S _$s18MediaRemoteAdapter9TrackInfoV7PayloadV17artworkDataBase64SSSgvpMV
+00000000000056d8 T _$s18MediaRemoteAdapter9TrackInfoV7PayloadV17elapsedTimeMicrosSdSgvg
+000000000000ae40 S _$s18MediaRemoteAdapter9TrackInfoV7PayloadV17elapsedTimeMicrosSdSgvpMV
+0000000000005794 T _$s18MediaRemoteAdapter9TrackInfoV7PayloadV20timestampEpochMicrosSdSgvg
+000000000000ae40 S _$s18MediaRemoteAdapter9TrackInfoV7PayloadV20timestampEpochMicrosSdSgvpMV
+0000000000005c54 T _$s18MediaRemoteAdapter9TrackInfoV7PayloadV4fromAEs7Decoder_p_tKcfC
+0000000000005698 T _$s18MediaRemoteAdapter9TrackInfoV7PayloadV5albumSSSgvg
+000000000000ae40 S _$s18MediaRemoteAdapter9TrackInfoV7PayloadV5albumSSSgvpMV
+0000000000005640 T _$s18MediaRemoteAdapter9TrackInfoV7PayloadV5titleSSSgvg
+000000000000ae40 S _$s18MediaRemoteAdapter9TrackInfoV7PayloadV5titleSSSgvpMV
+000000000000566c T _$s18MediaRemoteAdapter9TrackInfoV7PayloadV6artistSSSgvg
+000000000000ae40 S _$s18MediaRemoteAdapter9TrackInfoV7PayloadV6artistSSSgvpMV
+0000000000005cc8 T _$s18MediaRemoteAdapter9TrackInfoV7PayloadV6encode2toys7Encoder_p_tKF
+00000000000057a0 T _$s18MediaRemoteAdapter9TrackInfoV7PayloadV7artworkSo7NSImageCSgvg
+000000000000ae40 S _$s18MediaRemoteAdapter9TrackInfoV7PayloadV7artworkSo7NSImageCSgvpMV
+00000000000056c4 T _$s18MediaRemoteAdapter9TrackInfoV7PayloadV9isPlayingSbSgvg
+000000000000ae40 S _$s18MediaRemoteAdapter9TrackInfoV7PayloadV9isPlayingSbSgvpMV
+0000000000007310 T _$s18MediaRemoteAdapter9TrackInfoV7PayloadVMa
+000000000000bfa4 S _$s18MediaRemoteAdapter9TrackInfoV7PayloadVMn
+00000000000105b8 S _$s18MediaRemoteAdapter9TrackInfoV7PayloadVN
+000000000000adc8 S _$s18MediaRemoteAdapter9TrackInfoV7PayloadVSEAAMc
+000000000000ada0 S _$s18MediaRemoteAdapter9TrackInfoV7PayloadVSeAAMc
+0000000000005600 T _$s18MediaRemoteAdapter9TrackInfoV7payloadAC7PayloadVvg
+000000000000ae40 S _$s18MediaRemoteAdapter9TrackInfoV7payloadAC7PayloadVvpMV
+0000000000006ea4 T _$s18MediaRemoteAdapter9TrackInfoVMa
+000000000000bf88 S _$s18MediaRemoteAdapter9TrackInfoVMn
+0000000000010538 S _$s18MediaRemoteAdapter9TrackInfoVN
+000000000000ae18 S _$s18MediaRemoteAdapter9TrackInfoVSEAAMc
+000000000000adf0 S _$s18MediaRemoteAdapter9TrackInfoVSeAAMc
+                 U _$s8Dispatch0A13WorkItemFlagsVMa
+                 U _$s8Dispatch0A13WorkItemFlagsVMn
+                 U _$s8Dispatch0A13WorkItemFlagsVs10SetAlgebraAAMc
+                 U _$s8Dispatch0A3QoSV0B6SClassO13userInitiatedyA2EmFWC
+                 U _$s8Dispatch0A3QoSV0B6SClassOMa
+                 U _$s8Dispatch0A3QoSV11unspecifiedACvgZ
+                 U _$s8Dispatch0A3QoSVMa
+                 U _$s8RawValueSYTl
+                 U _$sBoWV
+                 U _$sSE6encode2toys7Encoder_p_tKFTq
+                 U _$sSEMp
+                 U _$sSH13_rawHashValue4seedS2i_tFTq
+                 U _$sSH4hash4intoys6HasherVz_tFTq
+                 U _$sSH9hashValueSivgTq
+                 U _$sSHMp
+                 U _$sSHSQTb
+                 U _$sSQ2eeoiySbx_xtFZTq
+                 U _$sSQMp
+                 U _$sSS10FoundationE19_bridgeToObjectiveCSo8NSStringCyF
+                 U _$sSS10FoundationE36_unconditionallyBridgeFromObjectiveCySSSo8NSStringCSgFZ
+                 U _$sSS10FoundationE4data8encodingSSSgAA4DataVh_SSAAE8EncodingVtcfC
+                 U _$sSS10FoundationE8EncodingV4utf8ACvgZ
+                 U _$sSS10FoundationE8EncodingVMa
+                 U _$sSS4hash4intoys6HasherVz_tF
+                 U _$sSS6appendyySSF
+                 U _$sSSN
+                 U _$sSSSysMc
+                 U _$sSY8rawValue03RawB0QzvgTq
+                 U _$sSY8rawValuexSg03RawB0Qz_tcfCTq
+                 U _$sSYMp
+                 U _$sSa10FoundationE19_bridgeToObjectiveCSo7NSArrayCyF
+                 U _$sSayxGSTsMc
+                 U _$sSd11descriptionSSvg
+                 U _$sSe4fromxs7Decoder_p_tKcfCTq
+                 U _$sSeMp
+                 U _$sSo17OS_dispatch_queueC8DispatchE4mainABvgZ
+                 U _$sSo17OS_dispatch_queueC8DispatchE5async5group3qos5flags7executeySo0a1_b1_F0CSg_AC0D3QoSVAC0D13WorkItemFlagsVyyXBtF
+                 U _$sSo17OS_dispatch_queueC8DispatchE6global3qosAbC0D3QoSV0G6SClassO_tFZ
+                 U _$sSy10FoundationE18trimmingCharacters2inSSAA12CharacterSetV_tF
+                 U _$sSy10FoundationE4data5using20allowLossyConversionAA4DataVSgSSAAE8EncodingV_SbtF
+                 U _$ss10SetAlgebraPyxqd__ncSTRd__7ElementQyd__ACRtzlufCTj
+                 U _$ss11_StringGutsV4growyySiF
+                 U _$ss12StaticStringVMn
+                 U _$ss15_print_unlockedyyx_q_zts16TextOutputStreamR_r0_lF
+                 U _$ss17_assertionFailure__4file4line5flagss5NeverOs12StaticStringV_SSAHSus6UInt32VtF
+                 U _$ss21_findStringSwitchCase5cases6stringSiSays06StaticB0VG_SStF
+                 U _$ss22KeyedDecodingContainerV15decodeIfPresent_6forKeySSSgSSm_xtKF
+                 U _$ss22KeyedDecodingContainerV15decodeIfPresent_6forKeySdSgSdm_xtKF
+                 U _$ss22KeyedDecodingContainerV6decode_6forKeyS2bm_xtKF
+                 U _$ss22KeyedDecodingContainerV6decode_6forKeyS2im_xtKF
+                 U _$ss22KeyedDecodingContainerV6decode_6forKeyqd__qd__m_xtKSeRd__lF
+                 U _$ss22KeyedDecodingContainerVMn
+                 U _$ss22KeyedEncodingContainerV15encodeIfPresent_6forKeyySSSg_xtKF
+                 U _$ss22KeyedEncodingContainerV15encodeIfPresent_6forKeyySbSg_xtKF
+                 U _$ss22KeyedEncodingContainerV15encodeIfPresent_6forKeyySdSg_xtKF
+                 U _$ss22KeyedEncodingContainerV6encode_6forKeyyqd___xtKSERd__lF
+                 U _$ss22KeyedEncodingContainerVMn
+                 U _$ss23CustomStringConvertibleMp
+                 U _$ss23CustomStringConvertibleP11descriptionSSvgTq
+                 U _$ss23_ContiguousArrayStorageCMn
+                 U _$ss26DefaultStringInterpolationVN
+                 U _$ss26DefaultStringInterpolationVs16TextOutputStreamsWP
+                 U _$ss27_stringCompareWithSmolCheck__9expectingSbs11_StringGutsV_ADs01_G16ComparisonResultOtF
+                 U _$ss28CustomDebugStringConvertibleMp
+                 U _$ss28CustomDebugStringConvertibleP16debugDescriptionSSvgTq
+                 U _$ss5ErrorMp
+                 U _$ss5ErrorP10FoundationE20localizedDescriptionSSvg
+                 U _$ss5print_9separator10terminatoryypd_S2StF
+                 U _$ss6HasherV5_seedABSi_tcfC
+                 U _$ss6HasherV8_combineyySuF
+                 U _$ss6HasherV9_finalizeSiyF
+                 U _$ss7DecoderP9container7keyedBys22KeyedDecodingContainerVyqd__Gqd__m_tKs9CodingKeyRd__lFTj
+                 U _$ss7EncoderP9container7keyedBys22KeyedEncodingContainerVyqd__Gqd__m_ts9CodingKeyRd__lFTj
+                 U _$ss9CodingKeyMp
+                 U _$ss9CodingKeyP11stringValueSSvgTq
+                 U _$ss9CodingKeyP11stringValuexSgSS_tcfCTq
+                 U _$ss9CodingKeyP8intValueSiSgvgTq
+                 U _$ss9CodingKeyP8intValuexSgSi_tcfCTq
+                 U _$ss9CodingKeyPs23CustomStringConvertibleTb
+                 U _$ss9CodingKeyPs28CustomDebugStringConvertibleTb
+                 U _$ss9CodingKeyPsE11descriptionSSvg
+                 U _$ss9CodingKeyPsE16debugDescriptionSSvg
+                 U _CFRunLoopGetCurrent
+                 U _CFRunLoopRun
+0000000000007964 T _MRMediaRemoteGetNowPlayingApplicationIsPlaying
+0000000000007950 T _MRMediaRemoteGetNowPlayingApplicationPID
+000000000000793c T _MRMediaRemoteGetNowPlayingInfo
+0000000000007914 T _MRMediaRemoteRegisterForNowPlayingNotifications
+00000000000078e8 T _MRMediaRemoteSendCommand
+0000000000007900 T _MRMediaRemoteSetElapsedTime
+0000000000007928 T _MRMediaRemoteUnregisterForNowPlayingNotifications
+                 U _OBJC_CLASS_$_NSBundle
+                 U _OBJC_CLASS_$_NSDictionary
+                 U _OBJC_CLASS_$_NSImage
+                 U _OBJC_CLASS_$_NSJSONSerialization
+                 U _OBJC_CLASS_$_NSMutableDictionary
+                 U _OBJC_CLASS_$_NSNotificationCenter
+                 U _OBJC_CLASS_$_NSNull
+                 U _OBJC_CLASS_$_NSNumber
+                 U _OBJC_CLASS_$_NSPipe
+                 U _OBJC_CLASS_$_NSRunningApplication
+                 U _OBJC_CLASS_$_NSString
+                 U _OBJC_CLASS_$_NSTask
+                 U _OBJC_CLASS_$_NSTimer
+                 U _OBJC_CLASS_$_OS_dispatch_queue
+0000000000014c98 d _OBJC_CLASS_$__TtC18MediaRemoteAdapterP33_E905C42E2F9E194A1826B313492BE3CA12BundleFinder
+                 U _OBJC_CLASS_$__TtCs12_SwiftObject
+000000000000ad28 s _OBJC_IVAR_$__TtC18MediaRemoteAdapter15MediaController.currentTrackIdentifier
+000000000000ad10 s _OBJC_IVAR_$__TtC18MediaRemoteAdapter15MediaController.dataBuffer
+000000000000ad30 s _OBJC_IVAR_$__TtC18MediaRemoteAdapter15MediaController.isPlaying
+000000000000ad08 s _OBJC_IVAR_$__TtC18MediaRemoteAdapter15MediaController.listeningProcess
+000000000000ad20 s _OBJC_IVAR_$__TtC18MediaRemoteAdapter15MediaController.playbackInfo
+000000000000ad18 s _OBJC_IVAR_$__TtC18MediaRemoteAdapter15MediaController.playbackTimer
+000000000000ad38 s _OBJC_IVAR_$__TtC18MediaRemoteAdapter15MediaController.seekTimer
+0000000000014c58 d _OBJC_METACLASS_$__TtC18MediaRemoteAdapterP33_E905C42E2F9E194A1826B313492BE3CA12BundleFinder
+                 U _OBJC_METACLASS_$__TtCs12_SwiftObject
+00000000000150b8 s _Swift56ConcurrencyOverrides
+0000000000015248 s _Swift56RuntimeOverrides
+                 U __Block_copy
+                 U __Block_object_assign
+                 U __Block_object_dispose
+                 U __Block_release
+0000000000014260 s __DATA__TtC18MediaRemoteAdapter15MediaController
+0000000000014048 s __DATA__TtC18MediaRemoteAdapterP33_E905C42E2F9E194A1826B313492BE3CA12BundleFinder
+000000000000ac80 s __INSTANCE_METHODS__TtC18MediaRemoteAdapter15MediaController
+00000000000140d8 s __IVARS__TtC18MediaRemoteAdapter15MediaController
+0000000000014090 s __METACLASS_DATA__TtC18MediaRemoteAdapter15MediaController
+0000000000014000 s __METACLASS_DATA__TtC18MediaRemoteAdapterP33_E905C42E2F9E194A1826B313492BE3CA12BundleFinder
+0000000000015ac0 b __MRMediaRemoteGetNowPlayingApplicationIsPlaying
+0000000000015ab8 b __MRMediaRemoteGetNowPlayingApplicationPID
+0000000000015ab0 b __MRMediaRemoteGetNowPlayingInfo
+0000000000015aa0 b __MRMediaRemoteRegisterForNowPlayingNotifications
+0000000000015a90 b __MRMediaRemoteSendCommand
+0000000000015a98 b __MRMediaRemoteSetElapsedTime
+0000000000015aa8 b __MRMediaRemoteUnregisterForNowPlayingNotifications
+                 U __NSConcreteGlobalBlock
+                 U __NSConcreteStackBlock
+                 U __Unwind_Resume
+0000000000015b08 b __ZL16vouchersDisabled
+0000000000015b00 b __ZL23voucherDisableCheckOnce
+0000000000008e70 t __ZL27_initializeVouchersDisabledPv
+0000000000008808 t __ZL31task_future_wait_resume_adapterPN5swift12AsyncContextE
+0000000000008920 t __ZL33task_wait_throwing_resume_adapterPN5swift12AsyncContextE
+0000000000009128 t __ZL9errorNamei
+0000000000008e40 t __ZN5swift14VoucherManager19vouchersAreDisabledEv
+0000000000008ea8 t __ZN5swift14VoucherManager9swapToJobEPNS_3JobE
+0000000000008f9c t __ZN5swift14VoucherManager9swapToJobEPNS_3JobE.cold.1
+0000000000008d64 t __ZN5swift16adoptTaskVoucherEPNS_9AsyncTaskE
+0000000000008d90 t __ZN5swift18restoreTaskVoucherEPNS_9AsyncTaskE
+0000000000008f9c t __ZN5swift18restoreTaskVoucherEPNS_9AsyncTaskE.cold.1
+0000000000009518 t __ZN5swift19MutexPlatformHelper4initER16os_unfair_lock_sb
+00000000000092f4 t __ZN5swift19MutexPlatformHelper4initER23_opaque_pthread_mutex_tb
+0000000000009520 t __ZN5swift19MutexPlatformHelper4lockER16os_unfair_lock_s
+0000000000009414 t __ZN5swift19MutexPlatformHelper4lockER23_opaque_pthread_mutex_t
+0000000000009534 t __ZN5swift19MutexPlatformHelper6unlockER16os_unfair_lock_s
+0000000000009464 t __ZN5swift19MutexPlatformHelper6unlockER23_opaque_pthread_mutex_t
+00000000000073f4 t __ZN5swift19MutexPlatformHelper7destroyER16os_unfair_lock_s
+00000000000093c4 t __ZN5swift19MutexPlatformHelper7destroyER23_opaque_pthread_mutex_t
+0000000000009548 t __ZN5swift19MutexPlatformHelper8try_lockER16os_unfair_lock_s
+00000000000094b4 t __ZN5swift19MutexPlatformHelper8try_lockER23_opaque_pthread_mutex_t
+0000000000008fb4 t __ZN5swift19_swift_tsan_acquireEPv
+00000000000090a4 t __ZN5swift19_swift_tsan_acquireEPv.cold.1
+0000000000008ffc t __ZN5swift19_swift_tsan_releaseEPv
+00000000000090bc t __ZN5swift19_swift_tsan_releaseEPv.cold.1
+0000000000008d28 t __ZN5swift21swift_task_getCurrentEv
+00000000000090d4 t __ZN5swift23ConditionPlatformHelper4initER22_opaque_pthread_cond_t
+00000000000092a4 t __ZN5swift23ConditionPlatformHelper4waitER22_opaque_pthread_cond_tR23_opaque_pthread_mutex_t
+00000000000091b4 t __ZN5swift23ConditionPlatformHelper7destroyER22_opaque_pthread_cond_t
+0000000000009254 t __ZN5swift23ConditionPlatformHelper9notifyAllER22_opaque_pthread_cond_t
+0000000000009204 t __ZN5swift23ConditionPlatformHelper9notifyOneER22_opaque_pthread_cond_t
+0000000000008d30 t __ZN5swift24_swift_task_clearCurrentEv
+0000000000015300 s __ZN5swift25TaskAllocatorSlabMetadataE
+0000000000009768 t __ZN5swift27ReadWriteLockPlatformHelper10readUnlockER24_opaque_pthread_rwlock_t
+0000000000009768 t __ZN5swift27ReadWriteLockPlatformHelper11writeUnlockER24_opaque_pthread_rwlock_t
+0000000000009650 t __ZN5swift27ReadWriteLockPlatformHelper12try_readLockER24_opaque_pthread_rwlock_t
+0000000000009704 t __ZN5swift27ReadWriteLockPlatformHelper13try_writeLockER24_opaque_pthread_rwlock_t
+000000000000955c t __ZN5swift27ReadWriteLockPlatformHelper4initER24_opaque_pthread_rwlock_t
+00000000000095b0 t __ZN5swift27ReadWriteLockPlatformHelper7destroyER24_opaque_pthread_rwlock_t
+0000000000009600 t __ZN5swift27ReadWriteLockPlatformHelper8readLockER24_opaque_pthread_rwlock_t
+00000000000096b4 t __ZN5swift27ReadWriteLockPlatformHelper9writeLockER24_opaque_pthread_rwlock_t
+0000000000008d1c t __ZN5swift28swift_Concurrency_fatalErrorEjPKcz
+0000000000008ba0 t __ZN5swift31swift_task_escalateBackdeploy56EPNS_9AsyncTaskENS_11JobPriorityE
+0000000000008d04 t __ZN5swift31swift_task_escalateBackdeploy56EPNS_9AsyncTaskENS_11JobPriorityE.cold.1
+0000000000008720 t __ZN5swift38swift56override_swift_task_future_waitEPNS_11OpaqueValueEPNS_12AsyncContextEPNS_9AsyncTaskEPU14swiftasynccallFvU19swift_async_contextS3_ES3_PU14swiftasynccallFvS1_U19swift_async_contextS3_S5_S7_S3_E
+0000000000008930 t __ZN5swift40swift56override_swift_task_create_commonEmPNS_16TaskOptionRecordEPKNS_14TargetMetadataINS_9InProcessEEEPU14swiftasynccallFvU19swift_async_contextPNS_12AsyncContextEEPvmPU9swiftcallFNS_19AsyncTaskAndContextEmS1_S6_SA_SB_mE
+0000000000009800 t __ZN5swift45swift_task_exitThreadLocalContextBackdeploy56EPc
+00000000000098c0 t __ZN5swift45swift_task_exitThreadLocalContextBackdeploy56EPc.cold.1
+00000000000097b8 t __ZN5swift46swift_task_enterThreadLocalContextBackdeploy56EPc
+00000000000098a8 t __ZN5swift46swift_task_enterThreadLocalContextBackdeploy56EPc.cold.1
+0000000000008810 t __ZN5swift47swift56override_swift_task_future_wait_throwingEPNS_11OpaqueValueEPNS_12AsyncContextEPNS_9AsyncTaskEPU14swiftasynccallFvU19swift_async_contextS3_U13swift_contextPvES3_PU14swiftasynccallFvS1_U19swift_async_contextS3_S5_S8_S3_E
+0000000000008534 t __ZN5swift9AsyncTask10waitFutureEPS0_PNS_12AsyncContextEPU14swiftasynccallFvU19swift_async_contextS3_ES3_PNS_11OpaqueValueE
+0000000000008940 t __ZN5swift9AsyncTask18flagAsRunning_slowEv
+0000000000008a70 t __ZN5swift9AsyncTask20flagAsSuspended_slowEv
+0000000000015af8 b __ZN5swiftL20StatusRecordLockLockE
+0000000000008c20 t __ZN5swiftL25waitForStatusRecordUnlockEPNS_9AsyncTaskERNS_16ActiveTaskStatusE
+0000000000015b68 b __ZZ50swift_getFunctionTypeMetadataGlobalActorBackDeployE12builderToken
+0000000000015b60 b __ZZ50swift_getFunctionTypeMetadataGlobalActorBackDeployE9builderFn
+0000000000015b10 b __ZZZL25swift_voucher_needs_adoptP9voucher_sENKUlvE_clEvE7TheLazy
+0000000000008f6c t __ZZZL25swift_voucher_needs_adoptP9voucher_sENKUlvE_clEvENUlPvE_8__invokeES2_
+0000000000015b20 b __ZZZN5swift19_swift_tsan_acquireEPvENK3$_0clEvE7TheLazy
+0000000000009044 t __ZZZN5swift19_swift_tsan_acquireEPvENK3$_0clEvENUlS0_E_8__invokeES0_
+0000000000015b30 b __ZZZN5swift19_swift_tsan_releaseEPvENK3$_0clEvE7TheLazy
+0000000000009074 t __ZZZN5swift19_swift_tsan_releaseEPvENK3$_0clEvENUlS0_E_8__invokeES0_
+0000000000015ae8 b __ZZZN5swift31swift_task_escalateBackdeploy56EPNS_9AsyncTaskENS_11JobPriorityEENK3$_0clEvE7TheLazy
+0000000000008bf0 t __ZZZN5swift31swift_task_escalateBackdeploy56EPNS_9AsyncTaskENS_11JobPriorityEENK3$_0clEvENUlPvE_8__invokeES4_
+0000000000015b50 b __ZZZN5swift45swift_task_exitThreadLocalContextBackdeploy56EPcENK3$_0clEvE7TheLazy
+0000000000009878 t __ZZZN5swift45swift_task_exitThreadLocalContextBackdeploy56EPcENK3$_0clEvENUlPvE_8__invokeES2_
+0000000000015b40 b __ZZZN5swift46swift_task_enterThreadLocalContextBackdeploy56EPcENK3$_0clEvE7TheLazy
+0000000000009848 t __ZZZN5swift46swift_task_enterThreadLocalContextBackdeploy56EPcENK3$_0clEvENUlPvE_8__invokeES2_
+                 U __ZdlPv
+                 U __Znwm
+                 U ___CFConstantStringClassReference
+0000000000010828 s ___block_descriptor_32_e24_v16?0"NSNotification"8l
+00000000000107e8 s ___block_descriptor_32_e5_v8?0l
+0000000000010928 s ___block_descriptor_36_e25_v16?0^{__CFDictionary=}8l
+00000000000108c8 s ___block_descriptor_40_e8_32b_e8_v12?0i8l
+0000000000010978 s ___block_descriptor_40_e8_32o_e5_8?0l
+0000000000010868 s ___block_descriptor_40_e8_32o_e5_v8?0l
+0000000000010898 s ___block_descriptor_41_e8_32o_e8_v12?0i8l
+00000000000108f8 s ___block_descriptor_44_e8_32o_e8_v12?0C8l
+0000000000010948 s ___block_descriptor_48_e8_32o40o_e17_v24?08?<?>16l
+0000000000010a00 s ___block_descriptor_tmp
+0000000000010808 s ___block_literal_global
+0000000000010a20 s ___block_literal_global
+0000000000010848 s ___block_literal_global.4
+                 U ___chkstk_darwin
+0000000000008380 t ___convertNowPlayingInformation_block_invoke.17
+00000000000083e0 t ___convertNowPlayingInformation_block_invoke.19
+0000000000008448 t ___convertNowPlayingInformation_block_invoke.21
+00000000000084b0 t ___convertNowPlayingInformation_block_invoke_2
+0000000000008500 t ___convertNowPlayingInformation_block_invoke_3
+00000000000082f8 t ___copy_helper_block_e8_32b
+0000000000007b9c t ___copy_helper_block_e8_32o
+0000000000008314 t ___copy_helper_block_e8_32o40o
+0000000000008308 t ___destroy_helper_block_e8_32b
+0000000000007bac t ___destroy_helper_block_e8_32o
+0000000000008350 t ___destroy_helper_block_e8_32o40o
+0000000000007c2c t ___fetchAndProcess_block_invoke
+00000000000082ec t ___fetchAndProcess_block_invoke.9
+0000000000007ca8 t ___fetchAndProcess_block_invoke_2
+0000000000007d44 t ___fetchAndProcess_block_invoke_3
+0000000000007a34 t ___loop_block_invoke
+0000000000007a8c t ___loop_block_invoke_2
+0000000000007b20 t ___loop_block_invoke_3
+                 U ___objc_personality_v0
+                 U ___stack_chk_fail
+                 U ___stack_chk_guard
+                 U ___stderrp
+                 U ___stdoutp
+000000000000770c t ___swift_destroy_boxed_opaque_existential_1
+0000000000009950 t ___swift_getFunctionTypeMetadataGlobalActorBackDeploy_block_invoke
+0000000000001b14 t ___swift_instantiateConcreteTypeFromMangledName
+0000000000004b78 t ___swift_instantiateConcreteTypeFromMangledNameAbstract
+0000000000007320 t ___swift_memcpy0_1
+0000000000006e68 t ___swift_memcpy161_8
+0000000000007408 t ___swift_memcpy1_1
+0000000000007324 t ___swift_noop_void_return
+0000000000006b5c t ___swift_project_boxed_opaque_existential_1
+000000000000acf0 s ___swift_reflection_version
+0000000000015ae0 b __debounce_block
+00000000000149c8 d __dyld_private
+                 U __objc_empty_cache
+0000000000015ac8 b __queue
+0000000000015ad8 b __runLoop
+                 U __swiftEmptyArrayStorage
+00000000000150b0 d __swift_FORCE_LOAD_$_swiftCompatibility56
+00000000000101a8 s __swift_FORCE_LOAD_$_swiftCompatibility56_$_MediaRemoteAdapter
+00000000000150b1 d __swift_FORCE_LOAD_$_swiftCompatibilityConcurrency
+00000000000101a0 s __swift_FORCE_LOAD_$_swiftCompatibilityConcurrency_$_MediaRemoteAdapter
+                 U __swift_FORCE_LOAD_$_swiftCoreFoundation
+0000000000010148 s __swift_FORCE_LOAD_$_swiftCoreFoundation_$_MediaRemoteAdapter
+                 U __swift_FORCE_LOAD_$_swiftCoreImage
+0000000000010188 s __swift_FORCE_LOAD_$_swiftCoreImage_$_MediaRemoteAdapter
+                 U __swift_FORCE_LOAD_$_swiftDarwin
+0000000000010138 s __swift_FORCE_LOAD_$_swiftDarwin_$_MediaRemoteAdapter
+                 U __swift_FORCE_LOAD_$_swiftDataDetection
+0000000000010180 s __swift_FORCE_LOAD_$_swiftDataDetection_$_MediaRemoteAdapter
+                 U __swift_FORCE_LOAD_$_swiftDispatch
+0000000000010150 s __swift_FORCE_LOAD_$_swiftDispatch_$_MediaRemoteAdapter
+                 U __swift_FORCE_LOAD_$_swiftFoundation
+00000000000100f0 s __swift_FORCE_LOAD_$_swiftFoundation_$_MediaRemoteAdapter
+                 U __swift_FORCE_LOAD_$_swiftIOKit
+0000000000010160 s __swift_FORCE_LOAD_$_swiftIOKit_$_MediaRemoteAdapter
+                 U __swift_FORCE_LOAD_$_swiftMetal
+0000000000010190 s __swift_FORCE_LOAD_$_swiftMetal_$_MediaRemoteAdapter
+                 U __swift_FORCE_LOAD_$_swiftOSLog
+0000000000010170 s __swift_FORCE_LOAD_$_swiftOSLog_$_MediaRemoteAdapter
+                 U __swift_FORCE_LOAD_$_swiftObjectiveC
+0000000000010140 s __swift_FORCE_LOAD_$_swiftObjectiveC_$_MediaRemoteAdapter
+                 U __swift_FORCE_LOAD_$_swiftQuartzCore
+0000000000010198 s __swift_FORCE_LOAD_$_swiftQuartzCore_$_MediaRemoteAdapter
+                 U __swift_FORCE_LOAD_$_swiftUniformTypeIdentifiers
+0000000000010168 s __swift_FORCE_LOAD_$_swiftUniformTypeIdentifiers_$_MediaRemoteAdapter
+                 U __swift_FORCE_LOAD_$_swiftXPC
+0000000000010158 s __swift_FORCE_LOAD_$_swiftXPC_$_MediaRemoteAdapter
+                 U __swift_FORCE_LOAD_$_swift_Builtin_float
+0000000000010130 s __swift_FORCE_LOAD_$_swift_Builtin_float_$_MediaRemoteAdapter
+                 U __swift_FORCE_LOAD_$_swift_errno
+00000000000100f8 s __swift_FORCE_LOAD_$_swift_errno_$_MediaRemoteAdapter
+                 U __swift_FORCE_LOAD_$_swift_math
+0000000000010128 s __swift_FORCE_LOAD_$_swift_math_$_MediaRemoteAdapter
+                 U __swift_FORCE_LOAD_$_swift_signal
+0000000000010108 s __swift_FORCE_LOAD_$_swift_signal_$_MediaRemoteAdapter
+                 U __swift_FORCE_LOAD_$_swift_stdio
+0000000000010110 s __swift_FORCE_LOAD_$_swift_stdio_$_MediaRemoteAdapter
+                 U __swift_FORCE_LOAD_$_swift_time
+0000000000010118 s __swift_FORCE_LOAD_$_swift_time_$_MediaRemoteAdapter
+                 U __swift_FORCE_LOAD_$_swiftos
+0000000000010178 s __swift_FORCE_LOAD_$_swiftos_$_MediaRemoteAdapter
+                 U __swift_FORCE_LOAD_$_swiftsys_time
+0000000000010100 s __swift_FORCE_LOAD_$_swiftsys_time_$_MediaRemoteAdapter
+                 U __swift_FORCE_LOAD_$_swiftunistd
+0000000000010120 s __swift_FORCE_LOAD_$_swiftunistd_$_MediaRemoteAdapter
+                 U __swift_stdlib_operatingSystemVersion
+0000000000015ad0 b __targetBundleIdentifier
+                 U _abort
+000000000000c12e s _associated conformance 18MediaRemoteAdapter9TrackInfoV10CodingKeys33_0F01915321335E505CA780A09BED44F7LLOSHAASQ
+000000000000c13e s _associated conformance 18MediaRemoteAdapter9TrackInfoV10CodingKeys33_0F01915321335E505CA780A09BED44F7LLOs0F3KeyAAs23CustomStringConvertible
+000000000000c136 s _associated conformance 18MediaRemoteAdapter9TrackInfoV10CodingKeys33_0F01915321335E505CA780A09BED44F7LLOs0F3KeyAAs28CustomDebugStringConvertible
+000000000000c126 s _associated conformance 18MediaRemoteAdapter9TrackInfoV7PayloadV10CodingKeysOSHAASQ
+000000000000c14e s _associated conformance 18MediaRemoteAdapter9TrackInfoV7PayloadV10CodingKeysOs0G3KeyAAs23CustomStringConvertible
+000000000000c146 s _associated conformance 18MediaRemoteAdapter9TrackInfoV7PayloadV10CodingKeysOs0G3KeyAAs28CustomDebugStringConvertible
+                 U _atof
+0000000000004a70 t _block_copy_helper
+00000000000054a4 t _block_copy_helper.11
+00000000000054a8 t _block_copy_helper.14
+00000000000054ac t _block_copy_helper.17
+0000000000005498 t _block_copy_helper.2
+00000000000054b0 t _block_copy_helper.20
+00000000000054b4 t _block_copy_helper.27
+00000000000054b8 t _block_copy_helper.31
+00000000000054bc t _block_copy_helper.35
+00000000000054c0 t _block_copy_helper.41
+00000000000054c4 t _block_copy_helper.44
+000000000000549c t _block_copy_helper.5
+00000000000054c8 t _block_copy_helper.50
+00000000000054cc t _block_copy_helper.56
+00000000000054a0 t _block_copy_helper.8
+00000000000101d8 s _block_descriptor
+0000000000010250 s _block_descriptor.10
+0000000000010278 s _block_descriptor.13
+00000000000102a0 s _block_descriptor.16
+00000000000102c8 s _block_descriptor.19
+00000000000102f0 s _block_descriptor.22
+0000000000010340 s _block_descriptor.29
+0000000000010368 s _block_descriptor.33
+0000000000010390 s _block_descriptor.37
+0000000000010200 s _block_descriptor.4
+00000000000103e0 s _block_descriptor.43
+0000000000010408 s _block_descriptor.46
+0000000000010458 s _block_descriptor.52
+00000000000104a8 s _block_descriptor.58
+0000000000010228 s _block_descriptor.7
+0000000000004a80 t _block_destroy_helper
+00000000000054e8 t _block_destroy_helper.12
+00000000000054ec t _block_destroy_helper.15
+00000000000054f0 t _block_destroy_helper.18
+00000000000054f4 t _block_destroy_helper.21
+00000000000054f8 t _block_destroy_helper.28
+00000000000054dc t _block_destroy_helper.3
+00000000000054fc t _block_destroy_helper.32
+0000000000005500 t _block_destroy_helper.36
+0000000000005504 t _block_destroy_helper.42
+0000000000005508 t _block_destroy_helper.45
+000000000000550c t _block_destroy_helper.51
+0000000000005510 t _block_destroy_helper.57
+00000000000054e0 t _block_destroy_helper.6
+00000000000054e4 t _block_destroy_helper.9
+0000000000007978 T _bootstrap
+                 U _dispatch_after
+                 U _dispatch_async
+                 U _dispatch_block_cancel
+                 U _dispatch_block_create
+                 U _dispatch_get_global_queue
+                 U _dispatch_once
+                 U _dispatch_once_f
+                 U _dispatch_queue_create
+                 U _dispatch_time
+                 U _dlopen
+                 U _dlsym
+                 U _fflush
+                 U _fprintf
+                 U _getenv
+0000000000007814 t _initialize_mediaremote
+00000000000109b8 S _kAlbum
+00000000000109e0 S _kApplicationName
+00000000000109b0 S _kArtist
+00000000000109e8 S _kArtworkDataBase64
+00000000000109f0 S _kArtworkMimeType
+00000000000109d8 S _kBundleIdentifier
+00000000000109c8 S _kDurationMicros
+00000000000109d0 S _kElapsedTimeMicros
+00000000000109c0 S _kIsPlaying
+0000000000015058 D _kMRMediaRemoteNowPlayingApplicationIsPlayingDidChangeNotification
+0000000000015068 D _kMRMediaRemoteNowPlayingApplicationIsPlayingUserInfoKey
+0000000000015060 D _kMRMediaRemoteNowPlayingApplicationPIDUserInfoKey
+0000000000015070 D _kMRMediaRemoteNowPlayingInfoAlbum
+0000000000015078 D _kMRMediaRemoteNowPlayingInfoArtist
+0000000000015080 D _kMRMediaRemoteNowPlayingInfoArtworkData
+0000000000015088 D _kMRMediaRemoteNowPlayingInfoArtworkMIMEType
+0000000000015050 D _kMRMediaRemoteNowPlayingInfoDidChangeNotification
+0000000000015090 D _kMRMediaRemoteNowPlayingInfoDuration
+0000000000015098 D _kMRMediaRemoteNowPlayingInfoElapsedTime
+00000000000150a0 D _kMRMediaRemoteNowPlayingInfoTimestamp
+00000000000150a8 D _kMRMediaRemoteNowPlayingInfoTitle
+00000000000109f8 S _kTimestampEpochMicros
+00000000000109a8 S _kTitle
+00000000000079c8 T _loop
+                 U _malloc_size
+                 U _memmove
+0000000000007bdc T _next_track
+                 U _objc_alloc
+                 U _objc_allocWithZone
+                 U _objc_msgSend
+000000000000a8c0 s _objc_msgSend$UTF8String
+000000000000a8e0 s _objc_msgSend$addObserverForName:object:queue:usingBlock:
+000000000000a900 s _objc_msgSend$base64EncodedStringWithOptions:
+000000000000a920 s _objc_msgSend$bundleIdentifier
+000000000000a940 s _objc_msgSend$code
+000000000000a960 s _objc_msgSend$copy
+000000000000a980 s _objc_msgSend$count
+000000000000a9a0 s _objc_msgSend$dataWithJSONObject:options:error:
+000000000000a9c0 s _objc_msgSend$defaultCenter
+000000000000a9e0 s _objc_msgSend$dictionary
+000000000000aa00 s _objc_msgSend$dictionaryWithObjects:forKeys:count:
+000000000000aa20 s _objc_msgSend$domain
+000000000000aa40 s _objc_msgSend$doubleValue
+000000000000aa60 s _objc_msgSend$initWithData:encoding:
+000000000000aa80 s _objc_msgSend$intValue
+000000000000aaa0 s _objc_msgSend$isEqual:
+000000000000aac0 s _objc_msgSend$length
+000000000000aae0 s _objc_msgSend$localizedDescription
+000000000000ab00 s _objc_msgSend$localizedName
+000000000000ab20 s _objc_msgSend$null
+000000000000ab40 s _objc_msgSend$numberWithBool:
+000000000000ab60 s _objc_msgSend$numberWithDouble:
+000000000000ab80 s _objc_msgSend$objectForKeyedSubscript:
+000000000000aba0 s _objc_msgSend$runningApplicationWithProcessIdentifier:
+000000000000abc0 s _objc_msgSend$setObject:forKey:
+000000000000abe0 s _objc_msgSend$setObject:forKeyedSubscript:
+000000000000ac00 s _objc_msgSend$stringWithFormat:
+000000000000ac20 s _objc_msgSend$stringWithUTF8String:
+000000000000ac40 s _objc_msgSend$timeIntervalSince1970
+000000000000ac60 s _objc_msgSend$userInfo
+                 U _objc_opt_class
+                 U _objc_opt_isKindOfClass
+                 U _objc_opt_self
+                 U _objc_release
+                 U _objc_retain
+                 U _objc_retainAutoreleasedReturnValue
+                 U _os_release
+                 U _os_unfair_lock_lock
+                 U _os_unfair_lock_trylock
+                 U _os_unfair_lock_unlock
+0000000000007bc4 T _pause_command
+0000000000007bb8 T _play
+0000000000007be8 T _previous_track
+0000000000007e4c t _processNowPlayingInfo
+                 U _pthread_cond_broadcast
+                 U _pthread_cond_destroy
+                 U _pthread_cond_init
+                 U _pthread_cond_signal
+                 U _pthread_cond_wait
+                 U _pthread_getspecific
+                 U _pthread_mutex_destroy
+                 U _pthread_mutex_init
+                 U _pthread_mutex_lock
+                 U _pthread_mutex_trylock
+                 U _pthread_mutex_unlock
+                 U _pthread_mutexattr_destroy
+                 U _pthread_mutexattr_init
+                 U _pthread_mutexattr_settype
+                 U _pthread_rwlock_destroy
+                 U _pthread_rwlock_init
+                 U _pthread_rwlock_rdlock
+                 U _pthread_rwlock_tryrdlock
+                 U _pthread_rwlock_trywrlock
+                 U _pthread_rwlock_unlock
+                 U _pthread_rwlock_wrlock
+                 U _pthread_setspecific
+0000000000007c00 T _set_time_from_env
+0000000000007bf4 T _stop_command
+                 U _swift_allocObject
+                 U _swift_arrayDestroy
+                 U _swift_arrayInitWithCopy
+                 U _swift_arrayInitWithTakeBackToFront
+                 U _swift_arrayInitWithTakeFrontToBack
+                 U _swift_beginAccess
+                 U _swift_bridgeObjectRelease
+                 U _swift_bridgeObjectRetain
+                 U _swift_deallocClassInstance
+                 U _swift_deallocObject
+                 U _swift_deletedMethodError
+                 U _swift_dynamicCast
+                 U _swift_endAccess
+                 U _swift_errorRelease
+                 U _swift_errorRetain
+                 U _swift_getErrorValue
+00000000000098d8 t _swift_getFunctionTypeMetadataGlobalActorBackDeploy
+0000000000009998 t _swift_getFunctionTypeMetadataGlobalActorBackDeploy.cold.1
+                 U _swift_getObjCClassFromMetadata
+                 U _swift_getObjCClassMetadata
+                 U _swift_getTypeByMangledNameInContext
+                 U _swift_getTypeByMangledNameInContextInMetadataState
+                 U _swift_getWitnessTable
+                 U _swift_initStackObject
+                 U _swift_initStaticObject
+                 U _swift_isUniquelyReferenced_nonNull_native
+                 U _swift_once
+                 U _swift_release
+                 U _swift_release_n
+                 U _swift_retain
+                 U _swift_setDeallocating
+                 U _swift_weakDestroy
+                 U _swift_weakInit
+                 U _swift_weakLoadStrong
+                 U _swift_willThrow
+000000000000c120 s _symbolic $sSY
+000000000000c11c s _symbolic SS
+000000000000c0a6 s _symbolic SSSg
+000000000000c044 s _symbolic Say_____G 8Dispatch0A13WorkItemFlagsV
+000000000000c0ac s _symbolic Sb
+000000000000c104 s _symbolic SbSg
+000000000000c05c s _symbolic Sd
+000000000000c088 s _symbolic Sd8baseTime_Sd0A9TimestamptSg
+000000000000c10a s _symbolic SdSg
+000000000000c066 s _symbolic So6NSTaskCSg
+000000000000c07a s _symbolic So7NSTimerCSg
+000000000000c074 s _symbolic _____ 10Foundation4DataV
+000000000000c060 s _symbolic _____ 18MediaRemoteAdapter0A10ControllerC
+000000000000c000 s _symbolic _____ 18MediaRemoteAdapter12BundleFinder33_E905C42E2F9E194A1826B313492BE3CALLC
+000000000000c0dc s _symbolic _____ 18MediaRemoteAdapter9TrackInfoV
+000000000000c116 s _symbolic _____ 18MediaRemoteAdapter9TrackInfoV10CodingKeys33_0F01915321335E505CA780A09BED44F7LLO
+000000000000c0fe s _symbolic _____ 18MediaRemoteAdapter9TrackInfoV7PayloadV
+000000000000c110 s _symbolic _____ 18MediaRemoteAdapter9TrackInfoV7PayloadV10CodingKeysO
+000000000000c006 s _symbolic _____Sg 10Foundation3URLV
+000000000000c032 s _symbolic _____SgXw 18MediaRemoteAdapter0A10ControllerC
+000000000000c04e s _symbolic _____SgXwz_Xx 18MediaRemoteAdapter0A10ControllerC
+000000000000c03c s _symbolic ______p s5ErrorP
+000000000000c028 s _symbolic _____ySSG s23_ContiguousArrayStorageC
+000000000000c164 s _symbolic _____y_____G s22KeyedDecodingContainerV 18MediaRemoteAdapter9TrackInfoV10CodingKeys33_0F01915321335E505CA780A09BED44F7LLO
+000000000000c172 s _symbolic _____y_____G s22KeyedDecodingContainerV 18MediaRemoteAdapter9TrackInfoV7PayloadV10CodingKeysO
+000000000000c0f0 s _symbolic _____y_____G s22KeyedEncodingContainerV 18MediaRemoteAdapter9TrackInfoV10CodingKeys33_0F01915321335E505CA780A09BED44F7LLO
+000000000000c0e2 s _symbolic _____y_____G s22KeyedEncodingContainerV 18MediaRemoteAdapter9TrackInfoV7PayloadV10CodingKeysO
+000000000000c156 s _symbolic _____y_____G s23_ContiguousArrayStorageC s12StaticStringV
+000000000000c00e s _symbolic _____y_____SgG s23_ContiguousArrayStorageC 10Foundation3URLV
+000000000000c01e s _symbolic _____yypG s23_ContiguousArrayStorageC
+000000000000c0d4 s _symbolic ySdcSg
+000000000000c0c0 s _symbolic y______p______tcSg s5ErrorP 10Foundation4DataV
+000000000000c0b0 s _symbolic y_____cSg 18MediaRemoteAdapter9TrackInfoV
+000000000000c0ba s _symbolic yycSg
+0000000000007bd0 T _toggle_play_pause
+                 U _voucher_adopt
+                 U dyld_stub_binder

@@ -1,0 +1,235 @@
+[
+  {
+    "descriptor_address": "0xcdf4",
+    "kind": "class",
+    "name": "BundleFinder",
+    "qualified_name": "MediaRemoteAdapter.<context-kind-2>.BundleFinder",
+    "field_descriptor_address": "0xd1f4",
+    "fields": []
+  },
+  {
+    "descriptor_address": "0xce30",
+    "kind": "class",
+    "name": "MediaController",
+    "qualified_name": "MediaRemoteAdapter.MediaController",
+    "field_descriptor_address": "0xd204",
+    "fields": [
+      {
+        "name": "listeningProcess",
+        "flags": 2,
+        "mangled_type_address": "0xd0da"
+      },
+      {
+        "name": "dataBuffer",
+        "flags": 2,
+        "mangled_type_address": "0xd0e8"
+      },
+      {
+        "name": "playbackTimer",
+        "flags": 2,
+        "mangled_type_address": "0xd0ee"
+      },
+      {
+        "name": "playbackInfo",
+        "flags": 2,
+        "mangled_type_address": "0xd0fc"
+      },
+      {
+        "name": "currentTrackIdentifier",
+        "flags": 2,
+        "mangled_type_address": "0xd11a"
+      },
+      {
+        "name": "isPlaying",
+        "flags": 2,
+        "mangled_type_address": "0xd120"
+      },
+      {
+        "name": "seekTimer",
+        "flags": 2,
+        "mangled_type_address": "0xd0ee"
+      },
+      {
+        "name": "onTrackInfoReceived",
+        "flags": 2,
+        "mangled_type_address": "0xd124"
+      },
+      {
+        "name": "onListenerTerminated",
+        "flags": 2,
+        "mangled_type_address": "0xd12e"
+      },
+      {
+        "name": "onDecodingError",
+        "flags": 2,
+        "mangled_type_address": "0xd134"
+      },
+      {
+        "name": "onPlaybackTimeUpdate",
+        "flags": 2,
+        "mangled_type_address": "0xd148"
+      },
+      {
+        "name": "bundleIdentifier",
+        "flags": 2,
+        "mangled_type_address": "0xd11a"
+      }
+    ]
+  },
+  {
+    "descriptor_address": "0xcffc",
+    "kind": "struct",
+    "name": "TrackInfo",
+    "qualified_name": "MediaRemoteAdapter.TrackInfo",
+    "field_descriptor_address": "0xd2a4",
+    "fields": [
+      {
+        "name": "payload",
+        "flags": 0,
+        "mangled_type_address": "0xd172"
+      }
+    ]
+  },
+  {
+    "descriptor_address": "0xd018",
+    "kind": "struct",
+    "name": "Payload",
+    "qualified_name": "MediaRemoteAdapter.TrackInfo.Payload",
+    "field_descriptor_address": "0xd2c0",
+    "fields": [
+      {
+        "name": "title",
+        "flags": 0,
+        "mangled_type_address": "0xd11a"
+      },
+      {
+        "name": "artist",
+        "flags": 0,
+        "mangled_type_address": "0xd11a"
+      },
+      {
+        "name": "album",
+        "flags": 0,
+        "mangled_type_address": "0xd11a"
+      },
+      {
+        "name": "isPlaying",
+        "flags": 0,
+        "mangled_type_address": "0xd178"
+      },
+      {
+        "name": "durationMicros",
+        "flags": 0,
+        "mangled_type_address": "0xd17e"
+      },
+      {
+        "name": "elapsedTimeMicros",
+        "flags": 0,
+        "mangled_type_address": "0xd17e"
+      },
+      {
+        "name": "applicationName",
+        "flags": 0,
+        "mangled_type_address": "0xd11a"
+      },
+      {
+        "name": "bundleIdentifier",
+        "flags": 0,
+        "mangled_type_address": "0xd11a"
+      },
+      {
+        "name": "artworkDataBase64",
+        "flags": 0,
+        "mangled_type_address": "0xd11a"
+      },
+      {
+        "name": "artworkMimeType",
+        "flags": 0,
+        "mangled_type_address": "0xd11a"
+      },
+      {
+        "name": "timestampEpochMicros",
+        "flags": 0,
+        "mangled_type_address": "0xd17e"
+      }
+    ]
+  },
+  {
+    "descriptor_address": "0xd03c",
+    "kind": "enum",
+    "name": "CodingKeys",
+    "qualified_name": "MediaRemoteAdapter.TrackInfo.<context-kind-2>.CodingKeys",
+    "field_descriptor_address": "0xd3e8",
+    "fields": [
+      {
+        "name": "payload",
+        "flags": 0,
+        "mangled_type_address": null
+      }
+    ]
+  },
+  {
+    "descriptor_address": "0xd058",
+    "kind": "enum",
+    "name": "CodingKeys",
+    "qualified_name": "MediaRemoteAdapter.TrackInfo.Payload.CodingKeys",
+    "field_descriptor_address": "0xd354",
+    "fields": [
+      {
+        "name": "title",
+        "flags": 0,
+        "mangled_type_address": null
+      },
+      {
+        "name": "artist",
+        "flags": 0,
+        "mangled_type_address": null
+      },
+      {
+        "name": "album",
+        "flags": 0,
+        "mangled_type_address": null
+      },
+      {
+        "name": "isPlaying",
+        "flags": 0,
+        "mangled_type_address": null
+      },
+      {
+        "name": "durationMicros",
+        "flags": 0,
+        "mangled_type_address": null
+      },
+      {
+        "name": "elapsedTimeMicros",
+        "flags": 0,
+        "mangled_type_address": null
+      },
+      {
+        "name": "applicationName",
+        "flags": 0,
+        "mangled_type_address": null
+      },
+      {
+        "name": "bundleIdentifier",
+        "flags": 0,
+        "mangled_type_address": null
+      },
+      {
+        "name": "artworkDataBase64",
+        "flags": 0,
+        "mangled_type_address": null
+      },
+      {
+        "name": "artworkMimeType",
+        "flags": 0,
+        "mangled_type_address": null
+      },
+      {
+        "name": "timestampEpochMicros",
+        "flags": 0,
+        "mangled_type_address": null
+      }
+    ]
+  }
+]

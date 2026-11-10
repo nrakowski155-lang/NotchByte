@@ -1,0 +1,737 @@
+[
+  {
+    "path": "Contents_Frameworks_Lottie.framework_Versions_A_Lottie/arm64-demangled.txt",
+    "bytes": 930212,
+    "sha256": "7391e0f5497134395cb744d7dc3169d4bdc670b62af00065209812dfffc4723c"
+  },
+  {
+    "path": "Contents_Frameworks_Lottie.framework_Versions_A_Lottie/arm64-function-starts.json",
+    "bytes": 154132,
+    "sha256": "e30d0627de40cdd0e2916e8e0062a486fee91599f4d5a94a78bccf19c9d8b170"
+  },
+  {
+    "path": "Contents_Frameworks_Lottie.framework_Versions_A_Lottie/arm64-nm.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "Contents_Frameworks_Lottie.framework_Versions_A_Lottie/arm64-nm.txt",
+    "bytes": 833915,
+    "sha256": "6898bf38d41d9dc6c3899c30f68dd986466bba631ce7595a11de136c3559cdc2"
+  },
+  {
+    "path": "Contents_Frameworks_Lottie.framework_Versions_A_Lottie/arm64-symbols.json",
+    "bytes": 2634212,
+    "sha256": "a850c9bbd45fdb523ee42e6d3349341799180f3c6ae9f231fda5ced887e43775"
+  },
+  {
+    "path": "Contents_Frameworks_Lottie.framework_Versions_A_Lottie/dependencies.txt",
+    "bytes": 6785,
+    "sha256": "99e9e9382bf47defb40edb17e64071f8f9e6de20adf9e97fd9a81ce53d61afdd"
+  },
+  {
+    "path": "Contents_Frameworks_Lottie.framework_Versions_A_Lottie/entitlements.txt",
+    "bytes": 203,
+    "sha256": "d26e0d510d145012c1bd2c136aeab97786e49d46d1ac77c122811dd9215ccd82"
+  },
+  {
+    "path": "Contents_Frameworks_Lottie.framework_Versions_A_Lottie/file.txt",
+    "bytes": 593,
+    "sha256": "3b2490b6c3749a5d815572fa478d0cd5bb83e4f61fee2f3d7cfa8793362d164b"
+  },
+  {
+    "path": "Contents_Frameworks_Lottie.framework_Versions_A_Lottie/load_commands.txt",
+    "bytes": 36662,
+    "sha256": "08a993070dc3b4f367322d2eebb27082521079d1b1ec03af218ae436ef696803"
+  },
+  {
+    "path": "Contents_Frameworks_Lottie.framework_Versions_A_Lottie/signature.txt",
+    "bytes": 1003,
+    "sha256": "2e8f2ea0a409315bc5846d4bd24c7d973916936d5c66599c045fe6d95c3c8f82"
+  },
+  {
+    "path": "Contents_Frameworks_Lottie.framework_Versions_A_Lottie/x86_64-demangled.txt",
+    "bytes": 933821,
+    "sha256": "debb8ab606cd9c4c5c4b6c2bf4c68dfc9661f4b4fd97efad11658ff853458f94"
+  },
+  {
+    "path": "Contents_Frameworks_Lottie.framework_Versions_A_Lottie/x86_64-function-starts.json",
+    "bytes": 155572,
+    "sha256": "b8e341abe3195802e376f00d7637a11670d37e9ec5d76b1158933e48f6580e2c"
+  },
+  {
+    "path": "Contents_Frameworks_Lottie.framework_Versions_A_Lottie/x86_64-nm.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "Contents_Frameworks_Lottie.framework_Versions_A_Lottie/x86_64-nm.txt",
+    "bytes": 837476,
+    "sha256": "97c9ee7b7152295c6fd3d6615c3e031a9d1dbd1a48f5b32e2c7c06daa823eb1c"
+  },
+  {
+    "path": "Contents_Frameworks_Lottie.framework_Versions_A_Lottie/x86_64-symbols.json",
+    "bytes": 2644446,
+    "sha256": "4891d16c6640ada3c66cec4de1522b4c9658ae8e186b64b81518f981fcee045a"
+  },
+  {
+    "path": "Contents_Frameworks_MediaRemoteAdapter.framework_Versions_A_MediaRemoteAdapter/arm64-assembly.txt",
+    "bytes": 337014,
+    "sha256": "69f2b2e4a1c86f5383f64651e9b58badabc758ad768db9cc743577c7dfce532e"
+  },
+  {
+    "path": "Contents_Frameworks_MediaRemoteAdapter.framework_Versions_A_MediaRemoteAdapter/arm64-demangled.txt",
+    "bytes": 57315,
+    "sha256": "17ba392b416b04bb19649487b1b2ae55d3ddbf1c9411760691ddbd415120f80d"
+  },
+  {
+    "path": "Contents_Frameworks_MediaRemoteAdapter.framework_Versions_A_MediaRemoteAdapter/arm64-function-starts.json",
+    "bytes": 4757,
+    "sha256": "f9447b8d1c367433afab5cd3f7a92b465c007c1582ed71da64630defe5315ea6"
+  },
+  {
+    "path": "Contents_Frameworks_MediaRemoteAdapter.framework_Versions_A_MediaRemoteAdapter/arm64-nm.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "Contents_Frameworks_MediaRemoteAdapter.framework_Versions_A_MediaRemoteAdapter/arm64-nm.txt",
+    "bytes": 50658,
+    "sha256": "86599b3e785131e958e77fa5f94c8e93f7757820cb6d845d66b51ec0cbb6a6e8"
+  },
+  {
+    "path": "Contents_Frameworks_MediaRemoteAdapter.framework_Versions_A_MediaRemoteAdapter/arm64-symbols.json",
+    "bytes": 153934,
+    "sha256": "ad6466c7e3a80ba126b67b69157d4a2ee5495c40f4f076df4c80b15b1a34f218"
+  },
+  {
+    "path": "Contents_Frameworks_MediaRemoteAdapter.framework_Versions_A_MediaRemoteAdapter/dependencies.txt",
+    "bytes": 4787,
+    "sha256": "2814b67cc9e6aec4e9f8fade1e4116a3a68dd22a49db9aed4582a1bf397a3a8f"
+  },
+  {
+    "path": "Contents_Frameworks_MediaRemoteAdapter.framework_Versions_A_MediaRemoteAdapter/entitlements.txt",
+    "bytes": 227,
+    "sha256": "9244e769af92e945c80d2c94399cbaaf5f96b8099dbbd88874d79e10c647f04a"
+  },
+  {
+    "path": "Contents_Frameworks_MediaRemoteAdapter.framework_Versions_A_MediaRemoteAdapter/file.txt",
+    "bytes": 719,
+    "sha256": "7372e0c6c7d2e3d2eff583af1d82a34dfd2a055d2e5c1c4aed2b701f826529ba"
+  },
+  {
+    "path": "Contents_Frameworks_MediaRemoteAdapter.framework_Versions_A_MediaRemoteAdapter/load_commands.txt",
+    "bytes": 30957,
+    "sha256": "a5323888abaa76c594defe6034cb9818e46150918d55804766c25ef686cdc581"
+  },
+  {
+    "path": "Contents_Frameworks_MediaRemoteAdapter.framework_Versions_A_MediaRemoteAdapter/signature.txt",
+    "bytes": 1046,
+    "sha256": "c93408d25eaf59259cf89506be5d7591c698e26c68e97f9b7b5bf2d036bc1d27"
+  },
+  {
+    "path": "Contents_Frameworks_MediaRemoteAdapter.framework_Versions_A_MediaRemoteAdapter/x86_64-demangled.txt",
+    "bytes": 60273,
+    "sha256": "bb5215e6375d07ff1d9c65c3e267fd77a60e49b1148d12cd78e5a30fb5203300"
+  },
+  {
+    "path": "Contents_Frameworks_MediaRemoteAdapter.framework_Versions_A_MediaRemoteAdapter/x86_64-function-starts.json",
+    "bytes": 5079,
+    "sha256": "b27f6a563350fee58c4c21e3065105bc59a9760cd5565c2c2dcb213b920ae23e"
+  },
+  {
+    "path": "Contents_Frameworks_MediaRemoteAdapter.framework_Versions_A_MediaRemoteAdapter/x86_64-nm.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "Contents_Frameworks_MediaRemoteAdapter.framework_Versions_A_MediaRemoteAdapter/x86_64-nm.txt",
+    "bytes": 53585,
+    "sha256": "5d5323f2cc827f0e9dda693123843b0feb7ebf9c59417eb111dc1d94ed55498a"
+  },
+  {
+    "path": "Contents_Frameworks_MediaRemoteAdapter.framework_Versions_A_MediaRemoteAdapter/x86_64-symbols.json",
+    "bytes": 160542,
+    "sha256": "6865bd23c8d9d76e9c7cad37c5c574804cf55abcaf60103303f2860420938df9"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Autoupdate/arm64-demangled.txt",
+    "bytes": 8668,
+    "sha256": "3d5e5f4938e8c1bafb52faba7d42514d7481884f45d0390fb39ac0af13bc0085"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Autoupdate/arm64-function-starts.json",
+    "bytes": 9085,
+    "sha256": "5a7d751185cdc185c79f9290b343f65356dd864e79c2346ce60ad82668a24a75"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Autoupdate/arm64-nm.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Autoupdate/arm64-nm.txt",
+    "bytes": 8668,
+    "sha256": "3d5e5f4938e8c1bafb52faba7d42514d7481884f45d0390fb39ac0af13bc0085"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Autoupdate/arm64-symbols.json",
+    "bytes": 27115,
+    "sha256": "1f1d03e1d0707f345e1f027dd62c25a8f5ba216a25b100af648a8f47dc4b5847"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Autoupdate/dependencies.txt",
+    "bytes": 2123,
+    "sha256": "6b0625f8a3e22015423bffbffd4b126658ecfe816f9c142ce709d78c392ca6f2"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Autoupdate/entitlements.txt",
+    "bytes": 490,
+    "sha256": "0c4f1c8c051e58e3d7007d302d8e4d7dd52a09ca8b0e2122f429a07189fa406b"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Autoupdate/file.txt",
+    "bytes": 570,
+    "sha256": "ff8071768a2408ccd2b1b6aa58e509a7911cbe7649dba59eed3280f06ccc46c0"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Autoupdate/load_commands.txt",
+    "bytes": 22617,
+    "sha256": "23d7c8cfe8ae5cd3365dd93532f54c48017f4bb430ceaa3b31b47db2bf8fa287"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Autoupdate/signature.txt",
+    "bytes": 1005,
+    "sha256": "b2c2dae0229b0a1c30ba3fadde4d4043cfdd638626884bacbd224a91508f2a73"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Autoupdate/x86_64-demangled.txt",
+    "bytes": 8749,
+    "sha256": "ee420007674a0ee8ae0dbc90302a305a3d92ad065de0a40dd04d153605fe19de"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Autoupdate/x86_64-function-starts.json",
+    "bytes": 9066,
+    "sha256": "1547d87075c23b58183de99655095400195f0e46cd679e44dd3b6f6ca93ccef4"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Autoupdate/x86_64-nm.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Autoupdate/x86_64-nm.txt",
+    "bytes": 8749,
+    "sha256": "ee420007674a0ee8ae0dbc90302a305a3d92ad065de0a40dd04d153605fe19de"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Autoupdate/x86_64-symbols.json",
+    "bytes": 27320,
+    "sha256": "991efb9c310882565e75b15282078bf1e345503049634cc43589526b2cdb8ed3"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Sparkle/arm64-demangled.txt",
+    "bytes": 11857,
+    "sha256": "d5ee5fa905b60249a264a82a3fd65be14d7bc469da6eebcba3b8066c39c8647a"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Sparkle/arm64-function-starts.json",
+    "bytes": 13688,
+    "sha256": "25b8b90f8dcca0f3066d73f43317db0ed230817d42f3e6316be3e8670cf0ad0c"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Sparkle/arm64-nm.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Sparkle/arm64-nm.txt",
+    "bytes": 11857,
+    "sha256": "d5ee5fa905b60249a264a82a3fd65be14d7bc469da6eebcba3b8066c39c8647a"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Sparkle/arm64-symbols.json",
+    "bytes": 36072,
+    "sha256": "50c5299bb71403c055bf0eb3747dbd881ab7e77eaf4a6317d4da795ba32ef21d"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Sparkle/dependencies.txt",
+    "bytes": 4101,
+    "sha256": "08412c3d4cdfa613837bf5d17d3894df46c668ecdba4ef4e91f21b1482859d10"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Sparkle/entitlements.txt",
+    "bytes": 205,
+    "sha256": "78cd85e9411867dd34a0e095643266a9f4b768887e194a11855decf2d391e858"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Sparkle/file.txt",
+    "bytes": 653,
+    "sha256": "8513760dbdf482dd17c74fd47ed1ab97ae652ae1e7c20734a7c6a976ace89634"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Sparkle/load_commands.txt",
+    "bytes": 26048,
+    "sha256": "4978f1729d94c7f4eca8793fba80427e8427953708f5d5a03fedeb3e079f8d50"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Sparkle/signature.txt",
+    "bytes": 1015,
+    "sha256": "7f739b042c8a090f1b185e3ced4684b9f3326f7b4396ef6a828a437bd683ed32"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Sparkle/x86_64-demangled.txt",
+    "bytes": 11906,
+    "sha256": "79ec24cd0af3ce72fd70527df2d0340a5d08c37abe9bb8599f29aed7a9a1ab76"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Sparkle/x86_64-function-starts.json",
+    "bytes": 13699,
+    "sha256": "083527e7a7810b20895e6f91f9f15c722cec120bdc0032ecfd71888c444ca03b"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Sparkle/x86_64-nm.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Sparkle/x86_64-nm.txt",
+    "bytes": 11906,
+    "sha256": "79ec24cd0af3ce72fd70527df2d0340a5d08c37abe9bb8599f29aed7a9a1ab76"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Sparkle/x86_64-symbols.json",
+    "bytes": 36213,
+    "sha256": "cf20e83e25b861facebff33311137a61d2343f2e327280cd5e7180f2f9ba9c80"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Updater.app_Contents_MacOS_Updater/arm64-demangled.txt",
+    "bytes": 4819,
+    "sha256": "e3b478d681347a6dc9c40fcb79e18318c089873435278fd627bd3f178d24be4e"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Updater.app_Contents_MacOS_Updater/arm64-function-starts.json",
+    "bytes": 3518,
+    "sha256": "f831fc734797d4e6f8e03fd72506009ee0ed7954770250792e15405b52b75ee7"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Updater.app_Contents_MacOS_Updater/arm64-nm.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Updater.app_Contents_MacOS_Updater/arm64-nm.txt",
+    "bytes": 4819,
+    "sha256": "e3b478d681347a6dc9c40fcb79e18318c089873435278fd627bd3f178d24be4e"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Updater.app_Contents_MacOS_Updater/arm64-symbols.json",
+    "bytes": 14730,
+    "sha256": "c8aa254981c95ad768ad6dd926fbcef33585e45bbef6630445cc2ce4af806aaa"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Updater.app_Contents_MacOS_Updater/dependencies.txt",
+    "bytes": 2761,
+    "sha256": "122386c564d3e4e29767577dca466437d5039b1d241e971981d86f11d36f6a5f"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Updater.app_Contents_MacOS_Updater/entitlements.txt",
+    "bytes": 416,
+    "sha256": "1869becde1238692f6affeb4498f85fef2d85f122e461c99a123de7f6eff892e"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Updater.app_Contents_MacOS_Updater/file.txt",
+    "bytes": 642,
+    "sha256": "4985953608d9fe5228ed7f84dc080b3c0cf2050510e9795403cc3cb4020730e9"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Updater.app_Contents_MacOS_Updater/load_commands.txt",
+    "bytes": 23879,
+    "sha256": "0c3cbfe726c60cbd4662e0ed7b2e7b89e9dbb675d201b87169d9de99a5d17d53"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Updater.app_Contents_MacOS_Updater/signature.txt",
+    "bytes": 1052,
+    "sha256": "519ec7c57372adfe86de5553a327bf6c84429a6e43de18d6cf666b6878c57c71"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Updater.app_Contents_MacOS_Updater/x86_64-demangled.txt",
+    "bytes": 4858,
+    "sha256": "57aa0f7917a0aff53e1d92207ec7be6d86adf0591fa0081dc75134e5dc628420"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Updater.app_Contents_MacOS_Updater/x86_64-function-starts.json",
+    "bytes": 3518,
+    "sha256": "7b8aaa8aac28b0bcd63086258d73f35229be59123077fca685f612a85840f36a"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Updater.app_Contents_MacOS_Updater/x86_64-nm.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Updater.app_Contents_MacOS_Updater/x86_64-nm.txt",
+    "bytes": 4858,
+    "sha256": "57aa0f7917a0aff53e1d92207ec7be6d86adf0591fa0081dc75134e5dc628420"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_Updater.app_Contents_MacOS_Updater/x86_64-symbols.json",
+    "bytes": 14851,
+    "sha256": "2239261d6439ffbe864cec24d8d90e16169f9a0ae06bcceef2d332f17d00f121"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Downloader.xpc_Contents_MacOS_Downloader/arm64-demangled.txt",
+    "bytes": 1960,
+    "sha256": "cc9c65fe31805d00016ee5807742b35a9d839b29842da80ee88e883a132ab6cd"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Downloader.xpc_Contents_MacOS_Downloader/arm64-function-starts.json",
+    "bytes": 1028,
+    "sha256": "f87ed158b4787915a70b6a043196c5f3216ca75bc7d7985f0e01fae49b6302b9"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Downloader.xpc_Contents_MacOS_Downloader/arm64-nm.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Downloader.xpc_Contents_MacOS_Downloader/arm64-nm.txt",
+    "bytes": 1960,
+    "sha256": "cc9c65fe31805d00016ee5807742b35a9d839b29842da80ee88e883a132ab6cd"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Downloader.xpc_Contents_MacOS_Downloader/arm64-symbols.json",
+    "bytes": 6002,
+    "sha256": "a8cfa56204cda31520a7d3006f974a53b31889c3b5d0cbee12b8c0c8eab12588"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Downloader.xpc_Contents_MacOS_Downloader/dependencies.txt",
+    "bytes": 1211,
+    "sha256": "522fc264dbfc59f2e364a87dc2674712cd030dc50f2f23467284758322a76c8f"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Downloader.xpc_Contents_MacOS_Downloader/entitlements.txt",
+    "bytes": 434,
+    "sha256": "76d6c2dfedcf0a6ae4f2d8dfd363a53e57d1e8aec1fa4f20b7e7ec38595c33c9"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Downloader.xpc_Contents_MacOS_Downloader/file.txt",
+    "bytes": 696,
+    "sha256": "8481c4ef05842afbc27e142a07203aac5df85bfef7817d988185e9218b28249e"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Downloader.xpc_Contents_MacOS_Downloader/load_commands.txt",
+    "bytes": 19416,
+    "sha256": "9dab9355488616d6b3b1ebac31ef4a0c6f09ef90d6abd46d9b97041fc4b30d1c"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Downloader.xpc_Contents_MacOS_Downloader/signature.txt",
+    "bytes": 1067,
+    "sha256": "0c7c59e48f8cba02a287135e84b7abeec68a638598fdc3a668d2bc9ff39c6c93"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Downloader.xpc_Contents_MacOS_Downloader/x86_64-demangled.txt",
+    "bytes": 1962,
+    "sha256": "2a39f541e718674fac62848011b57d554827cea497013ca0c3f359c32eafd886"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Downloader.xpc_Contents_MacOS_Downloader/x86_64-function-starts.json",
+    "bytes": 1028,
+    "sha256": "4b9fce3137ad1fe4a05217a3bd56fe25f53a0a84614d60965ff5be06b852cadb"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Downloader.xpc_Contents_MacOS_Downloader/x86_64-nm.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Downloader.xpc_Contents_MacOS_Downloader/x86_64-nm.txt",
+    "bytes": 1962,
+    "sha256": "2a39f541e718674fac62848011b57d554827cea497013ca0c3f359c32eafd886"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Downloader.xpc_Contents_MacOS_Downloader/x86_64-symbols.json",
+    "bytes": 6006,
+    "sha256": "2e87a96c4784b5c69f324b1a8ee4d6f18abc0bcb6987156f0b9d6f7ba1a01192"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Installer.xpc_Contents_MacOS_Installer/arm64-demangled.txt",
+    "bytes": 4033,
+    "sha256": "9264f7114f644ceed97d0544dc1781d206eadb559567b7d548bcee2545e7640e"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Installer.xpc_Contents_MacOS_Installer/arm64-function-starts.json",
+    "bytes": 1313,
+    "sha256": "f1c1ad2c9fcf8f503ab8f5be02f20ba54398458c5acc75437e29b82cd9e6b0f5"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Installer.xpc_Contents_MacOS_Installer/arm64-nm.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Installer.xpc_Contents_MacOS_Installer/arm64-nm.txt",
+    "bytes": 4033,
+    "sha256": "9264f7114f644ceed97d0544dc1781d206eadb559567b7d548bcee2545e7640e"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Installer.xpc_Contents_MacOS_Installer/arm64-symbols.json",
+    "bytes": 12599,
+    "sha256": "6f18b6a836fb61b322f73914d857a5a8e0cf966cf01eb03424f7afac4fc436ad"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Installer.xpc_Contents_MacOS_Installer/dependencies.txt",
+    "bytes": 2843,
+    "sha256": "7ec5e9cfd323357e48e5b7f61a381769547c0c8138e8729c85155b86ae714712"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Installer.xpc_Contents_MacOS_Installer/entitlements.txt",
+    "bytes": 432,
+    "sha256": "c2661b468a64ad3a346a783a06f65d01b4b23f789752a878643a513ebbc45dcc"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Installer.xpc_Contents_MacOS_Installer/file.txt",
+    "bytes": 690,
+    "sha256": "8e855044c874df7ecea043444a8cfeed873f5a0f95e5819357932d4fa1795b96"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Installer.xpc_Contents_MacOS_Installer/load_commands.txt",
+    "bytes": 23063,
+    "sha256": "907470a4e9e8edd980cf5884875cc1c5eb5abc51da7927f426517cc2ca37bf0f"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Installer.xpc_Contents_MacOS_Installer/signature.txt",
+    "bytes": 1066,
+    "sha256": "e650d97c9ce681df46b12d9f71099b8db6dafbcd8d9cedd065c7cc9de6df823e"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Installer.xpc_Contents_MacOS_Installer/x86_64-demangled.txt",
+    "bytes": 4035,
+    "sha256": "2047dfadbaca0a36868790ec290154004f92b8bbdcfe3b0b31fd31c576b698ee"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Installer.xpc_Contents_MacOS_Installer/x86_64-function-starts.json",
+    "bytes": 1313,
+    "sha256": "1f7b0617c8085f7f852d0093d8e61548488764eff1a9a05c6c4ab094656cc3bb"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Installer.xpc_Contents_MacOS_Installer/x86_64-nm.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Installer.xpc_Contents_MacOS_Installer/x86_64-nm.txt",
+    "bytes": 4035,
+    "sha256": "2047dfadbaca0a36868790ec290154004f92b8bbdcfe3b0b31fd31c576b698ee"
+  },
+  {
+    "path": "Contents_Frameworks_Sparkle.framework_Versions_B_XPCServices_Installer.xpc_Contents_MacOS_Installer/x86_64-symbols.json",
+    "bytes": 12603,
+    "sha256": "6e507b664c8781c9813dd2066bbc7834f562a9959765c5b03359a06fa390fbaf"
+  },
+  {
+    "path": "Contents_MacOS_NotchNook/arm64-demangled.txt",
+    "bytes": 347962,
+    "sha256": "3efcb69357ab04010b70d4cf5fc7cc919fc4ea9999c785d269d1ed559023bb49"
+  },
+  {
+    "path": "Contents_MacOS_NotchNook/arm64-function-starts.json",
+    "bytes": 634054,
+    "sha256": "818c5b1d36113e397b7b399ea721dceb7951238b89798a395d9fe4c12985674a"
+  },
+  {
+    "path": "Contents_MacOS_NotchNook/arm64-nm.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "Contents_MacOS_NotchNook/arm64-nm.txt",
+    "bytes": 231185,
+    "sha256": "2607dc175e7ee4588ca2650880cb2cf4be26b3732c702f7c37e34e474a8b7419"
+  },
+  {
+    "path": "Contents_MacOS_NotchNook/arm64-objc-metadata.txt",
+    "bytes": 2105392,
+    "sha256": "d7e1f7bae41421aa41669137605b608138fb59c1600d6d7f25596f5f7b583446"
+  },
+  {
+    "path": "Contents_MacOS_NotchNook/arm64-symbols.json",
+    "bytes": 738265,
+    "sha256": "2b052892801d8f45b2e177694a7f6e10935add3d14af5c85669e691126006058"
+  },
+  {
+    "path": "Contents_MacOS_NotchNook/dependencies.txt",
+    "bytes": 13805,
+    "sha256": "69443bc7b6d069a0da0b77a79809c3b0d673f087a42a7560e83a016722d4fd89"
+  },
+  {
+    "path": "Contents_MacOS_NotchNook/entitlements.txt",
+    "bytes": 709,
+    "sha256": "660568c8a647d51b768a3388833d643cf7e64151ad38050f0d3a5d1486c923ca"
+  },
+  {
+    "path": "Contents_MacOS_NotchNook/file.txt",
+    "bytes": 434,
+    "sha256": "bc35fac1d56e32b466229397a2eebbd9a98fd8b0f3f522f614c62d4069d05211"
+  },
+  {
+    "path": "Contents_MacOS_NotchNook/load_commands.txt",
+    "bytes": 54983,
+    "sha256": "f09e8ceb86a07c3887c5f547ffd04f30aa5ee93738f24ef4da6479d5a6db2903"
+  },
+  {
+    "path": "Contents_MacOS_NotchNook/signature.txt",
+    "bytes": 1008,
+    "sha256": "f14b1c3e2bf3136a813db18f039786fd715da7594be9f61aafaec0327dc46628"
+  },
+  {
+    "path": "Contents_MacOS_NotchNook/x86_64-demangled.txt",
+    "bytes": 350300,
+    "sha256": "58f322ec89dca521ac10eaad952d4d802172064a6608e8155a16d643db24875d"
+  },
+  {
+    "path": "Contents_MacOS_NotchNook/x86_64-function-starts.json",
+    "bytes": 642775,
+    "sha256": "b31efc06bcee40121ec9091a08c614c4ad917840155b46265e61eea2cb375a68"
+  },
+  {
+    "path": "Contents_MacOS_NotchNook/x86_64-nm.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "Contents_MacOS_NotchNook/x86_64-nm.txt",
+    "bytes": 233149,
+    "sha256": "36e2ab2eb26f360aa0ae700b7e8ca48c9a79498ff44ec9891be6783161ab4bba"
+  },
+  {
+    "path": "Contents_MacOS_NotchNook/x86_64-symbols.json",
+    "bytes": 744631,
+    "sha256": "919d15a3a5d0f14e280fd1fdc1a1c686e9eadaa3d5e9d5b157dcda5c1b01013b"
+  },
+  {
+    "path": "NATIVE-ANALYSIS.md",
+    "bytes": 22876,
+    "sha256": "f83406fe77d67699b10286f1724b5fe595980c674264b9aa2974d149d29a917d"
+  },
+  {
+    "path": "VALIDATION.md",
+    "bytes": 413,
+    "sha256": "32f86188676b08677c8a462803be42bf2507568078d9defd4e804b045ad6baa4"
+  },
+  {
+    "path": "arm64-section-strings.json",
+    "bytes": 2158205,
+    "sha256": "8573f1fc1f333c3a5d87cc664f446d6910a8edd764f9b3363babd8c86a3af473"
+  },
+  {
+    "path": "arm64-sections.json",
+    "bytes": 8091,
+    "sha256": "e9aa15d9fe9f2e3a8be013c4a6e27fffce5cddec89f8b48fa660cba1e4eb76e7"
+  },
+  {
+    "path": "arm64-swift-types.json",
+    "bytes": 712966,
+    "sha256": "ee980f903b7654997d51295482adf0bf65192cd26870895f25d7eb5237af490b"
+  },
+  {
+    "path": "arm64-swift-types.txt",
+    "bytes": 113346,
+    "sha256": "0cf919d56b51fb7aadc40c3ac1cdb3e89c2f4abab30926784e64780f325892f5"
+  },
+  {
+    "path": "binaries.json",
+    "bytes": 3741,
+    "sha256": "f554e31507d3c3769027f0502bb07b554dc92b8528674985a3cd3100b7c5b13d"
+  },
+  {
+    "path": "extract_macho.py",
+    "bytes": 4221,
+    "sha256": "3c20b6679416193dd492524e75ae3dce1221a9a0e8403ca9ed6b41b86430af73"
+  },
+  {
+    "path": "function-starts-summary.json",
+    "bytes": 3266,
+    "sha256": "52c82b495ee59630e4960e40e15bf05e6b7aa267b1077aa60e921b75bfd3eaa6"
+  },
+  {
+    "path": "import-groups.json",
+    "bytes": 783025,
+    "sha256": "66e88dda1275cc67b17a99e949f2903f7d6a26940c02028019045fe051b211f0"
+  },
+  {
+    "path": "integration-and-settings-strings.json",
+    "bytes": 111576,
+    "sha256": "f137b33406975f2a5be61255fb7d546eb67f824c91554ffc1af8d66829e0a907"
+  },
+  {
+    "path": "media-adapter-metadata/arm64-function-starts.json",
+    "bytes": 3986,
+    "sha256": "35404d27caa1a6b77b5c4bd627de55d96dcf964ee5823e8486164bd750847a36"
+  },
+  {
+    "path": "media-adapter-metadata/arm64-section-strings.json",
+    "bytes": 32709,
+    "sha256": "6e195f4a7f269bfda11db3e1426f5ce8ede70fe71c28241f2d974c944da7143b"
+  },
+  {
+    "path": "media-adapter-metadata/arm64-sections.json",
+    "bytes": 6061,
+    "sha256": "0e5adb74843014d78949e697a3b1a5e89a9f3c91e19d63a1b7332cc7eea58326"
+  },
+  {
+    "path": "media-adapter-metadata/arm64-swift-types.json",
+    "bytes": 5289,
+    "sha256": "f5499e9c9120fc5a2f682ee395aa8250cbccd1e3fb359d55cb3a6ac956113a36"
+  },
+  {
+    "path": "media-adapter-metadata/x86_64-function-starts.json",
+    "bytes": 4262,
+    "sha256": "9f42ea5e88fae3c2684dd2d0d43b346ff7a5cee9ed3bd65e29a34d3dcdbcd14f"
+  },
+  {
+    "path": "media-adapter-metadata/x86_64-section-strings.json",
+    "bytes": 33667,
+    "sha256": "df2b45c6495056bfb9efdc2a50fafabef34f239a4c79687bc36d05ee1a72ce76"
+  },
+  {
+    "path": "media-adapter-metadata/x86_64-sections.json",
+    "bytes": 6025,
+    "sha256": "5d662598f5f7b5eee8762199f26e18fa330a76639a5a48f3c05372f637cbc9c6"
+  },
+  {
+    "path": "media-adapter-metadata/x86_64-swift-types.json",
+    "bytes": 5289,
+    "sha256": "1db080f1a48b75cf5abd41f70475ea2d3983ef3382cab4f2241b115a61224704"
+  },
+  {
+    "path": "swift-modules.json",
+    "bytes": 477,
+    "sha256": "3fb28660e25fd96be70eeab785d3c58f024d7f8ed6792c8c4db31b98efc02bdc"
+  },
+  {
+    "path": "urls.json",
+    "bytes": 1947,
+    "sha256": "1fc0ba085feeabc67204a80cb69db74bd86620a628e8e35d3063ded685de4c84"
+  },
+  {
+    "path": "x86_64-section-strings.json",
+    "bytes": 2147984,
+    "sha256": "4eb6548a2c011d537e91d28fece403182390997f33beb535a6ad732bec76ef96"
+  },
+  {
+    "path": "x86_64-sections.json",
+    "bytes": 8041,
+    "sha256": "c606dcdf1e6f334e7ff333cfc73a01e56b94fc22b9e58c46b11665819f20c49c"
+  },
+  {
+    "path": "x86_64-swift-types.json",
+    "bytes": 712966,
+    "sha256": "1c5f34ee3d2657b57811675190bd1bfd72ca314f7558e3bc64f3ef75dd015544"
+  },
+  {
+    "path": "x86_64-swift-types.txt",
+    "bytes": 113346,
+    "sha256": "8bcdab38bca65fa407da61f0bc05403e5869d397733ea7f1e0cff64aa36f4bc0"
+  }
+]

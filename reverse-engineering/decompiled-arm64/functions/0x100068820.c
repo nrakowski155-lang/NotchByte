@@ -1,0 +1,200 @@
+// rea decompile_all
+// name: FUN_100068820
+// address: 0x100068820
+// body: available
+// range: 0x100068820-0x100068c8f inclusive
+// non_contiguous: false
+// provider: Ghidra 12.1.4 (ghidra)
+// analysis_profile: 066f9d6c56d7a436e2061afaa7f68aa9085572cd83e3172cf52ecd30a6101bae
+// limitations: The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.; The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.; Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.; Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.; macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.; Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.; External functions and functions without an analyzable body return null; other decompiler failures remain explicit.
+// pseudocode: provider-specific; not original source
+
+
+undefined * FUN_100068820(undefined8 *param_1)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  VerticalAlignment VVar3;
+  undefined8 uVar4;
+  VerticalAlignment VVar5;
+  undefined8 uVar6;
+  VerticalAlignment VVar7;
+  undefined8 uVar8;
+  VerticalAlignment VVar9;
+  undefined8 uVar10;
+  VerticalAlignment VVar11;
+  undefined8 uVar12;
+  undefined *puVar13;
+  undefined *puVar14;
+  undefined *puVar15;
+  undefined *puVar16;
+  undefined8 uVar17;
+  byte bVar18;
+  byte bVar19;
+  byte bVar20;
+  byte bVar21;
+  byte bVar22;
+  
+  puVar2 = &DAT_1007084e8;
+  _swift_allocObject(&DAT_1007084e8,0x50,7);
+  uVar4 = *param_1;
+  uVar8 = param_1[3];
+  uVar6 = param_1[2];
+  *(undefined8 *)(puVar2 + 0x18) = param_1[1];
+  *(undefined8 *)(puVar2 + 0x10) = uVar4;
+  *(undefined8 *)(puVar2 + 0x28) = uVar8;
+  *(undefined8 *)(puVar2 + 0x20) = uVar6;
+  uVar4 = param_1[4];
+  uVar8 = param_1[7];
+  uVar6 = param_1[6];
+  *(undefined8 *)(puVar2 + 0x38) = param_1[5];
+  *(undefined8 *)(puVar2 + 0x30) = uVar4;
+  *(undefined8 *)(puVar2 + 0x48) = uVar8;
+  *(undefined8 *)(puVar2 + 0x40) = uVar6;
+  VVar11.unknown = (undefined *)param_1;
+  FUN_10006a3cc();
+  VVar3 = SwiftUI::VerticalAlignment::get_firstTextBaseline(VVar11);
+  puVar16 = &DAT_100708510;
+  _swift_allocObject(&DAT_100708510,0x20,7);
+  *(code **)(puVar16 + 0x10) = FUN_10006a548;
+  *(undefined **)(puVar16 + 0x18) = puVar2;
+  FUN_1000025c4(&DAT_1007617d8);
+  puVar1 = PTR_SwiftUI__SwiftUI__TupleView<undefined>_>SwiftUI__View_100700e68;
+  FUN_100009b40(&DAT_1007617e0,&DAT_1007617d8,
+                PTR_SwiftUI__SwiftUI__TupleView<undefined>_>SwiftUI__View_100700e68);
+  uVar4 = 0;
+  puVar13 = (undefined *)0xe000000000000000;
+  bVar18 = 1;
+  FUN_1004a4334();
+  puVar2 = &DAT_100708538;
+  _swift_allocObject(&DAT_100708538,0x50,7);
+  uVar6 = *param_1;
+  uVar10 = param_1[3];
+  uVar8 = param_1[2];
+  *(undefined8 *)(puVar2 + 0x18) = param_1[1];
+  *(undefined8 *)(puVar2 + 0x10) = uVar6;
+  *(undefined8 *)(puVar2 + 0x28) = uVar10;
+  *(undefined8 *)(puVar2 + 0x20) = uVar8;
+  uVar6 = param_1[4];
+  uVar10 = param_1[7];
+  uVar8 = param_1[6];
+  *(undefined8 *)(puVar2 + 0x38) = param_1[5];
+  *(undefined8 *)(puVar2 + 0x30) = uVar6;
+  *(undefined8 *)(puVar2 + 0x48) = uVar10;
+  *(undefined8 *)(puVar2 + 0x40) = uVar8;
+  FUN_10006a3cc(param_1);
+  _swift_retain(uVar4);
+  VVar11.unknown = puVar13;
+  _swift_retain();
+  VVar5 = SwiftUI::VerticalAlignment::get_firstTextBaseline(VVar11);
+  FUN_1000025c4(&DAT_1007617e8);
+  FUN_100009b40(&DAT_1007617f0,&DAT_1007617e8,puVar1);
+  uVar6 = 0;
+  puVar14 = (undefined *)0xe000000000000000;
+  bVar19 = 1;
+  FUN_1004a4334();
+  puVar2 = &DAT_100708560;
+  _swift_allocObject(&DAT_100708560,0x50,7);
+  uVar8 = *param_1;
+  uVar12 = param_1[3];
+  uVar10 = param_1[2];
+  *(undefined8 *)(puVar2 + 0x18) = param_1[1];
+  *(undefined8 *)(puVar2 + 0x10) = uVar8;
+  *(undefined8 *)(puVar2 + 0x28) = uVar12;
+  *(undefined8 *)(puVar2 + 0x20) = uVar10;
+  uVar8 = param_1[4];
+  uVar12 = param_1[7];
+  uVar10 = param_1[6];
+  *(undefined8 *)(puVar2 + 0x38) = param_1[5];
+  *(undefined8 *)(puVar2 + 0x30) = uVar8;
+  *(undefined8 *)(puVar2 + 0x48) = uVar12;
+  *(undefined8 *)(puVar2 + 0x40) = uVar10;
+  FUN_10006a3cc(param_1);
+  _swift_retain(uVar6);
+  VVar11.unknown = puVar14;
+  _swift_retain();
+  VVar7 = SwiftUI::VerticalAlignment::get_firstTextBaseline(VVar11);
+  puVar16 = &DAT_100708588;
+  _swift_allocObject(&DAT_100708588,0x20,7);
+  *(code **)(puVar16 + 0x10) = FUN_10006a5bc;
+  *(undefined **)(puVar16 + 0x18) = puVar2;
+  uVar8 = 0;
+  puVar15 = (undefined *)0xe000000000000000;
+  bVar20 = 1;
+  FUN_1004a4334();
+  puVar2 = &DAT_1007085b0;
+  _swift_allocObject(&DAT_1007085b0,0x50,7);
+  uVar10 = *param_1;
+  uVar17 = param_1[3];
+  uVar12 = param_1[2];
+  *(undefined8 *)(puVar2 + 0x18) = param_1[1];
+  *(undefined8 *)(puVar2 + 0x10) = uVar10;
+  *(undefined8 *)(puVar2 + 0x28) = uVar17;
+  *(undefined8 *)(puVar2 + 0x20) = uVar12;
+  uVar10 = param_1[4];
+  uVar17 = param_1[7];
+  uVar12 = param_1[6];
+  *(undefined8 *)(puVar2 + 0x38) = param_1[5];
+  *(undefined8 *)(puVar2 + 0x30) = uVar10;
+  *(undefined8 *)(puVar2 + 0x48) = uVar17;
+  *(undefined8 *)(puVar2 + 0x40) = uVar12;
+  FUN_10006a3cc(param_1);
+  _swift_retain(uVar8);
+  VVar11.unknown = puVar15;
+  _swift_retain();
+  VVar9 = SwiftUI::VerticalAlignment::get_firstTextBaseline(VVar11);
+  puVar16 = &DAT_1007085d8;
+  _swift_allocObject(&DAT_1007085d8,0x20,7);
+  *(code **)(puVar16 + 0x10) = FUN_10006a5e8;
+  *(undefined **)(puVar16 + 0x18) = puVar2;
+  uVar10 = 0;
+  puVar16 = (undefined *)0xe000000000000000;
+  bVar21 = 1;
+  FUN_1004a4334();
+  _swift_retain();
+  VVar11.unknown = puVar16;
+  _swift_retain();
+  VVar11 = SwiftUI::VerticalAlignment::get_firstTextBaseline(VVar11);
+  FUN_1000025c4(&DAT_1007617f8);
+  FUN_100009b40(&DAT_100761800,&DAT_1007617f8,puVar1);
+  uVar12 = 0;
+  uVar17 = 0xe000000000000000;
+  bVar22 = 0;
+  FUN_1004a4334();
+  puVar2 = &DAT_10075f1a8;
+  FUN_1000025c4();
+  _swift_allocObject();
+  *(undefined8 *)(puVar2 + 0x18) = 10;
+  *(undefined8 *)(puVar2 + 0x10) = 5;
+  *(undefined8 *)(puVar2 + 0x20) = uVar4;
+  *(undefined **)(puVar2 + 0x28) = puVar13;
+  puVar2[0x30] = bVar18 & 1;
+  *(undefined **)(puVar2 + 0x38) = VVar3.unknown;
+  *(undefined8 *)(puVar2 + 0x40) = uVar6;
+  *(undefined **)(puVar2 + 0x48) = puVar14;
+  puVar2[0x50] = bVar19 & 1;
+  *(undefined **)(puVar2 + 0x58) = VVar5.unknown;
+  *(undefined8 *)(puVar2 + 0x60) = uVar8;
+  *(undefined **)(puVar2 + 0x68) = puVar15;
+  puVar2[0x70] = bVar20 & 1;
+  *(undefined **)(puVar2 + 0x78) = VVar7.unknown;
+  *(undefined8 *)(puVar2 + 0x80) = uVar10;
+  *(undefined **)(puVar2 + 0x88) = puVar16;
+  puVar2[0x90] = bVar21 & 1;
+  *(undefined **)(puVar2 + 0x98) = VVar9.unknown;
+  *(undefined8 *)(puVar2 + 0xa0) = uVar12;
+  *(undefined8 *)(puVar2 + 0xa8) = uVar17;
+  puVar2[0xb0] = bVar22 & 1;
+  *(undefined **)(puVar2 + 0xb8) = VVar11.unknown;
+  _swift_release();
+  _swift_release(uVar4);
+  _swift_release(puVar14);
+  _swift_release(uVar6);
+  _swift_release(puVar15);
+  _swift_release(uVar8);
+  _swift_release(puVar16);
+  _swift_release(uVar10);
+  return puVar2;
+}
+

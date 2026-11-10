@@ -1,0 +1,1190 @@
+[
+  {
+    "path": "Contents/Resources/AppIcon.icns",
+    "bytes": 53546,
+    "sha256": "a4ac4944aa654443df97f2caf3457e727e83893e31b1f721b14cf1b16f511291",
+    "extension": ".icns"
+  },
+  {
+    "path": "Contents/Resources/Assets.car",
+    "bytes": 29093840,
+    "sha256": "2afce37f9e7d33a98618dbe080485a9c7e77958123ed8fa03a368cf286e39cdf",
+    "extension": ".car"
+  },
+  {
+    "path": "Contents/Resources/Defaults_Defaults.bundle/Contents/Info.plist",
+    "bytes": 1125,
+    "sha256": "e219a88482079d4a2ef529752df2216052d5d526c4ebb71e035e787674747188",
+    "extension": ".plist"
+  },
+  {
+    "path": "Contents/Resources/Defaults_Defaults.bundle/Contents/Resources/PrivacyInfo.xcprivacy",
+    "bytes": 511,
+    "sha256": "71637cd34c52d1d466a74c320c54349cef5eb3165cf02598f5c420d59a734f3d",
+    "extension": ".xcprivacy"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Info.plist",
+    "bytes": 1134,
+    "sha256": "055886096377768a6aaac2e83b14cd805e6644733847bdd011d48b90dad1c0dd",
+    "extension": ".plist"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/a11y-dark.min.css",
+    "bytes": 948,
+    "sha256": "cc98ebefff16b32ec761bf2e266a915c77d526f86cfef130aec00feb025de0bd",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/a11y-light.min.css",
+    "bytes": 948,
+    "sha256": "a35b15ffc789526c95d8bd0987a0271e944242399fc829c2c6669a996498513e",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/agate.min.css",
+    "bytes": 1083,
+    "sha256": "de7357e8b2f9293a4a343cf4f1cd748ae8fe497af442ffd7600b7bffd3d74d8c",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/an-old-hope.min.css",
+    "bytes": 633,
+    "sha256": "d3a9f324d72604c0833ee6f3af3779fa570e5ddaf8cb13db4eb5e333ac8ed3f0",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/androidstudio.min.css",
+    "bytes": 577,
+    "sha256": "ac4567c9e31f90ace6070a1c75e7a2a863aed4cfedb541c1ecad2678a230aafc",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/arduino-light.min.css",
+    "bytes": 815,
+    "sha256": "740adc145ecd98dfa33ff8d755884caafcf34cdf9b34da8196eed3483f05f223",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/arta.min.css",
+    "bytes": 662,
+    "sha256": "6f570c5af49b77ef2cb473de1e831e86c42ea480d3622601165be86adbdd57e7",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/ascetic.min.css",
+    "bytes": 419,
+    "sha256": "c49f7596fc96838a5b6fc03b36cb401a7aa3b0bebf50f8c5614e7d17ead5b4e4",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/atelier-cave-dark.min.css",
+    "bytes": 745,
+    "sha256": "ad2434dc3434588fd8c1682c3d38568f261ab62d1d5cdd655fe9794975219992",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/atelier-cave-light.min.css",
+    "bytes": 767,
+    "sha256": "3c7ddec08535f713246e7922813758a2c9234527b50dfa6e44d3ab5f4c0786ae",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/atelier-dune-dark.min.css",
+    "bytes": 600,
+    "sha256": "068b1df0c708af6bd52fc77ed0554e0a0570ef5c1e2fa25c57133249d51f850a",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/atelier-dune-light.min.css",
+    "bytes": 600,
+    "sha256": "cc477469fd9ebff87ae68caffda48fe6250bc0c74e5d7804f031e577b2c127c5",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/atelier-estuary-dark.min.css",
+    "bytes": 756,
+    "sha256": "74f9ae1110e404a760ace9f04fe31989ce0cf360d097f3b833c231d00962037f",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/atelier-estuary-light.min.css",
+    "bytes": 756,
+    "sha256": "78e19ea1e20f8adfd5542b546e61497053575ed6d40be3611038020c0d40999d",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/atelier-forest-dark.min.css",
+    "bytes": 600,
+    "sha256": "46e0cb82d1d502281a7bc554619a2cc7bd532fd79c5fa62a18f66fac36b6eb3f",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/atelier-forest-light.min.css",
+    "bytes": 600,
+    "sha256": "16a66f530fe5abbd7ea87891d1393fd65bb4c5a5926648de82f50ce9ff193d8b",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/atelier-heath-dark.min.css",
+    "bytes": 600,
+    "sha256": "f25b2d13be0258e9732f8b0aaa3cc3f96494ad7fead6e9ffa6c63c7019ffcb92",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/atelier-heath-light.min.css",
+    "bytes": 600,
+    "sha256": "6fab19de66b0a0db16e481358a2fb55c2935b03c3d378a397fbb0a36e198941a",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/atelier-lakeside-dark.min.css",
+    "bytes": 600,
+    "sha256": "032f60695794986e7f191e5a2854cc3443b6edb3cb539727e9b64e9bd5315c9e",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/atelier-lakeside-light.min.css",
+    "bytes": 600,
+    "sha256": "900ccd993c0a386d08c949003b22a4bc3183e410d9eef0a957af579161dcccf6",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/atelier-plateau-dark.min.css",
+    "bytes": 756,
+    "sha256": "543eb96ba10339542fa3a00f1a4b1e6ef68cc9bba899a68b25224580496d9978",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/atelier-plateau-light.min.css",
+    "bytes": 756,
+    "sha256": "4444a7c0691daa6c61067f9c727403525ed3dd119f29433dfc0b64b3cb81e2d7",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/atelier-savanna-dark.min.css",
+    "bytes": 756,
+    "sha256": "7be20b4187681c3bf67d665d7f06ec2cafaabb74cf0499f6898971d32bc53072",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/atelier-savanna-light.min.css",
+    "bytes": 756,
+    "sha256": "7eac19226e74713ed92761c7c9d658b0b31969fb984c423987d7b0906044a3af",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/atelier-seaside-dark.min.css",
+    "bytes": 600,
+    "sha256": "51172efc27ae6797330382853725c0e067c1283f6f6ab5ac7e8e2cbcb8fc1bc6",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/atelier-seaside-light.min.css",
+    "bytes": 600,
+    "sha256": "bda70643f05aedc14234fdad3f301923102a723a9e8580ec72bf1eeedcc14de5",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/atelier-sulphurpool-dark.min.css",
+    "bytes": 600,
+    "sha256": "fb9534a9a5c74de11c111b1b250af00b2e6bfd1e1bd0ed238cfd862657a49661",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/atelier-sulphurpool-light.min.css",
+    "bytes": 600,
+    "sha256": "c36f6e0f01953d4a4a57e27e6ec8b8fe11419158a06f86c27648a43c7043593f",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/atom-one-dark-reasonable.min.css",
+    "bytes": 1195,
+    "sha256": "2b76977d378af35c442c321541d6e6cc213f96487c7a19540ac11457b1df4538",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/atom-one-dark.min.css",
+    "bytes": 794,
+    "sha256": "6a4c132d979cfd7005be0620547d53e7fdfaf65840d847ebdb6c7308d9759c7b",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/atom-one-light.min.css",
+    "bytes": 794,
+    "sha256": "6b0f6e1a3554e4e27231837bd15bb6919d430d5735b25709092d97bee3c23caa",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/brown-paper.min.css",
+    "bytes": 655,
+    "sha256": "a1850b9941f376c52ebb804d9bae728b96ee8d09b7e0776848ee9669e9155c81",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/codepen-embed.min.css",
+    "bytes": 582,
+    "sha256": "a390671577d74f29d89d43a14243a22f067c2e360e465ffaf276bd60b3af9bf5",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/color-brewer.min.css",
+    "bytes": 611,
+    "sha256": "3c985f0aa949ef4bbcc3c979ec0cba6a36a95b4dbeb61af19671dfb04717e898",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/darcula.min.css",
+    "bytes": 713,
+    "sha256": "d0f46a8071191b72026156be1d2952f7f77e1b51d26189aaf1724df3dafb877e",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/dark.min.css",
+    "bytes": 601,
+    "sha256": "195a3858a98eeb5fed56647210a2ef466d8d9eaee674509a3a29bff476cda5a3",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/darkula.min.css",
+    "bytes": 27,
+    "sha256": "3f62961d2189f462516ab57c6273a220b3c469d29f3827737685afd75821e6fe",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/default.min.css",
+    "bytes": 776,
+    "sha256": "65dd6271f67bd94066b0877f99471a82b98dec8379424aef87be480872105539",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/docco.min.css",
+    "bytes": 830,
+    "sha256": "1dd32451b9712e5c57c8bd4806aab81b3c73142d95533d0b61d7e861fa55ab35",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/dracula.min.css",
+    "bytes": 643,
+    "sha256": "b419f427c13a93156d65fc998636f7724f0ce383cc28278ec217c65cf336d01c",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/far.min.css",
+    "bytes": 675,
+    "sha256": "a381d68f9a1cbf64bf33523482a5d763794237ab116fac5ea4ee69cefc124386",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/foundation.min.css",
+    "bytes": 739,
+    "sha256": "824aff4baaada95c649159f0512ba98d3867797e303fec968c52976166fa39ad",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/github-gist.min.css",
+    "bytes": 680,
+    "sha256": "b407e5abeca692edca86cf88fd67009de22569f6200e2390f6cb481c7f7ce56a",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/github.min.css",
+    "bytes": 872,
+    "sha256": "dd833a037a47e1014297d59b494f285c5e4de96ff6ca5bd6d28da0f99e9398b4",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/gml.min.css",
+    "bytes": 754,
+    "sha256": "ae9e33e80ef79e013d4998cb3a68047801c7519be2c173361fa7afc7b6c7be52",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/googlecode.min.css",
+    "bytes": 819,
+    "sha256": "6abab82df0bb8a6cdeb258dd8bf4e1ffd4b0b359707c5fe2ab96be03ba327138",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/grayscale.min.css",
+    "bytes": 1679,
+    "sha256": "d6e37b289829d8e3e27a6c23b134a42a98ad3032d2a74fb19eac5770e17fe09a",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/gruvbox-dark.min.css",
+    "bytes": 992,
+    "sha256": "2d475c770063ab6e99c5c71b9cfad44320688212631d1479ba384f5420b81dbd",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/gruvbox-light.min.css",
+    "bytes": 992,
+    "sha256": "f38a0d8092b1111441823e12b9ecec7f6acd8718529b863fccbf50aad2c76914",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/highlight.min.js",
+    "bytes": 682543,
+    "sha256": "ac38e7a50f4726ff844e106878a425de0d15f68984bb8f2e23a9e31192ab0e75",
+    "extension": ".js"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/hopscotch.min.css",
+    "bytes": 670,
+    "sha256": "399146a15f926c5d2ba1880243fecd2e0d4ab1e84ee231caaab5f9b82b07efe4",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/hybrid.min.css",
+    "bytes": 885,
+    "sha256": "ed740c4bc4dc5a49ed41b3bb2c8ae3106e2e3c6c2ad6104e1740cb453936035d",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/idea.min.css",
+    "bytes": 891,
+    "sha256": "ac3eb504fb20287cc93f283bbe95da60ec3ab4c62e6367f3d69f74df735878cf",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/ir-black.min.css",
+    "bytes": 657,
+    "sha256": "0c70e93dad6a1a5ed1992ff14ab780e5c83ecd15011a8aa4e7c4e5b031f3a128",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/isbl-editor-dark.min.css",
+    "bytes": 942,
+    "sha256": "b797b55d450fac209e610f6e5f4a541e86dee5d10fa92a3b0bf0dcc45d59ffed",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/isbl-editor-light.min.css",
+    "bytes": 938,
+    "sha256": "693290c7e5627961db6375ff8e94227388ff2c4976ba1b2e4bcb7427c8659167",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/kimbie.dark.min.css",
+    "bytes": 634,
+    "sha256": "72fee8c54907c1b10e8eb018bbce93153a8cb8a0275951cdcafc8e099cbd3d6d",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/kimbie.light.min.css",
+    "bytes": 634,
+    "sha256": "ea2e81a075e61efed7b428f872fbe873c96d608dabf0a99971d84e299e3325ee",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/lightfair.min.css",
+    "bytes": 789,
+    "sha256": "cc6b92545c3febb82e088eea860776b5de4ff0b6e7ca59a7e200f9a0d9a5e78f",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/magula.min.css",
+    "bytes": 602,
+    "sha256": "e9260ad7a70b278fc45f117a532d468339e9b41b40f63427764dabf358f17c55",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/mono-blue.min.css",
+    "bytes": 600,
+    "sha256": "c53c005dbbcef46e5fc616f3d6398845568df06f19e0c886e38b69a90d326017",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/monokai-sublime.min.css",
+    "bytes": 781,
+    "sha256": "9399857acd10aec313502220eec4658b391922131e2f87d30012e5923426474b",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/monokai.min.css",
+    "bytes": 754,
+    "sha256": "7f5a5ed60973aad64135238457c4732e3494469875d47ec87ae9b711584048ac",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/nord.min.css",
+    "bytes": 2509,
+    "sha256": "7c8654cc6d0aea7f7c8503ff2050750c7fb66fd6ceb467a244557af91f766a25",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/obsidian.min.css",
+    "bytes": 833,
+    "sha256": "0d22e99073b222474ffaa075b557e10eaa138ace999e41fa7c9218c51a0c5196",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/ocean.min.css",
+    "bytes": 633,
+    "sha256": "653772eb570825033ef90744634d85dfc0a796f598e8bf1615d1f4952e3b7364",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/paraiso-dark.min.css",
+    "bytes": 619,
+    "sha256": "4e31ec0c9efa9bcb7e7ffa8f001d20987be62b0a0cd491aa00c746194fa3df23",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/paraiso-light.min.css",
+    "bytes": 619,
+    "sha256": "7971c15a7076d65b0cf183caff7a6f95a8b85e17ff6b4dd815f92fd716fb0318",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/pojoaque.min.css",
+    "bytes": 770,
+    "sha256": "5c10b3db5d0346c2029cf524a5fc2f00068ca153df7260c6d573135da531ca95",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/purebasic.min.css",
+    "bytes": 724,
+    "sha256": "94a4eab3278ada9f4ca791dda7872f133688f7ba243b922419705241f72c19b8",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/qtcreator_dark.min.css",
+    "bytes": 799,
+    "sha256": "0c7751eb1cac8c4bfb4b9a496dce4f5ee51b591b255c31724cf1d54f998e87c7",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/qtcreator_light.min.css",
+    "bytes": 799,
+    "sha256": "d4542883579509bfbb62855bbfc5382c68325c289b18dfeb4ea610970cd02329",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/railscasts.min.css",
+    "bytes": 920,
+    "sha256": "e94d8938571b1ea3971b3e36c08700860afaa0d53415934f3fc09066e011ec80",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/rainbow.min.css",
+    "bytes": 776,
+    "sha256": "a46286558834082bb6a788b98633d435c4af27d4adebdf7ec8a3e56160325ca8",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/routeros.min.css",
+    "bytes": 852,
+    "sha256": "28f28b66ffd0ae01ef1056f4c11408761e05ccd77b9f47d0a87723731074d34f",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/school-book.min.css",
+    "bytes": 792,
+    "sha256": "56c692a10c585557eb70fb0a543a86342aa9d7acfbd109ea08c29f3f86521056",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/shades-of-purple.min.css",
+    "bytes": 845,
+    "sha256": "9c113632ef14e8cc80dad8a3f30f5cd5e05bc01915958d2ba9942bb5d4ca78f0",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/solarized-dark.min.css",
+    "bytes": 780,
+    "sha256": "f7463e7ef8b6f1617ede3287e2d1c492843d58b7852898e9bc23cd3ad53d66f5",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/solarized-light.min.css",
+    "bytes": 780,
+    "sha256": "29a71b3ba368bb681e189114cd078acca11da7f0c4355189280776bf7ee6a21d",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/sunburst.min.css",
+    "bytes": 894,
+    "sha256": "a6a20f6aa54ffbdbd6370a674d7804a51e1227d3df58ae21e66b5b41683f83e4",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/tomorrow-night-blue.min.css",
+    "bytes": 631,
+    "sha256": "c9d60f08030a2b4180004c50ec441ebada6213fbdab2022363bea7401a6b3283",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/tomorrow-night-bright.min.css",
+    "bytes": 631,
+    "sha256": "08d75f056f1716857df12dc14bd7144b5deb270ac1d787036b6098b63115fa76",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/tomorrow-night-eighties.min.css",
+    "bytes": 633,
+    "sha256": "fc2511669a2060b3f7b4e07ef75e39692cf0675c1dc8887eb26667f4b77325be",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/tomorrow-night.min.css",
+    "bytes": 633,
+    "sha256": "db02fcf0d294aaf262fc4c5f943ce4cd4ba68d433bde670ada006f04178bbd39",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/tomorrow.min.css",
+    "bytes": 631,
+    "sha256": "d1053caf2eb8abe37a60120417fe9717abd4785d7981b34ee2d2d2ea2924d052",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/vs.min.css",
+    "bytes": 611,
+    "sha256": "c3a90232716f858dad2353a7b1847fadbe431bdc851a8749927bc564e929e751",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/vs2015.min.css",
+    "bytes": 1058,
+    "sha256": "a480f8f9e4424e0c4a08cbae575c54b5eaad1c1bd072fad8b4a607849f15e09b",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/xcode-dark.min.css",
+    "bytes": 908,
+    "sha256": "e906e7a73d542c9c4540edc141aa89fb231eafaf1eea718f5176ff9df408ee6c",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/xcode.min.css",
+    "bytes": 905,
+    "sha256": "ee0dbb4d4fd706a592d44148a1594d2711ad72ca23b85a93c2f1fc4fc92e3a6b",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/xt256.min.css",
+    "bytes": 763,
+    "sha256": "052d7e28c5a325391eaab2e76038ec03491f9dafa952231a7ee8c83a8e8b4d58",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/Highlightr_Highlightr.bundle/Contents/Resources/zenburn.min.css",
+    "bytes": 680,
+    "sha256": "97511d20fdeae059c070b798e72cb10dd46d7797b5dd5ed55cb5e3b988f68110",
+    "extension": ".css"
+  },
+  {
+    "path": "Contents/Resources/MediaRemoteAdapter_MediaRemoteAdapter.bundle/Contents/Info.plist",
+    "bytes": 1167,
+    "sha256": "05717fc5666a7f599bcc17a5de8ee4b42db0ea1f3b50d877f476f12fac8456c5",
+    "extension": ".plist"
+  },
+  {
+    "path": "Contents/Resources/MediaRemoteAdapter_MediaRemoteAdapter.bundle/Contents/Resources/run.pl",
+    "bytes": 3483,
+    "sha256": "8184ba95ae79e8e0dc26d14ee803c2cf03d87f767649db383ad4c0cc8b2d164b",
+    "extension": ".pl"
+  },
+  {
+    "path": "Contents/Resources/RichTextKit_RichTextKit.bundle/Contents/Info.plist",
+    "bytes": 1137,
+    "sha256": "2bebe7a1581a4017aa03fffb39e4d51fcc48c8ff34c42cf5c3c98454832c2e97",
+    "extension": ".plist"
+  },
+  {
+    "path": "Contents/Resources/RichTextKit_RichTextKit.bundle/Contents/Resources/da.lproj/Localizable.strings",
+    "bytes": 2394,
+    "sha256": "224d3462ebc2b043a5e497d04c52d1c76b16232c4f51d4954bea53dd80f784f3",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/RichTextKit_RichTextKit.bundle/Contents/Resources/de.lproj/Localizable.strings",
+    "bytes": 2535,
+    "sha256": "54c788d0e969fd5a1ef2a395ba2ff53f8d03e845e663609c04c0352f06bca465",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/RichTextKit_RichTextKit.bundle/Contents/Resources/en.lproj/Localizable.strings",
+    "bytes": 2331,
+    "sha256": "7ec190db701d31ce9cb2a585a0df02d159c489adf90019f25278944361b89b11",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/RichTextKit_RichTextKit.bundle/Contents/Resources/nb.lproj/Localizable.strings",
+    "bytes": 2378,
+    "sha256": "53b7bd2445c131b7815e86cb5bfbdc1a417f272bdc1ea656c822bef747bb9bc0",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/RichTextKit_RichTextKit.bundle/Contents/Resources/sv.lproj/Localizable.strings",
+    "bytes": 2363,
+    "sha256": "b5c9e604867f125f75c9b8e6cd86986ba5f1e4b12da0f61f4e7bd9b53ea2c7bc",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Info.plist",
+    "bytes": 1126,
+    "sha256": "25902c25315c390789833956b4e9900aed0f618c21e58fa78c948194fb1a4a6c",
+    "extension": ".plist"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/ar.lproj/Localizable.strings",
+    "bytes": 576,
+    "sha256": "d3dd7b4e7f16dae012ab1b89397def173f642b71b36a12024a12c93210a3e85b",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/ca.lproj/Localizable.strings",
+    "bytes": 592,
+    "sha256": "14d2bb22f16d142b0bf6553e7398c23d97f422622c24f85648b66fedf7efe5fa",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/cs.lproj/Localizable.strings",
+    "bytes": 580,
+    "sha256": "735249c4ee63dc1570fc62e3d1b0c27c01f2ac857fdf0282dfe87c078a669f4a",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/da.lproj/Localizable.strings",
+    "bytes": 596,
+    "sha256": "afd29da6b0d966e9cf6f46221d30a2bff7c65402d1af90d9c2acd6a3f5895a77",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/de.lproj/Localizable.strings",
+    "bytes": 596,
+    "sha256": "d715ed50a87a4684344b0bf5d0c1fbd0b1eef220e79f5ded43eb64f04a78ed32",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/el.lproj/Localizable.strings",
+    "bytes": 584,
+    "sha256": "0b987c53af99ccbbc9c49ca8f7d8dec8bdeb3da9f338110e397e840583d32e90",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/en-AU.lproj/Localizable.strings",
+    "bytes": 582,
+    "sha256": "30af691015fa9ec4345f35abe258ad5c06ee4462233d6b1c830775b79610d1a0",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/en-GB.lproj/Localizable.strings",
+    "bytes": 582,
+    "sha256": "30af691015fa9ec4345f35abe258ad5c06ee4462233d6b1c830775b79610d1a0",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/en.lproj/Localizable.strings",
+    "bytes": 582,
+    "sha256": "30af691015fa9ec4345f35abe258ad5c06ee4462233d6b1c830775b79610d1a0",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/es-419.lproj/Localizable.strings",
+    "bytes": 582,
+    "sha256": "2ab03e217cc0998259c3a9cb7f1c76469f10feffbbac9254f6cee468d57d0dd9",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/es.lproj/Localizable.strings",
+    "bytes": 582,
+    "sha256": "2ab03e217cc0998259c3a9cb7f1c76469f10feffbbac9254f6cee468d57d0dd9",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/fi.lproj/Localizable.strings",
+    "bytes": 580,
+    "sha256": "3beff820e1432632e5375fa11df293382bbf554cb25ca58a6fce0493993e09b1",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/fr-CA.lproj/Localizable.strings",
+    "bytes": 582,
+    "sha256": "e5d953ac7526277edda7b787a6d5176693d412a88a5b50f24dc0dd63dd1beb68",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/fr.lproj/Localizable.strings",
+    "bytes": 582,
+    "sha256": "e5d953ac7526277edda7b787a6d5176693d412a88a5b50f24dc0dd63dd1beb68",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/he.lproj/Localizable.strings",
+    "bytes": 568,
+    "sha256": "d59a59bd21911352e56d4f284bdf4ae0cab31118aca4c625e83f6459c682c471",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/hi.lproj/Localizable.strings",
+    "bytes": 578,
+    "sha256": "84b920f671f268422afd8ce4e9ed61da0e8bdb40378bcd6138c77f569121a181",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/hr.lproj/Localizable.strings",
+    "bytes": 576,
+    "sha256": "f528c664958b35e48b941e9ac14a49c256124966efd3b9e8897467518268f27b",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/hu.lproj/Localizable.strings",
+    "bytes": 588,
+    "sha256": "25444f67a05e9e27341b66bb9a808cd6efa3c7e2e630222641129957248a2f6e",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/id.lproj/Localizable.strings",
+    "bytes": 584,
+    "sha256": "274a45a2b6876f1e648a2b06cf972a91291b80baa2d416057e6f45d67a861331",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/it.lproj/Localizable.strings",
+    "bytes": 588,
+    "sha256": "0003cfd5e4904a842798d15dd82ac8bc5d95cbc6cb8cf1627cf04e1b37019980",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/ja.lproj/Localizable.strings",
+    "bytes": 556,
+    "sha256": "059c92385a73be89d8119c6c72c798be58d8325894c9f000f49880979b233685",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/ko.lproj/Localizable.strings",
+    "bytes": 556,
+    "sha256": "b9b69cf4e7ba5a12eab3af338190051ec8527086ef45595bc6bcb0bcd5e1be86",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/ms.lproj/Localizable.strings",
+    "bytes": 576,
+    "sha256": "13be8ab886537c8f185081d10d2db4881ba1ebd554b3e830e9adf0658f956918",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/nb.lproj/Localizable.strings",
+    "bytes": 578,
+    "sha256": "f66627a220dd9ae4b501c7977514e1aa668d1d3e7e8ff479c48bcd47f2d934c0",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/nl.lproj/Localizable.strings",
+    "bytes": 588,
+    "sha256": "a6af1f016783e5fe861e814aa551c594980bcac03f29889b2c3da822cd43df92",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/pl.lproj/Localizable.strings",
+    "bytes": 586,
+    "sha256": "46a00db0463973b41bea5436b424144682ac9d52d31268b589d24ae0ea095065",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/pt-PT.lproj/Localizable.strings",
+    "bytes": 588,
+    "sha256": "74efb2749cdb7122a8cb9b011202da9c12c254d548897457d227e879522026d5",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/pt.lproj/Localizable.strings",
+    "bytes": 582,
+    "sha256": "4de4f460a26d4bbed695533752af249ed63c221a0e6c0d6d9ade26e88c9ec892",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/ro.lproj/Localizable.strings",
+    "bytes": 586,
+    "sha256": "f0368878a6dd80a3d67a0c55ed3c0cbd1d95a36ec739e5b16c73015328fbb627",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/ru.lproj/Localizable.strings",
+    "bytes": 580,
+    "sha256": "5188f2895b703923bd6ae6a7381422c258a8c67dbd4a610463248132668902c4",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/sk.lproj/Localizable.strings",
+    "bytes": 584,
+    "sha256": "e5f6190f6d232e8525928ca7dda7b706cbb644eccf0c3deec4b6709815c82527",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/sv.lproj/Localizable.strings",
+    "bytes": 596,
+    "sha256": "7785966f234e6f8c983b5d3b906ae4782382f1fa789e56d1ba3ecbdff91ba91c",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/th.lproj/Localizable.strings",
+    "bytes": 584,
+    "sha256": "d02816e88529af4792111969698aa6b7f290f47743155e2ab877860cf47a14b2",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/tr.lproj/Localizable.strings",
+    "bytes": 576,
+    "sha256": "341c06607d0fbd586a2ae18ccd25035cae8d72723069b1833eeebb04890282a1",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/uk.lproj/Localizable.strings",
+    "bytes": 580,
+    "sha256": "5de0ae6d31acabda689684f587dcae42f20a450d3dc8c6d16462d3765f53d358",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/vi.lproj/Localizable.strings",
+    "bytes": 574,
+    "sha256": "84fbb5c94defb909bba0fd0f829cae5e4fc831efa76548c7d23111c799a8b541",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/zh-HK.lproj/Localizable.strings",
+    "bytes": 556,
+    "sha256": "6f908dd01b0f239976f9d87692bc7e52a0eea4d4dd34e0263492a3a88e15b78d",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/zh-Hans.lproj/Localizable.strings",
+    "bytes": 556,
+    "sha256": "297368253c497bd614d8338fa2d1be6632ae91faeaccc9060089b329a55d588e",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/Settings_Settings.bundle/Contents/Resources/zh-Hant.lproj/Localizable.strings",
+    "bytes": 556,
+    "sha256": "6f908dd01b0f239976f9d87692bc7e52a0eea4d4dd34e0263492a3a88e15b78d",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/af.lproj/Localizable.strings",
+    "bytes": 35718,
+    "sha256": "3dffbf4be2955a220422ff00052f4ecdc216f632f38dea9040bec107b5761a85",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/airdrop.mp4",
+    "bytes": 292179,
+    "sha256": "b0b822aa5f645d3d4db963a2dd42afd3ad1b7b7ca9629b453555c25c10f4339e",
+    "extension": ".mp4"
+  },
+  {
+    "path": "Contents/Resources/ar.lproj/Localizable.strings",
+    "bytes": 35608,
+    "sha256": "d515bb01a9e8582b483a5a91fbc341a66e09e1b683854e5df1dff59f89430948",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/ca.lproj/Localizable.strings",
+    "bytes": 35956,
+    "sha256": "df1c58ebd4399996044ff180d37bb39900d43db5d02fad2d2e2209bad02e63cd",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/click.lottie",
+    "bytes": 3442,
+    "sha256": "90f9224ea5c2871d79d34de39f7eb1f1c829fc56205a6e52a5759950a1a8b2c3",
+    "extension": ".lottie"
+  },
+  {
+    "path": "Contents/Resources/cs.lproj/Localizable.strings",
+    "bytes": 36380,
+    "sha256": "7fce48b9998be78df015a0ec6e40c075a06315a2c0052e421d284ca84600131b",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/da.lproj/Localizable.strings",
+    "bytes": 35772,
+    "sha256": "262f8a32047d5c98e0cd3e266e8e23c0478c3b4df169ee482c282852f4f602e6",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/de.lproj/Localizable.strings",
+    "bytes": 37360,
+    "sha256": "4eaee56160dbca43672c7cd2eee0e512107a1147580d535f3cbd4cc0e10976d7",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/drag.lottie",
+    "bytes": 5119,
+    "sha256": "0e6292a29a52a97092c4c3fa314dd3fdd56fd259c7c5557226c743d71452ad8e",
+    "extension": ".lottie"
+  },
+  {
+    "path": "Contents/Resources/el.lproj/Localizable.strings",
+    "bytes": 38618,
+    "sha256": "b8441349d28d963ba082215e5e8c90becfacb4b9c5679554845011fd8ca98c2b",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/es.lproj/Localizable.strings",
+    "bytes": 37564,
+    "sha256": "7d3d0ac15831c5aff6edc60f1da8a1f46dc0d4df02c1401fc993d842fcdfe8c5",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/fi.lproj/Localizable.strings",
+    "bytes": 36646,
+    "sha256": "2a7ef97afc8d9e6e0ac6f65569fdbb70949d3973017efec7c1b622ae2f7a9e61",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/fr.lproj/Localizable.strings",
+    "bytes": 38408,
+    "sha256": "bd05d8d9cbe86cc7b092366cf2926f0bdb2dbcbaa87d7b4d2abe17382dc01a94",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/gunter.gif",
+    "bytes": 45969,
+    "sha256": "eb15e0e2c2ed0d951f1081faac7c4cb15fadf730b3e374fd9cfd6ade521f7cb2",
+    "extension": ".gif"
+  },
+  {
+    "path": "Contents/Resources/he.lproj/Localizable.strings",
+    "bytes": 35606,
+    "sha256": "eec6d7bb9354e71f9846a62849eab06e23d386eb98699cb54234430e5fc8378a",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/hello.lottie",
+    "bytes": 1842,
+    "sha256": "8d0fe23f117db96e1a6ba10521f3da0caedf3d41833dd2f64cdd9b7b29edce30",
+    "extension": ".lottie"
+  },
+  {
+    "path": "Contents/Resources/hi.lproj/Localizable.strings",
+    "bytes": 35714,
+    "sha256": "ab61a9f2e4f2044fd5e5ea24f8f2016fdf6ad6238fbbc0108b9195f436ffcecb",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/hu.lproj/Localizable.strings",
+    "bytes": 36212,
+    "sha256": "deeb5ad583a3ef08bbb991a9dab787c04a8adc5c9a47880eb44fc5c001b375e4",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/it.lproj/Localizable.strings",
+    "bytes": 37718,
+    "sha256": "7cec8c4cde3b61c9b39b3d2383776019c6318d53f1c5e03c23c726d9e133cbcf",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/ja.lproj/Localizable.strings",
+    "bytes": 31572,
+    "sha256": "26fc4d1c0f2b3dab4e6a41ce78e974c92f8e52616a22b1951276bdf8a36fc437",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/ko.lproj/Localizable.strings",
+    "bytes": 31324,
+    "sha256": "65a2547f7700437b483194db68de55c50db05a51b3a3803fe33c0d7df8977c05",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/lisa.gif",
+    "bytes": 13601,
+    "sha256": "1048d174f115b94b6e52f43f2060e929cafe5d3bd90b4512d79bb718646f8fe8",
+    "extension": ".gif"
+  },
+  {
+    "path": "Contents/Resources/lock.lottie",
+    "bytes": 2896,
+    "sha256": "b4a8af6859a6e77d4a2b345d786752c66203c0e11f5c2907fda41a9b3dc745b1",
+    "extension": ".lottie"
+  },
+  {
+    "path": "Contents/Resources/media.mp4",
+    "bytes": 1278528,
+    "sha256": "04baca6d0306d222944634e2457981556b010df7f3b1c74ef9e026e4f4413cd6",
+    "extension": ".mp4"
+  },
+  {
+    "path": "Contents/Resources/michael.gif",
+    "bytes": 70508,
+    "sha256": "65cd61d7e5015886073bd56f7b07f56dfbf5b4b2fa3d8264fbeebe75f4d7c411",
+    "extension": ".gif"
+  },
+  {
+    "path": "Contents/Resources/nb.lproj/Localizable.strings",
+    "bytes": 36290,
+    "sha256": "16435e594c1a6e3bb6813d36e74b9f58363ae651db1b37986e23e70361042d3f",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/nl.lproj/Localizable.strings",
+    "bytes": 37378,
+    "sha256": "d4588ad1095b53fb50b0a7c60f4b10f64b3d99c4c2be0a8517824bfcdf904d12",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/pl.lproj/Localizable.strings",
+    "bytes": 37552,
+    "sha256": "7107914167787d5c4cf3ff3582ecae93369a8a638554abde21d10c7fe5d86b01",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/pt-BR.lproj/Localizable.strings",
+    "bytes": 37220,
+    "sha256": "8e7eb73e4701c5e50807b830c59fa2ccb426fc19d7d845f59799acdbeba98bff",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/pt-PT.lproj/Localizable.strings",
+    "bytes": 36328,
+    "sha256": "55193a89b428bc210b0e78eca6d3eab9a9f6980f84258f8d5ccec6a3e911607f",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/ro.lproj/Localizable.strings",
+    "bytes": 35582,
+    "sha256": "17a376ca5b75bd86ded987a1ebe499481c54e3f8bfe0db6d82125be66058a70e",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/ru.lproj/Localizable.strings",
+    "bytes": 37290,
+    "sha256": "db40a2406e7a8300a85ffa6c9766d73933aaba0cd5876a352cc75ba248593120",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/setappPublicKey.pem",
+    "bytes": 799,
+    "sha256": "ecb65629a53f72aa25b00d60e1e7be4dc4a3c281c6fa0c941c23fe60a5981d3c",
+    "extension": ".pem"
+  },
+  {
+    "path": "Contents/Resources/sk.lproj/Localizable.strings",
+    "bytes": 35718,
+    "sha256": "3dffbf4be2955a220422ff00052f4ecdc216f632f38dea9040bec107b5761a85",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/snoopy.gif",
+    "bytes": 29549,
+    "sha256": "61705b784b50aba20e4d67b5b595a3a10955187065a06a95a2569795262f8ffb",
+    "extension": ".gif"
+  },
+  {
+    "path": "Contents/Resources/sr.lproj/Localizable.strings",
+    "bytes": 35718,
+    "sha256": "3dffbf4be2955a220422ff00052f4ecdc216f632f38dea9040bec107b5761a85",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/sv.lproj/Localizable.strings",
+    "bytes": 35730,
+    "sha256": "ea151e53614625e71aa369e1376369dba1b5b46e9d5bc330a4827c7853eada68",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/swift-crypto_CCryptoBoringSSL.bundle/Contents/Info.plist",
+    "bytes": 1150,
+    "sha256": "ffd087f553d681c112457b1efb2c3eab3131dcf130afa602e0188505244f694d",
+    "extension": ".plist"
+  },
+  {
+    "path": "Contents/Resources/swift-crypto_CCryptoBoringSSL.bundle/Contents/Resources/PrivacyInfo.xcprivacy",
+    "bytes": 398,
+    "sha256": "42fb8a30dd8d7ba0900e1bf17fe64ed8c12cfdb8a9c791ab6b4e1eceb0f299c0",
+    "extension": ".xcprivacy"
+  },
+  {
+    "path": "Contents/Resources/swift-crypto_CCryptoBoringSSLShims.bundle/Contents/Info.plist",
+    "bytes": 1160,
+    "sha256": "70db6f8bcf7f112aaaea57ddc497833e49ec11f1a3a013fd3064d69f11239e57",
+    "extension": ".plist"
+  },
+  {
+    "path": "Contents/Resources/swift-crypto_CCryptoBoringSSLShims.bundle/Contents/Resources/PrivacyInfo.xcprivacy",
+    "bytes": 398,
+    "sha256": "42fb8a30dd8d7ba0900e1bf17fe64ed8c12cfdb8a9c791ab6b4e1eceb0f299c0",
+    "extension": ".xcprivacy"
+  },
+  {
+    "path": "Contents/Resources/swift-crypto_Crypto.bundle/Contents/Info.plist",
+    "bytes": 1130,
+    "sha256": "436c3613a28e3abc1fd10cf9f69dad875727c058b10626c8061dea71b3b37be0",
+    "extension": ".plist"
+  },
+  {
+    "path": "Contents/Resources/swift-crypto_Crypto.bundle/Contents/Resources/PrivacyInfo.xcprivacy",
+    "bytes": 398,
+    "sha256": "42fb8a30dd8d7ba0900e1bf17fe64ed8c12cfdb8a9c791ab6b4e1eceb0f299c0",
+    "extension": ".xcprivacy"
+  },
+  {
+    "path": "Contents/Resources/swift-crypto_CryptoBoringWrapper.bundle/Contents/Info.plist",
+    "bytes": 1156,
+    "sha256": "92f1cf366ae456767aefb283d55d81d66eb5aab07b82dbd68233b8b0b63b484b",
+    "extension": ".plist"
+  },
+  {
+    "path": "Contents/Resources/swift-crypto_CryptoBoringWrapper.bundle/Contents/Resources/PrivacyInfo.xcprivacy",
+    "bytes": 398,
+    "sha256": "42fb8a30dd8d7ba0900e1bf17fe64ed8c12cfdb8a9c791ab6b4e1eceb0f299c0",
+    "extension": ".xcprivacy"
+  },
+  {
+    "path": "Contents/Resources/swift-crypto__CryptoExtras.bundle/Contents/Info.plist",
+    "bytes": 1144,
+    "sha256": "6166339b8c42324fb4eaa32dcbe4224448b1aa8be25b62a5ca0d02106c111c02",
+    "extension": ".plist"
+  },
+  {
+    "path": "Contents/Resources/swift-crypto__CryptoExtras.bundle/Contents/Resources/PrivacyInfo.xcprivacy",
+    "bytes": 398,
+    "sha256": "42fb8a30dd8d7ba0900e1bf17fe64ed8c12cfdb8a9c791ab6b4e1eceb0f299c0",
+    "extension": ".xcprivacy"
+  },
+  {
+    "path": "Contents/Resources/tr.lproj/Localizable.strings",
+    "bytes": 37394,
+    "sha256": "b0a2599fb91359cce5fb9d6d772f87b15a1c9f989ec9a6c28cf6350c24881c56",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/tray.lottie",
+    "bytes": 1946,
+    "sha256": "d3795f2cd6216c9d4c1705a2a8e8ad88f0b2c527f4066b425e9859d7cd7e30df",
+    "extension": ".lottie"
+  },
+  {
+    "path": "Contents/Resources/uk.lproj/Localizable.strings",
+    "bytes": 36986,
+    "sha256": "40cf3537cc2debf3aecfa8f2ebec1b859226f9aed40c310d6a985a1ce248a102",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/update.lottie",
+    "bytes": 1974,
+    "sha256": "0532c1003a9512510e656f4814ff6d0b65213b45b8eb491476860faf0f78c2b4",
+    "extension": ".lottie"
+  },
+  {
+    "path": "Contents/Resources/vi.lproj/Localizable.strings",
+    "bytes": 36120,
+    "sha256": "3e55ae98a8bdd48a102e1687900bc9fec460177706b55cb3b7d0d1e2ff8996a4",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/zh-Hans.lproj/Localizable.strings",
+    "bytes": 29178,
+    "sha256": "26667bea6a81698ecc3182220fe556758ae0ebedd713fe602c6369aaf74d68b2",
+    "extension": ".strings"
+  },
+  {
+    "path": "Contents/Resources/zh-Hant.lproj/Localizable.strings",
+    "bytes": 29330,
+    "sha256": "68e6432b3230122e7bb457a1bc0ab163c67e1719f013e82ab28b959b9c9336e5",
+    "extension": ".strings"
+  }
+]

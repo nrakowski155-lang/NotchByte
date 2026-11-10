@@ -1,0 +1,2 @@
+Executable=/Users/nathanaelrakowski/Downloads/NotchNook.app/Contents/Frameworks/MediaRemoteAdapter.framework/Versions/A/MediaRemoteAdapter
+warning: Specifying ':' in the path is deprecated and will not work in a future release

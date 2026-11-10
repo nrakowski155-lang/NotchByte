@@ -1,0 +1,1616 @@
+[
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_AuthorizationCopyRights",
+    "demangled": "_AuthorizationCopyRights"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_AuthorizationCreate",
+    "demangled": "_AuthorizationCreate"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_AuthorizationFree",
+    "demangled": "_AuthorizationFree"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_AuthorizationRightGet",
+    "demangled": "_AuthorizationRightGet"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_AuthorizationRightSet",
+    "demangled": "_AuthorizationRightSet"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_CFBooleanGetValue",
+    "demangled": "_CFBooleanGetValue"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_CFBundleCopyInfoDictionaryInDirectory",
+    "demangled": "_CFBundleCopyInfoDictionaryInDirectory"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_CFErrorGetCode",
+    "demangled": "_CFErrorGetCode"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_CFPreferencesCopyAppValue",
+    "demangled": "_CFPreferencesCopyAppValue"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_CFPreferencesSetValue",
+    "demangled": "_CFPreferencesSetValue"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_CFPreferencesSynchronize",
+    "demangled": "_CFPreferencesSynchronize"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_CFRelease",
+    "demangled": "_CFRelease"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_CFStringConvertEncodingToNSStringEncoding",
+    "demangled": "_CFStringConvertEncodingToNSStringEncoding"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_CFStringConvertIANACharSetNameToEncoding",
+    "demangled": "_CFStringConvertIANACharSetNameToEncoding"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_CGEventSourceSecondsSinceLastEventType",
+    "demangled": "_CGEventSourceSecondsSinceLastEventType"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_CGImageDestinationAddImageFromSource",
+    "demangled": "_CGImageDestinationAddImageFromSource"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_CGImageDestinationCreateWithURL",
+    "demangled": "_CGImageDestinationCreateWithURL"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_CGImageDestinationFinalize",
+    "demangled": "_CGImageDestinationFinalize"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_CGImageSourceCopyPropertiesAtIndex",
+    "demangled": "_CGImageSourceCopyPropertiesAtIndex"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_CGImageSourceCreateWithURL",
+    "demangled": "_CGImageSourceCreateWithURL"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_CGImageSourceGetCount",
+    "demangled": "_CGImageSourceGetCount"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_IOPMCopyAssertionsByProcess",
+    "demangled": "_IOPMCopyAssertionsByProcess"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSApp",
+    "demangled": "_NSApp"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSApplicationDidBecomeActiveNotification",
+    "demangled": "_NSApplicationDidBecomeActiveNotification"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSClassFromString",
+    "demangled": "_NSClassFromString"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSCocoaErrorDomain",
+    "demangled": "_NSCocoaErrorDomain"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSFileGroupOwnerAccountID",
+    "demangled": "_NSFileGroupOwnerAccountID"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSFileModificationDate",
+    "demangled": "_NSFileModificationDate"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSFileOwnerAccountID",
+    "demangled": "_NSFileOwnerAccountID"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSFilePosixPermissions",
+    "demangled": "_NSFilePosixPermissions"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSFileSize",
+    "demangled": "_NSFileSize"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSFileType",
+    "demangled": "_NSFileType"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSFileTypeDirectory",
+    "demangled": "_NSFileTypeDirectory"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSFontAttributeName",
+    "demangled": "_NSFontAttributeName"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSFontWeightRegular",
+    "demangled": "_NSFontWeightRegular"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSHomeDirectory",
+    "demangled": "_NSHomeDirectory"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSHomeDirectoryForUser",
+    "demangled": "_NSHomeDirectoryForUser"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSLocalizedDescriptionKey",
+    "demangled": "_NSLocalizedDescriptionKey"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSLocalizedFailureReasonErrorKey",
+    "demangled": "_NSLocalizedFailureReasonErrorKey"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSLocalizedRecoveryOptionsErrorKey",
+    "demangled": "_NSLocalizedRecoveryOptionsErrorKey"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSLocalizedRecoverySuggestionErrorKey",
+    "demangled": "_NSLocalizedRecoverySuggestionErrorKey"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSLog",
+    "demangled": "_NSLog"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSPOSIXErrorDomain",
+    "demangled": "_NSPOSIXErrorDomain"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSStringFromClass",
+    "demangled": "_NSStringFromClass"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSStringFromSelector",
+    "demangled": "_NSStringFromSelector"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSTemporaryDirectory",
+    "demangled": "_NSTemporaryDirectory"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSURLErrorFailingURLErrorKey",
+    "demangled": "_NSURLErrorFailingURLErrorKey"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSUnderlyingErrorKey",
+    "demangled": "_NSUnderlyingErrorKey"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSUserName",
+    "demangled": "_NSUserName"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_NSZeroRect",
+    "demangled": "_NSZeroRect"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSAlert",
+    "demangled": "_OBJC_CLASS_$_NSAlert"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSAnimationContext",
+    "demangled": "_OBJC_CLASS_$_NSAnimationContext"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSApplication",
+    "demangled": "_OBJC_CLASS_$_NSApplication"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSArray",
+    "demangled": "_OBJC_CLASS_$_NSArray"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSAssertionHandler",
+    "demangled": "_OBJC_CLASS_$_NSAssertionHandler"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSAttributedString",
+    "demangled": "_OBJC_CLASS_$_NSAttributedString"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSBox",
+    "demangled": "_OBJC_CLASS_$_NSBox"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSBundle",
+    "demangled": "_OBJC_CLASS_$_NSBundle"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSButton",
+    "demangled": "_OBJC_CLASS_$_NSButton"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSByteCountFormatter",
+    "demangled": "_OBJC_CLASS_$_NSByteCountFormatter"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSCharacterSet",
+    "demangled": "_OBJC_CLASS_$_NSCharacterSet"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSColor",
+    "demangled": "_OBJC_CLASS_$_NSColor"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSCustomTouchBarItem",
+    "demangled": "_OBJC_CLASS_$_NSCustomTouchBarItem"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSData",
+    "demangled": "_OBJC_CLASS_$_NSData"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSDate",
+    "demangled": "_OBJC_CLASS_$_NSDate"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSDateFormatter",
+    "demangled": "_OBJC_CLASS_$_NSDateFormatter"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSDictionary",
+    "demangled": "_OBJC_CLASS_$_NSDictionary"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSError",
+    "demangled": "_OBJC_CLASS_$_NSError"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSException",
+    "demangled": "_OBJC_CLASS_$_NSException"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSFileManager",
+    "demangled": "_OBJC_CLASS_$_NSFileManager"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSFont",
+    "demangled": "_OBJC_CLASS_$_NSFont"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSHTTPURLResponse",
+    "demangled": "_OBJC_CLASS_$_NSHTTPURLResponse"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSImage",
+    "demangled": "_OBJC_CLASS_$_NSImage"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSInvocation",
+    "demangled": "_OBJC_CLASS_$_NSInvocation"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSKeyedArchiver",
+    "demangled": "_OBJC_CLASS_$_NSKeyedArchiver"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSKeyedUnarchiver",
+    "demangled": "_OBJC_CLASS_$_NSKeyedUnarchiver"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSLayoutConstraint",
+    "demangled": "_OBJC_CLASS_$_NSLayoutConstraint"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSLocale",
+    "demangled": "_OBJC_CLASS_$_NSLocale"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSMutableArray",
+    "demangled": "_OBJC_CLASS_$_NSMutableArray"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSMutableCharacterSet",
+    "demangled": "_OBJC_CLASS_$_NSMutableCharacterSet"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSMutableDictionary",
+    "demangled": "_OBJC_CLASS_$_NSMutableDictionary"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSMutableSet",
+    "demangled": "_OBJC_CLASS_$_NSMutableSet"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSMutableURLRequest",
+    "demangled": "_OBJC_CLASS_$_NSMutableURLRequest"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSNotificationCenter",
+    "demangled": "_OBJC_CLASS_$_NSNotificationCenter"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSNumber",
+    "demangled": "_OBJC_CLASS_$_NSNumber"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSObject",
+    "demangled": "_OBJC_CLASS_$_NSObject"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSOperationQueue",
+    "demangled": "_OBJC_CLASS_$_NSOperationQueue"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSProcessInfo",
+    "demangled": "_OBJC_CLASS_$_NSProcessInfo"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSProgressIndicator",
+    "demangled": "_OBJC_CLASS_$_NSProgressIndicator"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSRunningApplication",
+    "demangled": "_OBJC_CLASS_$_NSRunningApplication"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSScrollView",
+    "demangled": "_OBJC_CLASS_$_NSScrollView"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSSet",
+    "demangled": "_OBJC_CLASS_$_NSSet"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSString",
+    "demangled": "_OBJC_CLASS_$_NSString"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSTextView",
+    "demangled": "_OBJC_CLASS_$_NSTextView"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSThread",
+    "demangled": "_OBJC_CLASS_$_NSThread"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSTouchBar",
+    "demangled": "_OBJC_CLASS_$_NSTouchBar"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSURL",
+    "demangled": "_OBJC_CLASS_$_NSURL"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSURLSession",
+    "demangled": "_OBJC_CLASS_$_NSURLSession"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSURLSessionConfiguration",
+    "demangled": "_OBJC_CLASS_$_NSURLSessionConfiguration"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSUserDefaults",
+    "demangled": "_OBJC_CLASS_$_NSUserDefaults"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSValue",
+    "demangled": "_OBJC_CLASS_$_NSValue"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSView",
+    "demangled": "_OBJC_CLASS_$_NSView"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSViewController",
+    "demangled": "_OBJC_CLASS_$_NSViewController"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSWindowController",
+    "demangled": "_OBJC_CLASS_$_NSWindowController"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSWorkspace",
+    "demangled": "_OBJC_CLASS_$_NSWorkspace"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSXMLDocument",
+    "demangled": "_OBJC_CLASS_$_NSXMLDocument"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSXPCConnection",
+    "demangled": "_OBJC_CLASS_$_NSXPCConnection"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_NSXPCInterface",
+    "demangled": "_OBJC_CLASS_$_NSXPCInterface"
+  },
+  {
+    "address": "0x0000000000057008",
+    "kind": "S",
+    "name": "_OBJC_CLASS_$_SPUAppcastItemStateResolver",
+    "demangled": "_OBJC_CLASS_$_SPUAppcastItemStateResolver"
+  },
+  {
+    "address": "0x0000000000056a18",
+    "kind": "S",
+    "name": "_OBJC_CLASS_$_SPUDownloadData",
+    "demangled": "_OBJC_CLASS_$_SPUDownloadData"
+  },
+  {
+    "address": "0x0000000000056e28",
+    "kind": "S",
+    "name": "_OBJC_CLASS_$_SPUStandardUpdaterController",
+    "demangled": "_OBJC_CLASS_$_SPUStandardUpdaterController"
+  },
+  {
+    "address": "0x0000000000056e78",
+    "kind": "S",
+    "name": "_OBJC_CLASS_$_SPUStandardUserDriver",
+    "demangled": "_OBJC_CLASS_$_SPUStandardUserDriver"
+  },
+  {
+    "address": "0x0000000000056fb8",
+    "kind": "S",
+    "name": "_OBJC_CLASS_$_SPUUpdatePermissionRequest",
+    "demangled": "_OBJC_CLASS_$_SPUUpdatePermissionRequest"
+  },
+  {
+    "address": "0x0000000000057058",
+    "kind": "S",
+    "name": "_OBJC_CLASS_$_SPUUpdater",
+    "demangled": "_OBJC_CLASS_$_SPUUpdater"
+  },
+  {
+    "address": "0x0000000000057148",
+    "kind": "S",
+    "name": "_OBJC_CLASS_$_SPUUpdaterSettings",
+    "demangled": "_OBJC_CLASS_$_SPUUpdaterSettings"
+  },
+  {
+    "address": "0x00000000000573c8",
+    "kind": "S",
+    "name": "_OBJC_CLASS_$_SPUUserUpdateState",
+    "demangled": "_OBJC_CLASS_$_SPUUserUpdateState"
+  },
+  {
+    "address": "0x0000000000057288",
+    "kind": "S",
+    "name": "_OBJC_CLASS_$_SUAppcast",
+    "demangled": "_OBJC_CLASS_$_SUAppcast"
+  },
+  {
+    "address": "0x0000000000057328",
+    "kind": "S",
+    "name": "_OBJC_CLASS_$_SUAppcastItem",
+    "demangled": "_OBJC_CLASS_$_SUAppcastItem"
+  },
+  {
+    "address": "0x00000000000576e8",
+    "kind": "S",
+    "name": "_OBJC_CLASS_$_SUStandardVersionComparator",
+    "demangled": "_OBJC_CLASS_$_SUStandardVersionComparator"
+  },
+  {
+    "address": "0x00000000000579b8",
+    "kind": "S",
+    "name": "_OBJC_CLASS_$_SUUpdatePermissionResponse",
+    "demangled": "_OBJC_CLASS_$_SUUpdatePermissionResponse"
+  },
+  {
+    "address": "0x0000000000057a08",
+    "kind": "S",
+    "name": "_OBJC_CLASS_$_SUUpdater",
+    "demangled": "_OBJC_CLASS_$_SUUpdater"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_WKUserContentController",
+    "demangled": "_OBJC_CLASS_$_WKUserContentController"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_WKUserScript",
+    "demangled": "_OBJC_CLASS_$_WKUserScript"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_WKWebView",
+    "demangled": "_OBJC_CLASS_$_WKWebView"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_WKWebViewConfiguration",
+    "demangled": "_OBJC_CLASS_$_WKWebViewConfiguration"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_WebPreferences",
+    "demangled": "_OBJC_CLASS_$_WebPreferences"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_CLASS_$_WebView",
+    "demangled": "_OBJC_CLASS_$_WebView"
+  },
+  {
+    "address": "0x0000000000056288",
+    "kind": "S",
+    "name": "_OBJC_IVAR_$_SPUStandardUpdaterController.updaterDelegate",
+    "demangled": "_OBJC_IVAR_$_SPUStandardUpdaterController.updaterDelegate"
+  },
+  {
+    "address": "0x0000000000056290",
+    "kind": "S",
+    "name": "_OBJC_IVAR_$_SPUStandardUpdaterController.userDriverDelegate",
+    "demangled": "_OBJC_IVAR_$_SPUStandardUpdaterController.userDriverDelegate"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_METACLASS_$_NSObject",
+    "demangled": "_OBJC_METACLASS_$_NSObject"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_METACLASS_$_NSViewController",
+    "demangled": "_OBJC_METACLASS_$_NSViewController"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_OBJC_METACLASS_$_NSWindowController",
+    "demangled": "_OBJC_METACLASS_$_NSWindowController"
+  },
+  {
+    "address": "0x0000000000057030",
+    "kind": "S",
+    "name": "_OBJC_METACLASS_$_SPUAppcastItemStateResolver",
+    "demangled": "_OBJC_METACLASS_$_SPUAppcastItemStateResolver"
+  },
+  {
+    "address": "0x0000000000056a40",
+    "kind": "S",
+    "name": "_OBJC_METACLASS_$_SPUDownloadData",
+    "demangled": "_OBJC_METACLASS_$_SPUDownloadData"
+  },
+  {
+    "address": "0x0000000000056e50",
+    "kind": "S",
+    "name": "_OBJC_METACLASS_$_SPUStandardUpdaterController",
+    "demangled": "_OBJC_METACLASS_$_SPUStandardUpdaterController"
+  },
+  {
+    "address": "0x0000000000056ea0",
+    "kind": "S",
+    "name": "_OBJC_METACLASS_$_SPUStandardUserDriver",
+    "demangled": "_OBJC_METACLASS_$_SPUStandardUserDriver"
+  },
+  {
+    "address": "0x0000000000056fe0",
+    "kind": "S",
+    "name": "_OBJC_METACLASS_$_SPUUpdatePermissionRequest",
+    "demangled": "_OBJC_METACLASS_$_SPUUpdatePermissionRequest"
+  },
+  {
+    "address": "0x0000000000057080",
+    "kind": "S",
+    "name": "_OBJC_METACLASS_$_SPUUpdater",
+    "demangled": "_OBJC_METACLASS_$_SPUUpdater"
+  },
+  {
+    "address": "0x0000000000057170",
+    "kind": "S",
+    "name": "_OBJC_METACLASS_$_SPUUpdaterSettings",
+    "demangled": "_OBJC_METACLASS_$_SPUUpdaterSettings"
+  },
+  {
+    "address": "0x00000000000573f0",
+    "kind": "S",
+    "name": "_OBJC_METACLASS_$_SPUUserUpdateState",
+    "demangled": "_OBJC_METACLASS_$_SPUUserUpdateState"
+  },
+  {
+    "address": "0x00000000000572b0",
+    "kind": "S",
+    "name": "_OBJC_METACLASS_$_SUAppcast",
+    "demangled": "_OBJC_METACLASS_$_SUAppcast"
+  },
+  {
+    "address": "0x0000000000057350",
+    "kind": "S",
+    "name": "_OBJC_METACLASS_$_SUAppcastItem",
+    "demangled": "_OBJC_METACLASS_$_SUAppcastItem"
+  },
+  {
+    "address": "0x0000000000057710",
+    "kind": "S",
+    "name": "_OBJC_METACLASS_$_SUStandardVersionComparator",
+    "demangled": "_OBJC_METACLASS_$_SUStandardVersionComparator"
+  },
+  {
+    "address": "0x00000000000579e0",
+    "kind": "S",
+    "name": "_OBJC_METACLASS_$_SUUpdatePermissionResponse",
+    "demangled": "_OBJC_METACLASS_$_SUUpdatePermissionResponse"
+  },
+  {
+    "address": "0x0000000000057a30",
+    "kind": "S",
+    "name": "_OBJC_METACLASS_$_SUUpdater",
+    "demangled": "_OBJC_METACLASS_$_SUUpdater"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_SCDynamicStoreCopyConsoleUser",
+    "demangled": "_SCDynamicStoreCopyConsoleUser"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_SMJobRemove",
+    "demangled": "_SMJobRemove"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_SMJobSubmit",
+    "demangled": "_SMJobSubmit"
+  },
+  {
+    "address": "0x0000000000044ee8",
+    "kind": "S",
+    "name": "_SPULatestAppcastItemFoundKey",
+    "demangled": "_SPULatestAppcastItemFoundKey"
+  },
+  {
+    "address": "0x000000000002f66d",
+    "kind": "T",
+    "name": "_SPUMakeUserAgentWithBundle",
+    "demangled": "_SPUMakeUserAgentWithBundle"
+  },
+  {
+    "address": "0x000000000002f6f0",
+    "kind": "T",
+    "name": "_SPUMakeUserAgentWithHost",
+    "demangled": "_SPUMakeUserAgentWithHost"
+  },
+  {
+    "address": "0x0000000000044ed8",
+    "kind": "S",
+    "name": "_SPUNoUpdateFoundReasonKey",
+    "demangled": "_SPUNoUpdateFoundReasonKey"
+  },
+  {
+    "address": "0x0000000000044ee0",
+    "kind": "S",
+    "name": "_SPUNoUpdateFoundUserInitiatedKey",
+    "demangled": "_SPUNoUpdateFoundUserInitiatedKey"
+  },
+  {
+    "address": "0x000000000002705a",
+    "kind": "T",
+    "name": "_SPUSystemNeedsAuthorizationAccessForBundlePath",
+    "demangled": "_SPUSystemNeedsAuthorizationAccessForBundlePath"
+  },
+  {
+    "address": "0x0000000000044ed0",
+    "kind": "S",
+    "name": "_SUSparkleErrorDomain",
+    "demangled": "_SUSparkleErrorDomain"
+  },
+  {
+    "address": "0x0000000000045080",
+    "kind": "S",
+    "name": "_SUSystemProfilerApplicationNameKey",
+    "demangled": "_SUSystemProfilerApplicationNameKey"
+  },
+  {
+    "address": "0x0000000000045088",
+    "kind": "S",
+    "name": "_SUSystemProfilerApplicationVersionKey",
+    "demangled": "_SUSystemProfilerApplicationVersionKey"
+  },
+  {
+    "address": "0x0000000000045090",
+    "kind": "S",
+    "name": "_SUSystemProfilerCPU64bitKey",
+    "demangled": "_SUSystemProfilerCPU64bitKey"
+  },
+  {
+    "address": "0x0000000000045098",
+    "kind": "S",
+    "name": "_SUSystemProfilerCPUCountKey",
+    "demangled": "_SUSystemProfilerCPUCountKey"
+  },
+  {
+    "address": "0x00000000000450a0",
+    "kind": "S",
+    "name": "_SUSystemProfilerCPUFrequencyKey",
+    "demangled": "_SUSystemProfilerCPUFrequencyKey"
+  },
+  {
+    "address": "0x00000000000450b0",
+    "kind": "S",
+    "name": "_SUSystemProfilerCPUSubtypeKey",
+    "demangled": "_SUSystemProfilerCPUSubtypeKey"
+  },
+  {
+    "address": "0x00000000000450a8",
+    "kind": "S",
+    "name": "_SUSystemProfilerCPUTypeKey",
+    "demangled": "_SUSystemProfilerCPUTypeKey"
+  },
+  {
+    "address": "0x00000000000450b8",
+    "kind": "S",
+    "name": "_SUSystemProfilerHardwareModelKey",
+    "demangled": "_SUSystemProfilerHardwareModelKey"
+  },
+  {
+    "address": "0x00000000000450c0",
+    "kind": "S",
+    "name": "_SUSystemProfilerMemoryKey",
+    "demangled": "_SUSystemProfilerMemoryKey"
+  },
+  {
+    "address": "0x00000000000450c8",
+    "kind": "S",
+    "name": "_SUSystemProfilerOperatingSystemVersionKey",
+    "demangled": "_SUSystemProfilerOperatingSystemVersionKey"
+  },
+  {
+    "address": "0x00000000000450d0",
+    "kind": "S",
+    "name": "_SUSystemProfilerPreferredLanguageKey",
+    "demangled": "_SUSystemProfilerPreferredLanguageKey"
+  },
+  {
+    "address": "0x0000000000044ad0",
+    "kind": "S",
+    "name": "_SUUpdaterAppcastItemNotificationKey",
+    "demangled": "_SUUpdaterAppcastItemNotificationKey"
+  },
+  {
+    "address": "0x0000000000044ad8",
+    "kind": "S",
+    "name": "_SUUpdaterAppcastNotificationKey",
+    "demangled": "_SUUpdaterAppcastNotificationKey"
+  },
+  {
+    "address": "0x0000000000044ab8",
+    "kind": "S",
+    "name": "_SUUpdaterDidFindValidUpdateNotification",
+    "demangled": "_SUUpdaterDidFindValidUpdateNotification"
+  },
+  {
+    "address": "0x0000000000044ab0",
+    "kind": "S",
+    "name": "_SUUpdaterDidFinishLoadingAppCastNotification",
+    "demangled": "_SUUpdaterDidFinishLoadingAppCastNotification"
+  },
+  {
+    "address": "0x0000000000044ac0",
+    "kind": "S",
+    "name": "_SUUpdaterDidNotFindUpdateNotification",
+    "demangled": "_SUUpdaterDidNotFindUpdateNotification"
+  },
+  {
+    "address": "0x0000000000044ac8",
+    "kind": "S",
+    "name": "_SUUpdaterWillRestartNotification",
+    "demangled": "_SUUpdaterWillRestartNotification"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_SecCodeCopyDesignatedRequirement",
+    "demangled": "_SecCodeCopyDesignatedRequirement"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_SecStaticCodeCreateWithPath",
+    "demangled": "_SecStaticCodeCreateWithPath"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_UTTypeApplication",
+    "demangled": "_UTTypeApplication"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_UTTypeBundle",
+    "demangled": "_UTTypeBundle"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_UTTypePNG",
+    "demangled": "_UTTypePNG"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "__Block_object_assign",
+    "demangled": "__Block_object_assign"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "__Block_object_dispose",
+    "demangled": "__Block_object_dispose"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "__NSConcreteGlobalBlock",
+    "demangled": "__NSConcreteGlobalBlock"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "__NSConcreteStackBlock",
+    "demangled": "__NSConcreteStackBlock"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "__Unwind_Resume",
+    "demangled": "__Unwind_Resume"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "___CFConstantStringClassReference",
+    "demangled": "___CFConstantStringClassReference"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "___NSArray0__",
+    "demangled": "___NSArray0__"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "___NSDictionary0__",
+    "demangled": "___NSDictionary0__"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "___assert_rtn",
+    "demangled": "___assert_rtn"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "___bzero",
+    "demangled": "___bzero"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "___error",
+    "demangled": "___error"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "___objc_personality_v0",
+    "demangled": "___objc_personality_v0"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "___stack_chk_fail",
+    "demangled": "___stack_chk_fail"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "___stack_chk_guard",
+    "demangled": "___stack_chk_guard"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "__availability_version_check",
+    "demangled": "__availability_version_check"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "__dispatch_main_q",
+    "demangled": "__dispatch_main_q"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "__dispatch_source_type_timer",
+    "demangled": "__dispatch_source_type_timer"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "__objc_empty_cache",
+    "demangled": "__objc_empty_cache"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "__os_log_error_impl",
+    "demangled": "__os_log_error_impl"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "__os_log_impl",
+    "demangled": "__os_log_impl"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_arc4random_uniform",
+    "demangled": "_arc4random_uniform"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_close",
+    "demangled": "_close"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_dispatch_after",
+    "demangled": "_dispatch_after"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_dispatch_async",
+    "demangled": "_dispatch_async"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_dispatch_once",
+    "demangled": "_dispatch_once"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_dispatch_once_f",
+    "demangled": "_dispatch_once_f"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_dispatch_resume",
+    "demangled": "_dispatch_resume"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_dispatch_source_cancel",
+    "demangled": "_dispatch_source_cancel"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_dispatch_source_create",
+    "demangled": "_dispatch_source_create"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_dispatch_source_set_event_handler",
+    "demangled": "_dispatch_source_set_event_handler"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_dispatch_source_set_timer",
+    "demangled": "_dispatch_source_set_timer"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_dispatch_time",
+    "demangled": "_dispatch_time"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_dispatch_walltime",
+    "demangled": "_dispatch_walltime"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_dlsym",
+    "demangled": "_dlsym"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_fchown",
+    "demangled": "_fchown"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_fclose",
+    "demangled": "_fclose"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_fopen",
+    "demangled": "_fopen"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_fread",
+    "demangled": "_fread"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_free",
+    "demangled": "_free"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_fseek",
+    "demangled": "_fseek"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_ftell",
+    "demangled": "_ftell"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_geteuid",
+    "demangled": "_geteuid"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_getxattr",
+    "demangled": "_getxattr"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_kCFBundleIdentifierKey",
+    "demangled": "_kCFBundleIdentifierKey"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_kCFBundleNameKey",
+    "demangled": "_kCFBundleNameKey"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_kCFBundleVersionKey",
+    "demangled": "_kCFBundleVersionKey"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_kCFPreferencesAnyHost",
+    "demangled": "_kCFPreferencesAnyHost"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_kCFPreferencesCurrentUser",
+    "demangled": "_kCFPreferencesCurrentUser"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_kCGImagePropertyPixelHeight",
+    "demangled": "_kCGImagePropertyPixelHeight"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_kCGImagePropertyPixelWidth",
+    "demangled": "_kCGImagePropertyPixelWidth"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_kSMDomainSystemLaunchd",
+    "demangled": "_kSMDomainSystemLaunchd"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_kSMDomainUserLaunchd",
+    "demangled": "_kSMDomainUserLaunchd"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_kUTTypeApplication",
+    "demangled": "_kUTTypeApplication"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_kUTTypeBundle",
+    "demangled": "_kUTTypeBundle"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_kUTTypePNG",
+    "demangled": "_kUTTypePNG"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_mach_absolute_time",
+    "demangled": "_mach_absolute_time"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_mach_timebase_info",
+    "demangled": "_mach_timebase_info"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_malloc",
+    "demangled": "_malloc"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_mkdtemp",
+    "demangled": "_mkdtemp"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_mkstemps",
+    "demangled": "_mkstemps"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_alloc",
+    "demangled": "_objc_alloc"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_autorelease",
+    "demangled": "_objc_autorelease"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_autoreleaseReturnValue",
+    "demangled": "_objc_autoreleaseReturnValue"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_copyWeak",
+    "demangled": "_objc_copyWeak"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_destroyWeak",
+    "demangled": "_objc_destroyWeak"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_enumerationMutation",
+    "demangled": "_objc_enumerationMutation"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_exception_throw",
+    "demangled": "_objc_exception_throw"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_initWeak",
+    "demangled": "_objc_initWeak"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_loadWeakRetained",
+    "demangled": "_objc_loadWeakRetained"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_msgSend",
+    "demangled": "_objc_msgSend"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_msgSendSuper2",
+    "demangled": "_objc_msgSendSuper2"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_msgSend_stret",
+    "demangled": "_objc_msgSend_stret"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_release",
+    "demangled": "_objc_release"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_retain",
+    "demangled": "_objc_retain"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_retainAutorelease",
+    "demangled": "_objc_retainAutorelease"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_retainAutoreleaseReturnValue",
+    "demangled": "_objc_retainAutoreleaseReturnValue"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_retainAutoreleasedReturnValue",
+    "demangled": "_objc_retainAutoreleasedReturnValue"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_retainBlock",
+    "demangled": "_objc_retainBlock"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_setProperty_nonatomic_copy",
+    "demangled": "_objc_setProperty_nonatomic_copy"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_storeStrong",
+    "demangled": "_objc_storeStrong"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_storeWeak",
+    "demangled": "_objc_storeWeak"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_objc_unsafeClaimAutoreleasedReturnValue",
+    "demangled": "_objc_unsafeClaimAutoreleasedReturnValue"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_open",
+    "demangled": "_open"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_os_log_create",
+    "demangled": "_os_log_create"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_os_log_type_enabled",
+    "demangled": "_os_log_type_enabled"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_removexattr",
+    "demangled": "_removexattr"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_rewind",
+    "demangled": "_rewind"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_sscanf",
+    "demangled": "_sscanf"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_statfs$INODE64",
+    "demangled": "_statfs$INODE64"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_strlen",
+    "demangled": "_strlen"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "_sysctlbyname",
+    "demangled": "_sysctlbyname"
+  },
+  {
+    "address": null,
+    "kind": "U",
+    "name": "dyld_stub_binder",
+    "demangled": "dyld_stub_binder"
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "path": "Contents/MacOS/NotchNook",
+    "architecture": "x86_64",
+    "uuid": "a6531939d596337c9364efd4eb5d5085",
+    "function_start_count": 33824
+  },
+  {
+    "path": "Contents/MacOS/NotchNook",
+    "architecture": "arm64",
+    "uuid": "a14bfe6c387c39fda37fc9c61df35b8c",
+    "function_start_count": 33365
+  },
+  {
+    "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Autoupdate",
+    "architecture": "x86_64",
+    "uuid": "af1d0cb0c3a837279eee9443bacac077",
+    "function_start_count": 471
+  },
+  {
+    "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Autoupdate",
+    "architecture": "arm64",
+    "uuid": "f43f46ea6c103040a190129c7411aba2",
+    "function_start_count": 472
+  },
+  {
+    "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Sparkle",
+    "architecture": "x86_64",
+    "uuid": "c913aeb62173351a8064cb30efbe8f5f",
+    "function_start_count": 926
+  },
+  {
+    "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Sparkle",
+    "architecture": "arm64",
+    "uuid": "0e273e3e459c3fa69a864754c5cc30ff",
+    "function_start_count": 927
+  },
+  {
+    "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app/Contents/MacOS/Updater",
+    "architecture": "x86_64",
+    "uuid": "380a4d2728f932909a1707491c908a61",
+    "function_start_count": 179
+  },
+  {
+    "path": "Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app/Contents/MacOS/Updater",
+    "architecture": "arm64",
+    "uuid": "c08d25633a9f32c7bc1744456428fc85",
+    "function_start_count": 179
+  },
+  {
+    "path": "Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Downloader.xpc/Contents/MacOS/Downloader",
+    "architecture": "x86_64",
+    "uuid": "6081932adfef31e3ab0f6cee3f32d192",
+    "function_start_count": 48
+  },
+  {
+    "path": "Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Downloader.xpc/Contents/MacOS/Downloader",
+    "architecture": "arm64",
+    "uuid": "7b5f68b5f5693e4db5accd640ce17b23",
+    "function_start_count": 48
+  },
+  {
+    "path": "Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc/Contents/MacOS/Installer",
+    "architecture": "x86_64",
+    "uuid": "60e75409626c3950a61d7e4ac9ced456",
+    "function_start_count": 63
+  },
+  {
+    "path": "Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc/Contents/MacOS/Installer",
+    "architecture": "arm64",
+    "uuid": "29d245fe63c135e5a49815c95e29e7e1",
+    "function_start_count": 63
+  },
+  {
+    "path": "Contents/Frameworks/Lottie.framework/Versions/A/Lottie",
+    "architecture": "x86_64",
+    "uuid": "294a6dc2123b39a1ac75b1db201a42f1",
+    "function_start_count": 10093
+  },
+  {
+    "path": "Contents/Frameworks/Lottie.framework/Versions/A/Lottie",
+    "architecture": "arm64",
+    "uuid": "4efd391a4e6b3eb383cccdb91c36b983",
+    "function_start_count": 10055
+  },
+  {
+    "path": "Contents/Frameworks/MediaRemoteAdapter.framework/Versions/A/MediaRemoteAdapter",
+    "architecture": "x86_64",
+    "uuid": "489ec7913be03a1d977e2dc902559ed1",
+    "function_start_count": 355
+  },
+  {
+    "path": "Contents/Frameworks/MediaRemoteAdapter.framework/Versions/A/MediaRemoteAdapter",
+    "architecture": "arm64",
+    "uuid": "9a6d3aed807233aca12a88d49ba3dada",
+    "function_start_count": 332
+  }
+]

@@ -1,0 +1,102 @@
+// rea decompile_all
+// name: FUN_100493abc
+// address: 0x100493abc
+// body: available
+// range: 0x100493abc-0x100493c67 inclusive
+// non_contiguous: false
+// provider: Ghidra 12.1.4 (ghidra)
+// analysis_profile: 066f9d6c56d7a436e2061afaa7f68aa9085572cd83e3172cf52ecd30a6101bae
+// limitations: The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.; The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.; Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.; Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.; macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.; Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.; External functions and functions without an analyzable body return null; other decompiler failures remain explicit.
+// pseudocode: provider-specific; not original source
+
+
+ulong FUN_100493abc(ulong param_1,undefined *param_2,char *param_3,void *param_4)
+
+{
+  char *pcVar1;
+  _CocoaArrayWrapper _Var2;
+  code *pcVar3;
+  _StringGuts _Var4;
+  char *pcVar5;
+  ulong uVar6;
+  String SVar7;
+  String SVar8;
+  String SVar9;
+  String SVar10;
+  String SVar11;
+  String SVar12;
+  String SVar13;
+  String SVar14;
+  
+  if ((ulong)param_2 >> 0x3e == 0) {
+    if ((long)param_1 < 0) {
+                    /* WARNING: Does not return */
+      pcVar3 = (code *)SoftwareBreakpoint(1,0x100493b90);
+      (*pcVar3)();
+    }
+    if (*(ulong *)(((ulong)param_2 & 0xffffffffffffff8) + 0x10) <= param_1) {
+                    /* WARNING: Does not return */
+      pcVar3 = (code *)SoftwareBreakpoint(1,0x100493b94);
+      (*pcVar3)();
+    }
+    param_1 = *(ulong *)(((ulong)param_2 & 0xffffffffffffff8) + param_1 * 8 + 0x20);
+    _Var4.unknown = (undefined *)0x0;
+    FUN_10048ea9c();
+    uVar6 = param_1;
+    _swift_unknownObjectRetain();
+    _swift_dynamicCastClass();
+    if (uVar6 != 0) {
+      return param_1;
+    }
+    Swift::_StringGuts::grow(0x52,_Var4);
+    pcVar1 = "Down-casted Array element failed to match the target type\nExpected ";
+    pcVar5 = (char *)0xd000000000000043;
+  }
+  else {
+    _Var2.unknown = (undefined *)((ulong)param_2 & 0xffffffffffffff8);
+    if ((long)param_2 < 0) {
+      _Var2.unknown = param_2;
+    }
+    Swift::_CocoaArrayWrapper::_get_subscript(param_1,_Var2);
+    _Var4.unknown = (undefined *)0x0;
+    FUN_10048ea9c();
+    uVar6 = param_1;
+    _swift_dynamicCastClass();
+    if (uVar6 != 0) {
+      return param_1;
+    }
+    Swift::_StringGuts::grow(0x55,_Var4);
+    pcVar1 = "NSArray element failed to match the Swift Array Element type\nExpected ";
+    pcVar5 = (char *)0xd000000000000046;
+  }
+  SVar9.bridgeObject = (void *)((ulong)(pcVar1 + -0x20) | 0x8000000000000000);
+  SVar9.str = pcVar5;
+  SVar11.bridgeObject = param_4;
+  SVar11.str = param_3;
+  Swift::String::append(SVar9,SVar11);
+  SVar7.bridgeObject = (void *)0xe700000000000000;
+  SVar7.str = (char *)0x79654b796e415f;
+  SVar12.bridgeObject = param_4;
+  SVar12.str = param_3;
+  Swift::String::append(SVar7,SVar12);
+  SVar8.bridgeObject = (void *)0xeb0000000020646e;
+  SVar8.str = (char *)0x756f662074756220;
+  SVar13.bridgeObject = param_4;
+  SVar13.str = param_3;
+  Swift::String::append(SVar8,SVar13);
+  uVar6 = param_1;
+  _swift_getObjectType();
+  _swift_unknownObjectRelease(param_1);
+  SVar9 = Swift::__typeName(SUB81(uVar6,0));
+  SVar14.bridgeObject = param_4;
+  SVar14.str = param_3;
+  Swift::String::append(SVar9,SVar14);
+  _swift_bridgeObjectRelease(SVar9.bridgeObject);
+  SVar10.bridgeObject = (void *)0x2;
+  SVar10.str = (char *)0xb;
+  Swift::_assertionFailure((StaticString)0x1005a93e0,SVar10,0);
+                    /* WARNING: Does not return */
+  pcVar3 = (code *)SoftwareBreakpoint(1,0x100493c68);
+  (*pcVar3)();
+}
+

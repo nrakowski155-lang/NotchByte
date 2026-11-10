@@ -1,0 +1,23 @@
+Executable=/Users/nathanaelrakowski/Downloads/NotchNook.app/Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Installer.xpc/Contents/MacOS/Installer
+Identifier=org.sparkle-project.InstallerLauncher
+Format=bundle with Mach-O universal (x86_64 arm64)
+CodeDirectory v=20500 size=1073 flags=0x10000(runtime) hashes=22+7 location=embedded
+Hash type=sha256 size=32
+CandidateCDHash sha256=41904b65996c6f8f44974ae46295d6a970f0bc5f
+CandidateCDHashFull sha256=41904b65996c6f8f44974ae46295d6a970f0bc5f09ed1f1db3e39d72cc27ce58
+Hash choices=sha256
+CMSDigest=41904b65996c6f8f44974ae46295d6a970f0bc5f09ed1f1db3e39d72cc27ce58
+CMSDigestType=2
+CDHash=41904b65996c6f8f44974ae46295d6a970f0bc5f
+Signature size=8926
+Authority=Developer ID Application: Igor Marcossi (Z2NNLU4F7U)
+Authority=Developer ID Certification Authority
+Authority=Apple Root CA
+Timestamp=22. Jan 2026 at 15:37:34
+Info.plist entries=22
+TeamIdentifier=Z2NNLU4F7U
+Runtime Version=14.2.0
+Sealed Resources version=2 rules=13 files=0
+Internal requirements count=1 size=232
+Total signatures=1
+Chosen signature=1

@@ -1,0 +1,407 @@
+// rea decompile_all
+// name: FUN_1000d089c
+// address: 0x1000d089c
+// body: available
+// range: 0x1000d089c-0x1000d1137 inclusive
+// non_contiguous: false
+// provider: Ghidra 12.1.4 (ghidra)
+// analysis_profile: 066f9d6c56d7a436e2061afaa7f68aa9085572cd83e3172cf52ecd30a6101bae
+// limitations: The session serves operations only after Ghidra reports default auto-analysis complete; incomplete analysis does not expose partial results.; The imported Program and temporary project are ephemeral and deleted on close. Annotation operations edit session database metadata; original executable bytes are never written.; Cancelling an active Ghidra request terminates its ephemeral database and discards session annotations. The selected target remains open; the next provider query imports the original artifact again.; Default-space addresses use lowercase 0x-prefixed hexadecimal; other address spaces use <percent-encoded-space>:0x<hex>.; macOS sessions require a matching executable Ghidra native decompiler; REA checks for it but does not build native components or change Gatekeeper quarantine state.; Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output.; External functions and functions without an analyzable body return null; other decompiler failures remain explicit.
+// pseudocode: provider-specific; not original source
+
+
+/* WARNING: Heritage AFTER dead removal. Example location: x0 : 0x0001000d0c38 */
+/* WARNING: Restarted to delay deadcode elimination for space: register */
+
+void FUN_1000d089c(long param_1,long param_2)
+
+{
+  bool bVar1;
+  undefined4 uVar2;
+  int iVar3;
+  undefined1 uVar4;
+  LottiePlaybackMode LVar5;
+  ReducedMotionOption RVar6;
+  DecodingStrategy DVar7;
+  RenderingEngineOption RVar8;
+  LottieLoopMode LVar9;
+  PlaybackMode PVar10;
+  undefined *puVar11;
+  undefined7 extraout_var;
+  LottieView LVar12;
+  LottieView<undefined> LVar13;
+  undefined7 extraout_var_00;
+  Alignment AVar15;
+  HorizontalAlignment HVar16;
+  VerticalAlignment VVar17;
+  long extraout_x8;
+  long extraout_x8_00;
+  long extraout_x8_01;
+  long extraout_x8_02;
+  long lVar18;
+  long extraout_x8_03;
+  long extraout_x8_04;
+  long extraout_x8_05;
+  long extraout_x8_06;
+  undefined *puVar19;
+  long extraout_x8_07;
+  long extraout_x8_08;
+  long lVar20;
+  long extraout_x12;
+  long extraout_x12_00;
+  long extraout_x12_01;
+  long extraout_x12_02;
+  long extraout_x12_03;
+  long lVar21;
+  undefined8 *puVar22;
+  long lVar23;
+  code *pcVar24;
+  LottieConfiguration LVar25;
+  undefined *apuStack_310 [3];
+  long local_2f8;
+  long local_2f0;
+  undefined *puStack_2e8;
+  long local_2e0;
+  long local_2d8;
+  undefined *local_2d0;
+  undefined *local_2c8;
+  long local_2c0;
+  undefined *local_2b8;
+  undefined *local_2b0;
+  long local_2a8;
+  long lStack_2a0;
+  long local_298;
+  long local_290;
+  long local_288;
+  long local_280;
+  long local_278;
+  long local_270;
+  undefined *local_268;
+  undefined8 uStack_260;
+  undefined1 local_258;
+  undefined1 uStack_250;
+  undefined7 uStack_24f;
+  undefined1 uStack_248;
+  undefined7 uStack_247;
+  undefined *local_200;
+  undefined8 uStack_1f8;
+  undefined1 local_1f0;
+  undefined7 uStack_1ef;
+  undefined1 uStack_1e8;
+  undefined7 uStack_1e7;
+  undefined1 local_1e0;
+  undefined7 uStack_1df;
+  undefined1 uStack_1d8;
+  undefined7 uStack_1d7;
+  undefined1 uStack_1d0;
+  undefined7 uStack_1cf;
+  undefined1 uStack_1c8;
+  undefined7 uStack_1c7;
+  undefined1 local_1c0;
+  undefined7 uStack_1bf;
+  undefined1 uStack_1b8;
+  undefined7 uStack_1b7;
+  undefined7 uStack_198;
+  undefined1 local_191;
+  undefined7 uStack_190;
+  undefined1 uStack_189;
+  undefined7 uStack_188;
+  undefined1 local_181;
+  undefined7 uStack_180;
+  undefined1 uStack_179;
+  undefined7 uStack_178;
+  undefined1 local_171;
+  undefined7 uStack_170;
+  undefined1 uStack_169;
+  undefined7 uStack_168;
+  undefined1 local_161;
+  undefined7 uStack_160;
+  undefined1 uStack_159;
+  undefined7 uStack_158;
+  undefined1 local_151;
+  undefined7 uStack_150;
+  undefined1 uStack_149;
+  undefined7 uStack_148;
+  undefined8 local_140;
+  undefined8 uStack_138;
+  undefined8 uStack_130;
+  undefined8 uStack_128;
+  undefined8 local_120;
+  undefined8 uStack_118;
+  undefined *local_110;
+  undefined8 uStack_108;
+  undefined1 uStack_100;
+  undefined7 uStack_ff;
+  undefined1 uStack_f8;
+  undefined7 uStack_f7;
+  undefined1 local_f0;
+  undefined7 uStack_ef;
+  undefined1 uStack_e8;
+  undefined7 uStack_e7;
+  undefined1 uStack_e0;
+  undefined7 uStack_df;
+  undefined1 uStack_d8;
+  undefined7 uStack_d7;
+  undefined1 local_d0;
+  undefined7 uStack_cf;
+  undefined1 uStack_c8;
+  undefined7 uStack_c7;
+  undefined *puStack_c0;
+  undefined8 uStack_b8;
+  long lVar14;
+  
+  puVar11 = &DAT_100764a18;
+  local_290 = param_2;
+  local_278 = param_1;
+  FUN_1000025c4();
+  apuStack_310[2] = puVar11;
+  (*(code *)PTR____chkstk_darwin_1006fe2d8)(*(undefined8 *)(*(long *)(puVar11 + -8) + 0x40));
+  puVar22 = (undefined8 *)((long)apuStack_310 - (extraout_x8 + 0xfU & 0xfffffffffffffff0));
+  puVar11 = &DAT_100764a20;
+  apuStack_310[1] = (undefined *)puVar22;
+  FUN_1000025c4();
+  (*(code *)PTR____chkstk_darwin_1006fe2d8)(*(undefined8 *)(*(long *)(puVar11 + -8) + 0x40));
+  lVar20 = (long)puVar22 - (extraout_x8_00 + 0xfU & 0xfffffffffffffff0);
+  local_280 = lVar20;
+  (*(code *)PTR____chkstk_darwin_1006fe2d8)();
+  lVar20 = lVar20 - extraout_x12;
+  local_298 = lVar20;
+  LVar5 = Lottie::LottiePlaybackMode::typeMetadataAccessor();
+  extraout_var = (undefined7)((ulong)puVar11 >> 8);
+  lStack_2a0 = CONCAT71(extraout_var,LVar5.value);
+  local_2a8 = *(long *)(lStack_2a0 + -8);
+  (*(code *)PTR____chkstk_darwin_1006fe2d8)(*(undefined8 *)(local_2a8 + 0x40));
+  puVar22 = (undefined8 *)(lVar20 - (extraout_x8_01 + 0xfU & 0xfffffffffffffff0));
+  RVar6 = Lottie::ReducedMotionOption::typeMetadataAccessor();
+  (*(code *)PTR____chkstk_darwin_1006fe2d8)
+            (*(undefined8 *)(*(long *)(CONCAT71(extraout_var,RVar6.value) + -8) + 0x40));
+  lVar18 = (long)puVar22 - (extraout_x8_02 + 0xfU & 0xfffffffffffffff0);
+  local_2e0 = lVar18;
+  DVar7 = Lottie::DecodingStrategy::typeMetadataAccessor();
+  lVar23 = *(long *)(CONCAT71(extraout_var,DVar7.value) + -8);
+  (*(code *)PTR____chkstk_darwin_1006fe2d8)(*(undefined8 *)(lVar23 + 0x40));
+  lVar18 = lVar18 - (extraout_x8_03 + 0xfU & 0xfffffffffffffff0);
+  RVar8 = Lottie::RenderingEngineOption::typeMetadataAccessor();
+  (*(code *)PTR____chkstk_darwin_1006fe2d8)
+            (*(undefined8 *)(*(long *)(CONCAT71(extraout_var,RVar8.value) + -8) + 0x40));
+  puStack_2e8 = (undefined *)Lottie::LottieConfiguration::typeMetadataAccessor();
+  local_2f0 = *(long *)(puStack_2e8 + -8);
+  (*(code *)PTR____chkstk_darwin_1006fe2d8)(*(undefined8 *)(local_2f0 + 0x40));
+  LVar25.unknown =
+       (undefined *)
+       ((lVar18 - (extraout_x8_04 + 0xfU & 0xfffffffffffffff0)) -
+       (extraout_x8_05 + 0xfU & 0xfffffffffffffff0));
+  LVar12.unknown = &DAT_100760b18;
+  FUN_1000025c4();
+  local_2f8 = *(long *)(LVar12.unknown + -8);
+  (*(code *)PTR____chkstk_darwin_1006fe2d8)(*(undefined8 *)(local_2f8 + 0x40));
+  lVar21 = (long)LVar25.unknown - (extraout_x8_06 + 0xfU & 0xfffffffffffffff0);
+  (*(code *)PTR____chkstk_darwin_1006fe2d8)();
+  lVar20 = lVar21 - extraout_x12_00;
+  local_270 = lVar20;
+  (*(code *)PTR____chkstk_darwin_1006fe2d8)();
+  lVar20 = lVar20 - extraout_x12_01;
+  local_2d8 = lVar20;
+  (*(code *)PTR____chkstk_darwin_1006fe2d8)();
+  puVar19 = (undefined *)(lVar20 - extraout_x12_02);
+  puVar11 = &DAT_100764a28;
+  local_2c8 = puVar19;
+  FUN_1000025c4();
+  local_2b8 = puVar11;
+  (*(code *)PTR____chkstk_darwin_1006fe2d8)(*(undefined8 *)(*(long *)(puVar11 + -8) + 0x40));
+  puVar19 = puVar19 + -(extraout_x8_07 + 0xfU & 0xfffffffffffffff0);
+  puVar11 = &DAT_100764a30;
+  local_2d0 = puVar19;
+  FUN_1000025c4();
+  local_2b0 = puVar11;
+  (*(code *)PTR____chkstk_darwin_1006fe2d8)(*(undefined8 *)(*(long *)(puVar11 + -8) + 0x40));
+  lVar20 = (long)puVar19 - (extraout_x8_08 + 0xfU & 0xfffffffffffffff0);
+  local_288 = lVar20;
+  (*(code *)PTR____chkstk_darwin_1006fe2d8)();
+  local_2c0 = lVar20 - extraout_x12_03;
+  LVar13 = Lottie::LottieView::_init();
+  Lottie::RenderingEngineOption::get_coreAnimation((RenderingEngineOption)(__int8)LVar13.unknown);
+  lVar14 = lVar18;
+  (**(code **)(lVar23 + 0x68))
+            (lVar18,*(undefined4 *)
+                     PTR___enum_case_for_Lottie_DecodingStrategy_dictionaryBased_Lottie_DecodingStrategy_Type___>_Lottie_DecodingStrategy_1006fe1a0
+             ,CONCAT71(extraout_var,DVar7.value));
+  _CGColorSpaceCreateDeviceRGB();
+  lVar20 = local_2e0;
+  Lottie::ReducedMotionOption::get_systemReducedMotionToggle((ReducedMotionOption)(__int8)lVar14);
+  Lottie::LottieConfiguration::init(LVar25.unknown,lVar14,lVar18,lVar14,lVar20);
+  Lottie::LottieView::configuration(LVar25,LVar12);
+  (**(code **)(local_2f0 + 8))(LVar25.unknown,puStack_2e8);
+  lVar20 = local_2f8;
+  pcVar24 = *(code **)(local_2f8 + 8);
+  (*pcVar24)(lVar21,LVar12.unknown);
+  puVar11 = &DAT_100760b88;
+  FUN_1000025c4();
+  iVar3 = *(int *)(puVar11 + 0x40);
+  *puVar22 = 0;
+  *(undefined1 *)(puVar22 + 1) = 0;
+  puVar22[2] = 0x3fe0000000000000;
+  uVar2 = *(undefined4 *)
+           PTR___enum_case_for_Lottie_LottieLoopMode_playOnce_Lottie_LottieLoopMode_Type___>_Lottie_LottieLoopMode_1006fe178
+  ;
+  LVar9 = Lottie::LottieLoopMode::typeMetadataAccessor();
+  extraout_var_00 = (undefined7)((ulong)puVar11 >> 8);
+  lVar14 = CONCAT71(extraout_var_00,LVar9.value);
+  (**(code **)(*(long *)(lVar14 + -8) + 0x68))((long)puVar22 + (long)iVar3,uVar2,lVar14);
+  uVar2 = *(undefined4 *)
+           PTR___enum_case_for_Lottie_LottiePlaybackMode_PlaybackMode_fromProgress_Lottie_LottiePlaybackMode_PlaybackMode_Type___>__CoreGraphics_CGFloat__CoreGraphics_CGFloat_Lottie_LottieLoopMode___>_Lottie_LottiePlaybackMode_PlaybackMode_1006fe0b8
+  ;
+  PVar10 = Lottie::LottiePlaybackMode::PlaybackMode::typeMetadataAccessor();
+  lVar14 = CONCAT71(extraout_var_00,PVar10.value);
+  (**(code **)(*(long *)(lVar14 + -8) + 0x68))(puVar22,uVar2,lVar14);
+  lVar21 = lStack_2a0;
+  lVar18 = local_2a8;
+  (**(code **)(local_2a8 + 0x68))
+            (puVar22,*(undefined4 *)
+                      PTR___enum_case_for_Lottie_LottiePlaybackMode_playing_Lottie_LottiePlaybackMode_Type___>__Lottie_LottiePlaybackMode_PlaybackMode___>_Lottie_LottiePlaybackMode_1006fe0e8
+             ,lStack_2a0);
+  lVar23 = local_270;
+  lVar14 = local_2d8;
+  Lottie::LottieView::playbackMode((LottiePlaybackMode)(__int8)puVar22,LVar12);
+  (**(code **)(lVar18 + 8))(puVar22,lVar21);
+  lVar18 = local_298;
+  (*pcVar24)(lVar23,LVar12.unknown);
+  AVar15.unknown = local_2c8;
+  Lottie::LottieView::resizable(LVar12);
+  (*pcVar24)(lVar14,LVar12.unknown);
+  HVar16.unknown = local_2d0;
+  (**(code **)(lVar20 + 0x10))(local_2d0,AVar15.unknown,LVar12.unknown);
+  iVar3 = *(int *)(local_2b8 + 0x24);
+  *(undefined8 *)(HVar16.unknown + iVar3) = 0;
+  *(undefined2 *)((long)(HVar16.unknown + iVar3) + 8) = 0x101;
+  (*pcVar24)(AVar15.unknown,LVar12.unknown);
+  SwiftUI::Alignment::get_center(AVar15);
+  SwiftUI::_FrameLayout::_init((Alignment)0x4062c00000000000);
+  lVar20 = local_2c0;
+  FUN_100009848(HVar16.unknown,local_2c0,&DAT_100764a28);
+  lVar14 = local_290;
+  puVar22 = (undefined8 *)(lVar20 + *(int *)(local_2b0 + 0x24));
+  puVar22[1] = uStack_138;
+  *puVar22 = local_140;
+  puVar22[3] = uStack_128;
+  puVar22[2] = uStack_130;
+  puVar22[5] = uStack_118;
+  puVar22[4] = local_120;
+  FUN_100009a38(HVar16.unknown,&DAT_100764a28);
+  HVar16 = SwiftUI::HorizontalAlignment::get_center(HVar16);
+  local_268 = (undefined *)((ulong)local_268 & 0xffffffffffffff00);
+  FUN_1000d12c0(&local_200,lVar14);
+  uStack_e8 = uStack_1d8;
+  uStack_e7 = uStack_1d7;
+  local_f0 = local_1e0;
+  uStack_ef = uStack_1df;
+  uStack_d8 = uStack_1c8;
+  uStack_d7 = uStack_1c7;
+  uStack_e0 = uStack_1d0;
+  uStack_df = uStack_1cf;
+  uStack_c8 = uStack_1b8;
+  uStack_c7 = uStack_1b7;
+  local_d0 = local_1c0;
+  uStack_cf = uStack_1bf;
+  uStack_f8 = uStack_1e8;
+  uStack_f7 = uStack_1e7;
+  uStack_100 = local_1f0;
+  uStack_ff = uStack_1ef;
+  uStack_108 = uStack_1f8;
+  local_110 = local_200;
+  uStack_b8 = uStack_1f8;
+  puStack_c0 = local_200;
+  FUN_1000d2104(&local_110,FUN_100029a4c);
+  FUN_1000d2104(&puStack_c0,FUN_100029af0);
+  uStack_179 = uStack_f8;
+  uStack_178 = uStack_f7;
+  local_181 = uStack_100;
+  uStack_180 = uStack_ff;
+  uStack_169 = uStack_e8;
+  uStack_168 = uStack_e7;
+  local_171 = local_f0;
+  uStack_170 = uStack_ef;
+  uStack_159 = uStack_d8;
+  uStack_158 = uStack_d7;
+  local_161 = uStack_e0;
+  uStack_160 = uStack_df;
+  uStack_149 = uStack_c8;
+  uStack_148 = uStack_c7;
+  local_151 = local_d0;
+  uStack_150 = uStack_cf;
+  uStack_189 = (undefined1)uStack_108;
+  uStack_188 = (undefined7)((ulong)uStack_108 >> 8);
+  local_191 = SUB81(local_110,0);
+  uStack_190 = (undefined7)((ulong)local_110 >> 8);
+  local_270 = CONCAT44(local_270._4_4_,(uint)(byte)local_268);
+  uStack_1f8 = *(undefined8 *)(lVar14 + 0x20);
+  local_200 = *(undefined **)(lVar14 + 0x18);
+  VVar17.unknown = &DAT_100761e40;
+  FUN_1000025c4();
+  SwiftUI::State::get_wrappedValue((State)(char)VVar17.unknown);
+  bVar1 = (long)local_268 < 3;
+  if (!bVar1) {
+    VVar17 = SwiftUI::VerticalAlignment::get_center(VVar17);
+    puVar19 = apuStack_310[1];
+    *(undefined **)apuStack_310[1] = VVar17.unknown;
+    *(undefined8 *)((long)puVar19 + 8) = 0;
+    *(undefined1 *)((long)puVar19 + 0x10) = 1;
+    puVar11 = &DAT_100764a50;
+    FUN_1000025c4();
+    FUN_1000d15a4((long)puVar19 + (long)*(int *)(puVar11 + 0x2c),lVar14);
+    FUN_100009b40(&DAT_100764a58,&DAT_100764a18,
+                  PTR_SwiftUI__SwiftUI__HStack<undefined>_>SwiftUI__View_100700ab8);
+    FUN_1000d21e4();
+    (extension_SwiftUI)::SwiftUI::View::_buttonStyle(lVar18);
+    FUN_100009a38(puVar19,&DAT_100764a18);
+  }
+  puVar11 = &DAT_100764a40;
+  FUN_1000025c4();
+  (**(code **)(*(long *)(puVar11 + -8) + 0x38))(lVar18,bVar1,1,puVar11);
+  lVar14 = local_288;
+  FUN_100009848(lVar20,local_288,&DAT_100764a30);
+  lVar21 = local_280;
+  FUN_100009848(lVar18,local_280,&DAT_100764a20);
+  lVar23 = local_278;
+  FUN_100009848(lVar14,local_278,&DAT_100764a30);
+  puVar11 = &DAT_100764a48;
+  FUN_1000025c4();
+  puVar22 = (undefined8 *)(lVar23 + *(int *)(puVar11 + 0x30));
+  uStack_260 = 0x3ff0000000000000;
+  uVar4 = (undefined1)local_270;
+  uStack_24f = uStack_190;
+  uStack_248 = uStack_189;
+  uStack_250 = local_191;
+  uStack_247 = uStack_188;
+  puVar22[1] = 0x3ff0000000000000;
+  *puVar22 = HVar16.unknown;
+  puVar22[3] = CONCAT71(uStack_190,local_191);
+  puVar22[2] = CONCAT71(uStack_198,uVar4);
+  puVar22[0xc] = CONCAT71(uStack_148,uStack_149);
+  puVar22[9] = CONCAT71(uStack_160,local_161);
+  puVar22[8] = CONCAT71(uStack_168,uStack_169);
+  puVar22[0xb] = CONCAT71(uStack_150,local_151);
+  puVar22[10] = CONCAT71(uStack_158,uStack_159);
+  puVar22[5] = CONCAT71(uStack_180,local_181);
+  puVar22[4] = CONCAT71(uStack_188,uStack_189);
+  puVar22[7] = CONCAT71(uStack_170,local_171);
+  puVar22[6] = CONCAT71(uStack_178,uStack_179);
+  local_268 = HVar16.unknown;
+  local_258 = uVar4;
+  FUN_100009848(lVar21,lVar23 + *(int *)(puVar11 + 0x40),&DAT_100764a20);
+  FUN_1000d2174(&local_268,FUN_100029a4c);
+  FUN_100009a38(lVar18,&DAT_100764a20);
+  FUN_100009a38(lVar20,&DAT_100764a30);
+  FUN_100009a38(lVar21,&DAT_100764a20);
+  uStack_1e7 = uStack_190;
+  local_1e0 = uStack_189;
+  uStack_1e8 = local_191;
+  uStack_1f8 = 0x3ff0000000000000;
+  uStack_1df = uStack_188;
+  local_200 = HVar16.unknown;
+  local_1f0 = uVar4;
+  FUN_1000d2174(&local_200,FUN_100029af0);
+  FUN_100009a38(lVar14,&DAT_100764a30);
+  return;
+}
+

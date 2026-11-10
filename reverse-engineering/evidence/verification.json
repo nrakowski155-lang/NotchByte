@@ -1,0 +1,12 @@
+{
+  "original_regular_files": 331,
+  "original_symlinks": 12,
+  "json_files_validated": 74,
+  "decompile_journal_status_counts": {
+    "written": 35667,
+    "failed": 1,
+    "external": 2169
+  },
+  "errors": [],
+  "note": "Checks integrity and parseability; does not establish semantic equivalence or runtime correctness."
+}
