@@ -1,2 +1,0 @@
-Executable=/Users/nathanaelrakowski/Downloads/NotchNook.app/Contents/Frameworks/Lottie.framework/Versions/A/Lottie
-warning: Specifying ':' in the path is deprecated and will not work in a future release

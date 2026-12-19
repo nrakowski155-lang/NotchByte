@@ -1,12 +1,67 @@
 # NotchByte
 
-macOS-Projekt mit aktuellem Nachbau, ursprünglicher Implementierung und technischen Analyseunterlagen.
+Native macOS-Notch auf Basis von [boring.notch](https://github.com/TheBoredTeam/boring.notch/tree/b7611bb). Die beiden Seiten der Notch passen sich an Agenten, Mikrofon, Wiedergabe, Ladevorgang und Dateiablage an. Fahre mit der Maus über die Notch oder klicke darauf, um die Bedienung direkt unter der Kamera zu öffnen.
 
-- `app/`: aktueller Stand aus „NotchByte Rebuilt“, einschließlich Xcode-Projekt, Tests und eingebundener Bibliotheken.
-- `archive/NotchByte-original/`: früherer Stand aus „NotchByte“.
-- `reverse-engineering/`: vorhandene Analyseberichte, Indizes und Belege.
-- Einrichtung: [app/README.md](app/README.md).
+- **Medien** zeigt Titel, Interpret, Cover und Zeit, soweit der Player diese Angaben liefert. Die Wiedergabe lässt sich auch im Kopfbereich der anderen Ansichten steuern.
+- **Mikrofon** erscheint als orangefarbenes Symbol, wenn Core Audio eine laufende Audioeingabe meldet. Der Hinweis am Symbol nennt die zugehörigen Apps, wenn macOS sie identifizieren kann. Ein Klick öffnet die Toneingabe. NotchByte nimmt dafür keinen Ton auf.
+- **Dateien** öffnet die vorhandene Ablage mit Drag-and-drop und AirDrop. [NotchDrop](https://github.com/Lakr233/NotchDrop) ist die funktionale Referenz.
+- **Teleprompter** bleibt beim Verlassen der Notch geöffnet. Der Editor unterstützt Import, Export, Countdown, Tempo, Schriftgröße, Pause und Rücksprung. Inspiriert von [notchprompt](https://github.com/saif0200/notchprompt).
+- **Agenten** zeigt lokale Sitzungen von Codex und Claude Code mit Projekt, Uhrzeit und Status. Die animierte Quadratmatrix steht für laufende Arbeit. Freigaben haben Vorrang. Ein Abschluss oder Abbruch bleibt 15 Sekunden in der kompakten Notch sichtbar. Ein Pfeil in der Liste führt zur laufenden Desktop-App. Die Entscheidung über Freigaben bleibt im jeweiligen Client. Inspiriert von [vibe-notch](https://github.com/farouqaldori/vibe-notch).
 
-## Umfang der Sicherung
+## Einrichten und bedienen
 
-Stand: 10. November 2026. Die Quellen wurden aus den vorhandenen Arbeitsordnern zusammengeführt; die Ursprungsdateien bleiben erhalten. Enthalten sind Quellcode, benötigte Ressourcen, Tests und vorhandene Dokumentation. Ausgenommen sind Zugangsdaten, lokale Arbeitsdaten, Build-Caches, installierte Abhängigkeiten und doppelte ZIP-Exporte. Chatverläufe sind nicht Bestandteil dieses Quellcode-Repositories.
+Beim ersten Start kannst du Musikstatus, KI-Agenten, Teleprompter, Dateiablage, Mikrofonanzeige und App-Kürzel einzeln wählen. Über **Einstellungen → NotchByte** kannst du die Auswahl später ändern und die Einführung wiederholen.
+
+- Wähle im Teleprompter **Tempo**, **Zeit** für eine feste Dauer oder **Sprache** für den lokalen Abgleich mit gesprochenen Wörtern. Starte die Vorschau und drücke **Start**. Die Leertaste pausiert und setzt fort. **Stopp** setzt die Position zurück. **Esc**, **⌘W**, das Kreuz und der Eintrag im NotchByte-Menü schließen den Teleprompter.
+- Der Sprachmodus nutzt ein lokales deutsches oder englisches Sprachmodell. Beim Start fragt macOS nach Mikrofon und Spracherkennung. Ohne passendes Sprachmodell bleiben Zeit und Tempo verfügbar. Das Mikrofon wird beim Pausieren und Schließen freigegeben.
+- Wähle unter **Einstellungen → HUDs** zuerst **Zugriff anfragen**. Erlaube NotchByte bzw. NotchByte Helper unter **Datenschutz & Sicherheit → Bedienungshilfen**. Schalte danach die Steuerung für Lautstärke und Helligkeit ein. **HUD testen** zeigt eine Vorschau ohne Änderung der Lautstärke.
+- Die App-Kürzel liegen in der geöffneten Notch unter den macOS-Menüs. Mit Bedienungshilfen kann NotchByte das erste verfügbare Menüleistensymbol der gewählten App betätigen. Sonst aktiviert es die App. Die Originalsymbole bleiben erhalten.
+- Die animierten Balken neben dem Musiktitel folgen dem Wiedergabestatus. Die Animation benötigt keine Aufnahme des Systemtons und stellt keine gemessenen Frequenzen dar.
+
+## Lokal bauen
+
+Xcode 26 oder neuer und macOS 15.6 oder neuer. Das Projekt heißt intern weiterhin `boringNotch.xcodeproj`.
+
+```sh
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
+  xcodebuild -project boringNotch.xcodeproj -scheme boringNotch -derivedDataPath .build build
+open .build/Build/Products/Debug/NotchByte.app
+```
+
+## Agenten verbinden
+
+Starte NotchByte einmal, damit macOS den App-Container anlegt. Die folgenden Befehle installieren den lokalen Empfänger und ergänzen die Benutzerkonfigurationen. Vor einer Änderung entsteht eine Sicherung neben der jeweiligen Datei.
+
+```sh
+python3 scripts/agent-hooks.py install codex
+python3 scripts/agent-hooks.py install claude
+```
+
+1. Öffne in Codex **Einstellungen → Hooks** oder im CLI `/hooks`. Prüfe die sieben NotchByte-Einträge aus `~/.codex/hooks.json` und markiere sie als vertrauenswürdig. Bis dahin überspringt Codex die Hooks, darunter die Meldung für Freigaben. Siehe [Codex-Hooks](https://learn.chatgpt.com/docs/hooks).
+2. Starte eine neue lokale Claude-Code-Sitzung. Die [Claude-Code-Hooks](https://code.claude.com/docs/en/hooks) sind in `~/.claude/settings.json` eingetragen. Gewöhnliche Claude-Chats liefern diese Ereignisse nicht.
+3. Öffne die Notch und wähle **Agenten**. Die Ansicht zeigt die letzten 24 Stunden. Nach einer Stunde ohne neue Meldung wechselt ein offener Status zu „Inaktiv“.
+
+Der Empfänger speichert pro Sitzung nur Quelle, Ereignistyp, Zeitpunkt, Namen des Projektordners und Sitzungs-ID in `~/Library/Containers/app.notchbyte.NotchByte/Data/Library/Application Support/NotchByte/AgentEvents`. Er speichert keine Prompts, Antworten oder Werkzeugargumente. Beim Start einer Sitzung entfernt er alte Ereignisdateien.
+
+Zusätzlich hat die App Lesezugriff auf `~/.codex/sessions/`. Sie wertet lokal die Sitzungs- und Statusfelder kürzlich geänderter Protokolle aus, damit auch bereits laufende Codex-Aufgaben sichtbar sind. Die Hook-Ereignisse und diese Statusmeldungen werden je Sitzung zusammengeführt.
+
+Mit `python3 scripts/agent-hooks.py remove codex` oder `python3 scripts/agent-hooks.py remove claude` entfernst du die jeweiligen Hook-Einträge. Das Auslesen der lokalen Codex-Statusfelder ist davon unabhängig.
+
+### Weitere KI-Apps
+
+NotchByte erkennt laufende Desktop-Apps wie Claude, ChatGPT, Cursor, Copilot, Perplexity, Windsurf, Ollama und LM Studio. „App geöffnet“ beschreibt nur den Prozessstatus. Für konkrete Arbeitsmeldungen kannst du zusätzlich die [Gemini-CLI-Hooks](https://geminicli.com/docs/hooks/reference/) und [Cursor-Hooks](https://cursor.com/docs/agent/hooks) installieren.
+
+```sh
+python3 scripts/agent-hooks.py install gemini
+python3 scripts/agent-hooks.py install cursor
+```
+
+Die Befehle ergänzen `~/.gemini/settings.json` und `~/.cursor/hooks.json`. Ersetze `install` durch `remove`, um die Einträge zu entfernen. Gemini CLI meldet auch Freigabeanfragen. Cursor meldet Arbeitsbeginn, Werkzeugnutzung und Abschluss.
+
+## Tests
+
+`scripts/test-live-activity.sh` prüft die Statuspriorität, unvollständige Protokollzeilen, Zeitabläufe, Medieninformationen und alle vier Hook-Konfigurationen mit temporären Testdaten.
+
+## Lizenz
+
+Der Fork verwendet GPL-3.0. Lizenz und Hinweise zu Abhängigkeiten stehen in `LICENSE` und `THIRD_PARTY_LICENSES`.

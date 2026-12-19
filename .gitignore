@@ -1,54 +1,54 @@
-
-
-# Local caches, generated builds and editor state
-.DS_Store
-node_modules/
-.next/
-.gradle/
-.idea/
-.venv/
-__pycache__/
-DerivedData/
-SourcePackages/
-Pods/
-build/
-Build/
-Builds/
-xcuserdata/
+# Xcode
 *.xcuserstate
-*.xcresult/
-*.xcarchive/
-*.app/
-.firebase/
-.freebuff/
-.impeccable/
-.openai/
+*.xcuserdata
+*.xcscheme
+*.xcuserdatad
+*.pbxuser
+*.xccheckout
+*.xcscheme
+*.xcplayground
+*.xcuserdatad
+*.xctest
+*.xcuserdata
+*.xcodeproj/xcshareddata/WorkspaceSettings.xcsettings
+
+# CocoaPods
+Pods/
+podfile.lock
+
+# Carthage
+Carthage/Build/
+
+# Swift Package Manager
 .swiftpm/
-.cache/
-# Intermediate working data and duplicate packaged exports
-/work/
-/downloads/
-**/work/
+.build/
+
+# Derived data
+DerivedData/
+
+# Build output
+build/
+*.app
+*.dSYM
+
+# Temporary files
+*.swp
+*.swo
+*.tmp
 *.log
-*.zip
-*.tar.gz
-*.apk
+
+# Other
+*.DS_Store
+*.vscode/
+*.idea/
+
+# User-specific files
+*.xcuserdatad/
+*.xcscheme
+*.xcodeproj/xcuserdata
+*.xcodeproj/project.xcuserdata
+
+# Build artifacts
 *.ipa
-*.dmg
-# Credentials and machine-specific settings
-.env
-.env.*
-*.env
-!.env.example
-!.env.template
-local.properties
-*.p12
-*.p8
-*.pem
-*.key
-*.keystore
-*.jks
-*.mobileprovision
-serviceAccount.json
-service-account.json
-credentials.json
+*.xcarchive
+*.dSYM

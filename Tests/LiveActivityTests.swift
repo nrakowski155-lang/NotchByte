@@ -1,0 +1,81 @@
+import Foundation
+
+// Run with scripts/test-live-activity.sh. No access to real conversations or players.
+@main
+struct LiveActivityTests {
+    static func main() async throws {
+        var script = ScriptFollower("Heute testen wir, ob die Stimme wirklich folgt.")
+        precondition(script.follow("Heute testen wir") == 3.0/8)
+        precondition(script.follow("Heute testen wir") == 3.0/8)
+        precondition(script.follow("Heute testen wir ob DIE Stimme") == 6.0/8)
+        script.resume(at: 0.75)
+        precondition(script.follow("wirklich folgt") == 1)
+        script.resume(at: 0)
+        precondition(script.follow("Stille") == 0)
+        let files = FileManager.default
+        let root = files.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let logs = root.appendingPathComponent("sessions")
+        let hooks = root.appendingPathComponent("events")
+        defer { try? files.removeItem(at: root) }
+        for directory in [logs, hooks] {
+            try files.createDirectory(at: directory, withIntermediateDirectories: true)
+        }
+
+        let now = Date()
+        let iso = ISO8601DateFormatter()
+        let reader = AgentEventReader(hooksDirectory: hooks, rolloutsDirectory: logs)
+        let log = logs.appendingPathComponent("test.jsonl")
+        func record(_ type: String, after seconds: Double) -> String {
+            let time = iso.string(from: now.addingTimeInterval(seconds))
+            return #"{"timestamp":"\#(time)","type":"event_msg","payload":{"type":"\#(type)"}}"# + "\n"
+        }
+        func hook(_ source: String, _ event: String, after seconds: Double) throws {
+            let data = try JSONSerialization.data(withJSONObject: [
+                "source": source, "event": event, "session": "a", "project": "test",
+                "timestamp": now.timeIntervalSince1970 + seconds
+            ])
+            try data.write(to: hooks.appendingPathComponent("\(source).json"), options: .atomic)
+        }
+
+        let meta = #"{"timestamp":"\#(iso.string(from: now))","type":"session_meta","payload":{"id":"a","cwd":"/tmp/test"}}"#
+        let initial = meta + "\n" + record("task_started", after: 0)
+        try Data(initial.utf8).write(to: log)
+        let start = await reader.read(at: now)
+        precondition(start.count == 1 && start.first?.working == true && start.first?.project == "test")
+        try hook("Codex", "PermissionRequest", after: 1)
+        try hook("Claude Code", "UserPromptSubmit", after: 2)
+        let waiting = await reader.read(at: now.addingTimeInterval(2))
+        precondition(waiting.count == 2 && waiting.first?.needsApproval == true)
+
+        let complete = initial + record("task_complete", after: 4)
+        try Data(complete.dropLast().utf8).write(to: log)
+        let partial = await reader.read(at: now.addingTimeInterval(4))
+        precondition(partial.first?.needsApproval == true)
+        try Data(complete.utf8).write(to: log)
+        let finished = await reader.read(at: now.addingTimeInterval(5))
+        precondition(finished.first?.status == "Fertig")
+        let afterBanner = await reader.read(at: now.addingTimeInterval(20))
+        precondition(afterBanner.first?.source == "Claude Code")
+        let idle = await reader.read(at: now.addingTimeInterval(3700))
+        precondition(idle.allSatisfy { !$0.working && !$0.needsApproval })
+        let old = await reader.read(at: now.addingTimeInterval(86500))
+        precondition(old.isEmpty)
+
+        func snapshot(_ json: String) throws -> PlaybackState {
+            try JSONDecoder().decode(NowPlayingUpdate.self, from: Data(json.utf8)).snapshot(now: now)
+        }
+        let music = try snapshot("""
+        {"payload":{"title":"Äther","artist":"Nova","duration":320,"playing":true,"playbackRate":1.5,
+          "elapsedTime":50,"timestamp":"2024-01-01T00:00:00.500Z","artworkData":"AQI=",
+          "bundleIdentifier":"helper","parentApplicationBundleIdentifier":"player"}}
+        """)
+        precondition(music.title == "Äther" && music.artist == "Nova" && music.bundleIdentifier == "player")
+        precondition(music.isPlaying && music.playbackRate == 1.5 && music.currentTime == 50)
+        precondition(music.lastUpdated.timeIntervalSince1970 == 1704067200.5 && music.artwork == Data([1, 2]))
+        let paused = try snapshot(#"{"payload":{"duration":90,"elapsedTime":91,"playing":false}}"#)
+        precondition(!paused.isPlaying && paused.currentTime == 90 && paused.artwork == nil)
+        let stopped = try snapshot(#"{"payload":null}"#)
+        precondition(stopped.title.isEmpty && !stopped.isPlaying && stopped.bundleIdentifier.isEmpty)
+        print("Agent lifecycle, precedence, partial records, expiration and playback snapshots passed.")
+    }
+}

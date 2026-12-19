@@ -1,3 +1,0 @@
-/Users/nathanaelrakowski/Downloads/NotchNook.app/Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Downloader.xpc/Contents/MacOS/Downloader: Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64:Mach-O 64-bit executable arm64]
-/Users/nathanaelrakowski/Downloads/NotchNook.app/Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Downloader.xpc/Contents/MacOS/Downloader (for architecture x86_64):	Mach-O 64-bit executable x86_64
-/Users/nathanaelrakowski/Downloads/NotchNook.app/Contents/Frameworks/Sparkle.framework/Versions/B/XPCServices/Downloader.xpc/Contents/MacOS/Downloader (for architecture arm64):	Mach-O 64-bit executable arm64
