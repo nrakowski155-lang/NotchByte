@@ -148,8 +148,9 @@ struct MusicControlsView: View {
         GeometryReader { geo in
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 10) {
-                    songInfo(width: max(1,geo.size.width - 58))
+                    songInfo(width: max(1,geo.size.width - (activeSlots.contains(.favorite) ? 58 : 96)))
                     ByteWave(playing: musicManager.isPlaying)
+                    if !activeSlots.contains(.favorite) { FavoriteControlButton() }
                 }
                 if musicManager.songDuration > 0 {
                     musicSlider
@@ -320,20 +321,18 @@ struct MusicControlsView: View {
 struct FavoriteControlButton: View {
     @ObservedObject var musicManager = MusicManager.shared
 
+    @ObservedObject var library = ByteLibrary.shared
     var body: some View {
-        HoverButton(icon: iconName, iconColor: iconColor, scale: .medium) {
-            MusicManager.shared.toggleFavoriteTrack()
-        }
-        .disabled(!musicManager.canFavoriteTrack)
-        .opacity(musicManager.canFavoriteTrack ? 1 : 0.35)
-    }
-
-    private var iconName: String {
-        musicManager.isFavoriteTrack ? "heart.fill" : "heart"
-    }
-
-    private var iconColor: Color {
-        musicManager.isFavoriteTrack ? .red : .primary
+        let song = ByteSong.current(musicManager)
+        let saved = library.contains(song) || (musicManager.canFavoriteTrack && musicManager.isFavoriteTrack)
+        Button {
+            library.set(song,!saved)
+            if musicManager.canFavoriteTrack { musicManager.setFavorite(!saved) }
+        } label: {
+            Image(systemName:saved ? "heart.fill" : "heart").font(.system(size:16))
+                .foregroundStyle(saved ? Color.pink : .white).frame(width:26,height:26)
+        }.buttonStyle(.plain).disabled(song.title.isEmpty)
+         .help(musicManager.canFavoriteTrack ? "Favorit in NotchByte und Apple Music" : "Favorit in NotchByte")
     }
 }
 

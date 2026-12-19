@@ -99,7 +99,10 @@ struct ByteAppSettings: View {
     @ObservedObject var apps = ByteApps.shared
     var body: some View {
         Section("App-Kürzel") {
-            Text("Kürzel erscheinen direkt unter der Menüleiste. Mit Bedienungshilfen öffnet sich das Menü der App, sofern sie eines bereitstellt. Sonst öffnet sich die App.")
+            Button("Originalsymbole in macOS ausblenden …") {
+                if let url = URL(string:"x-apple.systempreferences:com.apple.MenuBar-Settings.extension") { NSWorkspace.shared.open(url) }
+            }
+            Text("Wähle dort unten ›Menüleistensteuerung‹ und deaktiviere die hier angehefteten Apps. Kürzel erscheinen direkt unter der Menüleiste. Mit Bedienungshilfen öffnet sich das Menü der App, sofern sie eines bereitstellt. Sonst öffnet sich die App.")
                 .font(.callout).foregroundStyle(.secondary)
             ForEach(apps.choices) { app in
                 Toggle(isOn: Binding(get: { apps.pinned.contains(app.id) }, set: { enabled in
@@ -129,5 +132,153 @@ struct ByteWave: View {
                 }
             }
         }.frame(width: 48, height: 19).accessibilityHidden(true).allowsHitTesting(false)
+    }
+}
+
+@MainActor
+final class ByteTimer: ObservableObject {
+    static let shared = ByteTimer()
+    @Published private(set) var seconds = 0
+    @Published private(set) var running = false
+    @Published private(set) var finished = false
+    private var task: Task<Void,Never>?
+    var label: String { finished ? "Fertig" : String(format:"%02d:%02d",seconds/60,seconds%60) }
+    func start(_ duration: Int) {
+        reset()
+        seconds = duration
+        running = true
+        let end = Date().addingTimeInterval(Double(duration))
+        task = Task {
+            while !Task.isCancelled {
+                seconds = max(0,Int(ceil(end.timeIntervalSinceNow)))
+                if seconds == 0 { break }
+                try? await Task.sleep(for:.milliseconds(250))
+            }
+            guard !Task.isCancelled else { return }
+            running = false
+            finished = true
+            try? await Task.sleep(for:.seconds(20))
+            if !Task.isCancelled { finished = false }
+        }
+    }
+    func pause() { task?.cancel(); running = false }
+    func reset() { pause(); seconds = 0; finished = false }
+}
+
+struct ByteSong: Codable, Identifiable {
+    let title: String
+    let artist: String
+    let source: String
+    var id: String { [source,title,artist].joined(separator:"\u{1f}") }
+    @MainActor static func current(_ m: MusicManager) -> ByteSong {
+        .init(title:m.songTitle,artist:m.artistName,source:m.bundleIdentifier ?? "")
+    }
+    func search() {
+        var components = URLComponents(string:source == "com.spotify.client" ? "https://open.spotify.com/search" : "https://music.apple.com/search")!
+        let query = title + " " + artist
+        if source == "com.spotify.client" { components.path += "/" + query }
+        else { components.queryItems = [URLQueryItem(name:"term",value:query)] }
+        if let url = components.url { NSWorkspace.shared.open(url) }
+    }
+}
+
+@MainActor
+final class ByteLibrary: ObservableObject {
+    static let shared = ByteLibrary()
+    @Published private(set) var songs: [ByteSong] = {
+        guard let data = UserDefaults.standard.data(forKey:"byteSongs") else { return [] }
+        return (try? JSONDecoder().decode([ByteSong].self,from:data)) ?? []
+    }()
+    func contains(_ song: ByteSong) -> Bool { songs.contains { $0.id == song.id } }
+    func set(_ song: ByteSong, _ enabled: Bool) {
+        guard !song.title.isEmpty else { return }
+        songs.removeAll { $0.id == song.id }
+        if enabled { songs.insert(song,at:0) }
+        UserDefaults.standard.set(try? JSONEncoder().encode(songs),forKey:"byteSongs")
+    }
+}
+
+struct ByteSliders: View {
+    @ObservedObject var volume = VolumeManager.shared
+    @ObservedObject var light = BrightnessManager.shared
+    var body: some View {
+        HStack(spacing: 10) {
+            Button(action: volume.toggleMuteAction) {
+                Image(systemName:volume.isMuted || volume.rawVolume == 0 ? "speaker.slash.fill" : "speaker.wave.2.fill").frame(width:22)
+            }.help("Stummschalten")
+            Slider(value:Binding(get:{volume.rawVolume},set:{volume.setAbsolute($0)})).accessibilityLabel("Systemlautstärke")
+            percent(volume.isMuted ? 0 : volume.rawVolume)
+            Divider().frame(height:14).padding(.horizontal,4)
+            Image(systemName:"sun.max.fill")
+            Slider(value:Binding(get:{light.rawBrightness},set:{light.setAbsolute(value:$0)})).accessibilityLabel("Bildschirmhelligkeit")
+            percent(light.rawBrightness)
+        }.buttonStyle(.plain).controlSize(.small).tint(.white).padding(.horizontal,14)
+            .frame(height:36).background(.white.opacity(0.075),in:Capsule())
+            .onAppear { volume.refresh(); light.refresh() }
+    }
+    func percent(_ value: Float) -> some View {
+        Text("\(Int((value*100).rounded())) %").monospacedDigit().font(.caption).frame(width:40).foregroundStyle(.secondary)
+    }
+}
+
+struct ByteTools: View {
+    @Binding var editing: Bool
+    @FocusState private var focused: Bool
+    @ObservedObject private var clock = ByteTimer.shared
+    @ObservedObject private var library = ByteLibrary.shared
+    @AppStorage("byteQuickNote") private var note = ""
+    @AppStorage("byteMinutes") private var minutes = 15
+    @State private var songs = false
+    var body: some View {
+        VStack(spacing:10) {
+            ByteSliders()
+            HStack(spacing:12) {
+                VStack(spacing:12) {
+                    Label("Timer", systemImage:"timer").foregroundStyle(.secondary)
+                    if clock.seconds > 0 || clock.finished {
+                        Text(clock.label).monospacedDigit().font(.title.bold()).foregroundStyle(.mint)
+                    } else {
+                        Stepper("\(minutes) Min.",value:$minutes,in:1...180).fixedSize()
+                    }
+                    HStack {
+                        MatrixModuleButton(title:clock.running ? "Pause" : clock.seconds > 0 ? "Weiter" : "Start") {
+                            if clock.running { clock.pause() }
+                            else { clock.start(clock.seconds > 0 ? clock.seconds : minutes*60) }
+                        }
+                        Button(action:clock.reset) { Image(systemName:"arrow.counterclockwise") }.buttonStyle(.plain).help("Zurücksetzen")
+                    }
+                }.frame(width:165).frame(maxHeight:.infinity).background(.white.opacity(0.06),in: RoundedRectangle(cornerRadius:16))
+                VStack {
+                    Picker("Ansicht",selection:$songs) {
+                        Text("Schnellnotiz").tag(false)
+                        Text("Favoriten · \(library.songs.count)").tag(true)
+                    }.labelsHidden().pickerStyle(.segmented)
+                    if songs {
+                        if library.songs.isEmpty {
+                            Text("Speichere Titel über das Herz im Player.").foregroundStyle(.secondary).frame(maxHeight:.infinity)
+                        } else {
+                            ScrollView {
+                                ForEach(library.songs) { song in
+                                    HStack {
+                                        Button { song.search() } label: {
+                                            VStack(alignment:.leading) {
+                                                Text(song.title).bold()
+                                                Text(song.artist).foregroundStyle(.secondary)
+                                            }.lineLimit(1)
+                                        }.help("Titel suchen")
+                                        Spacer()
+                                        Button { library.set(song,false) } label: { Image(systemName:"heart.fill").foregroundStyle(.pink) }
+                                            .help("Aus NotchByte entfernen")
+                                    }.buttonStyle(.plain).padding(.horizontal,8).frame(height:40)
+                                }
+                            }
+                        }
+                    } else {
+                        TextEditor(text:$note).focused($focused).onChange(of: focused) { editing = focused }.onDisappear { editing = false }.scrollContentBackground(.hidden).padding(8)
+                            .background(.white.opacity(0.06),in:RoundedRectangle(cornerRadius:12)).accessibilityLabel("Schnellnotiz")
+                    }
+                }
+            }
+        }
     }
 }

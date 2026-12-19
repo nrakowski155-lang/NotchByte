@@ -36,23 +36,29 @@ struct ContentView: View {
     private var agentActivity: MatrixAgentEvent? { agentsEnabled ? agentMonitor.activity : nil }
     private var micActive: Bool { micEnabled && microphone.active }
 
+    @ObservedObject private var clock = ByteTimer.shared
+    @State private var agentsAtEnd = false
+    @State private var mayCloseAgents = false
+    @AppStorage("byteSliders") private var showSliders = true
+    private var showClock: Bool { (clock.running || clock.finished) && agentActivity?.needsApproval != true }
     private enum InlineModule {
-        case agents, prompter
+        case agents, prompter, tools
     }
 
     private var expandedHeight: CGFloat {
         switch inlineModule {
-        case .prompter: return expandedModuleHeight
+        case .prompter, .tools: return expandedModuleHeight
         case .agents:
             let missing = MatrixAgentMonitor.sources.filter { source in
                 !agentMonitor.events.contains { $0.source == source }
             }
             let rows = agentMonitor.events.count + missing.count + byteApps.availableAI.count
             return min(expandedModuleHeight, 102 + CGFloat(rows) * 60)
-        case nil: return openNotchSize.height
+        case nil: return openNotchSize.height + (showSliders && coordinator.currentView == .home ? 46 : 0)
         }
     }
 
+    @State private var editingTools = false
     private var prompterIsPinned: Bool { inlineModule == .prompter }
 
     private var liveMediaTitle: String? {
@@ -65,10 +71,11 @@ struct ContentView: View {
 
     private var showsLiveIsland: Bool {
         vm.notchState == .closed && !vm.hideOnClosed
-            && (agentActivity != nil || micActive || liveMediaTitle != nil || charging || hasFiles)
+            && (showClock || agentActivity != nil || micActive || liveMediaTitle != nil || charging || hasFiles)
     }
 
     private var liveWingWidth: CGFloat {
+        if showClock { return 85 }
         if let agent = agentActivity {
             let width: CGFloat = agent.needsApproval || agent.source.count > 6 ? 114 : 90
             return width + (micActive ? 23 : 0) + (agentMonitor.activeCount > 1 ? 20 : 0)
@@ -120,6 +127,7 @@ struct ContentView: View {
     private var computedChinWidth: CGFloat {
         var chinWidth: CGFloat = vm.closedNotchSize.width
 
+        if coordinator.sneakPeek.show && Defaults[.inlineHUD] && vm.notchState == .closed && coordinator.sneakPeek.type != .music && coordinator.sneakPeek.type != .battery { return chinWidth + 208 }
         if coordinator.expandingView.type == .battery && coordinator.expandingView.show
             && !micActive && agentActivity == nil
             && vm.notchState == .closed && Defaults[.showPowerStatusNotifications]
@@ -213,7 +221,7 @@ struct ContentView: View {
                                 try? await Task.sleep(for: .milliseconds(100))
                                 guard !Task.isCancelled else { return }
                                 await MainActor.run {
-                                    if self.vm.notchState == .open && !self.prompterIsPinned && !self.isHovering && !self.vm.isBatteryPopoverActive && !SharingStateManager.shared.preventNotchClose {
+                                    if self.vm.notchState == .open && !self.prompterIsPinned && !self.editingTools && !self.isHovering && !self.vm.isBatteryPopoverActive && !SharingStateManager.shared.preventNotchClose {
                                         self.vm.close()
                                     }
                                 }
@@ -416,11 +424,14 @@ struct ContentView: View {
                     case .prompter:
                         MatrixPrompter(close: dismissPrompt)
                     case .agents:
-                        MatrixAgentView()
+                        MatrixAgentView(atEnd: $agentsAtEnd)
+                    case .tools:
+                        ByteTools(editing: $editingTools)
                     case nil:
                         switch coordinator.currentView {
                         case .home:
                             NotchHomeView(albumArtNamespace: albumArtNamespace)
+                            if showSliders { ByteSliders() }
                         case .shelf:
                             ShelfView()
                         }
@@ -466,7 +477,14 @@ struct ContentView: View {
                     selectInlineModule(.agents)
                 }
             }
-            if appsEnabled && !prompterIsPinned { ByteShortcuts() }
+            if appsEnabled && !prompterIsPinned && inlineModule != .tools { ByteShortcuts() }
+            if !prompterIsPinned {
+                Button { if inlineModule == .tools { dismissPrompt() } else { selectInlineModule(.tools) } } label: {
+                    Image(systemName: inlineModule == .tools ? "xmark" : "slider.horizontal.3")
+                        .foregroundStyle(clock.running ? Color.mint : Color.white)
+                        .frame(width:30,height:30).background(.white.opacity(0.1),in:Circle())
+                }.buttonStyle(.plain).help("Kontrollzentrum · Timer, Notiz und Favoriten")
+            }
             if prompterIsPinned {
                 Button(action: dismissPrompt) {
                     Image(systemName: "xmark").font(.system(size: 12, weight: .semibold))
@@ -487,7 +505,7 @@ struct ContentView: View {
                 if micActive {
                     MicrophoneButton()
                 }
-                if let event = agentActivity {
+                if showClock { Label("Timer", systemImage:"timer") } else if let event = agentActivity {
                     if liveMediaTitle != nil {
                         IslandTransport(compact: true)
                     }
@@ -512,7 +530,7 @@ struct ContentView: View {
             Color.clear.frame(width: vm.closedNotchSize.width - 16)
                 .accessibilityHidden(true)
             HStack(spacing: 6) {
-                if let event = agentActivity {
+                if showClock { Text(clock.label).monospacedDigit().foregroundStyle(.mint) } else if let event = agentActivity {
                     AgentIndicator(event: event)
                 } else if liveMediaTitle != nil {
                     MatrixMark(animated: true).frame(width: 16, height: 16)
@@ -540,7 +558,7 @@ struct ContentView: View {
     }
 
     private func openActivity() {
-        if let event = agentActivity, !vm.hideOnClosed,
+        if showClock { selectInlineModule(.tools) } else if let event = agentActivity, !vm.hideOnClosed,
            event.needsApproval || liveMediaTitle == nil {
             selectInlineModule(.agents)
         } else if liveMediaTitle != nil {
@@ -550,10 +568,12 @@ struct ContentView: View {
     }
 
     private func selectInlineModule(_ module: InlineModule?) {
+        editingTools = false
+        mayCloseAgents = false
         inlineModule = module
         guard let window = vm.notchWindow as? BoringNotchSkyLightWindow else { return }
-        window.acceptsNotchKeyboardInput = module == .prompter
-        if module == .prompter {
+        window.acceptsNotchKeyboardInput = module == .prompter || module == .tools
+        if window.acceptsNotchKeyboardInput {
             window.makeKeyAndOrderFront(nil)
         } else if window.isKeyWindow {
             window.resignKey()
@@ -767,7 +787,7 @@ struct ContentView: View {
                         self.isHovering = false
                     }
                     
-                    if self.vm.notchState == .open && !self.prompterIsPinned && !self.vm.isBatteryPopoverActive && !SharingStateManager.shared.preventNotchClose {
+                    if self.vm.notchState == .open && !self.prompterIsPinned && !self.editingTools && !self.vm.isBatteryPopoverActive && !SharingStateManager.shared.preventNotchClose {
                         self.vm.close()
                     }
                 }
@@ -801,7 +821,12 @@ struct ContentView: View {
     }
 
     private func handleUpGesture(translation: CGFloat, phase: NSEvent.Phase) {
-        guard vm.notchState == .open && !vm.isHoveringCalendar else { return }
+        guard vm.notchState == .open && !vm.isHoveringCalendar && inlineModule != .tools && inlineModule != .prompter else { return }
+        if inlineModule == .agents {
+            if phase == .ended || phase == .cancelled { mayCloseAgents = false; gestureProgress = 0; return }
+            if phase == .began { mayCloseAgents = agentsAtEnd }
+            guard agentsAtEnd && mayCloseAgents && translation > max(95, Defaults[.gestureSensitivity]) else { return }
+        }
 
         withAnimation(animationSpring) {
             gestureProgress = (translation / Defaults[.gestureSensitivity]) * -20

@@ -15,8 +15,28 @@ Beim ersten Start kannst du Musikstatus, KI-Agenten, Teleprompter, Dateiablage, 
 - Wähle im Teleprompter **Tempo**, **Zeit** für eine feste Dauer oder **Sprache** für den lokalen Abgleich mit gesprochenen Wörtern. Starte die Vorschau und drücke **Start**. Die Leertaste pausiert und setzt fort. **Stopp** setzt die Position zurück. **Esc**, **⌘W**, das Kreuz und der Eintrag im NotchByte-Menü schließen den Teleprompter.
 - Der Sprachmodus nutzt ein lokales deutsches oder englisches Sprachmodell. Beim Start fragt macOS nach Mikrofon und Spracherkennung. Ohne passendes Sprachmodell bleiben Zeit und Tempo verfügbar. Das Mikrofon wird beim Pausieren und Schließen freigegeben.
 - Wähle unter **Einstellungen → HUDs** zuerst **Zugriff anfragen**. Erlaube NotchByte bzw. NotchByte Helper unter **Datenschutz & Sicherheit → Bedienungshilfen**. Schalte danach die Steuerung für Lautstärke und Helligkeit ein. **HUD testen** zeigt eine Vorschau ohne Änderung der Lautstärke.
-- Die App-Kürzel liegen in der geöffneten Notch unter den macOS-Menüs. Mit Bedienungshilfen kann NotchByte das erste verfügbare Menüleistensymbol der gewählten App betätigen. Sonst aktiviert es die App. Die Originalsymbole bleiben erhalten.
+- Die App-Kürzel liegen in der geöffneten Notch unter den macOS-Menüs. Mit Bedienungshilfen kann NotchByte das erste verfügbare Menüleistensymbol der gewählten App betätigen. Sonst aktiviert es die App. Über **Einstellungen → NotchByte → Originalsymbole in macOS ausblenden** gelangst du zur Menüleistensteuerung. Blende dort nur Apps aus, deren Kürzel du angeheftet hast. Das Ausblenden gilt systemweit, auch wenn NotchByte beendet ist.
 - Die animierten Balken neben dem Musiktitel folgen dem Wiedergabestatus. Die Animation benötigt keine Aufnahme des Systemtons und stellt keine gemessenen Frequenzen dar.
+
+## Neu in 2.9
+
+- **Medien** enthält Regler für Systemlautstärke und Bildschirmhelligkeit. Ein Klick auf den Lautsprecher schaltet stumm. Die Regler lassen sich in den NotchByte-Einstellungen ausblenden. Welche Geräte sich steuern lassen, hängt vom jeweiligen Audioausgang und Display ab.
+- **Herz** speichert Titel, Interpret und Quelle lokal. Wenn der Player die Favoritenfunktion von Apple Music unterstützt, fordert NotchByte dort ebenfalls die Änderung an. Spotify-Titel bleiben ausschließlich in der lokalen Liste. Ein Klick auf den Titel öffnet die Suche. Das Entfernen aus der Liste betrifft nur NotchByte.
+- **Reglersymbol** öffnet einen Timer für 1 bis 180 Minuten, eine automatisch gespeicherte Schnellnotiz und die Favoriten. Der laufende Timer bleibt in der kompakten Notch sichtbar. Er endet beim Beenden der App.
+- **Agenten** lassen sich bis zum Ende durchscrollen. Erst eine weitere deutliche Wischbewegung am Listenende schließt die Ansicht. Der Nachlauf des Trackpads zählt dabei nicht.
+
+### Funktionsabgleich
+
+| Bereich | Bereits vorhanden oder in 2.9 ergänzt | Zurückgestellt |
+| --- | --- | --- |
+| Musik | Cover, Titel, Interpret, Wiedergabe, Spulen, animierte Balken, Favoriten | Musikerkennung, Lautstärke pro App |
+| System | Lautstärke, Helligkeit, Laden, Akku, Mikrofon, Kameraspiegel | Umfassende Geräteübersicht, Fokus- und Aufnahmeerkennung |
+| Dateien | Mehrfachablage, Drag-and-drop, AirDrop | Downloadüberwachung, öffentliche Freigabelinks |
+| Produktivität | Termine, Schnellnotiz, Timer, App-Kürzel, Teleprompter | Zwischenablageverlauf, Wetter, Meeting-Transkripte |
+| Agenten | Sitzungsstatus und Hinweise auf ausstehende Entscheidungen | Freigaben direkt in der Notch, CI- und Serverüberwachung |
+| Darstellung | Modulauswahl, Matrix-Logo, Einführung, externe Displays | Zusätzliche dauerhaft sichtbare Systemstatistiken |
+
+Timer und Notiz teilen sich die Ansicht mit den Favoriten, damit die Hauptansicht für Medien und aktuelle Ereignisse frei bleibt. NotchByte sammelt für diese Funktionen weder den Inhalt der Zwischenablage noch Gesprächsverläufe.
 
 ## Lokal bauen
 

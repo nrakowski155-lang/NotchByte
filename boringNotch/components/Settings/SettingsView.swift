@@ -15,6 +15,7 @@ import SwiftUI
 import SwiftUIIntrospect
 
 struct SettingsView: View {
+    @AppStorage("byteSliders") var showSliders = true
     @State private var selectedTab = "NotchByte"
     @State private var accentColorUpdateTrigger = UUID()
 
@@ -28,7 +29,7 @@ struct SettingsView: View {
         NavigationSplitView {
             List(selection: $selectedTab) {
                 NavigationLink(value: "NotchByte") {
-                    Label("NotchByte", systemImage: "square.grid.3x3.fill")
+                    Label { Text("NotchByte") } icon: { Image("ByteMenu").renderingMode(.template) }
                 }
                 NavigationLink(value: "General") {
                     Label("General", systemImage: "gear")
@@ -84,6 +85,7 @@ struct SettingsView: View {
                                 Button("Einrichten …") { ByteSetup.shared.show() }
                             }
                             ByteModules().padding(.vertical, 6)
+                            Toggle("Lautstärke und Helligkeit unter Medien", isOn: $showSliders)
                         }
                         ByteAppSettings()
                     }.navigationTitle("NotchByte")

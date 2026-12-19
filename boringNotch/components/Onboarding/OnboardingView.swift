@@ -42,15 +42,26 @@ struct OnboardingView: View {
         ZStack {
             Color.black
             RadialGradient(colors:[.mint.opacity(0.13), .clear], center: .top, startRadius: 15, endRadius: 335)
-            ByteSky().opacity(page == 1 ? 0.25 : 1)
+            ByteSky().opacity(page == 1 ? 0.1 : 0.36)
+            VStack {
+                HStack {
+                    Image("ByteMenu").renderingMode(.template).foregroundStyle(.white)
+                    Spacer()
+                    if page == 0 { ByteWave(playing:true) }
+                    else if page == 1 { MatrixMark(animated:true).frame(width:18,height:18) }
+                    else { Image(systemName:"checkmark").foregroundStyle(.mint) }
+                }.padding(.horizontal,22).frame(width:[240.0,300,370][page],height:38)
+                 .background(.black, in:UnevenRoundedRectangle(bottomLeadingRadius:18,bottomTrailingRadius:18))
+                Spacer()
+            }.allowsHitTesting(false)
             VStack(spacing: 0) {
                 Spacer()
                 if page == 0 {
-                    Image("ByteLogo").resizable().frame(width: 136,height:136)
+                    Image("ByteLogo").resizable().frame(width: 112,height:112)
                         .shadow(color:.mint.opacity(0.16),radius:32)
                         .scaleEffect(arrived ? 1 : 0.68)
-                    Text("NotchByte").font(.system(size: 54,weight:.bold)).tracking(-2).padding(.top, 5)
-                    Text("Deine Musik, deine Apps und deine Agenten.\nDirekt an der Notch.")
+                    Text("NotchByte").font(.system(size: 46,weight:.bold)).tracking(-2).padding(.top, 5)
+                    Text("Musik steuern, Timer starten und Agenten im Blick behalten.\nFahre mit der Maus an den oberen Bildschirmrand.")
                         .font(.system(size:17)).lineSpacing(4).foregroundStyle(.secondary).padding(.top, 10)
                 } else if page == 1 {
                     Text("Was gehört in deine Notch?").font(.system(size: 30, weight:.bold))
@@ -67,7 +78,7 @@ struct OnboardingView: View {
                     .background(.black, in:Capsule()).overlay(Capsule().stroke(.white.opacity(0.19)))
                     .shadow(color:.mint.opacity(0.23),radius:28).padding(.bottom,36)
                     Text("Ganz oben. Immer griffbereit.").font(.system(size: 32, weight:.bold))
-                    Text("Fahre oben in die Bildschirmmitte, um die Notch zu öffnen.\nÜber das Zahnrad wählst du Apps und Berechtigungen.")
+                    Text("Fahre oben in die Bildschirmmitte, um die Notch zu öffnen.\nDie Regler öffnen Timer, Schnellnotiz und Favoriten.")
                         .font(.system(size:16)).lineSpacing(5).foregroundStyle(.secondary).padding(.top, 13)
                 }
                 Spacer()

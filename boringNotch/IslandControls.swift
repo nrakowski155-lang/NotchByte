@@ -102,6 +102,9 @@ struct AgentIndicator: View {
 }
 
 struct MatrixAgentView: View {
+    @Binding var atEnd: Bool
+    @State private var viewport: CGFloat = 0
+    @State private var bottom: CGFloat = .infinity
     @ObservedObject private var apps = ByteApps.shared
     @ObservedObject private var monitor = MatrixAgentMonitor.shared
 
@@ -130,6 +133,15 @@ struct MatrixAgentView: View {
                 }
             }
             .padding(.vertical, 4)
+            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named("agentScroll")).maxY } action: { y in
+                bottom = y
+                atEnd = y <= viewport + 2
+            }
+        }
+        .coordinateSpace(name: "agentScroll")
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { h in
+            viewport = h
+            atEnd = bottom <= h + 2
         }
         .scrollIndicators(.automatic)
     }
