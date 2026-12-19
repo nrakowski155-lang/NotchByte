@@ -13,20 +13,14 @@ struct InlineHUD: View {
     @Binding var type: SneakContentType
     @Binding var value: CGFloat
     @Binding var icon: String
-    @Binding var hoverAnimation: Bool
-    @Binding var gestureProgress: CGFloat
     var body: some View {
-        HStack(spacing: 0) {
-            HStack(spacing: 7) {
-                Image(systemName: icon.isEmpty ? symbol : icon).font(.system(size: 13, weight:.medium))
-                if Defaults[.showClosedNotchHUDPercentage] || type == .mic {
-                    Text(type == .mic ? (value == 0 ? "Aus" : "An") : "\(Int((value*100).rounded())) %")
-                        .monospacedDigit().contentTransition(.numericText())
-                }
-            }.frame(width:104)
-            Color.clear.frame(width:vm.closedNotchSize.width - 16)
+        HStack(spacing: 10) {
+            Image(systemName: icon.isEmpty ? symbol : icon)
+                .font(.system(size: 13, weight: .medium)).frame(width: 19)
+                .contentTransition(.symbolEffect(.replace))
             if type == .mic {
-                Text("Mikrofon").frame(width:104)
+                Text(value == 0 ? "Mikrofon aus" : "Mikrofon an")
+                Spacer()
             } else {
                 DraggableProgressBar(value: $value, onChange: { v in
                     switch type {
@@ -35,10 +29,15 @@ struct InlineHUD: View {
                     case .backlight: KeyboardBacklightManager.shared.setAbsolute(value: Float(v))
                     default: break
                     }
-                }).frame(width:80,height:6).frame(width:104)
+                }).frame(height: 6).animation(.smooth(duration: 0.13), value: value)
+                if vm.notchState == .open ? Defaults[.showOpenNotchHUDPercentage] : Defaults[.showClosedNotchHUDPercentage] {
+                    Text("\(Int((value*100).rounded())) %").monospacedDigit()
+                        .contentTransition(.numericText()).frame(width: 42, alignment: .trailing)
+                }
             }
-        }.font(.system(size:11,weight:.semibold)).foregroundStyle(.white)
-         .frame(height:vm.effectiveClosedNotchHeight)
+        }
+        .font(.system(size: 11, weight: .semibold)).foregroundStyle(.white)
+        .padding(.horizontal, 10).frame(height: 25).padding(.bottom, 5)
     }
 
     private var symbol: String {
@@ -76,26 +75,4 @@ struct InlineHUD: View {
         }
     }
     
-    func Type2Name(_ type: SneakContentType) -> String {
-        switch(type) {
-            case .volume:
-                return "Volume"
-            case .brightness:
-                return "Brightness"
-            case .backlight:
-                return "Backlight"
-            case .mic:
-                return "Mic"
-            default:
-                return ""
-        }
-    }
-}
-
-#Preview {
-    InlineHUD(type: .constant(.brightness), value: .constant(0.4), icon: .constant(""), hoverAnimation: .constant(false), gestureProgress: .constant(0))
-        .padding(.horizontal, 8)
-        .background(Color.black)
-        .padding()
-        .environmentObject(BoringViewModel())
 }

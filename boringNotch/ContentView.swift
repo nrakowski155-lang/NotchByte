@@ -42,7 +42,7 @@ struct ContentView: View {
     @AppStorage("byteSliders") private var showSliders = true
     private var showClock: Bool { (clock.running || clock.finished) && agentActivity?.needsApproval != true }
     private enum InlineModule {
-        case agents, prompter, tools
+        case agents, prompter, tools, media
     }
 
     private var expandedHeight: CGFloat {
@@ -54,10 +54,12 @@ struct ContentView: View {
             }
             let rows = agentMonitor.events.count + missing.count + byteApps.availableAI.count
             return min(expandedModuleHeight, 102 + CGFloat(rows) * 60)
-        case nil: return openNotchSize.height + (showSliders && coordinator.currentView == .home ? 46 : 0)
+        case .media: return openNotchSize.height + (showSliders ? 46 : 0)
+        case nil: return coordinator.currentView == .home ? 60 + max(24, vm.effectiveClosedNotchHeight) + homeHeight : openNotchSize.height
         }
     }
 
+    @State private var homeHeight: CGFloat = 44
     @State private var editingTools = false
     private var prompterIsPinned: Bool { inlineModule == .prompter }
 
@@ -124,10 +126,15 @@ struct ContentView: View {
         )
     }
 
+    private var systemHUD: Bool {
+        coordinator.sneakPeek.show && Defaults[.inlineHUD] && (vm.notchState == .closed || Defaults[.showOpenNotchHUD]) &&
+            coordinator.sneakPeek.type != .music && coordinator.sneakPeek.type != .battery
+    }
+
     private var computedChinWidth: CGFloat {
         var chinWidth: CGFloat = vm.closedNotchSize.width
 
-        if coordinator.sneakPeek.show && Defaults[.inlineHUD] && vm.notchState == .closed && coordinator.sneakPeek.type != .music && coordinator.sneakPeek.type != .battery { return chinWidth + 208 }
+        if coordinator.sneakPeek.show && Defaults[.inlineHUD] && vm.notchState == .closed && coordinator.sneakPeek.type != .music && coordinator.sneakPeek.type != .battery { return max(260, chinWidth) }
         if coordinator.expandingView.type == .battery && coordinator.expandingView.show
             && !micActive && agentActivity == nil
             && vm.notchState == .closed && Defaults[.showPowerStatusNotifications]
@@ -327,7 +334,7 @@ struct ContentView: View {
     func NotchLayout() -> some View {
         VStack(alignment: .leading) {
             VStack(alignment: .leading) {
-                if coordinator.expandingView.type == .battery && coordinator.expandingView.show
+                if !systemHUD && coordinator.expandingView.type == .battery && coordinator.expandingView.show
                     && !micActive && agentActivity == nil && vm.notchState == .closed && Defaults[.showPowerStatusNotifications]
                 {
                     HStack(spacing: 0) {
@@ -354,9 +361,8 @@ struct ContentView: View {
                         .frame(width: 76, alignment: .trailing)
                     }
                     .frame(height: vm.effectiveClosedNotchHeight, alignment: .center)
-                  } else if coordinator.sneakPeek.show && Defaults[.inlineHUD] && (coordinator.sneakPeek.type != .music) && (coordinator.sneakPeek.type != .battery) && vm.notchState == .closed {
-                      InlineHUD(type: $coordinator.sneakPeek.type, value: $coordinator.sneakPeek.value, icon: $coordinator.sneakPeek.icon, hoverAnimation: $isHovering, gestureProgress: $gestureProgress)
-                          .transition(.opacity)
+                  } else if systemHUD && vm.notchState == .closed {
+                      Color.clear.frame(width: max(260, vm.closedNotchSize.width), height: vm.effectiveClosedNotchHeight)
                   } else if showsLiveIsland {
                       liveIsland
                           .transition(.opacity)
@@ -366,8 +372,8 @@ struct ContentView: View {
                   } else if !coordinator.expandingView.show && vm.notchState == .closed && (!musicManager.isPlaying && musicManager.isPlayerIdle) && Defaults[.showNotHumanFace] && !vm.hideOnClosed  {
                       BoringFaceAnimation()
                    } else if vm.notchState == .open {
-                       BoringHeader(showTransport: inlineModule != nil || coordinator.currentView == .shelf,
-                                    showingAgents: inlineModule == .agents) {
+                       BoringHeader(showTransport: inlineModule != .media && (inlineModule != nil || coordinator.currentView == .shelf),
+                                    showingAgents: inlineModule == .agents || (inlineModule == nil && coordinator.currentView == .home)) {
                            selectInlineModule(.agents)
                        }
                            .frame(height: max(24, vm.effectiveClosedNotchHeight))
@@ -376,7 +382,12 @@ struct ContentView: View {
                        Rectangle().fill(.clear).frame(width: vm.closedNotchSize.width - 20, height: vm.effectiveClosedNotchHeight)
                    }
 
-                  if coordinator.sneakPeek.show {
+                  if systemHUD {
+                      InlineHUD(type: $coordinator.sneakPeek.type, value: $coordinator.sneakPeek.value,
+                                icon: $coordinator.sneakPeek.icon)
+                          .frame(width: vm.notchState == .open ? nil : max(260, vm.closedNotchSize.width))
+                          .transition(.move(edge: .top).combined(with: .opacity))
+                  } else if coordinator.sneakPeek.show {
                       if (coordinator.sneakPeek.type != .music) && (coordinator.sneakPeek.type != .battery) && !Defaults[.inlineHUD] && vm.notchState == .closed {
                           SystemEventIndicatorModifier(
                               eventType: $coordinator.sneakPeek.type,
@@ -419,7 +430,7 @@ struct ContentView: View {
               .zIndex(2)
             if vm.notchState == .open {
                 VStack(spacing: 10) {
-                    navigation
+                    if !systemHUD { navigation }
                     switch inlineModule {
                     case .prompter:
                         MatrixPrompter(close: dismissPrompt)
@@ -427,11 +438,16 @@ struct ContentView: View {
                         MatrixAgentView(atEnd: $agentsAtEnd)
                     case .tools:
                         ByteTools(editing: $editingTools)
+                    case .media:
+                        NotchHomeView(albumArtNamespace: albumArtNamespace)
+                        if showSliders { ByteSliders() }
                     case nil:
                         switch coordinator.currentView {
                         case .home:
-                            NotchHomeView(albumArtNamespace: albumArtNamespace)
-                            if showSliders { ByteSliders() }
+                            ByteHome(agentsEnabled: agentsEnabled, media: { selectInlineModule(.media) },
+                                     agents: { selectInlineModule(.agents) }, tools: { selectInlineModule(.tools) })
+                                .fixedSize(horizontal: false, vertical: true)
+                                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { homeHeight = $0 }
                         case .shelf:
                             ShelfView()
                         }
@@ -447,6 +463,7 @@ struct ContentView: View {
                 .opacity(gestureProgress != 0 ? 1.0 - min(abs(gestureProgress) * 0.1, 0.3) : 1.0)
             }
         }
+        .animation(.snappy(duration: 0.24), value: systemHUD)
         .animation(.smooth(duration: 0.3), value: showsLiveIsland)
         .animation(.smooth(duration: 0.3), value: liveWingWidth)
         .animation(.smooth(duration: 0.3), value: inlineModule)
@@ -455,10 +472,14 @@ struct ContentView: View {
 
     private var navigation: some View {
         HStack(spacing: 2) {
-            IslandTab(title: "Medien", symbol: "waveform", selected: inlineModule == nil && coordinator.currentView == .home) {
+            IslandTab(title: "Home", symbol: "house.fill", selected: inlineModule == nil && coordinator.currentView == .home) {
                 selectInlineModule(nil)
                 coordinator.currentView = .home
             }
+            Button { selectInlineModule(.media) } label: {
+                Image(systemName: "waveform").frame(width: 30, height: 30)
+                    .background(.white.opacity(inlineModule == .media ? 0.16 : 0), in: Circle())
+            }.buttonStyle(.plain).help("Medien").accessibilityLabel("Medien")
             if filesEnabled {
                 IslandTab(title: "Dateien", symbol: "tray", selected: inlineModule == nil && coordinator.currentView == .shelf,
                           count: shelf.items.count) {
@@ -533,7 +554,7 @@ struct ContentView: View {
                 if showClock { Text(clock.label).monospacedDigit().foregroundStyle(.mint) } else if let event = agentActivity {
                     AgentIndicator(event: event)
                 } else if liveMediaTitle != nil {
-                    MatrixMark(animated: true).frame(width: 16, height: 16)
+                    ByteWave(playing: true, width: 30)
                     IslandTransport(compact: true)
                 } else if charging {
                     Text("\(Int(batteryModel.levelBattery)) %")
@@ -562,7 +583,7 @@ struct ContentView: View {
            event.needsApproval || liveMediaTitle == nil {
             selectInlineModule(.agents)
         } else if liveMediaTitle != nil {
-            coordinator.currentView = .home
+            selectInlineModule(.media)
         }
         doOpen()
     }
@@ -675,7 +696,7 @@ struct ContentView: View {
                         .frame(width: 50, alignment: .center)
                         .matchedGeometryEffect(id: "spectrum", in: albumArtNamespace)
                         .mask {
-                            AudioSpectrumView(isPlaying: $musicManager.isPlaying)
+                            ByteWave(playing: musicManager.isPlaying, width: 16)
                                 .frame(width: 16, height: 12)
                         }
                 } else {
@@ -733,7 +754,7 @@ struct ContentView: View {
             let open = vm.notchState == .open
             // The camera cutout and menu bar can consume AppKit hover events.
             let width = open ? frame.width : min(frame.width, computedChinWidth + 2 * cornerRadiusInsets.closed.bottom)
-            let height = open ? expandedHeight : max(vm.effectiveClosedNotchHeight, 10)
+            let height = open ? expandedHeight : max(vm.effectiveClosedNotchHeight, 10) + (systemHUD ? 38 : 0)
             let pointer = NSEvent.mouseLocation
             inside = abs(pointer.x - frame.midX) <= width / 2
                 && pointer.y <= frame.maxY && pointer.y >= frame.maxY - height
@@ -762,7 +783,7 @@ struct ContentView: View {
                 haptics.toggle()
             }
             
-            guard vm.notchState == .closed,
+            guard vm.notchState == .closed, !systemHUD,
                   Defaults[.openNotchOnHover] else { return }
             
             hoverTask = Task {
@@ -770,11 +791,13 @@ struct ContentView: View {
                 guard !Task.isCancelled else { return }
                 
                 await MainActor.run {
-                    guard self.vm.notchState == .closed,
+                    guard self.vm.notchState == .closed, !self.systemHUD,
                           self.pointerInsideNotch,
                           Defaults[.openNotchOnHover] else { return }
                     
-                    self.openActivity()
+                    self.selectInlineModule(nil)
+                    self.coordinator.currentView = .home
+                    self.doOpen()
                 }
             }
         } else {

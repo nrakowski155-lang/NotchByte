@@ -4,6 +4,20 @@ import Foundation
 @main
 struct LiveActivityTests {
     static func main() async throws {
+        for rate in [44100.0, 48000.0] {
+            let analyzer = BandMeter(rate: rate)
+            for (frequency, expected) in [(0.0, -1), (88.0, 1), (1000.0, 6), (7000.0, 10), (0.0, -1)] {
+                var levels: [CGFloat]?
+                for i in 0..<2048 {
+                    levels = analyzer.append(Float(0.35 * sin(2 * Double.pi * frequency * Double(i) / rate)))
+                }
+                let bins = levels!
+                precondition(bins.count == 12)
+                if expected < 0 { precondition(bins.allSatisfy { $0 == 0 }) }
+                else { precondition(bins.firstIndex(of: bins.max()!) == expected) }
+            }
+        }
+        print("Spectrum: silence, 88 Hz, 1 kHz and 7 kHz passed at both sample rates.")
         var script = ScriptFollower("Heute testen wir, ob die Stimme wirklich folgt.")
         precondition(script.follow("Heute testen wir") == 3.0/8)
         precondition(script.follow("Heute testen wir") == 3.0/8)

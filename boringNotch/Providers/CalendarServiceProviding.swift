@@ -65,16 +65,16 @@ class CalendarService: CalendarServiceProviding {
         var events: [EventModel] = []
         
         // Fetch regular events
-        if hasAccess(to: .event) {
-            let eventCalendars = ekCalendars.filter { store.calendars(for: .event).contains($0) }
+        let eventCalendars = ekCalendars.filter { $0.allowedEntityTypes.contains(.event) }
+        if !eventCalendars.isEmpty && hasAccess(to: .event) {
             let predicate = store.predicateForEvents(withStart: start, end: end, calendars: eventCalendars)
             let ekEvents = store.events(matching: predicate)
             events.append(contentsOf: ekEvents.compactMap { EventModel(from: $0) })
         }
         
         // Fetch reminders
-        if hasAccess(to: .reminder) {
-            let reminderCalendars = ekCalendars.filter { store.calendars(for: .reminder).contains($0) }
+        let reminderCalendars = ekCalendars.filter { $0.allowedEntityTypes.contains(.reminder) }
+        if !reminderCalendars.isEmpty && hasAccess(to: .reminder) {
             events.append(contentsOf: await fetchReminders(from: start, to: end, calendars: reminderCalendars))
         }
         

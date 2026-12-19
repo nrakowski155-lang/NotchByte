@@ -2,6 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+    <key>NSAudioCaptureUsageDescription</key>
+    <string>NotchByte misst die Frequenzen des Systemtons für die Live-Balken. Audio wird weder gespeichert noch gesendet.</string>
+    <key>NSCalendarsFullAccessUsageDescription</key>
+    <string>NotchByte zeigt ausgewählte Termine in der Notch.</string>
+    <key>NSRemindersFullAccessUsageDescription</key>
+    <string>NotchByte zeigt fällige Erinnerungen in der Notch.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>NotchByte verwendet das Mikrofon, damit der Teleprompter deiner Stimme folgt.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>

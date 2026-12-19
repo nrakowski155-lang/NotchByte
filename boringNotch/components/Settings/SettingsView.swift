@@ -87,6 +87,7 @@ struct SettingsView: View {
                             ByteModules().padding(.vertical, 6)
                             Toggle("Lautstärke und Helligkeit unter Medien", isOn: $showSliders)
                         }
+                        ByteHomeSettings()
                         ByteAppSettings()
                     }.navigationTitle("NotchByte")
                 case "General":
@@ -558,7 +559,7 @@ struct HUD: View {
                 Picker("HUD style", selection: $inlineHUD) {
                     Text("Default")
                         .tag(false)
-                    Text("Inline")
+                    Text("Notch · ausfahren")
                         .tag(true)
                 }
                 .onChange(of: Defaults[.inlineHUD]) {

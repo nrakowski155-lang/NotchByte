@@ -16,7 +16,12 @@ Beim ersten Start kannst du Musikstatus, KI-Agenten, Teleprompter, Dateiablage, 
 - Der Sprachmodus nutzt ein lokales deutsches oder englisches Sprachmodell. Beim Start fragt macOS nach Mikrofon und Spracherkennung. Ohne passendes Sprachmodell bleiben Zeit und Tempo verfügbar. Das Mikrofon wird beim Pausieren und Schließen freigegeben.
 - Wähle unter **Einstellungen → HUDs** zuerst **Zugriff anfragen**. Erlaube NotchByte bzw. NotchByte Helper unter **Datenschutz & Sicherheit → Bedienungshilfen**. Schalte danach die Steuerung für Lautstärke und Helligkeit ein. **HUD testen** zeigt eine Vorschau ohne Änderung der Lautstärke.
 - Die App-Kürzel liegen in der geöffneten Notch unter den macOS-Menüs. Mit Bedienungshilfen kann NotchByte das erste verfügbare Menüleistensymbol der gewählten App betätigen. Sonst aktiviert es die App. Über **Einstellungen → NotchByte → Originalsymbole in macOS ausblenden** gelangst du zur Menüleistensteuerung. Blende dort nur Apps aus, deren Kürzel du angeheftet hast. Das Ausblenden gilt systemweit, auch wenn NotchByte beendet ist.
-- Die animierten Balken neben dem Musiktitel folgen dem Wiedergabestatus. Die Animation benötigt keine Aufnahme des Systemtons und stellt keine gemessenen Frequenzen dar.
+## Neu in 2.10
+
+- **Home** öffnet sich beim Darüberfahren. Musik und Agenten können gleichzeitig erscheinen. Ein Klick auf eine Zeile führt zur Detailansicht, das Wellenform-Symbol öffnet den vollständigen Player.
+- Unter **Einstellungen → NotchByte → Home** kannst du Wiedergabe, Agenten, Timer, Termine und Erinnerungen einzeln wählen. Die letzten beiden sind zunächst aus. Bei Freigabe zeigt Home aus den ausgewählten Listen für heute und morgen höchstens einen laufenden oder kommenden Termin und eine offene Erinnerung mit Fälligkeit.
+- **HUDs** bietet den Stil **Notch · ausfahren**. Wenn die Medientasten verbunden sind, fährt bei Lautstärke und unterstützter Bildschirmhelligkeit ein Balken unter der Kamera aus. Bei aktivem MacBook-Display steuert NotchByte dessen Helligkeit. Unverfügbare Bildschirmsteuerung bleibt bei macOS.
+- **Live-Frequenzen** verwenden ab macOS 14.2 einen Core-Audio-Tap für die gemeinsame Systemausgabe. macOS kann dafür eine Freigabe anfordern. Zwölf Bänder von 30 Hz bis 18 kHz zeigen die Energie des jeweils stärkeren Kanals. Andere gleichzeitig hörbare Apps fließen ein. Audiodaten werden nur im Speicher verarbeitet. Die Anzeige lässt sich unter **Einstellungen → NotchByte → Audio** abschalten.
 
 ## Neu in 2.9
 
@@ -29,7 +34,7 @@ Beim ersten Start kannst du Musikstatus, KI-Agenten, Teleprompter, Dateiablage, 
 
 | Bereich | Bereits vorhanden oder in 2.9 ergänzt | Zurückgestellt |
 | --- | --- | --- |
-| Musik | Cover, Titel, Interpret, Wiedergabe, Spulen, animierte Balken, Favoriten | Musikerkennung, Lautstärke pro App |
+| Musik | Cover, Titel, Interpret, Wiedergabe, Spulen, Live-Frequenzen, Favoriten | Musikerkennung, Lautstärke pro App |
 | System | Lautstärke, Helligkeit, Laden, Akku, Mikrofon, Kameraspiegel | Umfassende Geräteübersicht, Fokus- und Aufnahmeerkennung |
 | Dateien | Mehrfachablage, Drag-and-drop, AirDrop | Downloadüberwachung, öffentliche Freigabelinks |
 | Produktivität | Termine, Schnellnotiz, Timer, App-Kürzel, Teleprompter | Zwischenablageverlauf, Wetter, Meeting-Transkripte |

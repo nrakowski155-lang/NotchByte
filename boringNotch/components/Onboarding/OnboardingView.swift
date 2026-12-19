@@ -47,7 +47,7 @@ struct OnboardingView: View {
                 HStack {
                     Image("ByteMenu").renderingMode(.template).foregroundStyle(.white)
                     Spacer()
-                    if page == 0 { ByteWave(playing:true) }
+                    if page == 0 { ByteWave(playing: false) }
                     else if page == 1 { MatrixMark(animated:true).frame(width:18,height:18) }
                     else { Image(systemName:"checkmark").foregroundStyle(.mint) }
                 }.padding(.horizontal,22).frame(width:[240.0,300,370][page],height:38)
@@ -72,7 +72,7 @@ struct OnboardingView: View {
                         Image("ByteMenu").renderingMode(.template).foregroundStyle(.white)
                         Text("NotchByte").bold()
                         Spacer()
-                        ByteWave(playing: true)
+                        ByteWave(playing: false)
                     }
                     .padding(.horizontal,22).frame(width:310,height:54)
                     .background(.black, in:Capsule()).overlay(Capsule().stroke(.white.opacity(0.19)))

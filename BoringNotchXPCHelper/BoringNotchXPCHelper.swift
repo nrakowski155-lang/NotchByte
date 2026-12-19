@@ -17,8 +17,16 @@ class BoringNotchXPCHelper: NSObject, BoringNotchXPCHelperProtocol {
     weak var client: NSXPCConnection?
     private var tap: CFMachPort?
     private var source: CFRunLoopSource?
+    private var canAdjustDisplay = false
+    private var displayObserver: NSObjectProtocol?
+
+    private func checkDisplay() {
+        currentScreenBrightness { self.canAdjustDisplay = $0 != nil }
+    }
 
     func stopHUD() {
+        if let displayObserver { NotificationCenter.default.removeObserver(displayObserver) }
+        displayObserver = nil
         if let source { CFRunLoopRemoveSource(CFRunLoopGetMain(), source, .commonModes) }
         if let tap { CFMachPortInvalidate(tap) }
         source = nil
@@ -26,13 +34,17 @@ class BoringNotchXPCHelper: NSObject, BoringNotchXPCHelperProtocol {
     }
 
     func setHUDEnabled(_ enabled: Bool, reply: @escaping (Bool) -> Void) {
-        DispatchQueue.main.async {
+        DispatchQueue.main.async { [self] in
             guard enabled && AXIsProcessTrusted() else {
                 self.stopHUD()
                 reply(!enabled)
                 return
             }
             if self.tap == nil {
+                self.checkDisplay()
+                self.displayObserver = NotificationCenter.default.addObserver(
+                    forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
+                ) { [weak self] _ in self?.checkDisplay() }
                 let owner = Unmanaged.passUnretained(self).toOpaque()
                 self.tap = CGEvent.tapCreate(tap: .cgSessionEventTap, place: .headInsertEventTap,
                     options: .defaultTap, eventsOfInterest: CGEventMask(1 << 14),
@@ -44,12 +56,18 @@ class BoringNotchXPCHelper: NSObject, BoringNotchXPCHelperProtocol {
                             return Unmanaged.passUnretained(event)
                         }
                         guard let key = NSEvent(cgEvent: event), key.type == .systemDefined,
-                              key.subtype.rawValue == 8, key.data1 & 0xff00 == 0x0a00,
+                              key.subtype.rawValue == 8,
                               let proxy = helper.client?.remoteObjectProxy as? ByteHUDClient else {
                             return Unmanaged.passUnretained(event)
                         }
                         let code = (key.data1 >> 16) & 0xffff
                         guard [0,1,2,3,7,21,22].contains(code) else { return Unmanaged.passUnretained(event) }
+                        if (code == 2 || code == 3) && !helper.canAdjustDisplay && !key.modifierFlags.contains(.command) {
+                            return Unmanaged.passUnretained(event)
+                        }
+                        // Consume both halves of a handled key; act only on press/repeat.
+                        if key.data1 & 0xff00 == 0x0b00 { return nil }
+                        guard key.data1 & 0xff00 == 0x0a00 else { return Unmanaged.passUnretained(event) }
                         let flags = key.modifierFlags
                         proxy.handleMediaKey(code, option: flags.contains(.option), shift: flags.contains(.shift), command: flags.contains(.command))
                         return nil
@@ -172,18 +190,29 @@ class BoringNotchXPCHelper: NSObject, BoringNotchXPCHelperProtocol {
     }
     // MARK: - Screen Brightness (moved from client app into helper)
 
+    // External primary monitors often have no software brightness control.
+    private var brightnessDisplay: CGDirectDisplayID {
+        var displays = [CGDirectDisplayID](repeating: 0, count: 16)
+        var count: UInt32 = 0
+        if CGGetActiveDisplayList(16, &displays, &count) == .success,
+           let panel = displays.prefix(Int(count)).first(where: { CGDisplayIsBuiltin($0) != 0 }) {
+            return panel
+        }
+        return CGMainDisplayID()
+    }
+
     @objc func isScreenBrightnessAvailable(with reply: @escaping (Bool) -> Void) {
         var b: Float = 0
-        reply(displayServicesGetBrightness(displayID: CGMainDisplayID(), out: &b) || ioServiceFor(displayID: CGMainDisplayID()) != nil)
+        reply(displayServicesGetBrightness(displayID: brightnessDisplay, out: &b) || ioServiceFor(displayID: brightnessDisplay) != nil)
     }
 
     @objc func currentScreenBrightness(with reply: @escaping (NSNumber?) -> Void) {
         var b: Float = 0
-        if displayServicesGetBrightness(displayID: CGMainDisplayID(), out: &b) {
+        if displayServicesGetBrightness(displayID: brightnessDisplay, out: &b) {
             reply(NSNumber(value: b))
             return
         }
-        if let io = ioServiceFor(displayID: CGMainDisplayID()) {
+        if let io = ioServiceFor(displayID: brightnessDisplay) {
             var level: Float = 0
             if IODisplayGetFloatParameter(io, 0, kIODisplayBrightnessKey as CFString, &level) == kIOReturnSuccess {
                 IOObjectRelease(io)
@@ -197,11 +226,11 @@ class BoringNotchXPCHelper: NSObject, BoringNotchXPCHelperProtocol {
 
     @objc func setScreenBrightness(_ value: Float, with reply: @escaping (Bool) -> Void) {
         let clamped = max(0, min(1, value))
-        if displayServicesSetBrightness(displayID: CGMainDisplayID(), value: clamped) {
+        if displayServicesSetBrightness(displayID: brightnessDisplay, value: clamped) {
             reply(true)
             return
         }
-        if let io = ioServiceFor(displayID: CGMainDisplayID()) {
+        if let io = ioServiceFor(displayID: brightnessDisplay) {
             let ok = IODisplaySetFloatParameter(io, 0, kIODisplayBrightnessKey as CFString, clamped) == kIOReturnSuccess
             IOObjectRelease(io)
             reply(ok)

@@ -116,24 +116,6 @@ struct ByteAppSettings: View {
     }
 }
 
-struct ByteWave: View {
-    let playing: Bool
-    @Environment(\.accessibilityReduceMotion) var reduceMotion
-    var body: some View {
-        TimelineView(.animation(minimumInterval: 1/24, paused: !playing || reduceMotion)) { tick in
-            Canvas { ctx, size in
-                let t = reduceMotion ? 0 : tick.date.timeIntervalSinceReferenceDate
-                for i in 0..<12 {
-                    let x = Double(i)
-                    let a = sin(t * 4.7 - x * 0.78) * 0.5 + cos(t * 7.3 + x * 1.49) * 0.28 + sin(t * 2.4 + x) * 0.22
-                    let h = playing ? 3 + (size.height - 3) * abs(a) : 2.5
-                    let rect = CGRect(x: x * size.width/12, y: (size.height-h)/2, width: 2.25, height: h)
-                    ctx.fill(Path(roundedRect: rect, cornerRadius: 1.2), with: .color(.white.opacity(0.82)))
-                }
-            }
-        }.frame(width: 48, height: 19).accessibilityHidden(true).allowsHitTesting(false)
-    }
-}
 
 @MainActor
 final class ByteTimer: ObservableObject {
