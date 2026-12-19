@@ -149,7 +149,7 @@ struct MusicControlsView: View {
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 10) {
                     songInfo(width: max(1,geo.size.width - (activeSlots.contains(.favorite) ? 58 : 96)))
-                    ByteWave(playing: musicManager.isPlaying)
+                    ByteWave(playing: musicManager.isPlaying, tint: Color(nsColor: musicManager.avgColor.blended(withFraction: 0.48, of: .white) ?? .white))
                     if !activeSlots.contains(.favorite) { FavoriteControlButton() }
                 }
                 if musicManager.songDuration > 0 {

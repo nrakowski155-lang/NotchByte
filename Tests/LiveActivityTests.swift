@@ -5,19 +5,39 @@ import Foundation
 struct LiveActivityTests {
     static func main() async throws {
         for rate in [44100.0, 48000.0] {
-            let analyzer = BandMeter(rate: rate)
-            for (frequency, expected) in [(0.0, -1), (88.0, 1), (1000.0, 6), (7000.0, 10), (0.0, -1)] {
+            for (frequency, expected) in [(0.0, -1), (88.0, 1), (1000.0, 3), (7000.0, 5), (0.0, -1)] {
+                let analyzer = BandMeter(rate: rate)
                 var levels: [CGFloat]?
                 for i in 0..<2048 {
                     levels = analyzer.append(Float(0.35 * sin(2 * Double.pi * frequency * Double(i) / rate)))
                 }
                 let bins = levels!
-                precondition(bins.count == 12)
+                precondition(bins.count == 7)
                 if expected < 0 { precondition(bins.allSatisfy { $0 == 0 }) }
                 else { precondition(bins.firstIndex(of: bins.max()!) == expected) }
             }
         }
         print("Spectrum: silence, 88 Hz, 1 kHz and 7 kHz passed at both sample rates.")
+        let transient = BandMeter(rate: 48000)
+        var frames = [[CGFloat]]()
+        for i in 0..<5120 {
+            if let frame = transient.append(i == 2047 ? 1 : 0) { frames.append(frame) }
+        }
+        precondition(frames.count == 4)
+        precondition(frames[1].max()! > 0 && frames[3].max()! == 0)
+        var envelope = SpectrumEnvelope()
+        let peak = [CGFloat](repeating: 1, count: BandMeter.count)
+        let silent = peak.map { _ in CGFloat.zero }
+        envelope.update(peak, elapsed: 0.022)
+        let attack = envelope.levels[0]
+        precondition(attack > 0.8 && attack < 1)
+        envelope.update(silent, elapsed: 0.022)
+        precondition(envelope.levels[0] < attack && envelope.levels[0] > 0.7)
+        for _ in 0..<50 { envelope.update(silent, elapsed: 0.022) }
+        precondition(envelope.levels == silent)
+        precondition(SpectrumEnvelope.delay(latency: 0.01, age: 0.02) == 0)
+        precondition(abs(SpectrumEnvelope.delay(latency: 0.15, age: 0.025) - 0.103) < 0.001)
+        print("Attack, release, decay to zero and output timing passed.")
         var script = ScriptFollower("Heute testen wir, ob die Stimme wirklich folgt.")
         precondition(script.follow("Heute testen wir") == 3.0/8)
         precondition(script.follow("Heute testen wir") == 3.0/8)

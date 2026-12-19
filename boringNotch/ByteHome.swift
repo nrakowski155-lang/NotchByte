@@ -69,7 +69,7 @@ struct ByteHome: View {
                                 if !playback.artistName.isEmpty { Text(playback.artistName).foregroundStyle(.secondary).font(.caption) }
                             }
                             Spacer(minLength: 0)
-                            ByteWave(playing: true)
+                            ByteWave(playing: true, tint: Color(nsColor: playback.avgColor.blended(withFraction: 0.48, of: .white) ?? .white))
                         }.contentShape(Rectangle())
                     }
                     FavoriteControlButton()

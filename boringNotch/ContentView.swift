@@ -554,7 +554,7 @@ struct ContentView: View {
                 if showClock { Text(clock.label).monospacedDigit().foregroundStyle(.mint) } else if let event = agentActivity {
                     AgentIndicator(event: event)
                 } else if liveMediaTitle != nil {
-                    ByteWave(playing: true, width: 30)
+                    ByteWave(playing: true, width: 30, tint: Color(nsColor: musicManager.avgColor.blended(withFraction: 0.48, of: .white) ?? .white))
                     IslandTransport(compact: true)
                 } else if charging {
                     Text("\(Int(batteryModel.levelBattery)) %")
@@ -696,7 +696,7 @@ struct ContentView: View {
                         .frame(width: 50, alignment: .center)
                         .matchedGeometryEffect(id: "spectrum", in: albumArtNamespace)
                         .mask {
-                            ByteWave(playing: musicManager.isPlaying, width: 16)
+                            ByteWave(playing: musicManager.isPlaying, width: 16, tint: Color(nsColor: musicManager.avgColor.blended(withFraction: 0.48, of: .white) ?? .white))
                                 .frame(width: 16, height: 12)
                         }
                 } else {
