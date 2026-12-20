@@ -431,3 +431,8 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
 This Source Code Form is "Incompatible With Secondary Licenses", as
 defined by the Mozilla Public License, v. 2.0.
+
+NotchByte includes modified code from boring.notch (TheBoredTeam and
+contributors), GPL-3.0. Original source and copyright notices:
+https://github.com/TheBoredTeam/boring.notch/tree/b7611bb
+See LICENSE for the full license text.

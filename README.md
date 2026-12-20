@@ -1,78 +1,38 @@
 # NotchByte
 
-Native macOS-Notch auf Basis von [boring.notch](https://github.com/TheBoredTeam/boring.notch/tree/b7611bb). Die beiden Seiten der Notch passen sich an Agenten, Mikrofon, Wiedergabe, Ladevorgang und Dateiablage an. Fahre mit der Maus über die Notch oder klicke darauf, um die Bedienung direkt unter der Kamera zu öffnen.
+NotchByte erweitert die Kameraaussparung deines MacBooks um ein aufklappbares Bedienfeld. Bewege den Zeiger an den oberen Bildschirmrand, um die Wiedergabe zu steuern, Dateien abzulegen oder den nächsten Termin zu sehen. Wenn du das Feld schließt, bleiben laufende Aktivitäten neben der Kamera sichtbar.
 
-- **Medien** zeigt Titel, Interpret, Cover und Zeit, soweit der Player diese Angaben liefert. Die Wiedergabe lässt sich auch im Kopfbereich der anderen Ansichten steuern.
-- **Mikrofon** erscheint als orangefarbenes Symbol, wenn Core Audio eine laufende Audioeingabe meldet. Der Hinweis am Symbol nennt die zugehörigen Apps, wenn macOS sie identifizieren kann. Ein Klick öffnet die Toneingabe. NotchByte nimmt dafür keinen Ton auf.
-- **Dateien** öffnet die vorhandene Ablage mit Drag-and-drop und AirDrop. [NotchDrop](https://github.com/Lakr233/NotchDrop) ist die funktionale Referenz.
-- **Teleprompter** bleibt beim Verlassen der Notch geöffnet. Der Editor unterstützt Import, Export, Countdown, Tempo, Schriftgröße, Pause und Rücksprung. Inspiriert von [notchprompt](https://github.com/saif0200/notchprompt).
-- **Agenten** zeigt lokale Sitzungen von Codex und Claude Code mit Projekt, Uhrzeit und Status. Die animierte Quadratmatrix steht für laufende Arbeit. Freigaben haben Vorrang. Ein Abschluss oder Abbruch bleibt 15 Sekunden in der kompakten Notch sichtbar. Ein Pfeil in der Liste führt zur laufenden Desktop-App. Die Entscheidung über Freigaben bleibt im jeweiligen Client. Inspiriert von [vibe-notch](https://github.com/farouqaldori/vibe-notch).
+[Installation](#installation) · [Agenten verbinden](#agenten-verbinden) · [Lokal bauen](#lokal-bauen) · [Änderungen](CHANGELOG.md)
 
-## Einrichten und bedienen
+## Funktionen
 
-Beim ersten Start kannst du Musikstatus, KI-Agenten, Teleprompter, Dateiablage, Mikrofonanzeige und App-Kürzel einzeln wählen. Über **Einstellungen → NotchByte** kannst du die Auswahl später ändern und die Einführung wiederholen.
+| Bereich | Was du damit machen kannst |
+| --- | --- |
+| Home | Module ein- und ausblenden, sortieren und den nächsten Termin oder eine Erinnerung sehen |
+| Musik | Titel wechseln, spulen und Favoriten speichern. Cover und Live-Frequenzen erscheinen neben der Kamera. |
+| Dateien | Dateien zwischen Fenstern parken, wieder herausziehen oder per AirDrop teilen |
+| KI-Agenten | Aktive Sitzungen und offene Freigaben verfolgen. Entscheidungen triffst du im jeweiligen Client. |
+| Teleprompter | Ein Skript direkt unter der Kamera ablesen und per Tempo, Dauer oder Stimme steuern |
+| System | Mikrofonaktivität und Ladestand sehen, Lautstärke und Helligkeit regeln, Timer starten und Notizen schreiben |
 
-- Wähle im Teleprompter **Tempo**, **Zeit** für eine feste Dauer oder **Sprache** für den lokalen Abgleich mit gesprochenen Wörtern. Starte die Vorschau und drücke **Start**. Die Leertaste pausiert und setzt fort. **Stopp** setzt die Position zurück. **Esc**, **⌘W**, das Kreuz und der Eintrag im NotchByte-Menü schließen den Teleprompter.
-- Der Sprachmodus nutzt ein lokales deutsches oder englisches Sprachmodell. Beim Start fragt macOS nach Mikrofon und Spracherkennung. Ohne passendes Sprachmodell bleiben Zeit und Tempo verfügbar. Das Mikrofon wird beim Pausieren und Schließen freigegeben.
-- Wähle unter **Einstellungen → HUDs** zuerst **Zugriff anfragen**. Erlaube NotchByte bzw. NotchByte Helper unter **Datenschutz & Sicherheit** im Bereich für die Steuerung anderer Apps (je nach macOS-Version „Bedienungshilfen“ oder „Umgehen von Schutzfunktionen für System und Apps“). Schalte danach die Steuerung für Lautstärke und Helligkeit ein. **HUD testen** zeigt eine Vorschau ohne Änderung der Lautstärke.
-- Die App-Kürzel liegen in der geöffneten Notch unter den macOS-Menüs. Mit Bedienungshilfen kann NotchByte das Menüleistensymbol der gewählten App betätigen. Über **Einstellungen → NotchByte → Originalsymbole in macOS ausblenden** gelangst du zur Menüleistensteuerung. Blende dort nur Apps aus, deren Kürzel du angeheftet hast. Das Ausblenden gilt systemweit, auch wenn NotchByte beendet ist.
+## Installation
 
-## Neu in 2.12
+Für NotchByte empfehlen wir macOS 15.6 oder neuer. Eine Anleitung zum Kompilieren mit Xcode findest du unter [Lokal bauen](#lokal-bauen).
 
-- **Gleichzeitige Wiedergabe und Agentenarbeit** zeigt links Cover und Live-Frequenzen, rechts Agent und Status. Ein Klick auf den Agenten öffnet die Sitzungen.
-- **Home bearbeiten** öffnet sich durch langes Drücken auf Home, per Rechtsklick oder unter **Einstellungen → NotchByte**. Ziehe die Module in die gewünschte Reihenfolge und schalte sie per Klick ein oder aus. Die Reihenfolge bleibt lokal gespeichert. Laufende Termine haben Vorrang. Terminhinweise für Folgetermine bleiben aktiv.
-- **Medien** bündelt Player, Spotify und Musik. Spotify lässt sich bei inaktiver Wiedergabe automatisch mit dem Tab öffnen. Lautstärke und Helligkeit befinden sich im Kontrollzentrum. Kalender und Erinnerungen lassen sich unabhängig voneinander auf Home anzeigen.
-- **Mitteilungen** vergleicht bei aktivierter Option alle drei Sekunden die Zahlen an den Dock-Symbolen. Nur steigende Zähler lösen Hinweise aus. Es werden keine Nachrichtentexte gelesen. Apps ohne numerische Zähler und Mitteilungen ohne Zähleränderung werden nicht erfasst.
-- **Spotify** übernimmt das Herz nach dem Wechsel vom ausdrücklichen Hinzufügen zu den Playlist-Optionen für denselben Titel. Ein allgemeiner Playlist-Button allein belegt keinen Favoriten. Bei unklarem Status öffnet ein Klick die Playlist-Auswahl in Spotify. Das Entfernen erfolgt dort.
-- **OneDrive** öffnet das native Aktivitätsmenü der laufenden App. Ist es nicht erreichbar, erscheint eine Statusansicht anstelle des Finder-Ordners. **Claude Desktop** unterscheidet erkennbare Antwortgenerierung, Bereitschaft und unbekannten Status.
-- **Teleprompter** überbrückt ausgelassene Wörter anhand eindeutiger Wortfolgen und versucht bei Unterbrechungen bis zu dreimal, ab der aktuellen Position weiterzuhören.
+## Erste Schritte
 
-## Home und Systemsteuerung in 2.11
+1. Starte NotchByte und wähle die Funktionen, die du verwenden möchtest. Du kannst die Einführung im Menüleistensymbol erneut öffnen.
+2. Bewege den Zeiger über die Notch. Halte **Home** gedrückt oder klicke mit der rechten Maustaste darauf, um Module zu sortieren oder auszublenden.
+3. Probiere die Dateiablage aus. Ziehe eine Datei aus dem Finder in die Notch, wechsle das Fenster und ziehe die Datei aus der Ablage ins Ziel.
+4. Öffne für eine Präsentation den **Teleprompter**, füge deinen Text ein und wähle **Vorschau → Start**. Die Leertaste pausiert, **Esc** schließt die Ansicht.
 
-- **Home → Nächster Termin** reserviert eine Zeile für den Kalender. Das Datumsfeld öffnet die Kalender-App. Der nächste Termin hat Vorrang, in der letzten Stunde erscheint ein Countdown. Ein bevorstehender Termin wird bei geschlossener Notch für 14 Sekunden angezeigt. Der Vorlauf beträgt standardmäßig fünf Minuten und ist unter **Einstellungen → NotchByte → Home** einstellbar. Ganztägige und abgelehnte Termine lösen keinen Hinweis aus.
-- **Letzte Datei aus der Ablage** zeigt den letzten Eintrag der NotchByte-Ablage. Ein Klick führt zurück zu den Dateien. Das Modul arbeitet lokal und durchsucht keine anderen Ordner.
-- **Spotify** nutzt den Schalter für Lieblingssongs des aktuellen Titels in der Desktop-App. Titel und Interpret müssen mit der Wiedergabeleiste übereinstimmen. Wenn der Schalter nicht erreichbar ist, öffnet NotchByte Spotify zur manuellen Verwaltung. Bereits gespeicherte Titel lassen sich in Spotify verwalten.
-- **App-Kürzel** verwenden den von macOS freigegebenen Statustext. Bei erkennbarer Synchronisierung zeigt NotchByte einen Aktivitätsindikator. Ob sich das Originalmenü mit den einzelnen Dateien öffnen lässt, hängt von der jeweiligen App und der Sichtbarkeit des Menüleisteneintrags ab.
-- **Claude Desktop** meldet Arbeit, wenn für eine laufende Antwort eine unterstützte Stopptaste sichtbar ist. Die Erkennung verwendet keine Chattexte. Die Claude-Code-Hooks arbeiten unabhängig davon.
-- **HUDs** animieren Tastenschritte zusammenhängend. Für die Ersetzung der Systemanzeige muss der Zugriff auf die Medientasten erlaubt sein. Ohne diesen Zugriff kann NotchByte geänderte Systemwerte nachträglich anzeigen. Dabei kann das macOS-HUD sichtbar bleiben.
-- **Audio → Zeitkorrektur** ergänzt den automatischen Latenzausgleich in 10-ms-Schritten. Positive Werte verzögern die Balken. Die Einstellung 0 verwendet nur den automatischen Ausgleich.
+## Berechtigungen und Datenschutz
 
-## Neu in 2.10
-
-- **Home** öffnet sich beim Darüberfahren. Musik und Agenten können gleichzeitig erscheinen. Ein Klick auf eine Zeile führt zur Detailansicht, das Wellenform-Symbol öffnet den vollständigen Player.
-- Unter **Einstellungen → NotchByte → Home** kannst du Wiedergabe, Agenten, Timer, Termine und Erinnerungen einzeln wählen. Die letzten beiden sind zunächst aus. Bei Freigabe zeigt Home aus den ausgewählten Listen für die nächsten sieben Tage höchstens einen laufenden oder kommenden Termin und eine offene Erinnerung mit Fälligkeit.
-- **HUDs** bietet den Stil **Notch · ausfahren**. Wenn die Medientasten verbunden sind, fährt bei Lautstärke und unterstützter Bildschirmhelligkeit ein Balken unter der Kamera aus. Bei aktivem MacBook-Display steuert NotchByte dessen Helligkeit. Unverfügbare Bildschirmsteuerung bleibt bei macOS.
-- **Live-Frequenzen** verwenden ab macOS 14.2 einen Core-Audio-Tap für die gemeinsame Systemausgabe. macOS kann dafür eine Freigabe anfordern. Sieben logarithmisch verteilte Bänder von 30 Hz bis 18 kHz zeigen den jeweils stärkeren Kanal in einer aufgehellten Coverfarbe. Überlappende Analysefenster, leicht betonte Bässe, schneller Anstieg (12 ms) und langsames Abklingen (155 ms) sorgen für ruhige Bewegungen. Die Federanimation berücksichtigt „Bewegung reduzieren“. Die zeitliche Ausrichtung nutzt die vom Standardausgang gemeldete Latenz als Näherung. Zusätzliche Bluetooth-Verzögerungen können bestehen bleiben. Andere gleichzeitig hörbare Apps fließen ein. Audiodaten werden nur im Speicher verarbeitet. Die Anzeige lässt sich unter **Einstellungen → NotchByte → Audio** abschalten.
-
-## Neu in 2.9
-
-- **Medien** enthält Regler für Systemlautstärke und Bildschirmhelligkeit. Ein Klick auf den Lautsprecher schaltet stumm. Die Regler lassen sich in den NotchByte-Einstellungen ausblenden. Welche Geräte sich steuern lassen, hängt vom jeweiligen Audioausgang und Display ab.
-- **Herz** speichert Titel, Interpret und Quelle lokal. Wenn der Player die Favoritenfunktion von Apple Music unterstützt, fordert NotchByte dort ebenfalls die Änderung an. Für Spotify gilt seit Version 2.11 die oben beschriebene Desktop-Integration. Ein Klick auf den Titel öffnet die Suche. Das Entfernen aus der Liste betrifft nur NotchByte.
-- **Reglersymbol** öffnet einen Timer für 1 bis 180 Minuten, eine automatisch gespeicherte Schnellnotiz und die Favoriten. Der laufende Timer bleibt in der kompakten Notch sichtbar. Er endet beim Beenden der App.
-- **Agenten** lassen sich bis zum Ende durchscrollen. Erst eine weitere deutliche Wischbewegung am Listenende schließt die Ansicht. Der Nachlauf des Trackpads zählt dabei nicht.
-
-### Funktionsabgleich
-
-| Bereich | Bereits vorhanden oder in 2.9 ergänzt | Zurückgestellt |
-| --- | --- | --- |
-| Musik | Cover, Titel, Interpret, Wiedergabe, Spulen, Live-Frequenzen, Favoriten | Musikerkennung, Lautstärke pro App |
-| System | Lautstärke, Helligkeit, Laden, Akku, Mikrofon, Kameraspiegel | Umfassende Geräteübersicht, Fokus- und Aufnahmeerkennung |
-| Dateien | Mehrfachablage, Drag-and-drop, AirDrop | Downloadüberwachung, öffentliche Freigabelinks |
-| Produktivität | Termine, Schnellnotiz, Timer, App-Kürzel, Teleprompter | Zwischenablageverlauf, Wetter, Meeting-Transkripte |
-| Agenten | Sitzungsstatus und Hinweise auf ausstehende Entscheidungen | Freigaben direkt in der Notch, CI- und Serverüberwachung |
-| Darstellung | Modulauswahl, Matrix-Logo, Einführung, externe Displays | Zusätzliche dauerhaft sichtbare Systemstatistiken |
-
-Timer und Notiz teilen sich die Ansicht mit den Favoriten, damit die Hauptansicht für Medien und aktuelle Ereignisse frei bleibt. NotchByte sammelt für diese Funktionen weder den Inhalt der Zwischenablage noch Gesprächsverläufe.
-
-## Lokal bauen
-
-Xcode 26 oder neuer und macOS 15.6 oder neuer. Das Projekt heißt intern weiterhin `boringNotch.xcodeproj`.
-
-```sh
-DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
-  xcodebuild -project boringNotch.xcodeproj -scheme boringNotch -derivedDataPath .build build
-open .build/Build/Products/Debug/NotchByte.app
-```
+- **Kalender und Erinnerungen** benötigen jeweils Zugriff auf die ausgewählten Daten. Beide Module sind anfangs ausgeschaltet.
+- **Mikrofon und Spracherkennung** benötigt der Sprachmodus des Teleprompters. Er verwendet ein lokales deutsches oder englisches Sprachmodell. Ohne Freigabe funktionieren Tempo und Zeit weiterhin. Die Mikrofonanzeige selbst zeichnet keinen Ton auf.
+- **Systemaudio** kann für die Live-Frequenzen eine Freigabe erfordern. Die Audiodaten werden im Arbeitsspeicher verarbeitet. Unter **Einstellungen → NotchByte → Audio** kannst du die Anzeige abschalten.
+- **Bedienungshilfen und Automation** können für App-Kürzel, Player-Steuerung und Medientasten erforderlich sein. Starte die Einrichtung der Lautstärke- und Helligkeitsanzeige unter **Einstellungen → HUDs → Zugriff anfragen**.
+- **Mitteilungen** erkennt NotchByte an steigenden Zählern im Dock. Dabei liest die App keine Nachrichtentexte.
 
 ## Agenten verbinden
 
@@ -104,10 +64,33 @@ python3 scripts/agent-hooks.py install cursor
 
 Die Befehle ergänzen `~/.gemini/settings.json` und `~/.cursor/hooks.json`. Ersetze `install` durch `remove`, um die Einträge zu entfernen. Gemini CLI meldet auch Freigabeanfragen. Cursor meldet Arbeitsbeginn, Werkzeugnutzung und Abschluss.
 
-## Tests
+## Lokal bauen
 
-`scripts/test-live-activity.sh` prüft die Statuspriorität, unvollständige Protokollzeilen, Zeitabläufe, Medieninformationen und alle vier Hook-Konfigurationen mit temporären Testdaten.
+Du benötigst Xcode 26 oder neuer und macOS 15.6 oder neuer. Klone das Repository und führe im Projektordner folgende Befehle aus. Xcode lädt beim ersten Build die Swift-Pakete.
+
+```sh
+git clone https://github.com/nrakowski155-lang/NotchByte.git
+cd NotchByte
+xcodebuild -project boringNotch.xcodeproj -scheme boringNotch -derivedDataPath .build build
+open .build/Build/Products/Debug/NotchByte.app
+```
+
+Für ein lokal signiertes Testimage führe `scripts/build-dmg.sh` im Projektordner aus. Es erstellt und prüft `.build/NotchByte.dmg`. Eine Developer-ID-Signatur und Apple-Notarisierung sind darin nicht enthalten.
+
+## Tests und Beiträge
+
+Auf dem Mac prüft `scripts/test-live-activity.sh` unter anderem Medieninformationen, Sitzungsstatus und Zeitabläufe. Die Hook-Tests laufen auch separat mit `python3 Tests/AgentHooksTests.py`. Sie verwenden temporäre Testdaten.
+
+## Produktwebseite und Logo
+
+Die deutsche Produktseite liegt in `website/`. Starte sie im Projektordner mit
+`python3 -m http.server 3000 --bind 127.0.0.1 --directory website`.
+Die Vorschau verwendet Beispieldaten und spielt keinen Ton ab.
+
+`website/logo.svg` ist die Vorlage für das App-Symbol, `scripts/menu.svg` für die
+einfarbige Menüleiste. Mit Inkscape 1.x und `python3 scripts/draw-icon.py` lassen
+sich die PNGs in den Größen des Xcode-Assetkatalogs neu erzeugen.
 
 ## Lizenz
 
-Der Fork verwendet GPL-3.0. Lizenz und Hinweise zu Abhängigkeiten stehen in `LICENSE` und `THIRD_PARTY_LICENSES`.
+NotchByte steht unter der [GNU GPL v3](LICENSE). Weitere Hinweise findest du in den [Drittanbieter-Lizenzen](THIRD_PARTY_LICENSES). Für Beiträge und Sicherheitsmeldungen siehe [CONTRIBUTING.md](CONTRIBUTING.md) und [SECURITY.md](SECURITY.md).

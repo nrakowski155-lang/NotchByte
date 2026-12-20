@@ -1,0 +1,36 @@
+# NotchByte – Änderungen
+
+## Neu in 2.12
+
+- **Gleichzeitige Wiedergabe und Agentenarbeit** zeigt links Cover und Live-Frequenzen, rechts Agent und Status. Ein Klick auf den Agenten öffnet die Sitzungen.
+- **Home bearbeiten** öffnet sich durch langes Drücken auf Home, per Rechtsklick oder unter **Einstellungen → NotchByte**. Ziehe die Module in die gewünschte Reihenfolge und schalte sie per Klick ein oder aus. Die Reihenfolge bleibt lokal gespeichert. Laufende Termine haben Vorrang. Terminhinweise für Folgetermine bleiben aktiv.
+- **Medien** bündelt Player, Spotify und Musik. Spotify lässt sich bei inaktiver Wiedergabe automatisch mit dem Tab öffnen. Lautstärke und Helligkeit befinden sich im Kontrollzentrum. Kalender und Erinnerungen lassen sich unabhängig voneinander auf Home anzeigen.
+- **Mitteilungen** vergleicht bei aktivierter Option alle drei Sekunden die Zahlen an den Dock-Symbolen. Nur steigende Zähler lösen Hinweise aus. Es werden keine Nachrichtentexte gelesen. Apps ohne numerische Zähler und Mitteilungen ohne Zähleränderung werden nicht erfasst.
+- **Spotify** übernimmt das Herz nach dem Wechsel vom ausdrücklichen Hinzufügen zu den Playlist-Optionen für denselben Titel. Ein allgemeiner Playlist-Button allein belegt keinen Favoriten. Bei unklarem Status öffnet ein Klick die Playlist-Auswahl in Spotify. Das Entfernen erfolgt dort.
+- **OneDrive** öffnet das native Aktivitätsmenü der laufenden App. Ist es nicht erreichbar, erscheint eine Statusansicht anstelle des Finder-Ordners. **Claude Desktop** unterscheidet erkennbare Antwortgenerierung, Bereitschaft und unbekannten Status.
+- **Teleprompter** überbrückt ausgelassene Wörter anhand eindeutiger Wortfolgen und versucht bei Unterbrechungen bis zu dreimal, ab der aktuellen Position weiterzuhören.
+
+## Home und Systemsteuerung in 2.11
+
+- **Home → Nächster Termin** reserviert eine Zeile für den Kalender. Das Datumsfeld öffnet die Kalender-App. Der nächste Termin hat Vorrang, in der letzten Stunde erscheint ein Countdown. Ein bevorstehender Termin wird bei geschlossener Notch für 14 Sekunden angezeigt. Der Vorlauf beträgt standardmäßig fünf Minuten und ist unter **Einstellungen → NotchByte → Home** einstellbar. Ganztägige und abgelehnte Termine lösen keinen Hinweis aus.
+- **Letzte Datei aus der Ablage** zeigt den letzten Eintrag der NotchByte-Ablage. Ein Klick führt zurück zu den Dateien. Das Modul arbeitet lokal und durchsucht keine anderen Ordner.
+- **Spotify** nutzt den Schalter für Lieblingssongs des aktuellen Titels in der Desktop-App. Titel und Interpret müssen mit der Wiedergabeleiste übereinstimmen. Wenn der Schalter nicht erreichbar ist, öffnet NotchByte Spotify zur manuellen Verwaltung. Bereits gespeicherte Titel lassen sich in Spotify verwalten.
+- **App-Kürzel** verwenden den von macOS freigegebenen Statustext. Bei erkennbarer Synchronisierung zeigt NotchByte einen Aktivitätsindikator. Ob sich das Originalmenü mit den einzelnen Dateien öffnen lässt, hängt von der jeweiligen App und der Sichtbarkeit des Menüleisteneintrags ab.
+- **Claude Desktop** meldet Arbeit, wenn für eine laufende Antwort eine unterstützte Stopptaste sichtbar ist. Die Erkennung verwendet keine Chattexte. Die Claude-Code-Hooks arbeiten unabhängig davon.
+- **HUDs** animieren Tastenschritte zusammenhängend. Für die Ersetzung der Systemanzeige muss der Zugriff auf die Medientasten erlaubt sein. Ohne diesen Zugriff kann NotchByte geänderte Systemwerte nachträglich anzeigen. Dabei kann das macOS-HUD sichtbar bleiben.
+- **Audio → Zeitkorrektur** ergänzt den automatischen Latenzausgleich in 10-ms-Schritten. Positive Werte verzögern die Balken. Die Einstellung 0 verwendet nur den automatischen Ausgleich.
+
+## Neu in 2.10
+
+- **Home** öffnet sich beim Darüberfahren. Musik und Agenten können gleichzeitig erscheinen. Ein Klick auf eine Zeile führt zur Detailansicht, das Wellenform-Symbol öffnet den vollständigen Player.
+- Unter **Einstellungen → NotchByte → Home** kannst du Wiedergabe, Agenten, Timer, Termine und Erinnerungen einzeln wählen. Die letzten beiden sind zunächst aus. Bei Freigabe zeigt Home aus den ausgewählten Listen für die nächsten sieben Tage höchstens einen laufenden oder kommenden Termin und eine offene Erinnerung mit Fälligkeit.
+- **HUDs** bietet den Stil **Notch · ausfahren**. Wenn die Medientasten verbunden sind, fährt bei Lautstärke und unterstützter Bildschirmhelligkeit ein Balken unter der Kamera aus. Bei aktivem MacBook-Display steuert NotchByte dessen Helligkeit. Unverfügbare Bildschirmsteuerung bleibt bei macOS.
+- **Live-Frequenzen** verwenden ab macOS 14.2 einen Core-Audio-Tap für die gemeinsame Systemausgabe. macOS kann dafür eine Freigabe anfordern. Sieben logarithmisch verteilte Bänder von 30 Hz bis 18 kHz zeigen den jeweils stärkeren Kanal in einer aufgehellten Coverfarbe. Überlappende Analysefenster, leicht betonte Bässe, schneller Anstieg (12 ms) und langsames Abklingen (155 ms) sorgen für ruhige Bewegungen. Die Federanimation berücksichtigt „Bewegung reduzieren“. Die zeitliche Ausrichtung nutzt die vom Standardausgang gemeldete Latenz als Näherung. Zusätzliche Bluetooth-Verzögerungen können bestehen bleiben. Andere gleichzeitig hörbare Apps fließen ein. Audiodaten werden nur im Speicher verarbeitet. Die Anzeige lässt sich unter **Einstellungen → NotchByte → Audio** abschalten.
+
+## Neu in 2.9
+
+- **Medien** enthält Regler für Systemlautstärke und Bildschirmhelligkeit. Ein Klick auf den Lautsprecher schaltet stumm. Die Regler lassen sich in den NotchByte-Einstellungen ausblenden. Welche Geräte sich steuern lassen, hängt vom jeweiligen Audioausgang und Display ab.
+- **Herz** speichert Titel, Interpret und Quelle lokal. Wenn der Player die Favoritenfunktion von Apple Music unterstützt, fordert NotchByte dort ebenfalls die Änderung an. Für Spotify gilt seit Version 2.11 die oben beschriebene Desktop-Integration. Ein Klick auf den Titel öffnet die Suche. Das Entfernen aus der Liste betrifft nur NotchByte.
+- **Reglersymbol** öffnet einen Timer für 1 bis 180 Minuten, eine automatisch gespeicherte Schnellnotiz und die Favoriten. Der laufende Timer bleibt in der kompakten Notch sichtbar. Er endet beim Beenden der App.
+- **Agenten** lassen sich bis zum Ende durchscrollen. Erst eine weitere deutliche Wischbewegung am Listenende schließt die Ansicht. Der Nachlauf des Trackpads zählt dabei nicht.
+
