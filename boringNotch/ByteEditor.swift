@@ -94,7 +94,7 @@ struct ByteEditor: View {
                 }
             }
             HStack {
-                Toggle("Laufenden Timer zeigen",isOn:$timer).toggleStyle(.switch)
+                Toggle("Timer auf Home",isOn:$timer).toggleStyle(.switch)
                 Spacer()
                 if done != nil { Text("Zum Sortieren ziehen").foregroundStyle(.secondary) }
             }
@@ -103,21 +103,50 @@ struct ByteEditor: View {
 }
 
 struct ByteStatusPanel: View {
+    @EnvironmentObject private var vm: BoringViewModel
     let app: ByteApp
     @ObservedObject private var apps = ByteApps.shared
+    @State private var failed: String?
+
     var body: some View {
-        VStack(alignment:.leading,spacing:10) {
-            HStack {
-                Image(nsImage:app.icon).resizable().frame(width:26,height:26)
-                Text(app.name).font(.headline)
-                Spacer()
-                Button("Aktivitätsmenü öffnen") { app.open() }
+        VStack(alignment:.leading,spacing:6) {
+            if apps.accounts.isEmpty {
+                Text("OneDrive").font(.headline)
+                Text("Kein Kontostatus verfügbar. Prüfe, ob OneDrive läuft und die Menüleistensymbole zugänglich sind.").foregroundStyle(.secondary)
+                Button("Menüleistensteuerung …") {
+                    if let url = URL(string:"x-apple.systempreferences:com.apple.MenuBar-Settings.extension") { NSWorkspace.shared.open(url) }
+                }
+            } else {
+                ScrollView {
+                    VStack(spacing:6) {
+                        ForEach(apps.accounts) { account in
+                            HStack(spacing:10) {
+                                Image(nsImage:app.icon).resizable().frame(width:30,height:30)
+                                VStack(alignment:.leading,spacing:3) {
+                                    Text(account.name).fontWeight(.semibold)
+                                    Text(failed == account.id ? "Menü nicht erreichbar" : account.detail.isEmpty ? "Status nicht verfügbar" : account.detail)
+                                        .font(.caption).foregroundStyle(.secondary)
+                                }.lineLimit(1)
+                                Spacer()
+                                Button {
+                                    Task {
+                                        var request = String(account.index)
+                                        if let screen = vm.notchWindow?.screen, let primary = NSScreen.screens.first {
+                                            let top = primary.frame.maxY - screen.visibleFrame.maxY + 4
+                                            request += ";\(screen.frame.midX);\(top)"
+                                        }
+                                        let result = await XPCHelperClient.shared.desktop(account.pid,"driveMenu",title:account.name,artist:request)
+                                        failed = result.isEmpty ? account.id : nil
+                                        if result == "anchored" { vm.close() }
+                                    }
+                                } label: { Label("Originalmenü",systemImage:"arrow.up.right").font(.caption) }
+                                .buttonStyle(.bordered).controlSize(.small).help("Externes OneDrive-Menü öffnen")
+                            }.padding(.horizontal,12).frame(height:58)
+                                .background(.white.opacity(0.07),in:RoundedRectangle(cornerRadius:14))
+                        }
+                    }
+                }.frame(height:min(152,CGFloat(apps.accounts.count)*64))
             }
-            Text(apps.status[app.id] ?? "Kein Aktivitätsmenü erreichbar. Blende OneDrive in der macOS-Menüleiste ein, damit NotchByte darauf zugreifen kann.")
-                .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal:false, vertical:true)
-            Button("Menüleistensteuerung …") {
-                if let url = URL(string:"x-apple.systempreferences:com.apple.MenuBar-Settings.extension") { NSWorkspace.shared.open(url) }
-            }
-        }.padding(.horizontal,14)
+        }.padding(.horizontal,10)
     }
 }

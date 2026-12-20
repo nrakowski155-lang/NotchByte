@@ -1,5 +1,13 @@
 # NotchByte – Änderungen
 
+## Neu in 2.13
+
+- **Home** zeigt die Wiedergabe mit Cover, Fortschritt und Frequenzen. Kalender, Erinnerungen und Ablage teilen sich bei passender Reihenfolge eine Zeile. Der Kalender bevorzugt den nächsten Termin. Ist keiner mehr geplant, bleibt ein laufender Termin sichtbar.
+- **Timer** lässt sich auf Home starten, pausieren, fortsetzen und beenden. Die geschlossene Notch zeigt einen orangefarbenen Fortschrittsring und den Countdown. Halte Home gedrückt, um die Steuerung auszublenden.
+- **Schnellnotiz → Eigenes Fenster** im Kontrollzentrum öffnet dieselbe lokal gespeicherte Notiz in einem verschiebbaren Fenster.
+- **OneDrive** zeigt die Statuszeilen aller erreichbaren Konten direkt in der Notch. „Originalmenü“ öffnet auf Wunsch das externe OneDrive-Menü des jeweiligen Kontos. NotchByte versucht, den Statusdialog auf dem Bildschirm der Notch zu platzieren, sofern OneDrive die Position freigibt.
+- **Lautstärke und Helligkeit** wiederholen sich beim Gedrückthalten. NotchByte beobachtet Helligkeitsänderungen auch bei aktiver Tastensteuerung. Wenn macOS eine Taste selbst verarbeitet, kann zusätzlich die Systemanzeige erscheinen.
+
 ## Neu in 2.12
 
 - **Gleichzeitige Wiedergabe und Agentenarbeit** zeigt links Cover und Live-Frequenzen, rechts Agent und Status. Ein Klick auf den Agenten öffnet die Sitzungen.

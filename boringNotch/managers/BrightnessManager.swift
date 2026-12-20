@@ -27,34 +27,50 @@ final class BrightnessManager: ObservableObject {
 		}
 	}
 
-    private var pendingChange: Task<Void,Never>?
-    @MainActor func setRelative(delta: Float) {
-        let prior = pendingChange
-        pendingChange = Task { @MainActor in
-            await prior?.value
-			guard let starting = await client.currentScreenBrightness() else { return }
-			let target = max(0, min(1, starting + delta))
-			let ok = await client.setScreenBrightness(target)
-			if ok {
-				publish(brightness: target, touchDate: true)
-				BoringViewCoordinator.shared.toggleSneakPeek(status: true, type: .brightness, value: CGFloat(target))
-			} else {
-				refresh()
-			}
-		}
-	}
+    private var desired: Float?
+    private var writing = false
+    private var lastTarget: (value:Float, time:TimeInterval)?
+    private var burst: Float? {
+        guard let lastTarget, ProcessInfo.processInfo.systemUptime-lastTarget.time < 0.30 else { return nil }
+        return lastTarget.value
+    }
 
-	func setAbsolute(value: Float) {
-		let clamped = max(0, min(1, value))
-		Task { @MainActor in
-			let ok = await client.setScreenBrightness(clamped)
-			if ok {
-				publish(brightness: clamped, touchDate: true)
-			} else {
-				refresh()
-			}
-		}
-	}
+    @MainActor func setRelative(delta: Float) {
+        Task { @MainActor in
+            let current = desired == nil && burst == nil ? await client.currentScreenBrightness() : nil
+            guard let starting = desired ?? burst ?? current else { return }
+            apply(starting + delta, showHUD:true)
+        }
+    }
+
+    func setAbsolute(value: Float) {
+        Task { @MainActor in apply(value,showHUD:false) }
+    }
+
+    @MainActor private func apply(_ value:Float, showHUD:Bool) {
+        let target = max(0,min(1,value))
+        lastTarget = (target,ProcessInfo.processInfo.systemUptime)
+        desired = target
+        if showHUD {
+            BoringViewCoordinator.shared.toggleSneakPeek(status:true,type:.brightness,value:CGFloat(target))
+        }
+        publish(brightness:target,touchDate:true)
+        guard !writing else { return }
+        writing = true
+        Task { @MainActor in
+            defer { writing = false }
+            while let next = desired {
+                let success = await client.setScreenBrightness(next)
+                guard desired == next else { continue }
+                desired = nil
+                if !success { lastTarget = nil }
+                if !success, let actual = await client.currentScreenBrightness(), desired == nil {
+                    publish(brightness:actual,touchDate:true)
+                    if showHUD { BoringViewCoordinator.shared.toggleSneakPeek(status:true,type:.brightness,value:CGFloat(actual)) }
+                }
+            }
+        }
+    }
 
 	private func publish(brightness: Float, touchDate: Bool) {
 		DispatchQueue.main.async {

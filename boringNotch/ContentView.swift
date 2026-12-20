@@ -67,10 +67,14 @@ struct ContentView: View {
         case .media: return openNotchSize.height
         case .editor: return 248
         case .status: return 255
-        case nil: return coordinator.currentView == .home ? 60 + max(24, vm.effectiveClosedNotchHeight) + homeHeight + (Defaults[.showMirror] && vm.isCameraExpanded ? 118 : 0) : openNotchSize.height
+        case nil: return coordinator.currentView == .home ? homeHeaderHeight + min(homeHeight,homeLimit) : openNotchSize.height
         }
     }
 
+    private var homeHeaderHeight: CGFloat {
+        60 + max(24,vm.effectiveClosedNotchHeight) + (Defaults[.showMirror] && vm.isCameraExpanded ? 118 : 0)
+    }
+    private var homeLimit: CGFloat { max(60,expandedModuleHeight-homeHeaderHeight) }
     @State private var homeHeight: CGFloat = 44
     @State private var editingTools = false
     private var prompterIsPinned: Bool { inlineModule == .prompter }
@@ -475,11 +479,15 @@ struct ContentView: View {
                             if Defaults[.showMirror] && vm.isCameraExpanded {
                                 CameraPreviewView(webcamManager:WebcamManager.shared).scaledToFit().frame(height:108)
                             }
-                            ByteHome(agentsEnabled: agentsEnabled, media: { selectInlineModule(.media) },
-                                     agents: { selectInlineModule(.agents) }, tools: { selectInlineModule(.tools) },
-                                     files: filesEnabled ? { coordinator.currentView = .shelf } : nil)
-                                .fixedSize(horizontal: false, vertical: true)
-                                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { homeHeight = $0 }
+                            ScrollView(.vertical) {
+                                ByteHome(agentsEnabled:agentsEnabled,media:{ selectInlineModule(.media) },
+                                         agents:{ selectInlineModule(.agents) },
+                                         files:filesEnabled ? { coordinator.currentView = .shelf } : nil)
+                                    .fixedSize(horizontal:false,vertical:true)
+                                    .onGeometryChange(for:CGFloat.self) { $0.size.height } action: { homeHeight = $0 }
+                            }
+                            .frame(height:min(homeHeight,homeLimit))
+                            .scrollDisabled(homeHeight <= homeLimit)
                         case .shelf:
                             ShelfView()
                         }
@@ -567,7 +575,10 @@ struct ContentView: View {
                 } else if let upcoming {
                     Image(systemName:"calendar").foregroundStyle(.mint)
                     Text(upcoming.title)
-                } else if showClock { Label("Timer", systemImage:"timer") } else if let event = agentActivity {
+                } else if showClock {
+                    ByteTimerRing()
+                    if !micActive { Text("Timer").foregroundStyle(.orange) }
+                } else if let event = agentActivity {
                     if liveMediaTitle != nil {
                         Button { musicManager.openMusicApp() } label: {
                             HStack(spacing: 8) {
@@ -602,7 +613,11 @@ struct ContentView: View {
                 } else if let upcoming {
                     Text(upcoming.start, style:.relative).foregroundStyle(.mint)
                     Text(upcoming.start, style:.time)
-                } else if showClock { Text(clock.label).monospacedDigit().foregroundStyle(.mint) } else if let event = agentActivity {
+                } else if showClock {
+                    Text(clock.label).font(.system(size:14,weight:.semibold,design:.rounded)).monospacedDigit()
+                        .foregroundStyle(.orange).contentTransition(.numericText(countsDown:true))
+                        .animation(reduceHUDMotion ? nil : .smooth(duration:0.2),value:clock.seconds)
+                } else if let event = agentActivity {
                     Button { selectInlineModule(.agents); doOpen() } label: {
                         HStack(spacing:6) {
                             if liveMediaTitle != nil { Text(event.source).fontWeight(.semibold) }
@@ -639,7 +654,7 @@ struct ContentView: View {
             app.activate()
             return
         }
-        if upcoming != nil { selectInlineModule(nil); coordinator.currentView = .home } else if showClock { selectInlineModule(.tools) } else if let event = agentActivity, !vm.hideOnClosed,
+        if upcoming != nil || showClock { selectInlineModule(nil); coordinator.currentView = .home } else if let event = agentActivity, !vm.hideOnClosed,
            event.needsApproval || liveMediaTitle == nil || inlineModule == .agents {
             selectInlineModule(.agents)
         } else if liveMediaTitle != nil {
@@ -904,7 +919,7 @@ struct ContentView: View {
     }
 
     private func handleUpGesture(translation: CGFloat, phase: NSEvent.Phase) {
-        guard vm.notchState == .open && !vm.isHoveringCalendar && inlineModule != .tools && inlineModule != .prompter && inlineModule != .editor else { return }
+        guard !(inlineModule == nil && coordinator.currentView == .home && homeHeight > homeLimit), vm.notchState == .open && !vm.isHoveringCalendar && inlineModule != .tools && inlineModule != .prompter && inlineModule != .editor else { return }
         if inlineModule == .agents {
             if phase == .ended || phase == .cancelled { mayCloseAgents = false; gestureProgress = 0; return }
             if phase == .began { mayCloseAgents = agentsAtEnd }

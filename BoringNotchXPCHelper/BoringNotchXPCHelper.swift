@@ -17,6 +17,7 @@ class BoringNotchXPCHelper: NSObject, BoringNotchXPCHelperProtocol {
     weak var client: NSXPCConnection?
     private var tap: CFMachPort?
     private var source: CFRunLoopSource?
+    private let hold = ByteKeyHold()
     private var canAdjustDisplay = false
     private var displayObserver: NSObjectProtocol?
 
@@ -25,6 +26,7 @@ class BoringNotchXPCHelper: NSObject, BoringNotchXPCHelperProtocol {
     }
 
     func stopHUD() {
+        hold.stop()
         if let displayObserver { NotificationCenter.default.removeObserver(displayObserver) }
         displayObserver = nil
         if let source { CFRunLoopRemoveSource(CFRunLoopGetMain(), source, .commonModes) }
@@ -46,32 +48,40 @@ class BoringNotchXPCHelper: NSObject, BoringNotchXPCHelperProtocol {
                     forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
                 ) { [weak self] _ in self?.checkDisplay() }
                 let owner = Unmanaged.passUnretained(self).toOpaque()
-                self.tap = CGEvent.tapCreate(tap: .cgSessionEventTap, place: .headInsertEventTap,
-                    options: .defaultTap, eventsOfInterest: CGEventMask(1 << 14),
-                    callback: { _, kind, event, context in
-                        guard let context else { return Unmanaged.passUnretained(event) }
-                        let helper = Unmanaged<BoringNotchXPCHelper>.fromOpaque(context).takeUnretainedValue()
-                        if kind == .tapDisabledByTimeout || kind == .tapDisabledByUserInput {
-                            if let tap = helper.tap { CGEvent.tapEnable(tap: tap, enable: true) }
-                            return Unmanaged.passUnretained(event)
-                        }
-                        guard let key = NSEvent(cgEvent: event), key.type == .systemDefined,
-                              key.subtype.rawValue == 8,
-                              let proxy = helper.client?.remoteObjectProxy as? ByteHUDClient else {
-                            return Unmanaged.passUnretained(event)
-                        }
-                        let code = (key.data1 >> 16) & 0xffff
-                        guard [0,1,2,3,7,21,22].contains(code) else { return Unmanaged.passUnretained(event) }
-                        if (code == 2 || code == 3) && !helper.canAdjustDisplay && !key.modifierFlags.contains(.command) {
-                            return Unmanaged.passUnretained(event)
-                        }
-                        // Consume both halves of a handled key; act only on press/repeat.
-                        if key.data1 & 0xff00 == 0x0b00 { return nil }
-                        guard key.data1 & 0xff00 == 0x0a00 else { return Unmanaged.passUnretained(event) }
-                        let flags = key.modifierFlags
-                        proxy.handleMediaKey(code, option: flags.contains(.option), shift: flags.contains(.shift), command: flags.contains(.command))
-                        return nil
-                    }, userInfo: owner)
+                for level in [CGEventTapLocation.cghidEventTap, .cgSessionEventTap] where self.tap == nil {
+                    self.tap = CGEvent.tapCreate(tap: level, place: .headInsertEventTap,
+                        options: .defaultTap, eventsOfInterest: CGEventMask(1 << 14),
+                        callback: { _, kind, event, context in
+                            guard let context else { return Unmanaged.passUnretained(event) }
+                            let helper = Unmanaged<BoringNotchXPCHelper>.fromOpaque(context).takeUnretainedValue()
+                            if kind == .tapDisabledByTimeout || kind == .tapDisabledByUserInput {
+                                helper.hold.stop()
+                                if let tap = helper.tap { CGEvent.tapEnable(tap: tap, enable: true) }
+                                return Unmanaged.passUnretained(event)
+                            }
+                            guard let key = NSEvent(cgEvent: event), key.type == .systemDefined,
+                                  key.subtype.rawValue == 8,
+                                  let proxy = helper.client?.remoteObjectProxy as? ByteHUDClient else {
+                                return Unmanaged.passUnretained(event)
+                            }
+                            let code = (key.data1 >> 16) & 0xffff
+                            guard [0,1,2,3,7,21,22].contains(code) else { return Unmanaged.passUnretained(event) }
+                            let phase = key.data1 & 0xff00
+                            guard phase == 0x0a00 || phase == 0x0b00 else { return Unmanaged.passUnretained(event) }
+                            let flags = key.modifierFlags
+                            if (code == 2 || code == 3) && !flags.contains(.command) && !helper.canAdjustDisplay {
+                                helper.checkDisplay()
+                                if !helper.canAdjustDisplay {
+                                    helper.hold.stop()
+                                    return Unmanaged.passUnretained(event)
+                                }
+                            }
+                            helper.hold.update(code,down:phase == 0x0a00,repeatable:code != 7 && (!flags.contains(.option) || flags.contains(.shift))) {
+                                proxy.handleMediaKey(code, option:flags.contains(.option), shift:flags.contains(.shift), command:flags.contains(.command))
+                            }
+                            return nil
+                        }, userInfo: owner)
+                }
                 guard let tap = self.tap, let source = CFMachPortCreateRunLoopSource(nil, tap, 0) else {
                     self.stopHUD()
                     reply(false)

@@ -8,12 +8,14 @@ NotchByte erweitert die Kameraaussparung deines MacBooks um ein aufklappbares Be
 
 | Bereich | Was du damit machen kannst |
 | --- | --- |
-| Home | Module ein- und ausblenden, sortieren und den nächsten Termin oder eine Erinnerung sehen |
+| Home | Module sortieren, den Timer bedienen und neben der Ablage den nächsten Termin sehen |
 | Musik | Titel wechseln, spulen und Favoriten speichern. Cover und Live-Frequenzen erscheinen neben der Kamera. |
 | Dateien | Dateien zwischen Fenstern parken, wieder herausziehen oder per AirDrop teilen |
 | KI-Agenten | Aktive Sitzungen und offene Freigaben verfolgen. Entscheidungen triffst du im jeweiligen Client. |
 | Teleprompter | Ein Skript direkt unter der Kamera ablesen und per Tempo, Dauer oder Stimme steuern |
-| System | Mikrofonaktivität und Ladestand sehen, Lautstärke und Helligkeit regeln, Timer starten und Notizen schreiben |
+| System | Mikrofonaktivität und Ladestand sehen, Lautstärke und Helligkeit regeln, OneDrive-Konten prüfen und Schnellnotizen im eigenen Fenster bearbeiten |
+
+Die folgenden Installationsdateien gehören zur Vorschau 2.12. Die [Änderungen in 2.13](CHANGELOG.md) sind im Quellcode verfügbar.
 
 ## Installation
 

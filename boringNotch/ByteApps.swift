@@ -12,15 +12,17 @@ struct ByteApp: Identifiable {
     let icon: NSImage
     let url: URL
 
-    @MainActor func open() { open(onMissing:nil) }
+    var isDrive: Bool { ["com.microsoft.onedrive","com.microsoft.onedrive-mac"].contains(id.lowercased()) }
 
-    @MainActor func open(onMissing: ((ByteApp) -> Void)?) {
+    @MainActor func open() { open(showStatus:nil) }
+
+    @MainActor func open(showStatus: ((ByteApp) -> Void)?) {
+        if isDrive { showStatus?(self); return }
         Task {
             let instances = NSRunningApplication.runningApplications(withBundleIdentifier: id)
             for instance in instances {
                 if await XPCHelperClient.shared.openStatusMenu(pid: instance.processIdentifier) { return }
             }
-            if id.lowercased().contains("onedrive") { onMissing?(self); return }
             let running = instances.first
             if let running, running.activationPolicy == .regular, running.activate() { return }
             _ = try? await NSWorkspace.shared.openApplication(at: url, configuration: .init())
@@ -33,6 +35,7 @@ final class ByteApps: ObservableObject {
     static let shared = ByteApps()
     static let suggested = ["com.microsoft.OneDrive-mac","com.microsoft.OneDrive","com.openai.codex","com.openai.chat","com.anthropic.claudefordesktop","com.dropbox.Dropbox","com.google.GoogleDrive","com.tinyspeck.slackmacgap"]
     static let assistants = ["chatgpt","codex","claude","cursor","copilot","windsurf","perplexity","ollama","lm studio","raycast","gemini","mistral","grok","deepseek","jan","opencode","antigravity","kiro","chatbox"]
+    @Published private(set) var accounts = [DriveAccount]()
     @Published private(set) var status = [String:String]()
     @Published private(set) var claude: MatrixAgentEvent?
     @Published private(set) var choices = [ByteApp]()
@@ -87,15 +90,28 @@ final class ByteApps: ObservableObject {
             while !Task.isCancelled {
                 let prefs = UserDefaults.standard
                 let enabled = prefs.object(forKey:"byteApps") as? Bool ?? true
+                var drives = [DriveAccount]()
                 var snapshot = [String:String]()
                 if enabled {
                     for app in selected {
                         for running in NSRunningApplication.runningApplications(withBundleIdentifier: app.id) {
+                            if app.isDrive {
+                                let data = await XPCHelperClient.shared.desktop(running.processIdentifier,"accounts")
+                                if let list = try? JSONDecoder().decode([DriveAccount].self,from:Data(data.utf8)) {
+                                    drives.append(contentsOf:list)
+                                    if !list.isEmpty {
+                                        snapshot[app.id,default:""] += list.map { $0.name + " · " + $0.detail }.joined(separator:"\n") + "\n"
+                                    }
+                                }
+                                continue
+                            }
                             let info = await XPCHelperClient.shared.desktop(running.processIdentifier,"status")
                             if !info.isEmpty { snapshot[app.id] = info; break }
                         }
                     }
                 }
+                drives.sort { $0.name == $1.name ? $0.id < $1.id : $0.name < $1.name }
+                if accounts != drives { accounts = drives }
                 if status != snapshot { status = snapshot }
                 let agentEnabled = prefs.object(forKey:"byteAgents") as? Bool ?? true
                 var state = ""
@@ -121,7 +137,7 @@ final class ByteApps: ObservableObject {
                 if let player = NSRunningApplication.runningApplications(withBundleIdentifier:"com.spotify.client").first {
                     spotify = await helper.desktop(player.processIdentifier,"saved",title:song.title,artist:song.artist)
                 }
-                FileHandle.standardError.write(Data("NBSTATE badges=\(badgeAccess) claudeIdle=\(claudeIdle) claudeWorking=\(claude != nil) ax=\(ax) keys=\(MediaKeyInterceptor.shared.listening) brightness=\(brightness != nil) menu=\(menu) player=\(spotify) calendar=\(ByteAgenda.shared.items.count)\n".utf8))
+                FileHandle.standardError.write(Data("NBSTATE drives=\(accounts.count) badges=\(badgeAccess) claudeIdle=\(claudeIdle) claudeWorking=\(claude != nil) ax=\(ax) keys=\(MediaKeyInterceptor.shared.listening) brightness=\(brightness != nil) menu=\(menu) player=\(spotify) calendar=\(ByteAgenda.shared.items.count)\n".utf8))
             }
         }
         let center = NSWorkspace.shared.notificationCenter
@@ -168,11 +184,15 @@ struct ByteShortcuts: View {
                 ForEach(selected.prefix(3)) { app in
                     let detail = apps.status[app.id] ?? app.name
                     let syncing = ["syncing", "synchronisiert gerade", "wird synchronisiert", "werden synchronisiert", "aktualisier", "uploading", "downloading", "hochgeladen", "heruntergeladen", "processing changes", "änderungen werden verarbeitet"].contains { detail.localizedCaseInsensitiveContains($0) }
-                    Button(action: { app.open(onMissing:showStatus) }) {
+                    Button(action: { app.open(showStatus:showStatus) }) {
                         Image(nsImage: app.icon).resizable().frame(width: 21, height: 21)
                             .frame(width: 27, height: 28).contentShape(Rectangle())
                             .overlay(alignment:.bottomTrailing) {
                                 if syncing { ProgressView().controlSize(.mini).padding(1).background(.black,in:Circle()) }
+                                else if app.isDrive && apps.accounts.count > 1 {
+                                    Text("\(apps.accounts.count)").font(.system(size:9,weight:.bold)).foregroundStyle(.black)
+                                        .frame(width:12,height:12).background(.white,in:Circle())
+                                }
                                 else if detail.localizedCaseInsensitiveContains("fehler") || detail.localizedCaseInsensitiveContains("error") {
                                     Image(systemName:"exclamationmark.circle.fill").foregroundStyle(.orange)
                                 }
@@ -181,7 +201,7 @@ struct ByteShortcuts: View {
                 }
                 if selected.count > 3 {
                     Menu {
-                        ForEach(selected.dropFirst(3)) { app in Button(app.name) { app.open(onMissing:showStatus) } }
+                        ForEach(selected.dropFirst(3)) { app in Button(app.name) { app.open(showStatus:showStatus) } }
                     } label: { Image(systemName: "ellipsis") }
                     .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
                 }
@@ -215,19 +235,26 @@ struct ByteAppSettings: View {
 @MainActor
 final class ByteTimer: ObservableObject {
     static let shared = ByteTimer()
+    @Published private(set) var duration = 0
+    var fraction:Double { duration == 0 ? 0 : Double(seconds)/Double(duration) }
     @Published private(set) var seconds = 0
     @Published private(set) var running = false
     @Published private(set) var finished = false
     private var task: Task<Void,Never>?
     var label: String { finished ? "Fertig" : String(format:"%02d:%02d",seconds/60,seconds%60) }
     func start(_ duration: Int) {
-        reset()
+        guard duration > 0 else { return }
+        if seconds == 0 || seconds != duration { self.duration = duration }
+        task?.cancel()
+        finished = false
         seconds = duration
         running = true
-        let end = Date().addingTimeInterval(Double(duration))
+        let end = ContinuousClock.now.advanced(by:.seconds(duration))
         task = Task {
             while !Task.isCancelled {
-                seconds = max(0,Int(ceil(end.timeIntervalSinceNow)))
+                let remaining = ContinuousClock.now.duration(to:end).components
+                let value = max(0, Int(remaining.seconds) + (remaining.attoseconds > 0 ? 1 : 0))
+                if seconds != value { seconds = value }
                 if seconds == 0 { break }
                 try? await Task.sleep(for:.milliseconds(250))
             }
@@ -239,7 +266,7 @@ final class ByteTimer: ObservableObject {
         }
     }
     func pause() { task?.cancel(); running = false }
-    func reset() { pause(); seconds = 0; finished = false }
+    func reset() { pause(); seconds = 0; duration = 0; finished = false }
 }
 
 struct ByteSong: Codable, Identifiable {
@@ -313,7 +340,7 @@ struct ByteTools: View {
             ByteSliders()
             HStack(spacing:12) {
                 VStack(spacing:12) {
-                    Label("Timer", systemImage:"timer").foregroundStyle(.secondary)
+                    Label("Timer", systemImage:"timer").foregroundStyle(.orange)
                     if clock.seconds > 0 || clock.finished {
                         Text(clock.label).monospacedDigit().font(.title.bold()).foregroundStyle(.mint)
                     } else {
@@ -353,11 +380,91 @@ struct ByteTools: View {
                             }
                         }
                     } else {
+                        HStack {
+                            Text("Schnellnotiz").foregroundStyle(.secondary)
+                            Spacer()
+                            Button { ByteNoteWindow.shared.show() } label: {
+                                Label("Eigenes Fenster",systemImage:"macwindow.badge.plus")
+                            }.buttonStyle(.plain)
+                        }
                         TextEditor(text:$note).focused($focused).onChange(of: focused) { editing = focused }.onDisappear { editing = false }.scrollContentBackground(.hidden).padding(8)
                             .background(.white.opacity(0.06),in:RoundedRectangle(cornerRadius:12)).accessibilityLabel("Schnellnotiz")
                     }
                 }
             }
         }
+    }
+}
+
+@MainActor
+final class ByteNoteWindow {
+    static let shared = ByteNoteWindow()
+    private lazy var window: NSWindow = {
+        let w = NSWindow(contentRect:NSRect(x:0,y:0,width:420,height:340),
+                         styleMask:[.titled,.closable,.miniaturizable,.resizable],backing:.buffered,defer:false)
+        w.title = "NotchByte · Schnellnotiz"
+        w.minSize = NSSize(width:280,height:180)
+        w.isReleasedWhenClosed = false
+        w.contentView = NSHostingView(rootView:ByteNoteEditor())
+        w.center()
+        w.setFrameAutosaveName("NotchByteQuickNote")
+        return w
+    }()
+
+    func show() {
+        NSApp.activate(ignoringOtherApps:true)
+        window.makeKeyAndOrderFront(nil)
+    }
+}
+
+private struct ByteNoteEditor: View {
+    @AppStorage("byteQuickNote") private var note = ""
+    @FocusState private var focused: Bool
+    var body: some View {
+        TextEditor(text:$note).font(.body).focused($focused)
+            .scrollContentBackground(.hidden).padding(14).accessibilityLabel("Schnellnotiz")
+            .onAppear { focused = true }
+    }
+}
+
+struct ByteTimerRing: View {
+    @ObservedObject private var clock = ByteTimer.shared
+    @Environment(\.accessibilityReduceMotion) private var reduced
+    var body: some View {
+        ZStack {
+            Circle().stroke(.orange.opacity(0.24),lineWidth:2)
+            Circle().trim(from:0,to:clock.fraction).stroke(.orange,style:StrokeStyle(lineWidth:2,lineCap:.round))
+                .rotationEffect(.degrees(-90)).animation(reduced ? nil : .linear(duration:0.3),value:clock.seconds)
+            Image(systemName:clock.finished ? "checkmark" : clock.running ? "hourglass" : "pause.fill")
+                .font(.system(size:9,weight:.bold)).foregroundStyle(.orange)
+        }.frame(width:19,height:19).accessibilityHidden(true)
+    }
+}
+
+struct ByteTimerControl: View {
+    @ObservedObject private var clock = ByteTimer.shared
+    @AppStorage("byteMinutes") private var minutes = 15
+    var body: some View {
+        HStack(spacing:8) {
+            if clock.seconds > 0 || clock.finished {
+                ByteTimerRing()
+                Text(clock.label).monospacedDigit().foregroundStyle(.orange).contentTransition(.numericText(countsDown:true))
+                Button(action:clock.reset) {
+                    Image(systemName:"xmark").frame(width:23,height:23).background(.white.opacity(0.1),in:Circle())
+                }.help("Timer beenden")
+            } else {
+                Image(systemName:"timer").foregroundStyle(.orange)
+                Stepper("\(minutes) Min.",value:$minutes,in:1...180).controlSize(.small).monospacedDigit().fixedSize()
+            }
+            if !clock.finished {
+                Button {
+                    if clock.running { clock.pause() }
+                    else { clock.start(clock.seconds > 0 ? clock.seconds : minutes * 60) }
+                } label: {
+                    Image(systemName:clock.running ? "pause.fill" : "play.fill").font(.system(size:10,weight:.bold))
+                        .frame(width:25,height:25).foregroundStyle(.orange).background(.orange.opacity(0.18),in:Circle())
+                }.accessibilityLabel(clock.running ? "Timer pausieren" : clock.seconds > 0 ? "Timer fortsetzen" : "Timer starten")
+            }
+        }.fixedSize().buttonStyle(.plain).font(.system(size:12,weight:.semibold,design:.rounded))
     }
 }

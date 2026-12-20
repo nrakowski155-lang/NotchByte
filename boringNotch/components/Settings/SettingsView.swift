@@ -510,8 +510,16 @@ struct HUD: View {
                     Label(interceptor.listening ? "Medientasten verbunden" : "Zugriff erlaubt", systemImage:"checkmark.circle.fill")
                         .foregroundStyle(.green)
                 }
-                Button("HUD testen") {
-                    coordinator.toggleSneakPeek(status:true, type:.volume, value:CGFloat(VolumeManager.shared.rawVolume), preview:true)
+                HStack {
+                    Button("Lautstärke testen") {
+                        coordinator.toggleSneakPeek(status:true, type:.volume, value:CGFloat(VolumeManager.shared.rawVolume), preview:true)
+                    }
+                    Button("Helligkeit testen") {
+                        Task {
+                            let level = await XPCHelperClient.shared.currentScreenBrightness() ?? BrightnessManager.shared.rawBrightness
+                            coordinator.toggleSneakPeek(status:true,type:.brightness,value:CGFloat(level),preview:true)
+                        }
+                    }
                 }
             }
 

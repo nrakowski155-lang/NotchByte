@@ -34,25 +34,29 @@ final class VolumeManager: NSObject, ObservableObject {
     var shouldShowOverlay: Bool { Date().timeIntervalSince(lastChangeAt) < visibleDuration }
 
     // MARK: - Public Control API
-    @MainActor func increase(stepDivisor: Float = 1.0) {
-        let divisor = max(stepDivisor, 0.25)
-        let delta = step / Float32(divisor)
-        let current = readVolumeInternal() ?? rawVolume
-        let target = max(0, min(1, current + delta))
-        setAbsolute(target)
-        BoringViewCoordinator.shared.toggleSneakPeek(status: true, type: .volume, value: CGFloat(target))
-    }
+    private var recentStep: (device:AudioDeviceID, target:Float, time:TimeInterval)?
 
-    @MainActor func decrease(stepDivisor: Float = 1.0) {
-        let divisor = max(stepDivisor, 0.25)
-        let delta = step / Float32(divisor)
-        let current = readVolumeInternal() ?? rawVolume
-        let target = max(0, min(1, current - delta))
-        setAbsolute(target)
-        BoringViewCoordinator.shared.toggleSneakPeek(status: true, type: .volume, value: CGFloat(target))
+    @MainActor func increase(stepDivisor:Float = 1) { change(by:step/max(stepDivisor,0.25)) }
+    @MainActor func decrease(stepDivisor:Float = 1) { change(by:-step/max(stepDivisor,0.25)) }
+
+    @MainActor private func change(by delta:Float) {
+        let now = ProcessInfo.processInfo.systemUptime
+        let device = systemOutputDeviceID()
+        let current: Float
+        // Bluetooth outputs can report the preceding step while the key is held.
+        if let recentStep, recentStep.device == device, now-recentStep.time < 0.30 {
+            current = recentStep.target
+        } else {
+            current = readVolumeInternal() ?? rawVolume
+        }
+        let target = max(0,min(1,current+delta))
+        if current != target || isMuted { setAbsolute(target) }
+        recentStep = (device,target,now)
+        BoringViewCoordinator.shared.toggleSneakPeek(status:true,type:.volume,value:CGFloat(target))
     }
 
     @MainActor func toggleMuteAction() {
+        recentStep = nil
         // Determine expected resulting state immediately and show HUD with that value
         let deviceID = systemOutputDeviceID()
         var willBeMuted = false
@@ -85,6 +89,7 @@ final class VolumeManager: NSObject, ObservableObject {
     }
 
     @MainActor func setAbsolute(_ value: Float32) {
+        recentStep = nil
         let clamped = max(0, min(1, value))
         let currentlyMuted = isMutedInternal()
         if currentlyMuted && clamped > 0 {

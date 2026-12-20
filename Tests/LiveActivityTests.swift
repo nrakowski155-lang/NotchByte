@@ -3,7 +3,27 @@ import Foundation
 // Run with scripts/test-live-activity.sh. No access to real conversations or players.
 @main
 struct LiveActivityTests {
+    static func checkKeyRepeat() {
+        let hold = ByteKeyHold()
+        var steps = 0
+        hold.update(2,down:true,repeatable:true) { steps += 1 }
+        hold.update(2,down:true,repeatable:true) { steps += 20 }
+        precondition(steps == 1)
+        RunLoop.main.run(until:Date().addingTimeInterval(0.52))
+        hold.update(2,down:false,repeatable:true) {}
+        let afterRelease = steps
+        precondition((4...9).contains(steps))
+        RunLoop.main.run(until:Date().addingTimeInterval(0.14))
+        precondition(steps == afterRelease)
+        hold.update(7,down:true,repeatable:false) { steps += 1 }
+        RunLoop.main.run(until:Date().addingTimeInterval(0.32))
+        hold.stop()
+        precondition(steps == afterRelease + 1)
+        print("Key hold, native repeat suppression, release and mute passed.")
+    }
+
     static func main() async throws {
+        checkKeyRepeat()
         var badges = BadgeChanges()
         precondition(badges.update(["Mail":3]).isEmpty)
         precondition(badges.update(["Mail":4,"Chat":3]) == [ByteAlert(source:"Mail",count:1)])

@@ -2,6 +2,14 @@ import AppKit
 import ApplicationServices
 
 // Inspect controls only. Never read conversation text fields or store window contents.
+struct DriveAccount: Codable, Equatable, Identifiable {
+    let pid: Int32
+    let index: Int
+    let name: String
+    let detail: String
+    var id: String { "\(pid)-\(index)" }
+}
+
 enum DesktopBridge {
     private static func attribute(_ element: AXUIElement, _ name: String) -> CFTypeRef? {
         var result: CFTypeRef?
@@ -74,6 +82,29 @@ enum DesktopBridge {
         return ""
     }
 
+    // Only the OneDrive status dialog may be repositioned, never unrelated windows.
+    private static func positionDriveMenu(_ app:AXUIElement, at point:CGPoint) -> Bool {
+        guard point.x.isFinite, point.y.isFinite, let windows = attribute(app,"AXWindows") as? [AXUIElement] else { return false }
+        for window in windows {
+            var queue = children(window)
+            var found = false
+            var i = 0
+            while i < min(32,queue.count) {
+                let item = queue[i]
+                if attribute(item,"AXIdentifier") as? String == "homeSyncStatusButton" { found = true; break }
+                if attribute(item,"AXRole") as? String == "AXGroup" { queue.append(contentsOf:children(item).prefix(16)) }
+                i += 1
+            }
+            guard found, let sizeValue = attribute(window,"AXSize"), CFGetTypeID(sizeValue) == AXValueGetTypeID() else { continue }
+            var size = CGSize.zero
+            guard AXValueGetValue(sizeValue as! AXValue,.cgSize,&size),size.width > 0 else { continue }
+            var origin = CGPoint(x:(point.x-size.width/2).rounded(), y:point.y.rounded())
+            guard let value = AXValueCreate(.cgPoint,&origin) else { continue }
+            return AXUIElementSetAttributeValue(window,kAXPositionAttribute as CFString,value) == .success
+        }
+        return false
+    }
+
     static func query(_ pid: Int32, action: String, title: String, artist: String) -> String {
         guard AXIsProcessTrusted(), pid > 0,
               let id = NSRunningApplication(processIdentifier:pid)?.bundleIdentifier,
@@ -81,6 +112,37 @@ enum DesktopBridge {
         let app = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(app, 0.18)
         if action == "badges", id == "com.apple.dock" { return badges(app) }
+        if ["com.microsoft.onedrive","com.microsoft.onedrive-mac"].contains(id.lowercased()),
+           action == "accounts" || action == "driveMenu" {
+            let request = artist.split(separator:";")
+            guard let bar = attribute(app,"AXExtrasMenuBar"), CFGetTypeID(bar) == AXUIElementGetTypeID() else { return "" }
+            let items = children(bar as! AXUIElement)
+            var accounts = [DriveAccount]()
+            for (index,item) in items.enumerated() {
+                var lines = [String]()
+                for key in ["AXDescription","AXTitle","AXHelp","AXValue"] {
+                    guard let text = attribute(item,key) as? String else { continue }
+                    for line in text.components(separatedBy:.newlines) {
+                        let value = line.trimmingCharacters(in:.whitespaces)
+                        if !value.isEmpty && !lines.contains(value) { lines.append(value) }
+                    }
+                }
+                guard let name = lines.first(where: { $0.localizedCaseInsensitiveContains("OneDrive") }) else { continue }
+                if action == "driveMenu", request.first == Substring(String(index)), name == title {
+                    guard AXUIElementPerformAction(item,kAXPressAction as CFString) == .success else { return "" }
+                    if request.count == 3, let x = Double(request[1]), let y = Double(request[2]) {
+                        for _ in 0..<4 {
+                            Thread.sleep(forTimeInterval:0.065)
+                            if positionDriveMenu(app,at:CGPoint(x:x,y:y)) { return "anchored" }
+                        }
+                    }
+                    return "ok"
+                }
+                accounts.append(.init(pid:pid,index:index,name:name,detail:lines.filter { $0 != name }.joined(separator:" · ")))
+            }
+            guard action == "accounts", let data = try? JSONEncoder().encode(accounts) else { return "" }
+            return String(decoding:data,as:UTF8.self)
+        }
         if action == "status" || action == "open" {
             guard let bar = attribute(app,"AXExtrasMenuBar"), CFGetTypeID(bar) == AXUIElementGetTypeID() else { return "" }
             let items = children(bar as! AXUIElement)
@@ -135,5 +197,36 @@ enum DesktopBridge {
             queue.append(contentsOf: children(node).prefix(120).map { ($0,matched || current) })
         }
         return idle && index == queue.count ? "idle" : ""
+    }
+}
+
+// Both event taps live on the main run loop. Ignore native repeats while our
+// shorter cadence is active. Key-up, tap loss and a hard limit end a hold.
+final class ByteKeyHold {
+    private var code: Int?
+    private var timer: Timer?
+    func stop() {
+        timer?.invalidate()
+        timer = nil
+        code = nil
+    }
+    func update(_ key:Int, down:Bool, repeatable:Bool, action:@escaping () -> Void) {
+        guard down else {
+            if key == code { stop() }
+            return
+        }
+        guard key != code else { return }
+        stop()
+        code = key
+        action()
+        let deadline = ProcessInfo.processInfo.systemUptime + 3.8
+        let tick = Timer(timeInterval:0.052,repeats:true) { [weak self] timer in
+            guard let self, self.code == key else { timer.invalidate(); return }
+            if ProcessInfo.processInfo.systemUptime >= deadline { self.stop(); return }
+            if repeatable { action() }
+        }
+        tick.fireDate = Date().addingTimeInterval(0.23)
+        timer = tick
+        RunLoop.main.add(tick,forMode:.common)
     }
 }
