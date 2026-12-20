@@ -13,11 +13,12 @@ struct InlineHUD: View {
     @Binding var type: SneakContentType
     @Binding var value: CGFloat
     @Binding var icon: String
+    @Environment(\.accessibilityReduceMotion) private var reduced
     var body: some View {
         HStack(spacing: 10) {
             Image(systemName: icon.isEmpty ? symbol : icon)
                 .font(.system(size: 13, weight: .medium)).frame(width: 19)
-                .contentTransition(.symbolEffect(.replace))
+                .contentTransition(.opacity)
             if type == .mic {
                 Text(value == 0 ? "Mikrofon aus" : "Mikrofon an")
                 Spacer()
@@ -29,7 +30,8 @@ struct InlineHUD: View {
                     case .backlight: KeyboardBacklightManager.shared.setAbsolute(value: Float(v))
                     default: break
                     }
-                }).frame(height: 6).animation(.smooth(duration: 0.13), value: value)
+                }).frame(height: 6)
+                    .animation(reduced ? nil : .spring(response: 0.245, dampingFraction: 1, blendDuration: 0.07), value: value)
                 if vm.notchState == .open ? Defaults[.showOpenNotchHUDPercentage] : Defaults[.showClosedNotchHUDPercentage] {
                     Text("\(Int((value*100).rounded())) %").monospacedDigit()
                         .contentTransition(.numericText()).frame(width: 42, alignment: .trailing)

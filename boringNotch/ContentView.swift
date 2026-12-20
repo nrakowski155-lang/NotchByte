@@ -33,10 +33,19 @@ struct ContentView: View {
     @AppStorage("byteMic") private var micEnabled = true
     @AppStorage("byteApps") private var appsEnabled = true
     @Default(.boringShelf) private var filesEnabled
-    private var agentActivity: MatrixAgentEvent? { agentsEnabled ? agentMonitor.activity : nil }
+    private var agentActivity: MatrixAgentEvent? { agentsEnabled ? (agentMonitor.activity ?? byteApps.claude) : nil }
     private var micActive: Bool { micEnabled && microphone.active }
 
+    @ObservedObject private var planner = ByteAgenda.shared
+    @AppStorage("homeCalendar") private var agendaEnabled = false
+    @AppStorage("homeReminders") private var tasksEnabled = false
+    @AppStorage("byteLead") private var lead = 5
+    private var upcoming: EventModel? {
+        guard agendaEnabled, lead > 0, agentActivity?.needsApproval != true else { return nil }
+        return planner.notice
+    }
     @ObservedObject private var clock = ByteTimer.shared
+    @Environment(\.accessibilityReduceMotion) private var reduceHUDMotion
     @State private var agentsAtEnd = false
     @State private var mayCloseAgents = false
     @AppStorage("byteSliders") private var showSliders = true
@@ -73,10 +82,11 @@ struct ContentView: View {
 
     private var showsLiveIsland: Bool {
         vm.notchState == .closed && !vm.hideOnClosed
-            && (showClock || agentActivity != nil || micActive || liveMediaTitle != nil || charging || hasFiles)
+            && (upcoming != nil || showClock || agentActivity != nil || micActive || liveMediaTitle != nil || charging || hasFiles)
     }
 
     private var liveWingWidth: CGFloat {
+        if upcoming != nil { return 145 }
         if showClock { return 85 }
         if let agent = agentActivity {
             let width: CGFloat = agent.needsApproval || agent.source.count > 6 ? 114 : 90
@@ -288,6 +298,9 @@ struct ContentView: View {
         .background(dragDetector)
         .preferredColorScheme(.dark)
         .onChange(of: promptEnabled) { if !promptEnabled && prompterIsPinned { dismissPrompt() } }
+        .onChange(of: agendaEnabled) { planner.reload() }
+        .onChange(of: tasksEnabled) { planner.reload() }
+        .onChange(of: lead) { planner.reload() }
         .onChange(of: agentsEnabled) { if !agentsEnabled && inlineModule == .agents { selectInlineModule(nil) } }
         .onChange(of: filesEnabled, initial: true) { if !filesEnabled { coordinator.currentView = .home } }
         .onReceive(NotificationCenter.default.publisher(for: .dismissNotchPrompt)) { _ in
@@ -386,7 +399,7 @@ struct ContentView: View {
                       InlineHUD(type: $coordinator.sneakPeek.type, value: $coordinator.sneakPeek.value,
                                 icon: $coordinator.sneakPeek.icon)
                           .frame(width: vm.notchState == .open ? nil : max(260, vm.closedNotchSize.width))
-                          .transition(.move(edge: .top).combined(with: .opacity))
+                          .transition(.opacity.combined(with: .scale(scale:0.96, anchor:.top)))
                   } else if coordinator.sneakPeek.show {
                       if (coordinator.sneakPeek.type != .music) && (coordinator.sneakPeek.type != .battery) && !Defaults[.inlineHUD] && vm.notchState == .closed {
                           SystemEventIndicatorModifier(
@@ -445,7 +458,8 @@ struct ContentView: View {
                         switch coordinator.currentView {
                         case .home:
                             ByteHome(agentsEnabled: agentsEnabled, media: { selectInlineModule(.media) },
-                                     agents: { selectInlineModule(.agents) }, tools: { selectInlineModule(.tools) })
+                                     agents: { selectInlineModule(.agents) }, tools: { selectInlineModule(.tools) },
+                                     files: filesEnabled ? { coordinator.currentView = .shelf } : nil)
                                 .fixedSize(horizontal: false, vertical: true)
                                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { homeHeight = $0 }
                         case .shelf:
@@ -463,7 +477,7 @@ struct ContentView: View {
                 .opacity(gestureProgress != 0 ? 1.0 - min(abs(gestureProgress) * 0.1, 0.3) : 1.0)
             }
         }
-        .animation(.snappy(duration: 0.24), value: systemHUD)
+        .animation(reduceHUDMotion ? nil : .smooth(duration: systemHUD ? 0.25 : 0.34), value: systemHUD)
         .animation(.smooth(duration: 0.3), value: showsLiveIsland)
         .animation(.smooth(duration: 0.3), value: liveWingWidth)
         .animation(.smooth(duration: 0.3), value: inlineModule)
@@ -476,10 +490,9 @@ struct ContentView: View {
                 selectInlineModule(nil)
                 coordinator.currentView = .home
             }
-            Button { selectInlineModule(.media) } label: {
-                Image(systemName: "waveform").frame(width: 30, height: 30)
-                    .background(.white.opacity(inlineModule == .media ? 0.16 : 0), in: Circle())
-            }.buttonStyle(.plain).help("Medien").accessibilityLabel("Medien")
+            IslandTab(title: "Medien", symbol: "waveform", selected: inlineModule == .media) {
+                selectInlineModule(.media)
+            }
             if filesEnabled {
                 IslandTab(title: "Dateien", symbol: "tray", selected: inlineModule == nil && coordinator.currentView == .shelf,
                           count: shelf.items.count) {
@@ -494,7 +507,7 @@ struct ContentView: View {
             }
             if agentsEnabled {
                 IslandTab(title: "Agenten", symbol: "terminal", selected: inlineModule == .agents,
-                          count: agentMonitor.activeCount, attention: agentActivity?.needsApproval == true) {
+                          count: agentMonitor.activeCount + (byteApps.claude == nil ? 0 : 1), attention: agentActivity?.needsApproval == true) {
                     selectInlineModule(.agents)
                 }
             }
@@ -526,9 +539,12 @@ struct ContentView: View {
                 if micActive {
                     MicrophoneButton()
                 }
-                if showClock { Label("Timer", systemImage:"timer") } else if let event = agentActivity {
+                if let upcoming {
+                    Image(systemName:"calendar").foregroundStyle(.mint)
+                    Text(upcoming.title)
+                } else if showClock { Label("Timer", systemImage:"timer") } else if let event = agentActivity {
                     if liveMediaTitle != nil {
-                        IslandTransport(compact: true)
+                        ByteWave(playing:true, width:24)
                     }
                     Text(event.source)
                     if agentMonitor.activeCount > 1 {
@@ -551,7 +567,10 @@ struct ContentView: View {
             Color.clear.frame(width: vm.closedNotchSize.width - 16)
                 .accessibilityHidden(true)
             HStack(spacing: 6) {
-                if showClock { Text(clock.label).monospacedDigit().foregroundStyle(.mint) } else if let event = agentActivity {
+                if let upcoming {
+                    Text(upcoming.start, style:.relative).foregroundStyle(.mint)
+                    Text(upcoming.start, style:.time)
+                } else if showClock { Text(clock.label).monospacedDigit().foregroundStyle(.mint) } else if let event = agentActivity {
                     AgentIndicator(event: event)
                 } else if liveMediaTitle != nil {
                     ByteWave(playing: true, width: 30, tint: Color(nsColor: musicManager.avgColor.blended(withFraction: 0.48, of: .white) ?? .white))
@@ -579,7 +598,7 @@ struct ContentView: View {
     }
 
     private func openActivity() {
-        if showClock { selectInlineModule(.tools) } else if let event = agentActivity, !vm.hideOnClosed,
+        if upcoming != nil { selectInlineModule(nil); coordinator.currentView = .home } else if showClock { selectInlineModule(.tools) } else if let event = agentActivity, !vm.hideOnClosed,
            event.needsApproval || liveMediaTitle == nil {
             selectInlineModule(.agents)
         } else if liveMediaTitle != nil {

@@ -124,11 +124,9 @@ class BoringViewCoordinator: ObservableObject {
         accessibilityObserver = NotificationCenter.default.addObserver(
             forName: .accessibilityAuthorizationChanged, object: nil, queue: .main
         ) { notification in
-            let granted = notification.userInfo?["granted"] as? Bool == true
             Task { @MainActor in
                 guard Defaults[.hudReplacement] else { return }
-                if granted { await MediaKeyInterceptor.shared.start() }
-                else { MediaKeyInterceptor.shared.stop() }
+                await MediaKeyInterceptor.shared.start()
             }
         }
         hudReplacementCancellable = Defaults.publisher(.hudReplacement).sink { change in
@@ -185,12 +183,14 @@ class BoringViewCoordinator: ObservableObject {
                 return
             }
         }
-        Task { @MainActor in
-            withAnimation(.smooth) {
-                self.sneakPeek.show = status
-                self.sneakPeek.type = type
-                self.sneakPeek.value = value
-                self.sneakPeek.icon = icon
+        if status && type == .music && sneakPeek.show && sneakPeek.type != .music { return }
+        let animation: Animation? = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
+            ? nil : .spring(response: status ? 0.26 : 0.36, dampingFraction: 1, blendDuration: 0.08)
+        withAnimation(animation) {
+            if status {
+                sneakPeek = .init(show: true, type: type, value: value, icon: icon)
+            } else {
+                sneakPeek.show = false
             }
         }
 

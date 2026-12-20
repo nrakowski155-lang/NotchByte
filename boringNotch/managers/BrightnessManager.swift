@@ -27,8 +27,11 @@ final class BrightnessManager: ObservableObject {
 		}
 	}
 
-	@MainActor func setRelative(delta: Float) {
-		Task { @MainActor in
+    private var pendingChange: Task<Void,Never>?
+    @MainActor func setRelative(delta: Float) {
+        let prior = pendingChange
+        pendingChange = Task { @MainActor in
+            await prior?.value
 			guard let starting = await client.currentScreenBrightness() else { return }
 			let target = max(0, min(1, starting + delta))
 			let ok = await client.setScreenBrightness(target)

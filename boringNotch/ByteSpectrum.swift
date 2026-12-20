@@ -59,7 +59,7 @@ struct SpectrumEnvelope {
 
     // Subtract the time already spent collecting the window and animating the rise.
     static func delay(latency: Double, age: Double) -> Double {
-        max(0, min(0.35, latency) - max(0, age) - 0.022)
+        max(0, min(0.35, latency) - max(0, age) - 0.028)
     }
 }
 
@@ -157,6 +157,16 @@ final class ByteSpectrum: ObservableObject {
     private var stopTask: Task<Void, Never>?
     private var envelope = SpectrumEnvelope()
     private var latency = 0.0
+    private var offset = 0.0
+    private var centerTime = 0.0
+    private var reported = -Double.infinity
+    static let diagnostic = ProcessInfo.processInfo.environment["NOTCHBYTE_DIAGNOSTICS"] == "1"
+    func rendered() {
+        guard Self.diagnostic, centerTime > reported else { return }
+        reported = centerTime
+        let elapsed = ProcessInfo.processInfo.systemUptime - centerTime
+        FileHandle.standardError.write(Data("NBFRAME \(latency) \(elapsed) \(bands.max() ?? 0)\n".utf8))
+    }
     private var lastFrame = -Double.infinity
     private var lastCenter = -Double.infinity
     private var watchdog: Task<Void, Never>?
@@ -181,14 +191,16 @@ final class ByteSpectrum: ObservableObject {
         let capture = OutputTap()
         let token = generation
         latency = OutputTiming.latency()
+        offset = UserDefaults.standard.double(forKey:"byteAudioOffset") / 1000
         if capture.start({ [weak self] levels, center, step in
             Task { @MainActor in
                 guard let self, self.generation == token else { return }
                 let age = ProcessInfo.processInfo.systemUptime - center
-                let wait = SpectrumEnvelope.delay(latency: self.latency, age: age)
+                let wait = SpectrumEnvelope.delay(latency: self.latency + self.offset, age: age)
                 if wait > 0 { try? await Task.sleep(for: .seconds(wait)) }
                 guard self.generation == token, center > self.lastCenter else { return }
                 self.lastCenter = center
+                self.centerTime = center
                 self.lastFrame = ProcessInfo.processInfo.systemUptime
                 self.envelope.update(levels, elapsed: step)
                 self.bands = self.envelope.levels
@@ -203,6 +215,7 @@ final class ByteSpectrum: ObservableObject {
                     let now = ProcessInfo.processInfo.systemUptime
                     if now >= nextCheck {
                         latency = OutputTiming.latency()
+                        offset = UserDefaults.standard.double(forKey:"byteAudioOffset") / 1000
                         nextCheck = now + 2
                     }
                     if now - lastFrame > 0.10 && bands != Self.silence {
@@ -234,6 +247,7 @@ struct ByteWave: View {
         }.frame(width: width, height: 19)
             .animation(reduceMotion ? nil : .spring(response: 0.095, dampingFraction: 0.88, blendDuration: 0.025), value: meter.bands)
             .onChange(of: live, initial: true) { _, on in meter.listen(id, active: on) }
+            .onChange(of: meter.bands) { if live && ByteSpectrum.diagnostic { meter.rendered() } }
             .onDisappear { meter.listen(id, active: false) }
             .accessibilityHidden(true).allowsHitTesting(false)
     }

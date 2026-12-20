@@ -47,8 +47,9 @@ final class MicrophoneActivity: ObservableObject {
             .prepend(Date())
             .receive(on: queue)
             .map { _ in AudioInputActivity.runningProcesses() }
-            .removeDuplicates()
             .receive(on: DispatchQueue.main)
+            .map { pids in PromptSpeech.usingMicrophone ? pids : pids.subtracting([getpid()]) }
+            .removeDuplicates()
             .sink { [weak self] in self?.processes = $0 }
     }
 

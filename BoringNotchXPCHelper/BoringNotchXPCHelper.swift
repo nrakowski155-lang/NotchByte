@@ -85,20 +85,14 @@ class BoringNotchXPCHelper: NSObject, BoringNotchXPCHelperProtocol {
         }
     }
 
-    // Only press the selected third-party app's menu extra, never its main menu.
+    func desktop(_ pid: Int32, action: String, title: String, artist: String, reply: @escaping (String) -> Void) {
+        DispatchQueue.global(qos: .utility).async {
+            reply(DesktopBridge.query(pid, action:action, title:title, artist:artist))
+        }
+    }
+
     func openStatusMenu(_ pid: Int32, reply: @escaping (Bool) -> Void) {
-        guard pid > 0, AXIsProcessTrusted(),
-              let app = NSRunningApplication(processIdentifier: pid),
-              let bundle = app.bundleIdentifier, !bundle.hasPrefix("com.apple.") else { reply(false); return }
-        let target = AXUIElementCreateApplication(pid)
-        AXUIElementSetMessagingTimeout(target, 0.6)
-        var bar: CFTypeRef?
-        var children: CFTypeRef?
-        guard AXUIElementCopyAttributeValue(target, "AXExtrasMenuBar" as CFString, &bar) == .success,
-              let bar, CFGetTypeID(bar) == AXUIElementGetTypeID(),
-              AXUIElementCopyAttributeValue(bar as! AXUIElement, kAXChildrenAttribute as CFString, &children) == .success,
-              let first = (children as? [AXUIElement])?.first else { reply(false); return }
-        reply(AXUIElementPerformAction(first, kAXPressAction as CFString) == .success)
+        desktop(pid, action:"open", title:"", artist:"") { reply($0 == "ok") }
     }
 
     @objc func isAccessibilityAuthorized(with reply: @escaping (Bool) -> Void) {

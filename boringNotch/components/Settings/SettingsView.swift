@@ -488,9 +488,9 @@ struct HUD: View {
         Form {
             Section {
                 Toggle("Lautstärke und Helligkeit in der Notch", isOn: $hudReplacement)
-                    .toggleStyle(.switch).disabled(!accessibilityAuthorized)
+                    .toggleStyle(.switch)
                 if !accessibilityAuthorized {
-                    Text("Erlaube NotchByte unter Datenschutz & Sicherheit → Bedienungshilfen den Zugriff auf die Medientasten. Aktiviere danach den Schalter oben.")
+                    Text("Ohne Zugriff kann zusätzlich das Apple-HUD erscheinen. Prüfe unter Datenschutz & Sicherheit die Freigabe für NotchByte unter „Umgehen von Schutzfunktionen für System und Apps“ oder „Bedienungshilfen“.")
                         .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                     HStack {
                         Button(checking ? "Prüfe …" : "Zugriff anfragen") {

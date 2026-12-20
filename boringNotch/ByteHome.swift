@@ -1,5 +1,82 @@
 import SwiftUI
 import EventKit
+import Combine
+
+@MainActor
+final class ByteAgenda: ObservableObject {
+    static let shared = ByteAgenda()
+    @Published private(set) var calendarAccess = EKEventStore.authorizationStatus(for: .event)
+    @Published private(set) var items = [EventModel]()
+    @Published private(set) var notice: EventModel?
+    private let service = CalendarService()
+    private let manager = CalendarManager.shared
+    private var notices = ByteNotice(seen: UserDefaults.standard.dictionary(forKey:"byteEventNotices") as? [String: Double] ?? [:])
+    private var hide: Task<Void,Never>?
+    private var refresh: Task<Void,Never>?
+    private var subscriptions = Set<AnyCancellable>()
+
+    private init() {
+        manager.$selectedCalendarIDs.combineLatest(manager.$allCalendars)
+            .debounce(for: .milliseconds(200), scheduler: RunLoop.main)
+            .sink { [weak self] _ in self?.reload() }.store(in: &subscriptions)
+        Task {
+            if UserDefaults.standard.bool(forKey:"homeCalendar"), calendarAccess == .notDetermined {
+                await manager.checkCalendarAuthorization()
+            }
+            if UserDefaults.standard.bool(forKey:"homeReminders"), EKEventStore.authorizationStatus(for:.reminder) == .notDetermined {
+                await manager.checkReminderAuthorization()
+            }
+            while !Task.isCancelled {
+                reload()
+                try? await Task.sleep(for: .seconds(30))
+            }
+        }
+    }
+
+    func reload() {
+        refresh?.cancel()
+        refresh = Task {
+            let prefs = UserDefaults.standard
+            let includeEvents = prefs.bool(forKey:"homeCalendar")
+            let includeTasks = prefs.bool(forKey:"homeReminders")
+            let access = EKEventStore.authorizationStatus(for:.event)
+            if calendarAccess != access {
+                calendarAccess = access
+                await manager.reloadCalendarAndReminderLists()
+            }
+            let ids = manager.allCalendars.filter {
+                manager.selectedCalendarIDs.contains($0.id) && ($0.isReminder ? includeTasks : includeEvents)
+            }.map(\.id)
+            guard !ids.isEmpty else { items = []; notice = nil; return }
+            let now = Date()
+            let start = Calendar.current.startOfDay(for: now)
+            let end = Calendar.current.date(byAdding:.day, value:7, to:start)!
+            let entries = await service.events(from:start, to:end, calendars:ids)
+            guard !Task.isCancelled else { return }
+            let meetings = entries.filter {
+                ids.contains($0.calendar.id) && !$0.calendar.isReminder && $0.end > now && $0.type != .event(.declined)
+            }
+            let timed = meetings.filter { !$0.isAllDay }
+            let next = timed.first { $0.start > now } ?? timed.first ?? meetings.first
+            let reminder = entries.first { ids.contains($0.calendar.id) && $0.type == .reminder(completed:false) }
+            let result = [next,reminder].compactMap { $0 }
+            if items != result { items = result }
+            let lead = prefs.object(forKey:"byteLead") as? Int ?? 5
+            guard lead > 0 else { notice = nil; return }
+            if let notice, !timed.contains(notice) { self.notice = nil }
+            for event in timed where notice == nil {
+                guard notices.claim(id:event.id,start:event.start,now:now,minutes:lead) else { continue }
+                prefs.set(notices.seen,forKey:"byteEventNotices")
+                notice = event
+                hide?.cancel()
+                hide = Task {
+                    try? await Task.sleep(for:.seconds(14))
+                    if !Task.isCancelled { self.notice = nil }
+                }
+            }
+        }
+    }
+}
 
 struct ByteHomeSettings: View {
     @AppStorage("homeMusic") private var music = true
@@ -7,6 +84,9 @@ struct ByteHomeSettings: View {
     @AppStorage("homeClock") private var clock = true
     @AppStorage("homeCalendar") private var calendar = false
     @AppStorage("homeReminders") private var reminders = false
+    @AppStorage("homeShelf") private var files = true
+    @AppStorage("byteLead") private var lead = 5
+    @AppStorage("byteAudioOffset") private var offset = 0.0
     @AppStorage("byteSpectrum") private var spectrum = true
     @ObservedObject private var manager = CalendarManager.shared
 
@@ -15,7 +95,8 @@ struct ByteHomeSettings: View {
             Toggle("Laufende Wiedergabe", isOn: $music)
             Toggle("Aktive Agenten und Freigaben", isOn: $agents)
             Toggle("Timer", isOn: $clock)
-            Toggle("Nächster Termin", isOn: $calendar)
+            Toggle("Letzte Datei aus der Ablage", isOn: $files)
+            Toggle("Kalender · nächster Termin", isOn: $calendar)
                 .onChange(of: calendar) { _, enabled in
                     if enabled { Task { await manager.checkCalendarAuthorization() } }
                 }
@@ -23,13 +104,23 @@ struct ByteHomeSettings: View {
                 .onChange(of: reminders) { _, enabled in
                     if enabled { Task { await manager.checkReminderAuthorization() } }
                 }
+            if calendar {
+                Picker("Terminhinweis in der Notch", selection: $lead) {
+                    Text("Aus").tag(0)
+                    ForEach([1, 5, 10, 15, 30], id: \.self) { Text("\($0) Min. vorher").tag($0) }
+                }
+            }
             if calendar || reminders {
-                Text("Home verwendet die unter Kalender ausgewählten Listen für heute und morgen. Bei verweigertem Zugriff kannst du die Freigabe in Datenschutz & Sicherheit ändern.")
+                Text("Home verwendet die unter Kalender ausgewählten Listen für die nächsten sieben Tage. Bei verweigertem Zugriff kannst du die Freigabe in Datenschutz & Sicherheit ändern.")
                     .foregroundStyle(.secondary).font(.callout)
             }
         }
         Section("Audio") {
             Toggle("Live-Frequenzen des Systemtons", isOn: $spectrum)
+            if spectrum {
+                Stepper("Zeitkorrektur · \(Int(offset)) ms",value:$offset,in:-200...250,step:10)
+                Text("Positiv verschiebt die Balken nach hinten. Bei 0 ms gilt die automatische Korrektur.").font(.caption).foregroundStyle(.secondary)
+            }
             Text("Benötigt Zugriff auf Systemaudio. Die Messung läuft nur bei Wiedergabe mit sichtbarer Anzeige. Ohne Signal bleiben die Balken ruhig.")
                 .font(.callout).foregroundStyle(.secondary)
         }
@@ -41,21 +132,24 @@ struct ByteHome: View {
     let media: () -> Void
     let agents: () -> Void
     let tools: () -> Void
+    let files: (() -> Void)?
+    @AppStorage("homeShelf") private var showShelf = true
+    @ObservedObject private var shelf = ShelfStateViewModel.shared
     @ObservedObject private var playback = MusicManager.shared
+    @ObservedObject private var apps = ByteApps.shared
     @ObservedObject private var monitor = MatrixAgentMonitor.shared
     @ObservedObject private var clock = ByteTimer.shared
-    @ObservedObject private var calendar = CalendarManager.shared
+    @ObservedObject private var planner = ByteAgenda.shared
+    @AppStorage("homeCalendar") private var calendarEnabled = false
     @AppStorage("homeMusic") private var showMusic = true
     @AppStorage("homeAgents") private var showAgents = true
     @AppStorage("homeClock") private var showClock = true
-    @AppStorage("homeCalendar") private var appointments = false
-    @AppStorage("homeReminders") private var reminders = false
-    @State private var agenda = [EventModel]()
-    @State private var revision = 0
-
     var body: some View {
+        let event = planner.items.first { !$0.calendar.isReminder }
+        let agenda = planner.items.filter { $0.calendar.isReminder }
+        let latest = showShelf && files != nil ? shelf.items.last : nil
         let playing = showMusic && playback.isPlaying
-        let agent = agentsEnabled && showAgents ? monitor.activity : nil
+        let agent = agentsEnabled && showAgents ? (monitor.activity ?? apps.claude) : nil
         let timing = showClock && (clock.seconds > 0 || clock.finished)
         VStack(spacing: 6) {
             if playing {
@@ -94,6 +188,47 @@ struct ByteHome: View {
                     }
                 }.frame(height: 32)
             }
+            if calendarEnabled {
+                Button {
+                    if planner.calendarAccess == .notDetermined {
+                        Task { await CalendarManager.shared.checkCalendarAuthorization(); planner.reload() }
+                    } else if planner.calendarAccess != .fullAccess {
+                        if let url = URL(string:"x-apple.systempreferences:com.apple.preference.security?Privacy_Calendars") { NSWorkspace.shared.open(url) }
+                    } else if let url = URL(string:"calshow:\((event?.start ?? Date()).timeIntervalSinceReferenceDate)") {
+                        NSWorkspace.shared.open(url)
+                    }
+                } label: {
+                    HStack(spacing: 10) {
+                        VStack(spacing: 0) {
+                            Text(event?.start ?? Date(), format:.dateTime.weekday(.abbreviated)).font(.system(size:10,weight:.bold)).foregroundStyle(.mint)
+                            Text(event?.start ?? Date(), format:.dateTime.day()).font(.system(size:15,weight:.semibold,design:.rounded))
+                        }.frame(width:36,height:36).background(.white.opacity(0.09),in:RoundedRectangle(cornerRadius:9))
+                        VStack(alignment:.leading,spacing:2) {
+                            Text(event?.title ?? "Kalender").fontWeight(.semibold)
+                            if let event {
+                                HStack(spacing:4) {
+                                    Text(event.start,format:.dateTime.weekday(.wide).day().month(.abbreviated))
+                                    if event.isAllDay { Text("· Ganztägig") }
+                                    else { Text(event.start,style:.time); Text("–"); Text(event.end,style:.time) }
+                                }.font(.caption).foregroundStyle(.secondary)
+                            } else {
+                                Text(planner.calendarAccess == .fullAccess ? "Keine Termine in den nächsten sieben Tagen" : "Kalenderzugriff erlauben")
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                        Spacer()
+                        if let event, !event.isAllDay {
+                            TimelineView(.periodic(from:.now, by:30)) { tick in
+                                Text(event.start > tick.date ? "In \(max(1,Int(ceil(event.start.timeIntervalSince(tick.date)/60)))) Min." : "Jetzt")
+                                    .font(.caption.monospacedDigit()).foregroundStyle(.mint)
+                                    .opacity(event.start.timeIntervalSince(tick.date) > 3600 ? 0 : 1)
+                            }
+                        }
+                        Image(systemName:"chevron.right").foregroundStyle(.secondary).font(.caption)
+                    }.padding(.horizontal,9).frame(height:48)
+                        .background(.white.opacity(0.05),in:RoundedRectangle(cornerRadius:12))
+                }.help("Kalender öffnen")
+            }
             if !agenda.isEmpty {
                 HStack(spacing: 14) {
                     ForEach(agenda) { item in
@@ -113,7 +248,18 @@ struct ByteHome: View {
                     }
                 }.font(.callout).frame(height: 32)
             }
-            if !playing && agent == nil && !timing && agenda.isEmpty {
+            if let latest, let files {
+                Button(action: files) {
+                    HStack(spacing: 9) {
+                        Image(nsImage: latest.icon).resizable().frame(width: 20,height: 20)
+                        Text(latest.displayName).truncationMode(.middle)
+                        Spacer()
+                        Text("Ablage · \(shelf.items.count)").foregroundStyle(.secondary)
+                        Image(systemName: "chevron.right").foregroundStyle(.secondary)
+                    }.contentShape(Rectangle()).frame(height: 30)
+                }
+            }
+            if !calendarEnabled && !playing && agent == nil && !timing && agenda.isEmpty && latest == nil {
                 HStack {
                     Text(Date.now, format: .dateTime.weekday(.wide).day().month(.wide)).fontWeight(.medium)
                     Spacer()
@@ -122,24 +268,5 @@ struct ByteHome: View {
             }
         }
         .lineLimit(1).buttonStyle(.plain).padding(.horizontal, 10)
-        .onReceive(NotificationCenter.default.publisher(for: .EKEventStoreChanged)) { _ in revision += 1 }
-        .task(id: [String(appointments), String(reminders), String(revision)] + calendar.selectedCalendarIDs.sorted()) {
-            agenda = []
-            let ids = calendar.allCalendars.filter {
-                calendar.selectedCalendarIDs.contains($0.id) && ($0.isReminder ? reminders : appointments)
-            }.map(\.id)
-            guard !ids.isEmpty else { return }
-            let service = CalendarService()
-            while !Task.isCancelled {
-                let start = Calendar.current.startOfDay(for: Date())
-                guard let end = Calendar.current.date(byAdding: .day, value: 2, to: start) else { return }
-                let items = await service.events(from: start, to: end, calendars: ids).filter { ids.contains($0.calendar.id) && $0.start < end }
-                guard !Task.isCancelled else { return }
-                let event = items.first { !$0.calendar.isReminder && $0.end > Date() && $0.type != .event(.declined) }
-                let reminder = items.first { $0.type == .reminder(completed: false) }
-                agenda = [event, reminder].compactMap { $0 }
-                try? await Task.sleep(for: .seconds(60))
-            }
-        }
     }
 }

@@ -14,8 +14,11 @@ struct ByteApp: Identifiable {
 
     @MainActor func open() {
         Task {
-            let running = NSRunningApplication.runningApplications(withBundleIdentifier: id).first
-            if let running, await XPCHelperClient.shared.openStatusMenu(pid: running.processIdentifier) { return }
+            let instances = NSRunningApplication.runningApplications(withBundleIdentifier: id)
+            for instance in instances {
+                if await XPCHelperClient.shared.openStatusMenu(pid: instance.processIdentifier) { return }
+            }
+            let running = instances.first
             if let running, running.activationPolicy == .regular, running.activate() { return }
             _ = try? await NSWorkspace.shared.openApplication(at: url, configuration: .init())
         }
@@ -27,6 +30,8 @@ final class ByteApps: ObservableObject {
     static let shared = ByteApps()
     static let suggested = ["com.microsoft.OneDrive-mac","com.microsoft.OneDrive","com.openai.codex","com.openai.chat","com.anthropic.claudefordesktop","com.dropbox.Dropbox","com.google.GoogleDrive","com.tinyspeck.slackmacgap"]
     static let assistants = ["chatgpt","codex","claude","cursor","copilot","windsurf","perplexity","ollama","lm studio","raycast","gemini","mistral","grok","deepseek","jan","opencode","antigravity","kiro","chatbox"]
+    @Published private(set) var status = [String:String]()
+    @Published private(set) var claude: MatrixAgentEvent?
     @Published private(set) var choices = [ByteApp]()
     @Published private(set) var availableAI = [ByteApp]()
     @Published var pinned: [String] {
@@ -38,6 +43,43 @@ final class ByteApps: ObservableObject {
     private init() {
         pinned = UserDefaults.standard.stringArray(forKey: "bytePinnedApps") ?? Self.suggested
         refresh()
+        Task {
+            while !Task.isCancelled {
+                let prefs = UserDefaults.standard
+                let enabled = prefs.object(forKey:"byteApps") as? Bool ?? true
+                var snapshot = [String:String]()
+                if enabled {
+                    for app in selected {
+                        for running in NSRunningApplication.runningApplications(withBundleIdentifier: app.id) {
+                            let info = await XPCHelperClient.shared.desktop(running.processIdentifier,"status")
+                            if !info.isEmpty { snapshot[app.id] = info; break }
+                        }
+                    }
+                }
+                if status != snapshot { status = snapshot }
+                let agentEnabled = prefs.object(forKey:"byteAgents") as? Bool ?? true
+                if agentEnabled, let running = NSRunningApplication.runningApplications(withBundleIdentifier:"com.anthropic.claudefordesktop").first,
+                   await XPCHelperClient.shared.desktop(running.processIdentifier,"working") == "working" {
+                    if claude?.working != true { claude = .init(source:"Claude",session:"desktop",event:"PreToolUse",project:"Desktop",timestamp:Date()) }
+                } else if claude != nil { claude = nil }
+                try? await Task.sleep(for:.seconds(2))
+            }
+        }
+        if ByteSpectrum.diagnostic {
+            Task {
+                try? await Task.sleep(for:.seconds(4))
+                let helper = XPCHelperClient.shared
+                let ax = await helper.isAccessibilityAuthorized()
+                let brightness = await helper.currentScreenBrightness()
+                let menu = status.keys.contains { $0.lowercased().contains("onedrive") }
+                let song = ByteSong.current(MusicManager.shared)
+                var spotify = ""
+                if let player = NSRunningApplication.runningApplications(withBundleIdentifier:"com.spotify.client").first {
+                    spotify = await helper.desktop(player.processIdentifier,"saved",title:song.title,artist:song.artist)
+                }
+                FileHandle.standardError.write(Data("NBSTATE ax=\(ax) keys=\(MediaKeyInterceptor.shared.listening) brightness=\(brightness != nil) menu=\(menu) player=\(spotify) calendar=\(ByteAgenda.shared.items.count)\n".utf8))
+            }
+        }
         let center = NSWorkspace.shared.notificationCenter
         for event in [NSWorkspace.didLaunchApplicationNotification, NSWorkspace.didTerminateApplicationNotification] {
             center.publisher(for:event).receive(on: DispatchQueue.main)
@@ -79,10 +121,18 @@ struct ByteShortcuts: View {
         if !selected.isEmpty {
             HStack(spacing: 4) {
                 ForEach(selected.prefix(3)) { app in
+                    let detail = apps.status[app.id] ?? app.name
+                    let syncing = ["syncing", "synchronisiert gerade", "wird synchronisiert", "werden synchronisiert", "aktualisier", "uploading", "downloading", "hochgeladen", "heruntergeladen", "processing changes", "änderungen werden verarbeitet"].contains { detail.localizedCaseInsensitiveContains($0) }
                     Button(action: app.open) {
                         Image(nsImage: app.icon).resizable().frame(width: 21, height: 21)
                             .frame(width: 27, height: 28).contentShape(Rectangle())
-                    }.buttonStyle(.plain).help(app.name).accessibilityLabel(app.name)
+                            .overlay(alignment:.bottomTrailing) {
+                                if syncing { ProgressView().controlSize(.mini).padding(1).background(.black,in:Circle()) }
+                                else if detail.localizedCaseInsensitiveContains("fehler") || detail.localizedCaseInsensitiveContains("error") {
+                                    Image(systemName:"exclamationmark.circle.fill").foregroundStyle(.orange)
+                                }
+                            }
+                    }.buttonStyle(.plain).help(detail).accessibilityLabel(detail)
                 }
                 if selected.count > 3 {
                     Menu {

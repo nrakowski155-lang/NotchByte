@@ -26,15 +26,86 @@ final class MediaKeyInterceptor: NSObject, ByteHUDClient, ObservableObject {
     private let step: Float = 1.0 / 16.0
     private var audioPlayer: AVAudioPlayer?
     
+    private var localTap: CFMachPort?
+    private var localSource: CFRunLoopSource?
+    private var displayAvailable = false
+    private var observing: Task<Void,Never>?
+
+    @MainActor private func fallbackTap() -> Bool {
+        guard AXIsProcessTrusted() else { return false }
+        if let localTap { CGEvent.tapEnable(tap:localTap,enable:true); return CGEvent.tapIsEnabled(tap:localTap) }
+        guard let tap = CGEvent.tapCreate(tap:.cgSessionEventTap,place:.headInsertEventTap,options:.defaultTap,
+            eventsOfInterest:CGEventMask(1 << 14),callback:{ _,kind,event,_ in
+                let listener = MediaKeyInterceptor.shared
+                if kind == .tapDisabledByTimeout || kind == .tapDisabledByUserInput {
+                    if let tap = listener.localTap { CGEvent.tapEnable(tap:tap,enable:true) }
+                    return Unmanaged.passUnretained(event)
+                }
+                guard let key = NSEvent(cgEvent:event), key.type == .systemDefined, key.subtype.rawValue == 8,
+                      let type = NXKeyType(rawValue:(key.data1 >> 16) & 0xffff) else { return Unmanaged.passUnretained(event) }
+                let flags = key.modifierFlags
+                if (type == .brightnessUp || type == .brightnessDown) && !listener.displayAvailable && !flags.contains(.command) {
+                    return Unmanaged.passUnretained(event)
+                }
+                if key.data1 & 0xff00 == 0x0a00 {
+                    listener.handleMediaKey(type.rawValue,option:flags.contains(.option),shift:flags.contains(.shift),command:flags.contains(.command))
+                }
+                return nil
+            },userInfo:nil), let source = CFMachPortCreateRunLoopSource(nil,tap,0) else { return false }
+        localTap = tap
+        localSource = source
+        CFRunLoopAddSource(CFRunLoopGetMain(),source,.commonModes)
+        CGEvent.tapEnable(tap:tap,enable:true)
+        return CGEvent.tapIsEnabled(tap:tap)
+    }
+
+    @MainActor private func clearLocal() {
+        if let localSource { CFRunLoopRemoveSource(CFRunLoopGetMain(),localSource,.commonModes) }
+        if let localTap { CFMachPortInvalidate(localTap) }
+        localTap = nil
+        localSource = nil
+    }
+
+    // Follow macOS changes even when the user has not granted event interception.
+    @MainActor private func watchLevels() {
+        guard observing == nil else { return }
+        observing = Task {
+            var previous: (Float, Float?)?
+            while !Task.isCancelled {
+                let volume = VolumeManager.shared
+                volume.refresh()
+                let light = await XPCHelperClient.shared.currentScreenBrightness()
+                displayAvailable = light != nil
+                let current: Float = volume.isMuted ? 0 : volume.rawVolume
+                if let previous, !listening, !Task.isCancelled {
+                    if abs(previous.0 - current) > 0.001 {
+                        BoringViewCoordinator.shared.toggleSneakPeek(status:true,type:.volume,value:CGFloat(current))
+                    } else if let light, let old = previous.1, abs(old-light) > 0.006 {
+                        BoringViewCoordinator.shared.toggleSneakPeek(status:true,type:.brightness,value:CGFloat(light))
+                    }
+                }
+                previous = (current,light)
+                try? await Task.sleep(for:.milliseconds(listening ? 2000 : 160))
+            }
+        }
+    }
+
     @MainActor func start() async {
         guard Defaults[.hudReplacement] else { return }
         let ready = await XPCHelperClient.shared.setHUDEnabled(true)
-        if Defaults[.hudReplacement] { listening = ready }
+        if Defaults[.hudReplacement] {
+            if ready { clearLocal() }
+            listening = ready || fallbackTap()
+            watchLevels()
+        }
         else { stop() }
     }
 
     @MainActor func stop() {
         listening = false
+        observing?.cancel()
+        observing = nil
+        clearLocal()
         Task { _ = await XPCHelperClient.shared.setHUDEnabled(false) }
     }
 

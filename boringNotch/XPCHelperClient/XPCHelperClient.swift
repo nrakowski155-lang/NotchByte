@@ -123,9 +123,9 @@ final class XPCHelperClient: NSObject {
                 }
             }
             await MainActor.run {
-                notifyAuthorizationChange(result)
+                notifyAuthorizationChange(result || AXIsProcessTrusted())
             }
-            return result
+            return result || AXIsProcessTrusted()
         } catch {
             return false
         }
@@ -142,9 +142,9 @@ final class XPCHelperClient: NSObject {
                 }
             }
             await MainActor.run {
-                notifyAuthorizationChange(result)
+                notifyAuthorizationChange(result || AXIsProcessTrusted())
             }
-            return result
+            return result || AXIsProcessTrusted()
         } catch {
             return false
         }
@@ -157,7 +157,20 @@ final class XPCHelperClient: NSObject {
         }) ?? false
     }
 
+    @MainActor func desktop(_ pid: pid_t, _ action: String, title: String = "", artist: String = "") async -> String {
+        if AXIsProcessTrusted() {
+            return await Task.detached(priority: .utility) {
+                DesktopBridge.query(pid, action: action, title: title, artist: artist)
+            }.value
+        }
+        let service = ensureRemoteService()
+        return (try? await service.withContinuation { service, continuation in
+            service.desktop(pid, action: action, title: title, artist: artist) { continuation.resume(returning: $0) }
+        }) ?? ""
+    }
+
     @MainActor func openStatusMenu(pid: pid_t) async -> Bool {
+        if AXIsProcessTrusted() { return await desktop(pid,"open") == "ok" }
         let service = ensureRemoteService()
         return (try? await service.withContinuation { service, continuation in
             service.openStatusMenu(pid) { continuation.resume(returning: $0) }

@@ -96,6 +96,8 @@
 		C0DE20000000000000000004 /* ByteApps.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE20000000000000000003 /* ByteApps.swift */; };
 		C0DE20000000000000000084 /* ByteSpectrum.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE20000000000000000083 /* ByteSpectrum.swift */; };
 		C0DE20000000000000000082 /* ByteHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE20000000000000000081 /* ByteHome.swift */; };
+		C0DE20000000000000000094 /* ByteNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE20000000000000000093 /* ByteNotice.swift */; };
+		C0DE20000000000000000092 /* DesktopBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE20000000000000000091 /* DesktopBridge.swift */; };
 		C0DE20000000000000000002 /* PromptSpeech.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE20000000000000000001 /* PromptSpeech.swift */; };
 		14CEF41A2C5CAED400855D72 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 14CEF4192C5CAED400855D72 /* Assets.xcassets */; };
 		14CEF41D2C5CAED400855D72 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 14CEF41C2C5CAED400855D72 /* Preview Assets.xcassets */; };
@@ -272,6 +274,8 @@
 		C0DE20000000000000000003 /* ByteApps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ByteApps.swift; sourceTree = "<group>"; };
 		C0DE20000000000000000083 /* ByteSpectrum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ByteSpectrum.swift; sourceTree = "<group>"; };
 		C0DE20000000000000000081 /* ByteHome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ByteHome.swift; sourceTree = "<group>"; };
+		C0DE20000000000000000093 /* ByteNotice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ByteNotice.swift; sourceTree = "<group>"; };
+		C0DE20000000000000000091 /* DesktopBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../BoringNotchXPCHelper/DesktopBridge.swift; sourceTree = "<group>"; };
 		C0DE20000000000000000001 /* PromptSpeech.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptSpeech.swift; sourceTree = "<group>"; };
 		14CEF4192C5CAED400855D72 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		14CEF41C2C5CAED400855D72 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
@@ -597,6 +601,8 @@
 				C0DE20000000000000000003 /* ByteApps.swift */,
 				C0DE20000000000000000083 /* ByteSpectrum.swift */,
 				C0DE20000000000000000081 /* ByteHome.swift */,
+				C0DE20000000000000000093 /* ByteNotice.swift */,
+				C0DE20000000000000000091 /* DesktopBridge.swift */,
 				C0DE20000000000000000001 /* PromptSpeech.swift */,
 				B17266E02C6532560031BA0D /* Localizable.xcstrings */,
 				14CEF4192C5CAED400855D72 /* Assets.xcassets */,
@@ -1013,6 +1019,8 @@
 				C0DE20000000000000000004 /* ByteApps.swift in Sources */,
 				C0DE20000000000000000084 /* ByteSpectrum.swift in Sources */,
 				C0DE20000000000000000082 /* ByteHome.swift in Sources */,
+				C0DE20000000000000000094 /* ByteNotice.swift in Sources */,
+				C0DE20000000000000000092 /* DesktopBridge.swift in Sources */,
 				C0DE20000000000000000002 /* PromptSpeech.swift in Sources */,
 				9A987A0D2C73CA66005CA465 /* ShelfView.swift in Sources */,
 				1132E5142E777B920068732D /* YouTubeMusicNetworking.swift in Sources */,
@@ -1070,14 +1078,14 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 275;
+				CURRENT_PROJECT_VERSION = 276;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = BoringNotchXPCHelper/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "NotchByte Helper";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.10.1;
+				MARKETING_VERSION = 2.11.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.notchbyte.NotchByte.Helper;
 				PRODUCT_NAME = NotchByteHelper;
 				REGISTER_APP_GROUPS = YES;
@@ -1095,14 +1103,14 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 275;
+				CURRENT_PROJECT_VERSION = 276;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = BoringNotchXPCHelper/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "NotchByte Helper";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.10.1;
+				MARKETING_VERSION = 2.11.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.notchbyte.NotchByte.Helper;
 				PRODUCT_NAME = NotchByteHelper;
 				REGISTER_APP_GROUPS = YES;
@@ -1249,7 +1257,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 275;
+				CURRENT_PROJECT_VERSION = 276;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"boringNotch/Preview Content\"";
 				DEVELOPMENT_TEAM = "";
@@ -1277,7 +1285,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.10.1;
+				MARKETING_VERSION = 2.11.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.notchbyte.NotchByte;
 				PRODUCT_NAME = "NotchByte";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1304,7 +1312,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 275;
+				CURRENT_PROJECT_VERSION = 276;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"boringNotch/Preview Content\"";
 				DEVELOPMENT_TEAM = "";
@@ -1331,7 +1339,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.10.1;
+				MARKETING_VERSION = 2.11.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.notchbyte.NotchByte;
 				PRODUCT_NAME = "NotchByte";
 				PROVISIONING_PROFILE_SPECIFIER = "";

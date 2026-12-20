@@ -57,8 +57,8 @@ struct IslandTab: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 6) {
-                Image(systemName: symbol).font(.system(size: 12, weight: .medium))
-                Text(title).lineLimit(1)
+                if selected { Image(systemName: symbol).font(.system(size: 11, weight: .medium)) }
+                Text(title).lineLimit(1).minimumScaleFactor(0.82)
                 if count > 0 {
                     Text("\(count)")
                         .font(.system(size: 10, weight: .bold, design: .rounded))
@@ -71,7 +71,7 @@ struct IslandTab: View {
             }
             .font(.system(size: 12, weight: .semibold))
             .foregroundStyle(.white.opacity(selected || hovered ? 1 : 0.68))
-            .frame(maxWidth: .infinity, minHeight: 30)
+            .padding(.horizontal, 6).frame(minHeight: 30)
             .background(.white.opacity(selected ? 0.16 : (hovered ? 0.08 : 0)), in: Capsule())
             .contentShape(Capsule())
         }
@@ -120,7 +120,9 @@ struct MatrixAgentView: View {
                             Image(nsImage: app.icon).resizable().frame(width: 34,height: 34)
                             Text(app.name).font(.headline)
                             Spacer()
-                            Text("App geöffnet").foregroundStyle(.secondary)
+                            if app.id == "com.anthropic.claudefordesktop", let event = apps.claude {
+                                AgentIndicator(event:event)
+                            } else { Text("App geöffnet").foregroundStyle(.secondary) }
                             Image(systemName:"arrow.up.right").font(.caption)
                         }.padding(.horizontal,14).frame(height:55)
                          .background(.white.opacity(0.066),in: RoundedRectangle(cornerRadius:14))

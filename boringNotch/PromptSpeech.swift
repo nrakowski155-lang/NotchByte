@@ -34,6 +34,7 @@ struct ScriptFollower {
 
 @MainActor
 final class PromptSpeech: ObservableObject {
+    private(set) static var usingMicrophone = false
     @Published var progress = 0.0
     @Published var message = ""
     @Published var failed = false
@@ -46,6 +47,7 @@ final class PromptSpeech: ObservableObject {
 
     func stop() {
         generation = UUID()
+        Self.usingMicrophone = false
         engine?.stop()
         engine?.inputNode.removeTap(onBus: 0)
         engine = nil
@@ -99,7 +101,7 @@ final class PromptSpeech: ObservableObject {
             }
             Self.connect(node, request, format)
             self.engine = engine
-            do { try engine.start() } catch { fail("Mikrofon konnte nicht starten."); return }
+            do { try engine.start(); Self.usingMicrophone = true } catch { fail("Mikrofon konnte nicht starten."); return }
             message = "Hört zu …"
             job = recognizer.recognitionTask(with: request) { [weak self] result, error in
                 let sentence = result?.bestTranscription.formattedString

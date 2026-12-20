@@ -4,6 +4,7 @@ cd "$(dirname "$0")/.."
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 xcrun swiftc -parse-as-library \
+    boringNotch/ByteNotice.swift \
     boringNotch/ByteSpectrum.swift \
     boringNotch/PromptSpeech.swift \
     boringNotch/AgentActivity.swift \

@@ -322,17 +322,50 @@ struct FavoriteControlButton: View {
     @ObservedObject var musicManager = MusicManager.shared
 
     @ObservedObject var library = ByteLibrary.shared
+    @State private var remote = ""
+    @State private var busy = false
+    private func spotify(_ song: ByteSong, _ action: String) async -> String {
+        guard let app = NSRunningApplication.runningApplications(withBundleIdentifier:"com.spotify.client").first else { return "" }
+        return await XPCHelperClient.shared.desktop(app.processIdentifier,action,title:song.title,artist:song.artist)
+    }
     var body: some View {
         let song = ByteSong.current(musicManager)
-        let saved = library.contains(song) || (musicManager.canFavoriteTrack && musicManager.isFavoriteTrack)
+        let isSpotify = song.source == "com.spotify.client"
+        let saved = isSpotify ? remote == "yes" : library.contains(song) || (musicManager.canFavoriteTrack && musicManager.isFavoriteTrack)
         Button {
-            library.set(song,!saved)
-            if musicManager.canFavoriteTrack { musicManager.setFavorite(!saved) }
+            if isSpotify {
+                busy = true
+                Task {
+                    defer { busy = false }
+                    let result = await spotify(song, saved ? "saved" : "save")
+                    guard song.id == ByteSong.current(musicManager).id else { return }
+                    if result == "pressed" || result == "yes" {
+                        library.set(song,true)
+                        remote = "yes"
+                    } else { remote = "unavailable" }
+                    if saved || remote == "unavailable" {
+                        NSRunningApplication.runningApplications(withBundleIdentifier:"com.spotify.client").first?.activate()
+                    }
+                }
+            } else {
+                library.set(song,!saved)
+                if musicManager.canFavoriteTrack { musicManager.setFavorite(!saved) }
+            }
         } label: {
-            Image(systemName:saved ? "heart.fill" : "heart").font(.system(size:16))
+            Image(systemName:busy ? "ellipsis" : saved ? "heart.fill" : "heart").font(.system(size:16))
                 .foregroundStyle(saved ? Color.pink : .white).frame(width:26,height:26)
-        }.buttonStyle(.plain).disabled(song.title.isEmpty)
-         .help(musicManager.canFavoriteTrack ? "Favorit in NotchByte und Apple Music" : "Favorit in NotchByte")
+        }.buttonStyle(.plain).disabled(song.title.isEmpty || busy)
+         .help(isSpotify ? (saved ? "In Spotify verwalten" : remote == "unavailable" ? "Spotify öffnen · Bedienungshilfen prüfen" : "Zu Spotify-Lieblingssongs hinzufügen") : "Favorit in NotchByte")
+         .task(id:song.id) {
+             remote = ""
+             guard isSpotify else { return }
+             while !Task.isCancelled {
+                 let state = await spotify(song,"saved")
+                 guard !Task.isCancelled else { return }
+                 if !busy && !state.isEmpty { remote = state }
+                 try? await Task.sleep(for:.seconds(6))
+             }
+         }
     }
 }
 
