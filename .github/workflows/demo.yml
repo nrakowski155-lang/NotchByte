@@ -1,0 +1,31 @@
+name: Capture NotchByte windows
+on:
+  push:
+    branches: [codex/notch-demo-captures]
+permissions:
+  contents: write
+jobs:
+  screenshots:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - run: echo "DEVELOPER_DIR=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)/Contents/Developer" >> "$GITHUB_ENV"
+      - name: Capture native SwiftUI views in an isolated build
+        run: |
+          python3 scripts/prepare-demo.py
+          set -o pipefail
+          xcodebuild -project boringNotch.xcodeproj -scheme boringNotch -configuration Debug \
+            -derivedDataPath .build -onlyUsePackageVersionsFromResolvedFile \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- ONLY_ACTIVE_ARCH=YES build 2>&1 | tee build.log || { grep "error:" build.log | cut -c1-350 | head -10 | while read -r line; do echo "::error::$line"; done; exit 1; }
+          .build/Build/Products/Debug/NotchByte.app/Contents/MacOS/NotchByte -AppleLanguages '(de)' > captures.txt
+          mkdir captures
+          for name in compact home media shelf agents tools editor prompter; do
+            awk -v name="$name" '$1=="NOTCHBYTE_PNG" && $2==name {print $3}' captures.txt | base64 -D > "captures/$name.png"
+            sips -g pixelWidth "captures/$name.png"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add captures/*.png
+          git commit -m "Capture NotchByte windows with sample playback and session"
+          git push origin HEAD:codex/notch-demo-captures
