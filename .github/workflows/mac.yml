@@ -20,3 +20,29 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
       - run: scripts/test-live-activity.sh
+  screenshots:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Capture native SwiftUI views in an isolated build
+        run: |
+          source=boringNotch/boringNotchApp.swift
+          sed -i '' '/func applicationDidFinishLaunching(_ notification: Notification) {/a\
+              captureViews()
+          ' "$source"
+          cat scripts/CaptureViews.swift >> "$source"
+          xcodebuild -project boringNotch.xcodeproj -scheme boringNotch -configuration Debug \
+            -derivedDataPath .build -onlyUsePackageVersionsFromResolvedFile \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- ONLY_ACTIVE_ARCH=YES build
+          .build/Build/Products/Debug/NotchByte.app/Contents/MacOS/NotchByte -AppleLanguages '(de)' > captures.txt
+          mkdir captures
+          for name in modules home prompt; do
+            awk -v name="$name" '$1=="NOTCHBYTE_PNG" && $2==name {print $3}' captures.txt | base64 -D > "captures/$name.png"
+            sips -g pixelWidth "captures/$name.png"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: captures/*.png
+          if-no-files-found: error
