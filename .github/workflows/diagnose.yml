@@ -1,0 +1,18 @@
+name: Xcode diagnostics
+on:
+  push:
+    branches: [codex/notchbyte-diagnostics]
+permissions:
+  actions: read
+jobs:
+  errors:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Summarize Xcode build failures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/actions/jobs/156282141628/logs > "$RUNNER_TEMP/build.log"
+          grep -Ei 'error:|failed:|following build commands|Command .* failed' "$RUNNER_TEMP/build.log" | cut -c1-500 | sort -u | tail -20 | while read -r line; do
+            echo "::warning::$line"
+          done
