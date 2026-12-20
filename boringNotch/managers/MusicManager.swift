@@ -32,6 +32,7 @@ class MusicManager: ObservableObject {
     @Published var songTitle: String = ""
     @Published var artistName: String = ""
     @Published var albumArt: NSImage = defaultImage
+    @Published private(set) var pausedAt: Date?
     @Published var isPlaying = false
     @Published var album: String = ""
     @Published var isPlayerIdle: Bool = true
@@ -185,6 +186,7 @@ class MusicManager: ObservableObject {
         if state.isPlaying != self.isPlaying {
             NSLog("Playback state changed: \(state.isPlaying ? "Playing" : "Paused")")
             withAnimation(.smooth) {
+                self.pausedAt = state.isPlaying ? nil : Date()
                 self.isPlaying = state.isPlaying
                 self.updateIdleState(state: state.isPlaying)
             }

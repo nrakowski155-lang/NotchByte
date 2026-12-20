@@ -52,8 +52,10 @@ enum ShelfItemKind: Codable, Equatable, Sendable {
 struct ShelfItem: Identifiable, Codable, Equatable, Sendable {
     let id: UUID
     var kind: ShelfItemKind
+    var addedAt: Date?
     var isTemporary: Bool
     init(id: UUID = UUID(), kind: ShelfItemKind, isTemporary: Bool = false) {
+        self.addedAt = Date()
         self.id = id
         self.kind = kind
         self.isTemporary = isTemporary

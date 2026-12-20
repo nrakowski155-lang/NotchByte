@@ -11,7 +11,6 @@ import Foundation
 @objc protocol BoringNotchXPCHelperProtocol {
     func setHUDEnabled(_ enabled: Bool, reply: @escaping (Bool) -> Void)
     func desktop(_ pid: Int32, action: String, title: String, artist: String, reply: @escaping (String) -> Void)
-    func openStatusMenu(_ pid: Int32, reply: @escaping (Bool) -> Void)
     func isAccessibilityAuthorized(with reply: @escaping (Bool) -> Void)
     func requestAccessibilityAuthorization()
     func ensureAccessibilityAuthorization(_ promptIfNeeded: Bool, with reply: @escaping (Bool) -> Void)

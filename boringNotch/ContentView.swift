@@ -52,12 +52,12 @@ struct ContentView: View {
     @State private var statusApp: ByteApp?
     private var showClock: Bool { (clock.running || clock.finished) && agentActivity?.needsApproval != true }
     private enum InlineModule {
-        case agents, prompter, tools, media, editor, status
+        case agents, prompter, media, editor, status
     }
 
     private var expandedHeight: CGFloat {
         switch inlineModule {
-        case .prompter, .tools: return expandedModuleHeight
+        case .prompter: return expandedModuleHeight
         case .agents:
             let missing = MatrixAgentMonitor.sources.filter { source in
                 !agentMonitor.events.contains { $0.source == source }
@@ -66,7 +66,7 @@ struct ContentView: View {
             return min(expandedModuleHeight, 102 + CGFloat(rows) * 60)
         case .media: return openNotchSize.height
         case .editor: return 248
-        case .status: return 255
+        case .status: return 275
         case nil: return coordinator.currentView == .home ? homeHeaderHeight + min(homeHeight,homeLimit) : openNotchSize.height
         }
     }
@@ -76,7 +76,6 @@ struct ContentView: View {
     }
     private var homeLimit: CGFloat { max(60,expandedModuleHeight-homeHeaderHeight) }
     @State private var homeHeight: CGFloat = 44
-    @State private var editingTools = false
     private var prompterIsPinned: Bool { inlineModule == .prompter }
 
     private var liveMediaTitle: String? {
@@ -88,7 +87,7 @@ struct ContentView: View {
     private var charging: Bool { Defaults[.showPowerStatusNotifications] && batteryModel.isCharging }
 
     private var alert: ByteAlert? {
-        guard !showClock, upcoming == nil, agentActivity?.needsApproval != true else { return nil }
+        guard !clock.finished, upcoming == nil, agentActivity?.needsApproval != true else { return nil }
         return byteApps.alert
     }
 
@@ -251,7 +250,7 @@ struct ContentView: View {
                                 try? await Task.sleep(for: .milliseconds(100))
                                 guard !Task.isCancelled else { return }
                                 await MainActor.run {
-                                    if self.vm.notchState == .open && !self.prompterIsPinned && !self.editingTools && !self.isHovering && !self.vm.isBatteryPopoverActive && !SharingStateManager.shared.preventNotchClose {
+                                    if self.vm.notchState == .open && !self.prompterIsPinned && !self.isHovering && !self.vm.isBatteryPopoverActive && !SharingStateManager.shared.preventNotchClose {
                                         self.vm.close()
                                     }
                                 }
@@ -465,14 +464,12 @@ struct ContentView: View {
                         MatrixPrompter(close: dismissPrompt)
                     case .agents:
                         MatrixAgentView(atEnd: $agentsAtEnd)
-                    case .tools:
-                        ByteTools(editing: $editingTools)
                     case .media:
                         NotchHomeView(albumArtNamespace: albumArtNamespace)
                     case .editor:
                         ByteEditor { selectInlineModule(nil); coordinator.currentView = .home }
                     case .status:
-                        if let statusApp { ByteStatusPanel(app:statusApp) }
+                        if let statusApp { ByteStatusPanel(app:statusApp).id(statusApp.id) }
                     case nil:
                         switch coordinator.currentView {
                         case .home:
@@ -539,15 +536,8 @@ struct ContentView: View {
                     selectInlineModule(.agents)
                 }
             }
-            if appsEnabled && !prompterIsPinned && inlineModule != .tools {
+            if appsEnabled && !prompterIsPinned {
                 ByteShortcuts { app in statusApp = app; selectInlineModule(.status) }
-            }
-            if !prompterIsPinned {
-                Button { if inlineModule == .tools { dismissPrompt() } else { selectInlineModule(.tools) } } label: {
-                    Image(systemName: inlineModule == .tools ? "xmark" : "slider.horizontal.3")
-                        .foregroundStyle(clock.running ? Color.mint : Color.white)
-                        .frame(width:30,height:30).background(.white.opacity(0.1),in:Circle())
-                }.buttonStyle(.plain).help("Kontrollzentrum · Timer, Notiz und Favoriten")
             }
             if prompterIsPinned {
                 Button(action: dismissPrompt) {
@@ -664,11 +654,10 @@ struct ContentView: View {
     }
 
     private func selectInlineModule(_ module: InlineModule?) {
-        editingTools = false
         mayCloseAgents = false
         inlineModule = module
         guard let window = vm.notchWindow as? BoringNotchSkyLightWindow else { return }
-        window.acceptsNotchKeyboardInput = module == .prompter || module == .tools
+        window.acceptsNotchKeyboardInput = module == .prompter
         if window.acceptsNotchKeyboardInput {
             window.makeKeyAndOrderFront(nil)
         } else if window.isKeyWindow {
@@ -885,7 +874,7 @@ struct ContentView: View {
                         self.isHovering = false
                     }
                     
-                    if self.vm.notchState == .open && !self.prompterIsPinned && !self.editingTools && !self.vm.isBatteryPopoverActive && !SharingStateManager.shared.preventNotchClose {
+                    if self.vm.notchState == .open && !self.prompterIsPinned && !self.vm.isBatteryPopoverActive && !SharingStateManager.shared.preventNotchClose {
                         self.vm.close()
                     }
                 }
@@ -919,7 +908,7 @@ struct ContentView: View {
     }
 
     private func handleUpGesture(translation: CGFloat, phase: NSEvent.Phase) {
-        guard !(inlineModule == nil && coordinator.currentView == .home && homeHeight > homeLimit), vm.notchState == .open && !vm.isHoveringCalendar && inlineModule != .tools && inlineModule != .prompter && inlineModule != .editor else { return }
+        guard !(inlineModule == nil && coordinator.currentView == .home && homeHeight > homeLimit), vm.notchState == .open && !vm.isHoveringCalendar && inlineModule != .prompter && inlineModule != .editor && inlineModule != .status else { return }
         if inlineModule == .agents {
             if phase == .ended || phase == .cancelled { mayCloseAgents = false; gestureProgress = 0; return }
             if phase == .began { mayCloseAgents = agentsAtEnd }

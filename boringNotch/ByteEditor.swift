@@ -103,50 +103,57 @@ struct ByteEditor: View {
 }
 
 struct ByteStatusPanel: View {
-    @EnvironmentObject private var vm: BoringViewModel
     let app: ByteApp
     @ObservedObject private var apps = ByteApps.shared
-    @State private var failed: String?
+    @State private var failure = false
+    @State private var busy = false
 
     var body: some View {
-        VStack(alignment:.leading,spacing:6) {
-            if apps.accounts.isEmpty {
-                Text("OneDrive").font(.headline)
-                Text("Kein Kontostatus verfügbar. Prüfe, ob OneDrive läuft und die Menüleistensymbole zugänglich sind.").foregroundStyle(.secondary)
-                Button("Menüleistensteuerung …") {
-                    if let url = URL(string:"x-apple.systempreferences:com.apple.MenuBar-Settings.extension") { NSWorkspace.shared.open(url) }
+        let items = apps.menus[app.id] ?? []
+        ScrollView {
+            VStack(alignment:.leading,spacing:7) {
+                if items.isEmpty {
+                    Text("Kein erreichbares Menü für \(app.name)").foregroundStyle(.secondary)
                 }
-            } else {
-                ScrollView {
-                    VStack(spacing:6) {
-                        ForEach(apps.accounts) { account in
-                            HStack(spacing:10) {
-                                Image(nsImage:app.icon).resizable().frame(width:30,height:30)
-                                VStack(alignment:.leading,spacing:3) {
-                                    Text(account.name).fontWeight(.semibold)
-                                    Text(failed == account.id ? "Menü nicht erreichbar" : account.detail.isEmpty ? "Status nicht verfügbar" : account.detail)
-                                        .font(.caption).foregroundStyle(.secondary)
-                                }.lineLimit(1)
-                                Spacer()
-                                Button {
-                                    Task {
-                                        var request = String(account.index)
-                                        if let screen = vm.notchWindow?.screen, let primary = NSScreen.screens.first {
-                                            let top = primary.frame.maxY - screen.visibleFrame.maxY + 4
-                                            request += ";\(screen.frame.midX);\(top)"
-                                        }
-                                        let result = await XPCHelperClient.shared.desktop(account.pid,"driveMenu",title:account.name,artist:request)
-                                        failed = result.isEmpty ? account.id : nil
-                                        if result == "anchored" { vm.close() }
-                                    }
-                                } label: { Label("Originalmenü",systemImage:"arrow.up.right").font(.caption) }
-                                .buttonStyle(.bordered).controlSize(.small).help("Externes OneDrive-Menü öffnen")
-                            }.padding(.horizontal,12).frame(height:58)
-                                .background(.white.opacity(0.07),in:RoundedRectangle(cornerRadius:14))
+                ForEach(items) { item in
+                    VStack(alignment:.leading,spacing:7) {
+                        HStack(spacing:10) {
+                            Image(nsImage:app.icon).resizable().frame(width:27,height:27)
+                            VStack(alignment:.leading,spacing:3) {
+                                Text(item.name).fontWeight(.semibold)
+                                if !item.detail.isEmpty { Text(item.detail).font(.caption).foregroundStyle(.secondary) }
+                            }
+                            Spacer(minLength:0)
+                            if let folder = item.folder {
+                                Button("Ordner öffnen") { NSWorkspace.shared.open(URL(fileURLWithPath:folder)) }
+                                    .controlSize(.small)
+                            }
                         }
-                    }
-                }.frame(height:min(152,CGFloat(apps.accounts.count)*64))
-            }
-        }.padding(.horizontal,10)
+                        ForEach(item.commands) { entry in
+                            Divider()
+                            Button {
+                                guard let data = try? JSONEncoder().encode(entry) else { return }
+                                busy = true
+                                Task {
+                                    defer { busy = false }
+                                    let result = await XPCHelperClient.shared.desktop(item.pid,"performMenu",title:item.name,artist:String(decoding:data,as:UTF8.self))
+                                    failure = result != "ok"
+                                }
+                            } label: {
+                                HStack {
+                                    Text(entry.title)
+                                    Spacer()
+                                    if entry.checked { Image(systemName:"checkmark").foregroundStyle(.mint) }
+                                }.contentShape(Rectangle()).frame(minHeight:22)
+                            }.buttonStyle(.plain).disabled(busy || !entry.enabled)
+                        }
+                    }.padding(11).background(.white.opacity(0.07),in:RoundedRectangle(cornerRadius:13))
+                }
+                if !items.isEmpty && items.allSatisfy({ $0.commands.isEmpty }) {
+                    Text("Diese App stellt keine weiteren Menübefehle bereit.").font(.caption).foregroundStyle(.secondary)
+                }
+                if failure { Text("Menü geändert oder Aktion nicht verfügbar.").foregroundStyle(.orange) }
+            }.padding(.horizontal,10)
+        }.frame(height:175)
     }
 }

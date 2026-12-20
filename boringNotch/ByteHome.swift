@@ -81,7 +81,10 @@ final class ByteAgenda: ObservableObject {
 struct ByteHomeSettings: View {
     @AppStorage("homeCalendar") private var calendar = false
     @AppStorage("homeReminders") private var reminders = false
+    @AppStorage("byteMoveBanners") private var moveBanners = true
     @AppStorage("byteAlerts") private var alerts = true
+    @AppStorage("byteShelfHours") private var shelfHours = 6
+    @AppStorage("bytePauseMinutes") private var pauseMinutes = 10
     @AppStorage("byteLead") private var lead = 5
     @AppStorage("byteAudioOffset") private var offset = 0.0
     @AppStorage("byteSpectrum") private var spectrum = true
@@ -89,6 +92,15 @@ struct ByteHomeSettings: View {
     var body: some View {
         Section("Home · Reihenfolge und Sichtbarkeit") {
             ByteEditor(done:nil)
+            Picker("Pausierte Medien auf Home",selection:$pauseMinutes) {
+                Text("Sofort ausblenden").tag(0)
+                ForEach([2,5,10,15,30,60],id:\.self) { Text("\($0) Minuten").tag($0) }
+            }
+            Picker("Dateien aus der Ablage entfernen",selection:$shelfHours) {
+                Text("Nie automatisch").tag(0)
+                ForEach([2,4,6,12,24,48],id:\.self) { Text("Nach \($0) Stunden").tag($0) }
+            }.onChange(of:shelfHours) { ShelfStateViewModel.shared.expireFiles() }
+            Text("Originaldateien bleiben erhalten. Die Frist gilt auch für bereits abgelegte Dateien.").font(.caption).foregroundStyle(.secondary)
             Text("Zum Sortieren ziehen. Ein Klick blendet das Modul ein oder aus. Halte Home in der Notch gedrückt, um hier direkt zu bearbeiten.").font(.caption).foregroundStyle(.secondary)
             if calendar {
                 Picker("Terminhinweis in der Notch", selection: $lead) {
@@ -102,8 +114,12 @@ struct ByteHomeSettings: View {
             }
         }
         Section("Mitteilungen") {
-            Toggle("Neue Dock-Hinweise in der Notch",isOn:$alerts)
-            Text("Zeigt steigende Zähler von Apps im Dock, etwa Mail. Benötigt Bedienungshilfen. Nachrichteninhalte bleiben privat.").font(.caption).foregroundStyle(.secondary)
+            Toggle("App-Hinweise in der Notch",isOn:$alerts)
+            Toggle("Systembanner unter der Notch platzieren",isOn:$moveBanners).disabled(!alerts)
+            Text("Erkennt zugängliche Banner und steigende Dock-Zähler über Bedienungshilfen. Keine Nachrichtentexte. macOS kann weiterhin eigene Banner zeigen.").font(.caption).foregroundStyle(.secondary)
+            Button("Mitteilungseinstellungen öffnen") {
+                if let url = URL(string:"x-apple.systempreferences:com.apple.Notifications-Settings.extension") { NSWorkspace.shared.open(url) }
+            }
         }
         Section("Audio") {
             Toggle("Live-Frequenzen des Systemtons", isOn: $spectrum)
@@ -135,11 +151,15 @@ struct ByteHome: View {
     @AppStorage("homeClock") private var showClock = true
     private var agent: MatrixAgentEvent? { agentsEnabled && showAgents ? (monitor.activity ?? apps.claude) : nil }
 
-    private var rows: [[HomeTile]] {
+    @AppStorage("bytePauseMinutes") private var pauseMinutes = 10
+    private func rows(at now:Date) -> [[HomeTile]] {
         var result = [[HomeTile]]()
         for tile in HomeTile.sorted(order) {
             switch tile {
-            case .music: guard showMusic && playback.isPlaying else { continue }
+            case .music:
+                let recent = pauseMinutes > 0 && playback.pausedAt != nil && !playback.songTitle.isEmpty &&
+                    !ByteRetention.expired(playback.pausedAt,seconds:pauseMinutes*60,now:now)
+                guard showMusic && (playback.isPlaying || recent) else { continue }
             case .activity: guard showClock || agent != nil else { continue }
             case .calendar: guard calendarEnabled else { continue }
             case .reminders: guard planner.items.contains(where:{ $0.calendar.isReminder }) else { continue }
@@ -153,7 +173,12 @@ struct ByteHome: View {
     }
 
     var body: some View {
-        let layout = rows
+        TimelineView(.periodic(from:.now,by:5)) { tick in
+            content(rows(at:tick.date))
+        }
+    }
+
+    private func content(_ layout:[[HomeTile]]) -> some View {
         VStack(spacing:7) {
             ForEach(layout,id:\.self) { row in
                 HStack(spacing:7) {
@@ -238,7 +263,7 @@ struct ByteHome: View {
                         Text(playback.artistName).font(.caption).foregroundStyle(.secondary)
                         if playback.songDuration > 0 {
                             TimelineView(.periodic(from:.now,by:1)) { tick in
-                                let elapsed = playback.elapsedTime + tick.date.timeIntervalSince(playback.timestampDate) * playback.playbackRate
+                                let elapsed = playback.elapsedTime + (playback.isPlaying ? tick.date.timeIntervalSince(playback.timestampDate) * playback.playbackRate : 0)
                                 GeometryReader { geo in
                                     Capsule().fill(.white.opacity(0.13)).overlay(alignment:.leading) {
                                         Capsule().fill(color).frame(width:geo.size.width*max(0,min(1,elapsed/playback.songDuration)))
@@ -247,7 +272,8 @@ struct ByteHome: View {
                             }
                         }
                     }.frame(maxWidth:.infinity,alignment:.leading)
-                    ByteWave(playing:true,width:31,tint:color)
+                    if playback.isPlaying { ByteWave(playing:true,width:31,tint:color) }
+                    else { Text("Pausiert").font(.caption).foregroundStyle(.secondary) }
                 }.contentShape(Rectangle())
             }
             FavoriteControlButton()

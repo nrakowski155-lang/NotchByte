@@ -218,13 +218,14 @@ struct MatrixAgentView: View {
 struct MicrophoneButton: View {
     @ObservedObject private var microphone = MicrophoneActivity.shared
     var showName = false
+    @State private var details = false
 
     var body: some View {
-        Button(action: microphone.showInputSettings) {
+        Button(action: { details.toggle() }) {
             HStack(spacing: 5) {
                 Image(systemName: "mic.fill").font(.system(size: 12, weight: .medium))
                 if showName {
-                    Text(microphone.detail)
+                    Text(microphone.names.joined(separator:", "))
                         .font(.system(size: 11, weight: .medium)).lineLimit(1)
                 }
             }
@@ -234,7 +235,19 @@ struct MicrophoneButton: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(microphone.detail)
-        .help("\(microphone.detail) · Toneingabe öffnen")
+        .help(microphone.detail)
+        .popover(isPresented:$details,arrowEdge:.bottom) {
+            VStack(alignment:.leading,spacing:9) {
+                Label("Mikrofon aktiv",systemImage:"mic.fill").foregroundStyle(.orange).font(.headline)
+                ForEach(microphone.names,id:\.self) { name in Text(name) }
+                Divider()
+                Button("Toneingabe öffnen") { details = false; microphone.showInputSettings() }
+            }.frame(minWidth:170).padding()
+        }
+        .contextMenu {
+            ForEach(microphone.names,id:\.self) { name in Text(name) }
+            Button("Toneingabe öffnen",action:microphone.showInputSettings)
+        }
     }
 }
 

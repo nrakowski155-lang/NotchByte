@@ -15,7 +15,7 @@ NotchByte erweitert die Kameraaussparung deines MacBooks um ein aufklappbares Be
 | Teleprompter | Ein Skript direkt unter der Kamera ablesen und per Tempo, Dauer oder Stimme steuern |
 | System | Mikrofonaktivität und Ladestand sehen, Lautstärke und Helligkeit regeln, OneDrive-Konten prüfen und Schnellnotizen im eigenen Fenster bearbeiten |
 
-Die folgenden Installationsdateien gehören zur Vorschau 2.12. Die [Änderungen in 2.13](CHANGELOG.md) sind im Quellcode verfügbar.
+Die folgenden Installationsdateien gehören zur Vorschau 2.12. Die [Änderungen in 2.14](CHANGELOG.md) sind im Quellcode verfügbar.
 
 ## Installation
 
@@ -42,7 +42,10 @@ Diese Vorschau ist lokal signiert und nicht von Apple notarisiert. macOS kann de
 - **Mikrofon und Spracherkennung** benötigt der Sprachmodus des Teleprompters. Er verwendet ein lokales deutsches oder englisches Sprachmodell. Ohne Freigabe funktionieren Tempo und Zeit weiterhin. Die Mikrofonanzeige selbst zeichnet keinen Ton auf.
 - **Systemaudio** kann für die Live-Frequenzen eine Freigabe erfordern. Die Audiodaten werden im Arbeitsspeicher verarbeitet. Unter **Einstellungen → NotchByte → Audio** kannst du die Anzeige abschalten.
 - **Bedienungshilfen und Automation** können für App-Kürzel, Player-Steuerung und Medientasten erforderlich sein. Starte die Einrichtung der Lautstärke- und Helligkeitsanzeige unter **Einstellungen → HUDs → Zugriff anfragen**.
-- **Mitteilungen** erkennt NotchByte an steigenden Zählern im Dock. Dabei liest die App keine Nachrichtentexte.
+- **Mitteilungen** erkennt NotchByte über zugängliche Banner und steigende Dock-Zähler. NotchByte speichert keine Nachrichtentexte. Verschiebbare macOS-Banner werden unter der Notch platziert und behalten ihre Aktionen. Das lässt sich unter Einstellungen → NotchByte → Mitteilungen abschalten. Banner können kurz oder dauerhaft rechts erscheinen, wenn macOS die Position verzögert oder sperrt.
+- **Home und Ablage** behalten pausierte Medien standardmäßig zehn Minuten und Dateien sechs Stunden. Die Fristen sind unter Einstellungen → NotchByte anpassbar. Die Ablage löscht keine Originaldateien.
+- **App-Menüs** erscheinen über die Symbole in der Navigation. Die Automatik übernimmt erreichbare Drittanbieter-Menüs. NotchByte zeigt nur Befehle, die über Bedienungshilfen ohne Öffnen des Originalmenüs verfügbar sind.
+- **Schnellnotiz** öffnet sich über das NotchByte-Menü in der macOS-Menüleiste.
 
 ## Agenten verbinden
 

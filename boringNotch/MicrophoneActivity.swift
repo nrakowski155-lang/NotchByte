@@ -48,17 +48,38 @@ final class MicrophoneActivity: ObservableObject {
             .receive(on: queue)
             .map { _ in AudioInputActivity.runningProcesses() }
             .receive(on: DispatchQueue.main)
-            .map { pids in PromptSpeech.usingMicrophone ? pids : pids.subtracting([getpid()]) }
+            .map { pids in
+                pids.filter { pid in
+                    guard pid != getpid() else { return false }
+                    let process = NSRunningApplication(processIdentifier:pid)
+                    if let id = process?.bundleIdentifier, id.hasPrefix("app.notchbyte.") { return false }
+                    return process?.executableURL?.path.hasPrefix(Bundle.main.bundlePath + "/") != true
+                }
+            }
             .removeDuplicates()
             .sink { [weak self] in self?.processes = $0 }
     }
 
     var active: Bool { !processes.isEmpty }
 
+    var names: [String] {
+        let found = processes.map { pid -> String in
+            guard let process = NSRunningApplication(processIdentifier:pid) else { return "Prozess \(pid)" }
+            if let path = process.executableURL?.path, let end = path.range(of:".app/") {
+                let url = URL(fileURLWithPath:String(path[..<end.lowerBound])+".app")
+                let name = url.deletingPathExtension().lastPathComponent
+                if !name.isEmpty { return name }
+            }
+            for name in [process.localizedName,process.bundleIdentifier,process.executableURL?.lastPathComponent] {
+                if let name, name.contains(where:{ $0.isLetter || $0.isNumber }) { return name }
+            }
+            return "Prozess \(pid)"
+        }
+        return Set(found).sorted()
+    }
+
     var detail: String {
-        let names = processes.compactMap { NSRunningApplication(processIdentifier: $0)?.localizedName }
-        let inputApps = Set(names).sorted().joined(separator: ", ")
-        return inputApps.isEmpty ? "Mikrofon aktiv" : "Mikrofon aktiv · \(inputApps)"
+        names.isEmpty ? "Mikrofon aktiv" : "Mikrofon aktiv · " + names.joined(separator:", ")
     }
 
     func showInputSettings() {

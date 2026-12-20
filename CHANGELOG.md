@@ -1,5 +1,15 @@
 # NotchByte – Änderungen
 
+## Neu in 2.14
+
+- Home behält pausierte Wiedergabe für eine einstellbare Zeit und zeigt die Play-Taste.
+- Die Dateifrist beginnt beim Ablegen oder erneuten Ablegen. Bei vorhandenen Einträgen ohne Zeitstempel beginnt sie beim ersten Start dieser Version. Text und Links sind ausgenommen.
+- Der Timer hat einen beweglichen Zeiger und spielt am Ende einmal den Systemklang „Glass“.
+- Klick oder Rechtsklick auf das Mikrofon zeigt die erkannten Nutzer der Audioeingabe. NotchByte und eigene Hilfsprozesse sind ausgefiltert.
+- Der letzte Steuerungsreiter entfällt. Die Schnellnotiz ist über das Menüleistensymbol erreichbar.
+- NotchByte erkennt zugängliche Menüleistensymbole laufender Drittanbieter. Die Notch stellt freigegebene Befehle mit Status und Untermenüpfad dar. OneDrive zeigt Kontostatus und eindeutig zugeordnete Ordner. Eigene Popover von Drittanbietern werden nicht geöffnet oder kopiert.
+- Die Erkennung steigender Dock-Zähler wird durch eine Erkennung zugänglicher Mitteilungsbanner ergänzt. Verschiebbare Systembanner werden auf Wunsch unter der Notch platziert. Die Zustellung und die Aktionen bleiben bei macOS.
+
 ## Neu in 2.13
 
 - **Home** zeigt die Wiedergabe mit Cover, Fortschritt und Frequenzen. Kalender, Erinnerungen und Ablage teilen sich bei passender Reihenfolge eine Zeile. Der Kalender bevorzugt den nächsten Termin. Ist keiner mehr geplant, bleibt ein laufender Termin sichtbar.

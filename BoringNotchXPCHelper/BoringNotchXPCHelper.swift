@@ -101,10 +101,6 @@ class BoringNotchXPCHelper: NSObject, BoringNotchXPCHelperProtocol {
         }
     }
 
-    func openStatusMenu(_ pid: Int32, reply: @escaping (Bool) -> Void) {
-        desktop(pid, action:"open", title:"", artist:"") { reply($0 == "ok") }
-    }
-
     @objc func isAccessibilityAuthorized(with reply: @escaping (Bool) -> Void) {
         reply(AXIsProcessTrusted())
     }

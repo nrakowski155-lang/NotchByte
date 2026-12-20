@@ -24,12 +24,27 @@ struct LiveActivityTests {
 
     static func main() async throws {
         checkKeyRepeat()
+        let placed = Date(timeIntervalSince1970:100)
+        for seconds in [600,21600] {
+            precondition(!ByteRetention.expired(placed,seconds:seconds,now:placed.addingTimeInterval(Double(seconds-1))))
+            precondition(ByteRetention.expired(placed,seconds:seconds,now:placed.addingTimeInterval(Double(seconds))))
+            precondition(!ByteRetention.expired(placed,seconds:0,now:placed.addingTimeInterval(Double(seconds))))
+        }
+        let command = StatusCommand(path:[1,0,2],title:"Test",enabled:true,checked:false)
+        let encoded = try JSONEncoder().encode(command)
+        let restoredMenu = try JSONDecoder().decode(StatusCommand.self,from:encoded)
+        precondition(restoredMenu == command && restoredMenu != StatusCommand(path:[0,0,2],title:"Test",enabled:true,checked:false))
+        print("Paused media, shelf timeouts and menu identity passed.")
         var badges = BadgeChanges()
         precondition(badges.update(["Mail":3]).isEmpty)
         precondition(badges.update(["Mail":4,"Chat":3]) == [ByteAlert(source:"Mail",count:1)])
         precondition(badges.update(["Mail":0,"Chat":3]).isEmpty)
         precondition(DesktopBridge.favoriteState("Zu „Lieblingssongs“ hinzufügen") == "no")
         precondition(DesktopBridge.favoriteState("Remove from Liked Songs") == "yes")
+        let host = CGRect(x:1000,y:20,width:400,height:600)
+        let banner = CGRect(x:1020,y:40,width:344,height:60)
+        precondition(DesktopBridge.bannerPosition(window:host,banner:banner,anchor:CGPoint(x:-800,y:34)) == CGPoint(x:-992,y:14))
+        precondition(DesktopBridge.bannerPosition(window:host,banner:host,anchor:.zero) == nil)
         precondition(DesktopBridge.favoriteState("Edit playlists").isEmpty)
         precondition(DesktopBridge.favoriteState("Zu Playlist hinzufügen").isEmpty)
         precondition(DesktopBridge.playlistButton("Zur Playlist hinzufügen"))

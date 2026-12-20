@@ -36,6 +36,7 @@ struct DynamicNotchApp: App {
                 }
             }
             .keyboardShortcut(KeyEquivalent(","), modifiers: .command)
+            Button("Schnellnotiz") { ByteNoteWindow.shared.show() }
             Button("Teleprompter schließen") {
                 NotificationCenter.default.post(name: .dismissNotchPrompt, object: nil)
             }

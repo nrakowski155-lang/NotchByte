@@ -34,3 +34,10 @@ struct BadgeChanges {
         }
     }
 }
+
+enum ByteRetention {
+    static func expired(_ date:Date?, seconds:Int, now:Date) -> Bool {
+        guard seconds > 0, let date else { return false }
+        return now.timeIntervalSince(date) >= Double(seconds)
+    }
+}

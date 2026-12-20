@@ -164,7 +164,7 @@ final class XPCHelperClient: NSObject {
         }) ?? ""
         guard response.isEmpty, AXIsProcessTrusted() else { return response }
         // Never repeat a press if a trusted helper may already have handled it.
-        if action == "save" || action == "open" || action == "driveMenu" {
+        if action == "save" || action == "performMenu" {
             let helperTrusted = (try? await service.withContinuation { service, continuation in
                 service.isAccessibilityAuthorized { continuation.resume(returning:$0) }
             }) ?? true
@@ -173,10 +173,6 @@ final class XPCHelperClient: NSObject {
         return await Task.detached(priority:.utility) {
             DesktopBridge.query(pid, action:action, title:title, artist:artist)
         }.value
-    }
-
-    @MainActor func openStatusMenu(pid: pid_t) async -> Bool {
-        await desktop(pid,"open") == "ok"
     }
 
     // MARK: - Keyboard Brightness

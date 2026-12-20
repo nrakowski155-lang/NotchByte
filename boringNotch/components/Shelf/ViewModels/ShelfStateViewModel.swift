@@ -24,7 +24,29 @@ final class ShelfStateViewModel: ObservableObject {
     private var updateTask: Task<Void, Never>?
 
     private init() {
-        items = ShelfPersistenceService.shared.load()
+        var loaded = ShelfPersistenceService.shared.load()
+        for index in loaded.indices where loaded[index].addedAt == nil { loaded[index].addedAt = Date() }
+        items = loaded
+        if !items.isEmpty { ShelfPersistenceService.shared.save(items) }
+        Task { [weak self] in
+            while !Task.isCancelled {
+                self?.expireFiles()
+                try? await Task.sleep(for:.seconds(60))
+            }
+        }
+    }
+
+    func expireFiles(now:Date = Date()) {
+        let hours = UserDefaults.standard.object(forKey:"byteShelfHours") as? Int ?? 6
+        guard hours > 0, !items.isEmpty, !isLoading else { return }
+        let expired = items.filter { item in
+            guard case .file = item.kind else { return false }
+            return ByteRetention.expired(item.addedAt,seconds:hours*3600,now:now)
+        }
+        guard !expired.isEmpty else { return }
+        let ids = Set(expired.map(\.id))
+        items.removeAll { ids.contains($0.id) }
+        for item in expired where item.isTemporary { item.cleanupStoredData() }
     }
 
 
@@ -32,12 +54,14 @@ final class ShelfStateViewModel: ObservableObject {
         guard !newItems.isEmpty else { return }
         var merged = items
         // Deduplicate by identityKey while preserving order (existing first)
-        var seen: Set<String> = Set(merged.map { $0.identityKey })
         for it in newItems {
             let key = it.identityKey
-            if !seen.contains(key) {
+            if let index = merged.firstIndex(where:{ $0.identityKey == key }) {
+                var old = merged.remove(at:index)
+                old.addedAt = Date()
+                merged.append(old)
+            } else {
                 merged.append(it)
-                seen.insert(key)
             }
         }
         items = merged
@@ -92,21 +116,20 @@ final class ShelfStateViewModel: ObservableObject {
     func cleanupInvalidItems() {
         Task { [weak self] in
             guard let self else { return }
-            var keep: [ShelfItem] = []
+            var invalid = Set<ShelfItem.ID>()
             for item in self.items {
                 switch item.kind {
                 case .file(let data):
                     let bookmark = Bookmark(data: data)
-                    if await bookmark.validate() {
-                        keep.append(item)
-                    } else {
+                    if !(await bookmark.validate()) {
+                        invalid.insert(item.id)
                         item.cleanupStoredData()
                     }
                 default:
-                    keep.append(item)
+                    break
                 }
             }
-            await MainActor.run { self.items = keep }
+            if !invalid.isEmpty { self.items.removeAll { invalid.contains($0.id) } }
         }
     }
 
