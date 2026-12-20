@@ -74,3 +74,24 @@ replace('boringNotchApp.swift', '        save(ContentView(demo: page).environmen
         case "prompt": save(MatrixPrompter(close: {}).environmentObject(vm).padding(16).background(Color.black), page, 600, 294)
         default: save(ContentView(demo: page).environmentObject(vm), page, 640, 360)
         }''')
+# The first geometry callback has not fired on an offscreen home view.
+replace('ContentView.swift', 'var homeHeight: CGFloat = 44', 'var homeHeight: CGFloat = 108')
+replace('boringNotchApp.swift', '        let scaled = content.environment(\\.displayScale, 3).scaleEffect(3).frame(width: width*3, height: height*3)', '''        let scaled = content.environment(\\.displayScale, 3)''')
+replace('boringNotchApp.swift', 'let bounds = NSRect(x: 0, y: 0, width: width*3, height: height*3)', 'let bounds = NSRect(x: 0, y: 0, width: width, height: height)')
+replace('boringNotchApp.swift', '        window.orderOut(nil)', '''        let renderer = ImageRenderer(content: scaled)
+        renderer.scale = 3
+        renderer.proposedSize = ProposedViewSize(width: width, height: height)
+        if let cg = renderer.cgImage, let data = NSBitmapImageRep(cgImage: cg).representation(using:.png, properties:[:]) {
+            print("NOTCHBYTE_PNG vector-\\(name) \\(data.base64EncodedString())")
+        }
+        let doc = host.dataWithPDF(inside: bounds)
+        if let pdf = NSPDFImageRep(data: doc), let ctx = NSGraphicsContext(bitmapImageRep: image) {
+            NSGraphicsContext.saveGraphicsState()
+            NSGraphicsContext.current = ctx
+            ctx.cgContext.clear(bounds)
+            pdf.draw(in: bounds)
+            NSGraphicsContext.restoreGraphicsState()
+            let data = image.representation(using:.png, properties:[:])!
+            print("NOTCHBYTE_PNG pdf-\\(name) \\(data.base64EncodedString())")
+        }
+        window.orderOut(nil)''')

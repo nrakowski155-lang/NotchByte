@@ -23,8 +23,9 @@ jobs:
           mkdir -p captures
           for name in compact home media shelf agents editor prompter modules custom prompt; do
             python3 -c 'import subprocess,sys; subprocess.run(sys.argv[1:], timeout=18)' .build/Build/Products/Debug/NotchByte.app/Contents/MacOS/NotchByte -AppleLanguages '(de)' "$name" > captures.txt || echo "::warning::Timeout $name"
-            awk -v name="$name" '$1=="NOTCHBYTE_PNG" && $2==name {print $3}' captures.txt | base64 -D > "captures/$name.png"
-            if ! test -s "captures/$name.png"; then echo "::warning::No image $name"; fi
+            for version in "$name" "vector-$name" "pdf-$name"; do
+              awk -v name="$version" '$1=="NOTCHBYTE_PNG" && $2==name {print $3}' captures.txt | base64 -D > "captures/$version.png"
+            done
           done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
