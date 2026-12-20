@@ -1,0 +1,24 @@
+name: Import native screenshots
+on:
+  push:
+    branches: [codex/native-captures]
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50648386707
+          name: screenshots
+          path: website
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add website/home.png website/modules.png website/prompt.png
+          git commit -m "Import native macOS captures from run 50648386707"
+          git push origin HEAD:codex/native-captures
