@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NotchByte – Deine Notch kann mehr.</title>
 <meta name="description" content="Steuere Musik, lege Dateien ab und behalte KI-Agenten im Blick. NotchByte für macOS ist kostenlos und Open Source.">
@@ -18,21 +19,22 @@
 <header>
 <nav>
 <a class="brand" href="#oben"><img src="logo.svg" alt="">NotchByte</a>
-<div><a href="#demo">Live-Demo</a><a href="#einblicke">Einblicke</a><a href="#funktionen">Funktionen</a><a href="#faq">FAQ</a></div>
+<div><a href="#demo">Demo</a><a href="#einblicke">Einblicke</a><a href="#funktionen">Funktionen</a><a href="#faq">FAQ</a></div>
 <a class="small" href="#installation">Installation <svg viewBox="0 0 24 24"><path d="M5 19L19 5M6 5h13v13"/></svg></a>
 </nav>
 </header>
 <main>
 <section class="hero">
-<a class="badge" href="https://github.com/nrakowski155-lang/NotchByte/blob/main/CHANGELOG.md">Neu in Version 2.12 <span>›</span></a>
+<a class="badge" href="https://github.com/nrakowski155-lang/NotchByte/blob/main/CHANGELOG.md">Neu in Version 2.15 <span>›</span></a>
 <h1>Deine Notch kann <em>mehr.</em></h1>
 <p>Steuere Musik, lege Dateien ab und behalte deine KI-Agenten<br class="wide"> im Blick. Direkt in der Notch deines MacBooks.</p>
 <div class="actions">
-<a class="button" href="https://github.com/nrakowski155-lang/NotchByte/releases/download/v2.12.0-preview.1/NotchByte.dmg"><svg><use href="#download"/></svg>DMG laden</a>
+<a class="button" href="https://github.com/nrakowski155-lang/NotchByte/releases/download/v2.12.0-preview.1/NotchByte.dmg"><svg><use href="#download"/></svg>DMG 2.12 laden</a>
 <a class="button light" href="https://github.com/nrakowski155-lang/NotchByte"><svg><use href="#git"/></svg>GitHub</a>
 </div>
-<p class="note">Mac-Vorschau · Nicht von Apple notarisiert · <a href="#installation">Installation</a></p>
-<div id="demo" aria-label="Interaktive Vorschau">
+<p class="note">Mac-Vorschau 2.12 · Nicht von Apple notarisiert · <a href="#installation">Installation</a></p>
+<div id="demo" role="region" aria-label="Interaktive Demo mit Beispieldaten">
+<div class="demo-label"><strong><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>DEMO</strong>NotchByte 2.15 · Beispieldaten · Ohne Ton</div>
 <div class="mac">
 <div class="screen">
 <div class="bar" aria-hidden="true">
@@ -45,7 +47,7 @@
 <span>Mo. 9. Juni</span> 9:41
 </div>
 <div id="window" class="notch" role="group" aria-label="NotchByte ausprobieren">
-<img class="capture" src="notch-home.png" alt="">
+<img draggable="false" class="capture" src="notch-home.png" alt="">
 <div class="targets"></div>
 </div>
 </div>
@@ -60,19 +62,23 @@
 <h2>So sieht NotchByte aus.</h2>
 <div class="gallery">
 <figure>
-<img src="modules.png" alt="Modulauswahl mit sechs Schaltern für Musik, KI-Agenten, Teleprompter, Dateiablage, Mikrofon und App-Kürzel">
+<button class="zoom" aria-label="Module auswählen – Screenshot vergrößern" aria-haspopup="dialog"><img src="modules.png" alt="Modulauswahl mit sechs Schaltern für Musik, KI-Agenten, Teleprompter, Dateiablage, Mikrofon und App-Kürzel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg></button>
 <figcaption><h3>Module auswählen</h3>Aktiviere beim ersten Start nur die Funktionen, die du nutzen möchtest.</figcaption>
 </figure>
 <figure>
-<img src="home.png" alt="Home bearbeiten mit fünf verschiebbaren Kacheln und einem Schalter für den Timer">
+<button class="zoom" aria-label="Home sortieren – Screenshot vergrößern" aria-haspopup="dialog"><img src="home.png" alt="Home bearbeiten mit aktiven und verfügbaren Modulen in zwei Reihen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg></button>
 <figcaption><h3>Home sortieren</h3>Halte Home gedrückt und ziehe deine wichtigsten Module nach vorn.</figcaption>
 </figure>
 <figure>
-<img src="prompt.png" alt="Editor des Teleprompters mit Eingabefeld, Vorschau und Countdown">
+<button class="zoom" aria-label="Ein Skript vorbereiten – Screenshot vergrößern" aria-haspopup="dialog"><img src="prompt.png" alt="Editor des Teleprompters mit Eingabefeld, Vorschau und Countdown"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg></button>
 <figcaption><h3>Ein Skript vorbereiten</h3>Öffne eine Textdatei oder tippe deinen Text direkt in den Editor. In der Vorschau kannst du den Countdown starten.</figcaption>
 </figure>
 </div>
 </section>
+<dialog id="detail" aria-labelledby="detail-title">
+<div><strong id="detail-title"></strong><button aria-label="Screenshot schließen" autofocus>×</button></div>
+<button class="magnify" aria-label="Detailansicht umschalten" aria-pressed="false"><img alt=""></button>
+</dialog>
 <section id="funktionen">
 <h2>Ein Blick nach oben.</h2>
 <div class="grid">
@@ -85,10 +91,10 @@
 <section id="installation">
 <img src="logo.svg" alt="" width="78">
 <h2>NotchByte einrichten</h2>
-<p>Öffne die DMG und ziehe NotchByte in den Ordner „Programme“.<br> Starte die App von dort und wähle deine Module.</p>
+<p>Die Demo zeigt Version 2.15. Die DMG enthält die Vorschau 2.12.<br>Öffne die DMG und ziehe NotchByte in den Ordner „Programme“.<br> Starte die App von dort und wähle deine Module.</p>
 <p class="notice">Die Vorschau ist lokal signiert und nicht von Apple notarisiert. macOS kann den Start blockieren. Prüfe vor dem Öffnen die Quelle und die <a href="https://github.com/nrakowski155-lang/NotchByte/releases/tag/v2.12.0-preview.1">SHA-256-Prüfsumme</a>.</p>
-<a class="button" href="https://github.com/nrakowski155-lang/NotchByte/releases/download/v2.12.0-preview.1/NotchByte.dmg"><svg><use href="#download"/></svg>NotchByte.dmg laden</a>
-<p class="source"><a href="https://github.com/nrakowski155-lang/NotchByte#lokal-bauen">Mit Xcode selbst bauen</a></p>
+<a class="button" href="https://github.com/nrakowski155-lang/NotchByte/releases/download/v2.12.0-preview.1/NotchByte.dmg"><svg><use href="#download"/></svg>NotchByte 2.12 laden</a>
+<p class="source"><a href="https://github.com/nrakowski155-lang/NotchByte#lokal-bauen">Version 2.15 mit Xcode bauen</a></p>
 </section>
 <section id="faq">
 <h2>Häufige Fragen</h2>
