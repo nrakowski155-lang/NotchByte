@@ -1,0 +1,26 @@
+name: Package verified macOS artifacts
+on:
+  push:
+    branches: [codex/notchbyte-download]
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50648386707
+          name: NotchByte-macOS
+      - name: Publish macOS preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          test -s NotchByte.dmg
+          sha256sum NotchByte.dmg > SHA256SUMS.txt
+          gh release create v2.12.0-preview.1 NotchByte.dmg SHA256SUMS.txt \
+            --target 0422ba6fa73620738857df54051803bdf41daa45 --prerelease --title "NotchByte 2.12.0 · Mac-Vorschau" \
+            --notes "Öffne NotchByte.dmg und ziehe NotchByte in Programme. Diese Testversion ist lokal signiert und nicht von Apple notarisiert. macOS kann den Start blockieren. Quellcode, Lizenz und Prüfsumme stehen unten zum Download bereit."
