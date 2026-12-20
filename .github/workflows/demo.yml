@@ -21,7 +21,7 @@ jobs:
       - name: Capture views
         run: |
           mkdir -p captures
-          for name in compact home media shelf agents editor prompter modules custom prompt; do
+          for name in home; do
             python3 -c 'import subprocess,sys; subprocess.run(sys.argv[1:], timeout=18)' .build/Build/Products/Debug/NotchByte.app/Contents/MacOS/NotchByte -AppleLanguages '(de)' "$name" > captures.txt || echo "::warning::Timeout $name"
             for version in "$name" "pdf-$name"; do
               awk -v name="$version" '$1=="NOTCHBYTE_PNG" && $2==name {print $3}' captures.txt | base64 -D > "captures/scale-$version.png"

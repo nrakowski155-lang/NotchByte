@@ -75,7 +75,7 @@ replace('boringNotchApp.swift', '        save(ContentView(demo: page).environmen
         default: save(ContentView(demo: page).environmentObject(vm), page, 640, 360)
         }''')
 # The first geometry callback has not fired on an offscreen home view.
-replace('ContentView.swift', 'var homeHeight: CGFloat = 44', 'var homeHeight: CGFloat = 108')
+replace('ContentView.swift', 'var homeHeight: CGFloat = 44', 'var homeHeight: CGFloat = 129')
 replace('boringNotchApp.swift', '        let scaled = content.environment(\\.displayScale, 3).scaleEffect(3).frame(width: width*3, height: height*3)', '''        let scaled = content.environment(\\.displayScale, 3)''')
 replace('boringNotchApp.swift', 'let bounds = NSRect(x: 0, y: 0, width: width*3, height: height*3)', 'let bounds = NSRect(x: 0, y: 0, width: width, height: height)')
 replace('boringNotchApp.swift', '        window.orderOut(nil)', '''        let renderer = ImageRenderer(content: scaled)
