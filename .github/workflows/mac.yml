@@ -1,0 +1,22 @@
+name: NotchByte macOS
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/notchbyte-mac]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -version
+      - run: scripts/build-dmg.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NotchByte-macOS
+          path: .build/NotchByte.dmg
+          include-hidden-files: true
+          if-no-files-found: error
+      - run: scripts/test-live-activity.sh
