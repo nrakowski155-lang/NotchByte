@@ -1,5 +1,12 @@
 # NotchByte – Änderungen
 
+## Neu in 2.15
+
+- Home hat eine eigene Auswahl zum Ziehen und Sortieren. Timer, Schnellnotiz und Agenten lassen sich getrennt platzieren.
+- Der Timerzeiger läuft mit dem Ende des Rings zurück. Zum Abschluss erklingt ein kurzer Viertonklang.
+- Die Menüsuche aktualisiert laufende Apps automatisch. Bei dynamischen Menüs kann die Notch nach einem Klick zugängliche Bedienelemente übernehmen. Für mehrere Konten gibt es eine Auswahl. Das Originalmenü kann dabei kurz sichtbar werden.
+- Die Einführung erklärt die neue Home-Bearbeitung.
+
 ## Neu in 2.14
 
 - Home behält pausierte Wiedergabe für eine einstellbare Zeit und zeigt die Play-Taste.

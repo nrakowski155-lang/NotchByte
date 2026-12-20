@@ -24,6 +24,13 @@ struct LiveActivityTests {
 
     static func main() async throws {
         checkKeyRepeat()
+        let visible: [HomeTile] = [.music,.files,.clock]
+        precondition(HomeTile.placing(.clock,in:visible,enabled:true,before:.music) == "clock,music,files")
+        precondition(HomeTile.placing(.notes,in:visible,enabled:true,before:.clock) == "music,files,notes,clock")
+        precondition(HomeTile.placing(.files,in:visible,enabled:false,before:nil) == "music,clock")
+        precondition(HomeTile.sorted("files,music,files,unknown").count == HomeTile.allCases.count)
+        precondition([1.0,0.75,0.5,0.25,0].map(ByteCountdown.angle) == [360,270,180,90,0])
+        print("Home palette ordering, removal, migration and timer direction passed.")
         let placed = Date(timeIntervalSince1970:100)
         for seconds in [600,21600] {
             precondition(!ByteRetention.expired(placed,seconds:seconds,now:placed.addingTimeInterval(Double(seconds-1))))

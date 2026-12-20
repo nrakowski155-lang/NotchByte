@@ -65,8 +65,8 @@ struct ContentView: View {
             let rows = agentMonitor.events.count + missing.count + byteApps.availableAI.count
             return min(expandedModuleHeight, 102 + CGFloat(rows) * 60)
         case .media: return openNotchSize.height
-        case .editor: return 248
-        case .status: return 275
+        case .editor: return 315
+        case .status: return 318
         case nil: return coordinator.currentView == .home ? homeHeaderHeight + min(homeHeight,homeLimit) : openNotchSize.height
         }
     }
@@ -328,6 +328,7 @@ struct ContentView: View {
         .environmentObject(vm)
         .onChange(of: vm.anyDropZoneTargeting) { _, isTargeted in
             anyDropDebounceTask?.cancel()
+            guard inlineModule != .editor else { return }
 
             if isTargeted {
                 if !prompterIsPinned {
@@ -504,7 +505,7 @@ struct ContentView: View {
         .animation(.smooth(duration: 0.3), value: showsLiveIsland)
         .animation(.smooth(duration: 0.3), value: liveWingWidth)
         .animation(.smooth(duration: 0.3), value: inlineModule)
-        .onDrop(of: [.fileURL, .url, .utf8PlainText, .plainText, .data], delegate: GeneralDropTargetDelegate(isTargeted: $vm.generalDropTargeting))
+        .onDrop(of: inlineModule == .editor ? [] : [.fileURL, .url, .utf8PlainText, .plainText, .data], delegate: GeneralDropTargetDelegate(isTargeted: $vm.generalDropTargeting))
     }
 
     private var navigation: some View {

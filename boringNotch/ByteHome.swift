@@ -101,7 +101,7 @@ struct ByteHomeSettings: View {
                 ForEach([2,4,6,12,24,48],id:\.self) { Text("Nach \($0) Stunden").tag($0) }
             }.onChange(of:shelfHours) { ShelfStateViewModel.shared.expireFiles() }
             Text("Originaldateien bleiben erhalten. Die Frist gilt auch für bereits abgelegte Dateien.").font(.caption).foregroundStyle(.secondary)
-            Text("Zum Sortieren ziehen. Ein Klick blendet das Modul ein oder aus. Halte Home in der Notch gedrückt, um hier direkt zu bearbeiten.").font(.caption).foregroundStyle(.secondary)
+            Text("Halte Home in der Notch gedrückt, um die Anordnung direkt zu ändern. Medien, Agenten, Aufgaben und Dateien erscheinen nur bei vorhandenen Inhalten.").font(.caption).foregroundStyle(.secondary)
             if calendar {
                 Picker("Terminhinweis in der Notch", selection: $lead) {
                     Text("Aus").tag(0)
@@ -139,6 +139,8 @@ struct ByteHome: View {
     let media: () -> Void
     let agents: () -> Void
     let files: (() -> Void)?
+    @AppStorage("homeNotes") private var showNotes = false
+    @AppStorage("homeReminders") private var showReminders = false
     @AppStorage("homeShelf") private var showShelf = true
     @ObservedObject private var shelf = ShelfStateViewModel.shared
     @ObservedObject private var playback = MusicManager.shared
@@ -160,9 +162,11 @@ struct ByteHome: View {
                 let recent = pauseMinutes > 0 && playback.pausedAt != nil && !playback.songTitle.isEmpty &&
                     !ByteRetention.expired(playback.pausedAt,seconds:pauseMinutes*60,now:now)
                 guard showMusic && (playback.isPlaying || recent) else { continue }
-            case .activity: guard showClock || agent != nil else { continue }
+            case .activity: guard agent != nil else { continue }
+            case .clock: guard showClock else { continue }
+            case .notes: guard showNotes else { continue }
             case .calendar: guard calendarEnabled else { continue }
-            case .reminders: guard planner.items.contains(where:{ $0.calendar.isReminder }) else { continue }
+            case .reminders: guard showReminders && planner.items.contains(where:{ $0.calendar.isReminder }) else { continue }
             case .files: guard showShelf && files != nil && !shelf.items.isEmpty else { continue }
             }
             if let last = result.last, last.count == 1, last[0].compact && tile.compact {
@@ -183,7 +187,7 @@ struct ByteHome: View {
             ForEach(layout,id:\.self) { row in
                 HStack(spacing:7) {
                     ForEach(row,id:\.self) { tile in
-                        module(tile).frame(maxWidth:.infinity,alignment:.leading)
+                        module(tile,full:row.count == 1).frame(maxWidth:.infinity,alignment:.leading)
                     }
                 }
             }
@@ -194,30 +198,37 @@ struct ByteHome: View {
             .animation(.smooth(duration:0.23),value:layout)
     }
 
-    @ViewBuilder private func module(_ tile:HomeTile) -> some View {
+    @ViewBuilder private func module(_ tile:HomeTile,full:Bool) -> some View {
         switch tile {
         case .music: music
         case .activity:
-            HStack(spacing:10) {
-                if let agent {
-                    Button(action:agents) {
-                        HStack(spacing:8) {
-                            Text(agent.source).fontWeight(.semibold)
-                            Text(agent.project).foregroundStyle(.secondary).truncationMode(.middle)
-                            Spacer(minLength:0)
-                            if monitor.activeCount > 1 { Text("+\(monitor.activeCount-1)").foregroundStyle(.secondary) }
-                            AgentIndicator(event:agent)
-                        }.contentShape(Rectangle())
-                    }
-                } else {
-                    Text(Date.now,format:.dateTime.weekday(.wide).day().month(.wide)).foregroundStyle(.secondary)
-                    Spacer()
+            if let agent {
+                Button(action:agents) {
+                    HStack(spacing:10) {
+                        AgentIndicator(event:agent).frame(width:32)
+                        VStack(alignment:.leading,spacing:3) {
+                            Text(agent.source).fontWeight(.medium)
+                            Text(agent.project).font(.caption).foregroundStyle(.secondary).truncationMode(.middle)
+                        }
+                        Spacer(minLength:0)
+                        if monitor.activeCount > 1 { Text("+\(monitor.activeCount-1)").foregroundStyle(.secondary) }
+                    }.homeCard()
                 }
-                if showClock {
-                    if agent != nil { Divider().frame(height:16) }
-                    ByteTimerControl()
-                }
-            }.padding(.horizontal,10).frame(height:35)
+            }
+        case .clock:
+            HStack {
+                ByteTimerControl()
+                Spacer(minLength:0)
+                if full { Text("Timer").font(.caption).foregroundStyle(.secondary) }
+            }.homeCard()
+        case .notes:
+            Button { ByteNoteWindow.shared.show() } label: {
+                HStack(spacing:10) {
+                    Image(systemName:"square.and.pencil").foregroundStyle(.yellow).frame(width:32)
+                    Text("Schnellnotiz").fontWeight(.medium)
+                    Spacer(minLength:0)
+                }.homeCard()
+            }
         case .calendar: calendar
         case .files:
             if let file = shelf.items.last, let files {
@@ -323,7 +334,7 @@ struct ByteHome: View {
 }
 
 private extension HomeTile {
-    var compact: Bool { self != .music && self != .activity }
+    var compact: Bool { self != .music }
 }
 
 private extension View {

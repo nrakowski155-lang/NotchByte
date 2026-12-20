@@ -78,7 +78,7 @@ struct OnboardingView: View {
                     .background(.black, in:Capsule()).overlay(Capsule().stroke(.white.opacity(0.19)))
                     .shadow(color:.mint.opacity(0.23),radius:28).padding(.bottom,36)
                     Text("Ganz oben. Immer griffbereit.").font(.system(size: 32, weight:.bold))
-                    Text("Fahre oben in die Bildschirmmitte, um die Notch zu öffnen.\nDie Regler öffnen Timer, Schnellnotiz und Favoriten.")
+                    Text("Fahre oben in die Bildschirmmitte, um die Notch zu öffnen.\nHalte Home gedrückt und ziehe deine Funktionen an ihren Platz.")
                         .font(.system(size:16)).lineSpacing(5).foregroundStyle(.secondary).padding(.top, 13)
                 }
                 Spacer()

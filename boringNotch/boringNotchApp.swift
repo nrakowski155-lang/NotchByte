@@ -286,7 +286,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.applicationIconImage = NSImage(named: "ByteLogo")
-        if !UserDefaults.standard.bool(forKey: "byteSetupComplete") {
+        if !UserDefaults.standard.bool(forKey: "byteSetupComplete") || CommandLine.arguments.contains("--onboarding") {
             DispatchQueue.main.async { ByteSetup.shared.show() }
         }
 

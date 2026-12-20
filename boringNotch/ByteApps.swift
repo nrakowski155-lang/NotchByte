@@ -47,6 +47,7 @@ final class ByteApps: ObservableObject {
     }
 
     private func scanMenus() async {
+        if automatic { refresh() }
         let candidates = automatic ? choices : selected
         var next = [String:[StatusItem]]()
         var details = [String:String]()
@@ -107,6 +108,9 @@ final class ByteApps: ObservableObject {
             }
             let raw = await XPCHelperClient.shared.desktop(center.processIdentifier,"banners",title:x,artist:y)
             if let banners = try? JSONDecoder().decode([BannerSource].self,from:Data(raw.utf8)) {
+                if ByteSpectrum.diagnostic && !banners.isEmpty {
+                    FileHandle.standardError.write(Data("NBBANNER count=\(banners.count) aligned=\(banners.contains(where: \.aligned))\n".utf8))
+                }
                 for banner in banners where !visibleBanners.contains(banner.key) {
                     enqueue(.init(source:banner.source,count:1),banner:true)
                 }
@@ -206,8 +210,10 @@ final class ByteApps: ObservableObject {
         for id in Set(pinned + Self.suggested) {
             if let url = workspace.urlForApplication(withBundleIdentifier: id) { add(id, url, name: nil) }
         }
-        choices = entries.values.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
-        availableAI = choices.filter { ai.contains($0.id) }
+        let updated = entries.values.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+        if updated.map(\.id) != choices.map(\.id) { choices = updated }
+        let runningAI = choices.filter { ai.contains($0.id) }
+        if runningAI.map(\.id) != availableAI.map(\.id) { availableAI = runningAI }
     }
 }
 
@@ -268,6 +274,7 @@ struct ByteAppSettings: View {
 @MainActor
 final class ByteTimer: ObservableObject {
     static let shared = ByteTimer()
+    private lazy var bell = NSDataAsset(name:"ByteChime").flatMap { NSSound(data:$0.data) } ?? NSSound(named:"Hero")
     @Published private(set) var duration = 0
     var fraction:Double { duration == 0 ? 0 : Double(seconds)/Double(duration) }
     @Published private(set) var seconds = 0
@@ -294,7 +301,7 @@ final class ByteTimer: ObservableObject {
             guard !Task.isCancelled else { return }
             running = false
             finished = true
-            if let bell = NSSound(named:"Glass") { bell.stop(); bell.play() }
+            if let bell { bell.stop(); bell.play() }
             else { NSSound.beep() }
             try? await Task.sleep(for:.seconds(20))
             if !Task.isCancelled { finished = false }
@@ -377,12 +384,12 @@ struct ByteTimerRing: View {
         ZStack {
             Circle().stroke(.orange.opacity(0.24),lineWidth:2)
             Circle().trim(from:0,to:clock.fraction).stroke(.orange,style:StrokeStyle(lineWidth:2,lineCap:.round))
-                .rotationEffect(.degrees(-90)).animation(reduced ? nil : .linear(duration:0.3),value:clock.seconds)
+                .rotationEffect(.degrees(-90)).animation(reduced ? nil : .linear(duration:0.92),value:clock.seconds)
             if clock.finished {
                 Image(systemName:"checkmark").font(.system(size:9,weight:.bold)).foregroundStyle(.orange)
             } else {
                 Capsule().fill(.orange).frame(width:1.6,height:7).offset(y:-3.5)
-                    .rotationEffect(.degrees(360*(1-clock.fraction)))
+                    .rotationEffect(.degrees(ByteCountdown.angle(clock.fraction)))
                     .animation(reduced || !clock.running ? nil : .linear(duration:0.92),value:clock.seconds)
                 Circle().fill(.orange).frame(width:3,height:3)
             }

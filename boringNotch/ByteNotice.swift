@@ -41,3 +41,35 @@ enum ByteRetention {
         return now.timeIntervalSince(date) >= Double(seconds)
     }
 }
+
+enum HomeTile: String, CaseIterable {
+    case music, activity, clock, calendar, files, reminders, notes
+
+    var info: (key:String, title:String, icon:String, enabled:Bool) {
+        switch self {
+        case .music: ("homeMusic","Medien","music.note",true)
+        case .activity: ("homeAgents","Agents","terminal",true)
+        case .clock: ("homeClock","Timer","timer",true)
+        case .notes: ("homeNotes","Notiz","square.and.pencil",false)
+        case .calendar: ("homeCalendar","Kalender","calendar",false)
+        case .reminders: ("homeReminders","Aufgaben","checklist",false)
+        case .files: ("homeShelf","Dateien","tray",true)
+        }
+    }
+
+    static func placing(_ tile:HomeTile, in active:[HomeTile], enabled:Bool, before:HomeTile?) -> String {
+        var list = active.filter { $0 != tile }
+        if enabled { list.insert(tile,at:before.flatMap { list.firstIndex(of:$0) } ?? list.count) }
+        return list.map(\.rawValue).joined(separator:",")
+    }
+
+    static func sorted(_ order: String) -> [HomeTile] {
+        var seen = Set<HomeTile>()
+        let saved = order.split(separator:",").compactMap { HomeTile(rawValue:String($0)) }
+        return (saved + allCases).filter { seen.insert($0).inserted }
+    }
+}
+
+enum ByteCountdown {
+    static func angle(_ remaining:Double) -> Double { 360 * min(1,max(0,remaining)) }
+}

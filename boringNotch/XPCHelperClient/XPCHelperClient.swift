@@ -164,7 +164,7 @@ final class XPCHelperClient: NSObject {
         }) ?? ""
         guard response.isEmpty, AXIsProcessTrusted() else { return response }
         // Never repeat a press if a trusted helper may already have handled it.
-        if action == "save" || action == "performMenu" {
+        if ["save","performMenu","popup"].contains(action) {
             let helperTrusted = (try? await service.withContinuation { service, continuation in
                 service.isAccessibilityAuthorized { continuation.resume(returning:$0) }
             }) ?? true
