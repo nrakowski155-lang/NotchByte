@@ -59,3 +59,7 @@ replace('AgentActivity.swift','        let support = FileManager.default.urls(fo
         self.activeCount = 1
         return;
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]''')
+replace('boringNotchApp.swift', '    vm.closedNotchSize =', '    vm.hideOnClosed = false\n    vm.closedNotchSize =')
+replace('ByteSpectrum.swift', '    func listen(_ id: UUID, active: Bool) {', '''    func listen(_ id: UUID, active: Bool) {
+        bands = [0.24, 0.62, 0.43, 0.88, 0.56, 0.72, 0.21]
+        return;''')
