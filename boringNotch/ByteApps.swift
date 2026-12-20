@@ -12,12 +12,15 @@ struct ByteApp: Identifiable {
     let icon: NSImage
     let url: URL
 
-    @MainActor func open() {
+    @MainActor func open() { open(onMissing:nil) }
+
+    @MainActor func open(onMissing: ((ByteApp) -> Void)?) {
         Task {
             let instances = NSRunningApplication.runningApplications(withBundleIdentifier: id)
             for instance in instances {
                 if await XPCHelperClient.shared.openStatusMenu(pid: instance.processIdentifier) { return }
             }
+            if id.lowercased().contains("onedrive") { onMissing?(self); return }
             let running = instances.first
             if let running, running.activationPolicy == .regular, running.activate() { return }
             _ = try? await NSWorkspace.shared.openApplication(at: url, configuration: .init())
@@ -40,9 +43,46 @@ final class ByteApps: ObservableObject {
     private var observers = Set<AnyCancellable>()
     var selected: [ByteApp] { pinned.compactMap { id in choices.first { $0.id == id } } }
 
+    @Published private(set) var claudeIdle = false
+    @Published private(set) var alert: ByteAlert?
+    private var changes = BadgeChanges()
+    private var pending = [ByteAlert]()
+    private var presenting: Task<Void,Never>?
+    private var badgeAccess = false
+
+    private func refreshAlerts() async {
+        guard UserDefaults.standard.object(forKey:"byteAlerts") as? Bool ?? true else {
+            changes = BadgeChanges()
+            pending.removeAll()
+            alert = nil
+            return
+        }
+        guard let dock = NSRunningApplication.runningApplications(withBundleIdentifier:"com.apple.dock").first else { return }
+        let raw = await XPCHelperClient.shared.desktop(dock.processIdentifier,"badges")
+        guard let counts = try? JSONDecoder().decode([String:Int].self,from:Data(raw.utf8)) else { return }
+        badgeAccess = true
+        pending.append(contentsOf:changes.update(counts))
+        pending = Array(pending.suffix(4))
+        guard presenting == nil, !pending.isEmpty else { return }
+        presenting = Task {
+            while !pending.isEmpty {
+                alert = pending.removeFirst()
+                try? await Task.sleep(for:.seconds(5))
+                alert = nil
+            }
+            presenting = nil
+        }
+    }
+
     private init() {
         pinned = UserDefaults.standard.stringArray(forKey: "bytePinnedApps") ?? Self.suggested
         refresh()
+        Task {
+            while !Task.isCancelled {
+                await refreshAlerts()
+                try? await Task.sleep(for:.seconds(3))
+            }
+        }
         Task {
             while !Task.isCancelled {
                 let prefs = UserDefaults.standard
@@ -58,11 +98,15 @@ final class ByteApps: ObservableObject {
                 }
                 if status != snapshot { status = snapshot }
                 let agentEnabled = prefs.object(forKey:"byteAgents") as? Bool ?? true
-                if agentEnabled, let running = NSRunningApplication.runningApplications(withBundleIdentifier:"com.anthropic.claudefordesktop").first,
-                   await XPCHelperClient.shared.desktop(running.processIdentifier,"working") == "working" {
+                var state = ""
+                if agentEnabled, let running = NSRunningApplication.runningApplications(withBundleIdentifier:"com.anthropic.claudefordesktop").first {
+                    state = await XPCHelperClient.shared.desktop(running.processIdentifier,"working")
+                }
+                if claudeIdle != (state == "idle") { claudeIdle = state == "idle" }
+                if state == "working" {
                     if claude?.working != true { claude = .init(source:"Claude",session:"desktop",event:"PreToolUse",project:"Desktop",timestamp:Date()) }
                 } else if claude != nil { claude = nil }
-                try? await Task.sleep(for:.seconds(2))
+                try? await Task.sleep(for:.seconds(agentEnabled && availableAI.contains(where: { $0.id == "com.anthropic.claudefordesktop" }) ? 2 : 5))
             }
         }
         if ByteSpectrum.diagnostic {
@@ -77,7 +121,7 @@ final class ByteApps: ObservableObject {
                 if let player = NSRunningApplication.runningApplications(withBundleIdentifier:"com.spotify.client").first {
                     spotify = await helper.desktop(player.processIdentifier,"saved",title:song.title,artist:song.artist)
                 }
-                FileHandle.standardError.write(Data("NBSTATE ax=\(ax) keys=\(MediaKeyInterceptor.shared.listening) brightness=\(brightness != nil) menu=\(menu) player=\(spotify) calendar=\(ByteAgenda.shared.items.count)\n".utf8))
+                FileHandle.standardError.write(Data("NBSTATE badges=\(badgeAccess) claudeIdle=\(claudeIdle) claudeWorking=\(claude != nil) ax=\(ax) keys=\(MediaKeyInterceptor.shared.listening) brightness=\(brightness != nil) menu=\(menu) player=\(spotify) calendar=\(ByteAgenda.shared.items.count)\n".utf8))
             }
         }
         let center = NSWorkspace.shared.notificationCenter
@@ -114,6 +158,7 @@ final class ByteApps: ObservableObject {
 }
 
 struct ByteShortcuts: View {
+    let showStatus: (ByteApp) -> Void
     @ObservedObject var apps = ByteApps.shared
 
     var body: some View {
@@ -123,7 +168,7 @@ struct ByteShortcuts: View {
                 ForEach(selected.prefix(3)) { app in
                     let detail = apps.status[app.id] ?? app.name
                     let syncing = ["syncing", "synchronisiert gerade", "wird synchronisiert", "werden synchronisiert", "aktualisier", "uploading", "downloading", "hochgeladen", "heruntergeladen", "processing changes", "änderungen werden verarbeitet"].contains { detail.localizedCaseInsensitiveContains($0) }
-                    Button(action: app.open) {
+                    Button(action: { app.open(onMissing:showStatus) }) {
                         Image(nsImage: app.icon).resizable().frame(width: 21, height: 21)
                             .frame(width: 27, height: 28).contentShape(Rectangle())
                             .overlay(alignment:.bottomTrailing) {
@@ -136,7 +181,7 @@ struct ByteShortcuts: View {
                 }
                 if selected.count > 3 {
                     Menu {
-                        ForEach(selected.dropFirst(3)) { app in Button(app.name, action: app.open) }
+                        ForEach(selected.dropFirst(3)) { app in Button(app.name) { app.open(onMissing:showStatus) } }
                     } label: { Image(systemName: "ellipsis") }
                     .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
                 }
@@ -152,7 +197,7 @@ struct ByteAppSettings: View {
             Button("Originalsymbole in macOS ausblenden …") {
                 if let url = URL(string:"x-apple.systempreferences:com.apple.MenuBar-Settings.extension") { NSWorkspace.shared.open(url) }
             }
-            Text("Wähle dort unten ›Menüleistensteuerung‹ und deaktiviere die hier angehefteten Apps. Kürzel erscheinen direkt unter der Menüleiste. Mit Bedienungshilfen öffnet sich das Menü der App, sofern sie eines bereitstellt. Sonst öffnet sich die App.")
+            Text("Unter ›Menüleistensteuerung‹ kannst du einzelne Symbole ausblenden. Kürzel erscheinen direkt unter der Menüleiste. Mit Bedienungshilfen öffnet sich das Menü der App, sofern sie eines bereitstellt. Für OneDrive muss das Menü erreichbar bleiben. Andernfalls zeigt NotchByte den verfügbaren Status.")
                 .font(.callout).foregroundStyle(.secondary)
             ForEach(apps.choices) { app in
                 Toggle(isOn: Binding(get: { apps.pinned.contains(app.id) }, set: { enabled in
@@ -217,6 +262,8 @@ struct ByteSong: Codable, Identifiable {
 @MainActor
 final class ByteLibrary: ObservableObject {
     static let shared = ByteLibrary()
+    // A generic playlist button alone does not establish membership in Liked Songs.
+    @Published var confirmedSpotify = Set<String>()
     @Published private(set) var songs: [ByteSong] = {
         guard let data = UserDefaults.standard.data(forKey:"byteSongs") else { return [] }
         return (try? JSONDecoder().decode([ByteSong].self,from:data)) ?? []

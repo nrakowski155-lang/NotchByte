@@ -15,7 +15,17 @@ Beim ersten Start kannst du Musikstatus, KI-Agenten, Teleprompter, Dateiablage, 
 - Wähle im Teleprompter **Tempo**, **Zeit** für eine feste Dauer oder **Sprache** für den lokalen Abgleich mit gesprochenen Wörtern. Starte die Vorschau und drücke **Start**. Die Leertaste pausiert und setzt fort. **Stopp** setzt die Position zurück. **Esc**, **⌘W**, das Kreuz und der Eintrag im NotchByte-Menü schließen den Teleprompter.
 - Der Sprachmodus nutzt ein lokales deutsches oder englisches Sprachmodell. Beim Start fragt macOS nach Mikrofon und Spracherkennung. Ohne passendes Sprachmodell bleiben Zeit und Tempo verfügbar. Das Mikrofon wird beim Pausieren und Schließen freigegeben.
 - Wähle unter **Einstellungen → HUDs** zuerst **Zugriff anfragen**. Erlaube NotchByte bzw. NotchByte Helper unter **Datenschutz & Sicherheit** im Bereich für die Steuerung anderer Apps (je nach macOS-Version „Bedienungshilfen“ oder „Umgehen von Schutzfunktionen für System und Apps“). Schalte danach die Steuerung für Lautstärke und Helligkeit ein. **HUD testen** zeigt eine Vorschau ohne Änderung der Lautstärke.
-- Die App-Kürzel liegen in der geöffneten Notch unter den macOS-Menüs. Mit Bedienungshilfen kann NotchByte das erste verfügbare Menüleistensymbol der gewählten App betätigen. Sonst aktiviert es die App. Über **Einstellungen → NotchByte → Originalsymbole in macOS ausblenden** gelangst du zur Menüleistensteuerung. Blende dort nur Apps aus, deren Kürzel du angeheftet hast. Das Ausblenden gilt systemweit, auch wenn NotchByte beendet ist.
+- Die App-Kürzel liegen in der geöffneten Notch unter den macOS-Menüs. Mit Bedienungshilfen kann NotchByte das Menüleistensymbol der gewählten App betätigen. Über **Einstellungen → NotchByte → Originalsymbole in macOS ausblenden** gelangst du zur Menüleistensteuerung. Blende dort nur Apps aus, deren Kürzel du angeheftet hast. Das Ausblenden gilt systemweit, auch wenn NotchByte beendet ist.
+
+## Neu in 2.12
+
+- **Gleichzeitige Wiedergabe und Agentenarbeit** zeigt links Cover und Live-Frequenzen, rechts Agent und Status. Ein Klick auf den Agenten öffnet die Sitzungen.
+- **Home bearbeiten** öffnet sich durch langes Drücken auf Home, per Rechtsklick oder unter **Einstellungen → NotchByte**. Ziehe die Module in die gewünschte Reihenfolge und schalte sie per Klick ein oder aus. Die Reihenfolge bleibt lokal gespeichert. Laufende Termine haben Vorrang. Terminhinweise für Folgetermine bleiben aktiv.
+- **Medien** bündelt Player, Spotify und Musik. Spotify lässt sich bei inaktiver Wiedergabe automatisch mit dem Tab öffnen. Lautstärke und Helligkeit befinden sich im Kontrollzentrum. Kalender und Erinnerungen lassen sich unabhängig voneinander auf Home anzeigen.
+- **Mitteilungen** vergleicht bei aktivierter Option alle drei Sekunden die Zahlen an den Dock-Symbolen. Nur steigende Zähler lösen Hinweise aus. Es werden keine Nachrichtentexte gelesen. Apps ohne numerische Zähler und Mitteilungen ohne Zähleränderung werden nicht erfasst.
+- **Spotify** übernimmt das Herz nach dem Wechsel vom ausdrücklichen Hinzufügen zu den Playlist-Optionen für denselben Titel. Ein allgemeiner Playlist-Button allein belegt keinen Favoriten. Bei unklarem Status öffnet ein Klick die Playlist-Auswahl in Spotify. Das Entfernen erfolgt dort.
+- **OneDrive** öffnet das native Aktivitätsmenü der laufenden App. Ist es nicht erreichbar, erscheint eine Statusansicht anstelle des Finder-Ordners. **Claude Desktop** unterscheidet erkennbare Antwortgenerierung, Bereitschaft und unbekannten Status.
+- **Teleprompter** überbrückt ausgelassene Wörter anhand eindeutiger Wortfolgen und versucht bei Unterbrechungen bis zu dreimal, ab der aktuellen Position weiterzuhören.
 
 ## Home und Systemsteuerung in 2.11
 

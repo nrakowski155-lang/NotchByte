@@ -4,6 +4,28 @@ import Foundation
 @main
 struct LiveActivityTests {
     static func main() async throws {
+        var badges = BadgeChanges()
+        precondition(badges.update(["Mail":3]).isEmpty)
+        precondition(badges.update(["Mail":4,"Chat":3]) == [ByteAlert(source:"Mail",count:1)])
+        precondition(badges.update(["Mail":0,"Chat":3]).isEmpty)
+        precondition(DesktopBridge.favoriteState("Zu „Lieblingssongs“ hinzufügen") == "no")
+        precondition(DesktopBridge.favoriteState("Remove from Liked Songs") == "yes")
+        precondition(DesktopBridge.favoriteState("Edit playlists").isEmpty)
+        precondition(DesktopBridge.favoriteState("Zu Playlist hinzufügen").isEmpty)
+        precondition(DesktopBridge.playlistButton("Zur Playlist hinzufügen"))
+        precondition(!DesktopBridge.confirmed("playlist",after:"playlist"))
+        precondition(DesktopBridge.confirmed("pressed",after:"playlist"))
+        precondition(!DesktopBridge.confirmed("pressed",after:"no"))
+        precondition(DesktopBridge.isStop("antwort anhalten",identifier:""))
+        precondition(!DesktopBridge.isStop("senden",identifier:""))
+        var phrase = ScriptFollower("Auf einmal kam die Sonne heraus")
+        precondition(phrase.follow("die") == 0)
+        precondition(phrase.follow("die Sonne") == 5.0/6)
+        var repeatText = ScriptFollower("Hallo Welt Hallo Welt")
+        precondition(repeatText.follow("Hallo Welt") == 0.5)
+        precondition(repeatText.follow("Hallo Welt") == 0.5)
+        precondition(repeatText.follow("Hallo Welt Hallo Welt") == 1)
+        print("Badge changes, Spotify, Claude and speech alignment passed.")
         for rate in [44100.0, 48000.0] {
             for (frequency, expected) in [(0.0, -1), (88.0, 1), (1000.0, 3), (7000.0, 5), (0.0, -1)] {
                 let analyzer = BandMeter(rate: rate)

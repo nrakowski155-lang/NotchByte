@@ -140,7 +140,7 @@ struct MatrixPrompter: View {
         }
         .onChange(of: mode) { reset() }
         .onChange(of: speech.failed) { if speech.failed { running = false } }
-        .onChange(of: speech.progress) { if running && mode == 2 { elapsed = speech.progress * length; if fraction >= 1 { pause() } } }
+        .onChange(of: speech.progress) { if running && mode == 2 { withAnimation(.smooth(duration:0.25)) { elapsed = speech.progress * length }; if fraction >= 1 { pause() } } }
         .onChange(of: textHeight) { old, new in
             if mode == 0 && old > 1 { elapsed *= new/old }
         }

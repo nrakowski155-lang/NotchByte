@@ -13,3 +13,24 @@ struct ByteNotice {
         return true
     }
 }
+
+struct ByteAlert: Equatable {
+    let source: String
+    let count: Int
+    var mail: Bool { ["mail","outlook","microsoft outlook","spark","airmail","thunderbird","gmail"].contains(source.lowercased()) }
+    var label: String {
+        if mail { return count == 1 ? "Neue E-Mail" : "\(count) neue E-Mails" }
+        return count == 1 ? "Neuer Hinweis" : "\(count) neue Hinweise"
+    }
+}
+
+struct BadgeChanges {
+    private var last = [String:Int]()
+    mutating func update(_ counts:[String:Int]) -> [ByteAlert] {
+        defer { last = counts }
+        return counts.keys.sorted().compactMap { name in
+            guard let old = last[name], let count = counts[name], count > old else { return nil }
+            return ByteAlert(source:name,count:count-old)
+        }
+    }
+}

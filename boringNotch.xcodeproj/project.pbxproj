@@ -96,6 +96,7 @@
 		C0DE20000000000000000004 /* ByteApps.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE20000000000000000003 /* ByteApps.swift */; };
 		C0DE20000000000000000084 /* ByteSpectrum.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE20000000000000000083 /* ByteSpectrum.swift */; };
 		C0DE20000000000000000082 /* ByteHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE20000000000000000081 /* ByteHome.swift */; };
+		C0DE20000000000000000096 /* ByteEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE20000000000000000095 /* ByteEditor.swift */; };
 		C0DE20000000000000000094 /* ByteNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE20000000000000000093 /* ByteNotice.swift */; };
 		C0DE20000000000000000092 /* DesktopBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE20000000000000000091 /* DesktopBridge.swift */; };
 		C0DE20000000000000000002 /* PromptSpeech.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE20000000000000000001 /* PromptSpeech.swift */; };
@@ -274,6 +275,7 @@
 		C0DE20000000000000000003 /* ByteApps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ByteApps.swift; sourceTree = "<group>"; };
 		C0DE20000000000000000083 /* ByteSpectrum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ByteSpectrum.swift; sourceTree = "<group>"; };
 		C0DE20000000000000000081 /* ByteHome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ByteHome.swift; sourceTree = "<group>"; };
+		C0DE20000000000000000095 /* ByteEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ByteEditor.swift; sourceTree = "<group>"; };
 		C0DE20000000000000000093 /* ByteNotice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ByteNotice.swift; sourceTree = "<group>"; };
 		C0DE20000000000000000091 /* DesktopBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../BoringNotchXPCHelper/DesktopBridge.swift; sourceTree = "<group>"; };
 		C0DE20000000000000000001 /* PromptSpeech.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptSpeech.swift; sourceTree = "<group>"; };
@@ -601,6 +603,7 @@
 				C0DE20000000000000000003 /* ByteApps.swift */,
 				C0DE20000000000000000083 /* ByteSpectrum.swift */,
 				C0DE20000000000000000081 /* ByteHome.swift */,
+				C0DE20000000000000000095 /* ByteEditor.swift */,
 				C0DE20000000000000000093 /* ByteNotice.swift */,
 				C0DE20000000000000000091 /* DesktopBridge.swift */,
 				C0DE20000000000000000001 /* PromptSpeech.swift */,
@@ -1019,6 +1022,7 @@
 				C0DE20000000000000000004 /* ByteApps.swift in Sources */,
 				C0DE20000000000000000084 /* ByteSpectrum.swift in Sources */,
 				C0DE20000000000000000082 /* ByteHome.swift in Sources */,
+				C0DE20000000000000000096 /* ByteEditor.swift in Sources */,
 				C0DE20000000000000000094 /* ByteNotice.swift in Sources */,
 				C0DE20000000000000000092 /* DesktopBridge.swift in Sources */,
 				C0DE20000000000000000002 /* PromptSpeech.swift in Sources */,
@@ -1078,14 +1082,14 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 276;
+				CURRENT_PROJECT_VERSION = 277;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = BoringNotchXPCHelper/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "NotchByte Helper";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.11.0;
+				MARKETING_VERSION = 2.12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.notchbyte.NotchByte.Helper;
 				PRODUCT_NAME = NotchByteHelper;
 				REGISTER_APP_GROUPS = YES;
@@ -1103,14 +1107,14 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 276;
+				CURRENT_PROJECT_VERSION = 277;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = BoringNotchXPCHelper/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "NotchByte Helper";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.11.0;
+				MARKETING_VERSION = 2.12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.notchbyte.NotchByte.Helper;
 				PRODUCT_NAME = NotchByteHelper;
 				REGISTER_APP_GROUPS = YES;
@@ -1257,7 +1261,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 276;
+				CURRENT_PROJECT_VERSION = 277;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"boringNotch/Preview Content\"";
 				DEVELOPMENT_TEAM = "";
@@ -1285,7 +1289,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.11.0;
+				MARKETING_VERSION = 2.12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.notchbyte.NotchByte;
 				PRODUCT_NAME = "NotchByte";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1312,7 +1316,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 276;
+				CURRENT_PROJECT_VERSION = 277;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"boringNotch/Preview Content\"";
 				DEVELOPMENT_TEAM = "";
@@ -1339,7 +1343,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.11.0;
+				MARKETING_VERSION = 2.12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = app.notchbyte.NotchByte;
 				PRODUCT_NAME = "NotchByte";
 				PROVISIONING_PROFILE_SPECIFIER = "";

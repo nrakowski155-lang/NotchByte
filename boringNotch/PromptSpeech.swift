@@ -18,9 +18,21 @@ struct ScriptFollower {
         let next = Self.tokens(text)
         let same = zip(next, transcript).prefix { $0 == $1 }.count
         transcript = next
-        for word in next.dropFirst(same) {
-            if let index = words.dropFirst(position).prefix(9).firstIndex(of: word) {
-                position = index + 1
+        for i in same..<next.count where position < words.count {
+            if words[position] == next[i] {
+                position += 1
+                continue
+            }
+            // Only bridge skipped text when a whole phrase identifies one destination.
+            guard i > 0 else { continue }
+            let end = min(words.count,position + 9)
+            for length in stride(from:min(i + 1,4), through:2, by:-1) {
+                guard end - position >= length else { continue }
+                let phrase = next[(i+1-length)...i]
+                let matches = (position...(end-length)).filter {
+                    words[$0..<($0+length)].elementsEqual(phrase)
+                }
+                if matches.count == 1 { position = matches[0]+length; break }
             }
         }
         return Double(position) / Double(max(1, words.count))
@@ -65,7 +77,7 @@ final class PromptSpeech: ObservableObject {
         failed = true
     }
 
-    func start(_ text: String, from fraction: Double, language: String) {
+    func start(_ text: String, from fraction: Double, language: String, attempt: Int = 0) {
         stop()
         failed = false
         progress = fraction
@@ -104,7 +116,8 @@ final class PromptSpeech: ObservableObject {
             do { try engine.start(); Self.usingMicrophone = true } catch { fail("Mikrofon konnte nicht starten."); return }
             message = "Hört zu …"
             job = recognizer.recognitionTask(with: request) { [weak self] result, error in
-                let sentence = result?.bestTranscription.formattedString
+                let confidence = result?.bestTranscription.segments.last?.confidence ?? 0
+                let sentence = confidence == 0 || confidence >= 0.3 ? result?.bestTranscription.formattedString : nil
                 let ended = result?.isFinal == true || error != nil
                 Task { @MainActor in
                     guard let self, self.generation == token else { return }
@@ -112,7 +125,14 @@ final class PromptSpeech: ObservableObject {
                         self.progress = self.follower.follow(sentence)
                         self.message = "Hört zu · \(self.follower.position) Wörter"
                     }
-                    if ended && self.progress < 1 { self.fail("Spracherkennung beendet. Mit Start fortsetzen.") }
+                    guard ended, self.progress < 1 else { return }
+                    guard attempt < 3 else { self.fail("Spracherkennung beendet. Mit Start fortsetzen."); return }
+                    self.stop()
+                    let retry = self.generation
+                    self.message = "Verbinde erneut …"
+                    try? await Task.sleep(for:.milliseconds(500 << attempt))
+                    guard self.generation == retry else { return }
+                    self.start(text,from:self.progress,language:language,attempt:attempt+1)
                 }
             }
         }

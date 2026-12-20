@@ -51,34 +51,53 @@ struct IslandTab: View {
     let selected: Bool
     var count = 0
     var attention = false
+    var edit: (() -> Void)? = nil
     let action: () -> Void
     @State private var hovered = false
 
     var body: some View {
-        Button(action: action) {
-            HStack(spacing: 6) {
-                if selected { Image(systemName: symbol).font(.system(size: 11, weight: .medium)) }
-                Text(title).lineLimit(1).minimumScaleFactor(0.82)
-                if count > 0 {
-                    Text("\(count)")
-                        .font(.system(size: 10, weight: .bold, design: .rounded))
-                        .monospacedDigit()
-                        .padding(.horizontal, 4)
-                        .frame(minWidth: 16, minHeight: 16)
-                        .foregroundStyle(.black)
-                        .background(attention ? Color.orange : Color.white.opacity(0.9), in: Capsule())
-                }
+        Group {
+            if let edit {
+                tabLabel
+                    .gesture(LongPressGesture(minimumDuration:0.55).exclusively(before:TapGesture())
+                        .onEnded { value in
+                            switch value {
+                            case .first: edit()
+                            case .second: action()
+                            }
+                        })
+                    .accessibilityElement(children:.combine)
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityAction { action() }
+                    .accessibilityAction(named:"Home bearbeiten") { edit() }
+            } else {
+                Button(action:action) { tabLabel }.buttonStyle(.plain)
             }
-            .font(.system(size: 12, weight: .semibold))
-            .foregroundStyle(.white.opacity(selected || hovered ? 1 : 0.68))
-            .padding(.horizontal, 6).frame(minHeight: 30)
-            .background(.white.opacity(selected ? 0.16 : (hovered ? 0.08 : 0)), in: Capsule())
-            .contentShape(Capsule())
         }
-        .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? .isSelected : [])
         .onHover { hovered = $0 }
         .animation(.easeOut(duration: 0.16), value: selected)
+    }
+
+    private var tabLabel: some View {
+        HStack(spacing: 6) {
+            if selected { Image(systemName: symbol).font(.system(size: 11, weight: .medium)) }
+            Text(title).lineLimit(1).minimumScaleFactor(0.82)
+            if count > 0 {
+                Text("\(count)")
+                    .font(.system(size: 10, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+                    .padding(.horizontal, 4)
+                    .frame(minWidth: 16, minHeight: 16)
+                    .foregroundStyle(.black)
+                    .background(attention ? Color.orange : Color.white.opacity(0.9), in: Capsule())
+            }
+        }
+        .font(.system(size: 12, weight: .semibold))
+        .foregroundStyle(.white.opacity(selected || hovered ? 1 : 0.68))
+        .padding(.horizontal, 6).frame(minHeight: 30)
+        .background(.white.opacity(selected ? 0.16 : (hovered ? 0.08 : 0)), in: Capsule())
+        .contentShape(Capsule())
     }
 }
 
@@ -122,6 +141,8 @@ struct MatrixAgentView: View {
                             Spacer()
                             if app.id == "com.anthropic.claudefordesktop", let event = apps.claude {
                                 AgentIndicator(event:event)
+                            } else if app.id == "com.anthropic.claudefordesktop" {
+                                Text(apps.claudeIdle ? "Bereit" : "Status unbekannt").foregroundStyle(.secondary)
                             } else { Text("App geöffnet").foregroundStyle(.secondary) }
                             Image(systemName:"arrow.up.right").font(.caption)
                         }.padding(.horizontal,14).frame(height:55)

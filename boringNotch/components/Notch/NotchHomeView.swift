@@ -185,12 +185,12 @@ struct MusicControlsView: View {
                         return min(max(progressed, 0), musicManager.songDuration)
                     }()
                     let line: String = {
-                        if musicManager.isFetchingLyrics { return "Loading lyrics…" }
+                        if musicManager.isFetchingLyrics { return "Songtext wird geladen …" }
                         if !musicManager.syncedLyrics.isEmpty {
                             return musicManager.lyricLine(at: currentElapsed)
                         }
                         let trimmed = musicManager.currentLyrics.trimmingCharacters(in: .whitespacesAndNewlines)
-                        return trimmed.isEmpty ? "No lyrics found" : trimmed.replacingOccurrences(of: "\n", with: " ")
+                        return trimmed.isEmpty ? "" : trimmed.replacingOccurrences(of: "\n", with: " ")
                     }()
                     let isPersian = line.unicodeScalars.contains { scalar in
                         let v = scalar.value
@@ -248,12 +248,6 @@ struct MusicControlsView: View {
         )
         let padded = slotConfig.padded(to: sanitizedLimit, filler: .none)
         let result = Array(padded.prefix(sanitizedLimit))
-        // If calendar and camera are both visible alongside music, hide the edge slots
-        let shouldHideEdges = Defaults[.showCalendar] && Defaults[.showMirror] && webcamManager.cameraAvailable && vm.isCameraExpanded
-        if shouldHideEdges && result.count >= 5 {
-            return Array(result.dropFirst().dropLast())
-        }
-
         return result
     }
 
@@ -331,19 +325,26 @@ struct FavoriteControlButton: View {
     var body: some View {
         let song = ByteSong.current(musicManager)
         let isSpotify = song.source == "com.spotify.client"
-        let saved = isSpotify ? remote == "yes" : library.contains(song) || (musicManager.canFavoriteTrack && musicManager.isFavoriteTrack)
+        let saved = isSpotify ? (remote == "yes" || (remote == "playlist" && library.confirmedSpotify.contains(song.id))) : library.contains(song) || (musicManager.canFavoriteTrack && musicManager.isFavoriteTrack)
         Button {
             if isSpotify {
                 busy = true
                 Task {
                     defer { busy = false }
-                    let result = await spotify(song, saved ? "saved" : "save")
+                    let result = await spotify(song, "save")
                     guard song.id == ByteSong.current(musicManager).id else { return }
-                    if result == "pressed" || result == "yes" {
+                    if result == "pressed" { try? await Task.sleep(for:.milliseconds(450)) }
+                    let confirmation = result == "pressed" ? await spotify(song,"saved") : result
+                    guard song.id == ByteSong.current(musicManager).id else { return }
+                    if result == "managing" {
+                        library.confirmedSpotify.remove(song.id)
+                        remote = "playlist"
+                    } else if DesktopBridge.confirmed(result,after:confirmation) {
+                        library.confirmedSpotify.insert(song.id)
                         library.set(song,true)
                         remote = "yes"
                     } else { remote = "unavailable" }
-                    if saved || remote == "unavailable" {
+                    if result == "managing" || result == "yes" || remote == "unavailable" {
                         NSRunningApplication.runningApplications(withBundleIdentifier:"com.spotify.client").first?.activate()
                     }
                 }
@@ -355,14 +356,17 @@ struct FavoriteControlButton: View {
             Image(systemName:busy ? "ellipsis" : saved ? "heart.fill" : "heart").font(.system(size:16))
                 .foregroundStyle(saved ? Color.pink : .white).frame(width:26,height:26)
         }.buttonStyle(.plain).disabled(song.title.isEmpty || busy)
-         .help(isSpotify ? (saved ? "In Spotify verwalten" : remote == "unavailable" ? "Spotify öffnen · Bedienungshilfen prüfen" : "Zu Spotify-Lieblingssongs hinzufügen") : "Favorit in NotchByte")
+         .help(isSpotify ? (saved || remote == "playlist" ? "In Spotify verwalten" : remote == "unavailable" ? "Spotify öffnen · Bedienungshilfen prüfen" : "Zu Spotify-Lieblingssongs hinzufügen") : "Favorit in NotchByte")
          .task(id:song.id) {
              remote = ""
              guard isSpotify else { return }
              while !Task.isCancelled {
                  let state = await spotify(song,"saved")
                  guard !Task.isCancelled else { return }
-                 if !busy && !state.isEmpty { remote = state }
+                 if !busy {
+                     if state == "no" { library.confirmedSpotify.remove(song.id) }
+                     remote = state.isEmpty ? "unavailable" : state
+                 }
                  try? await Task.sleep(for:.seconds(6))
              }
          }
@@ -469,45 +473,35 @@ struct VolumeControlView: View {
 
 // MARK: - Main View
 
+enum MediaLaunch {
+    @MainActor static func open(_ id: String) {
+        if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier:id) {
+            NSWorkspace.shared.openApplication(at:url, configuration:.init())
+        }
+    }
+}
+
 struct NotchHomeView: View {
-    @EnvironmentObject var vm: BoringViewModel
-    @ObservedObject var webcamManager = WebcamManager.shared
-    @ObservedObject var batteryModel = BatteryStatusViewModel.shared
-    @ObservedObject var coordinator = BoringViewCoordinator.shared
     let albumArtNamespace: Namespace.ID
-
     var body: some View {
-        mainContent.transition(.opacity)
-    }
-
-    private var shouldShowCamera: Bool {
-        Defaults[.showMirror] && webcamManager.cameraAvailable && vm.isCameraExpanded
-    }
-
-    private var mainContent: some View {
-        HStack(alignment: .top, spacing: (shouldShowCamera && Defaults[.showCalendar]) ? 10 : 15) {
+        HStack(spacing:16) {
             MusicPlayerView(albumArtNamespace: albumArtNamespace)
-
-            if Defaults[.showCalendar] {
-                CalendarView()
-                    .frame(width: shouldShowCamera ? 170 : 215)
-                    .onHover { isHovering in
-                        vm.isHoveringCalendar = isHovering
+            VStack(spacing:6) {
+                ForEach(["com.spotify.client","com.apple.Music"],id:\.self) { id in
+                    if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier:id) {
+                        Button { MediaLaunch.open(id) } label: {
+                            HStack(spacing:6) {
+                                Image(nsImage:NSWorkspace.shared.icon(forFile:url.path)).resizable().frame(width:21,height:21)
+                                Text(id == "com.spotify.client" ? "Spotify" : "Musik").lineLimit(1).minimumScaleFactor(0.9)
+                                Spacer()
+                                Image(systemName:"arrow.up.right").font(.caption2).foregroundStyle(.secondary)
+                            }.padding(.horizontal,9).frame(width:124,height:35)
+                                .background(.white.opacity(0.08),in:RoundedRectangle(cornerRadius:10))
+                        }.buttonStyle(.plain)
                     }
-                    .environmentObject(vm)
-                    .transition(.opacity)
-            }
-
-            if shouldShowCamera {
-                CameraPreviewView(webcamManager: webcamManager)
-                    .scaledToFit()
-                    .opacity(vm.notchState == .closed ? 0 : 1)
-                    .blur(radius: vm.notchState == .closed ? 20 : 0)
-                    .animation(.interactiveSpring(response: 0.32, dampingFraction: 0.76, blendDuration: 0), value: shouldShowCamera)
+                }
             }
         }
-        .transition(.asymmetric(insertion: .opacity.combined(with: .move(edge: .top)), removal: .opacity))
-        .blur(radius: vm.notchState == .closed ? 30 : 0)
     }
 }
 

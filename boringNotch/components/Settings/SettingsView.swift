@@ -15,7 +15,7 @@ import SwiftUI
 import SwiftUIIntrospect
 
 struct SettingsView: View {
-    @AppStorage("byteSliders") var showSliders = true
+    @AppStorage("byteLaunchSpotify") var launchSpotify = false
     @State private var selectedTab = "NotchByte"
     @State private var accentColorUpdateTrigger = UUID()
 
@@ -85,7 +85,7 @@ struct SettingsView: View {
                                 Button("Einrichten …") { ByteSetup.shared.show() }
                             }
                             ByteModules().padding(.vertical, 6)
-                            Toggle("Lautstärke und Helligkeit unter Medien", isOn: $showSliders)
+                            Toggle("Spotify beim Öffnen von Medien starten, wenn nichts läuft", isOn: $launchSpotify)
                         }
                         ByteHomeSettings()
                         ByteAppSettings()
@@ -714,27 +714,22 @@ struct Media: View {
 
 struct CalendarSettings: View {
     @ObservedObject private var calendarManager = CalendarManager.shared
-    @Default(.showCalendar) var showCalendar: Bool
-    @Default(.hideCompletedReminders) var hideCompletedReminders
-    @Default(.hideAllDayEvents) var hideAllDayEvents
-    @Default(.autoScrollToNextEvent) var autoScrollToNextEvent
+    @AppStorage("homeCalendar") var showCalendar = false
+    @AppStorage("homeReminders") var showTasks = false
 
     var body: some View {
         Form {
-            Defaults.Toggle(key: .showCalendar) {
-                Text("Show calendar")
+            Toggle("Kalender auf Home", isOn:$showCalendar).onChange(of:showCalendar) { _, flag in
+                Task {
+                    if flag { await calendarManager.checkCalendarAuthorization() }
+                    ByteAgenda.shared.reload()
+                }
             }
-            Defaults.Toggle(key: .hideCompletedReminders) {
-                Text("Hide completed reminders")
-            }
-            Defaults.Toggle(key: .hideAllDayEvents) {
-                Text("Hide all-day events")
-            }
-            Defaults.Toggle(key: .autoScrollToNextEvent) {
-                Text("Auto-scroll to next event")
-            }
-            Defaults.Toggle(key: .showFullEventTitles) {
-                Text("Always show full event titles")
+            Toggle("Erinnerungen auf Home",isOn:$showTasks).onChange(of:showTasks) { _, flag in
+                Task {
+                    if flag { await calendarManager.checkReminderAuthorization() }
+                    ByteAgenda.shared.reload()
+                }
             }
             Section(header: Text("Calendars")) {
                 if calendarManager.calendarAuthorizationStatus != .fullAccess {
@@ -803,7 +798,7 @@ struct CalendarSettings: View {
                                 Text(calendar.title)
                             }
                             .accentColor(lighterColor(from: calendar.color))
-                            .disabled(!showCalendar)
+                            .disabled(!showTasks)
                         }
                     }
                 }

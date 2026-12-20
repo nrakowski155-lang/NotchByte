@@ -48,10 +48,11 @@ struct ContentView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceHUDMotion
     @State private var agentsAtEnd = false
     @State private var mayCloseAgents = false
-    @AppStorage("byteSliders") private var showSliders = true
+    @AppStorage("byteLaunchSpotify") private var launchSpotify = false
+    @State private var statusApp: ByteApp?
     private var showClock: Bool { (clock.running || clock.finished) && agentActivity?.needsApproval != true }
     private enum InlineModule {
-        case agents, prompter, tools, media
+        case agents, prompter, tools, media, editor, status
     }
 
     private var expandedHeight: CGFloat {
@@ -63,8 +64,10 @@ struct ContentView: View {
             }
             let rows = agentMonitor.events.count + missing.count + byteApps.availableAI.count
             return min(expandedModuleHeight, 102 + CGFloat(rows) * 60)
-        case .media: return openNotchSize.height + (showSliders ? 46 : 0)
-        case nil: return coordinator.currentView == .home ? 60 + max(24, vm.effectiveClosedNotchHeight) + homeHeight : openNotchSize.height
+        case .media: return openNotchSize.height
+        case .editor: return 248
+        case .status: return 255
+        case nil: return coordinator.currentView == .home ? 60 + max(24, vm.effectiveClosedNotchHeight) + homeHeight + (Defaults[.showMirror] && vm.isCameraExpanded ? 118 : 0) : openNotchSize.height
         }
     }
 
@@ -80,18 +83,24 @@ struct ContentView: View {
     private var hasFiles: Bool { filesEnabled && !shelf.items.isEmpty }
     private var charging: Bool { Defaults[.showPowerStatusNotifications] && batteryModel.isCharging }
 
+    private var alert: ByteAlert? {
+        guard !showClock, upcoming == nil, agentActivity?.needsApproval != true else { return nil }
+        return byteApps.alert
+    }
+
     private var showsLiveIsland: Bool {
         vm.notchState == .closed && !vm.hideOnClosed
-            && (upcoming != nil || showClock || agentActivity != nil || micActive || liveMediaTitle != nil || charging || hasFiles)
+            && (alert != nil || upcoming != nil || showClock || agentActivity != nil || micActive || liveMediaTitle != nil || charging || hasFiles)
     }
 
     private var liveWingWidth: CGFloat {
-        if upcoming != nil { return 145 }
+        if upcoming != nil || alert != nil { return 145 }
         if showClock { return 85 }
         if let agent = agentActivity {
+            if liveMediaTitle != nil { return max(146, CGFloat(agent.source.count * 7 + (agent.needsApproval ? 148 : 111))) }
             let width: CGFloat = agent.needsApproval || agent.source.count > 6 ? 114 : 90
             return width + (micActive ? 23 : 0) + (agentMonitor.activeCount > 1 ? 20 : 0)
-                + (liveMediaTitle != nil ? 26 : 0)
+
         }
         if let title = liveMediaTitle {
             return min(148, max(86, 34 + CGFloat(title.count) * 6))
@@ -205,11 +214,11 @@ struct ContentView: View {
                     )
                 
                 mainLayout
-                    .frame(height: vm.notchState == .open ? expandedHeight : nil)
+                    .frame(height: vm.notchState == .open ? expandedHeight : nil, alignment:.top)
                     .animation(.smooth(duration: 0.3), value: expandedHeight)
                     .conditionalModifier(true) { view in
-                        let openAnimation = Animation.spring(response: 0.42, dampingFraction: 0.8, blendDuration: 0)
-                        let closeAnimation = Animation.spring(response: 0.45, dampingFraction: 1.0, blendDuration: 0)
+                        let openAnimation = Animation.spring(response: 0.32, dampingFraction: 0.8, blendDuration: 0)
+                        let closeAnimation = Animation.spring(response: 0.27, dampingFraction: 1.0, blendDuration: 0)
                         
                         return view
                             .animation(vm.notchState == .open ? openAnimation : closeAnimation, value: vm.notchState)
@@ -443,7 +452,10 @@ struct ContentView: View {
               .zIndex(2)
             if vm.notchState == .open {
                 VStack(spacing: 10) {
-                    if !systemHUD { navigation }
+                    if !systemHUD {
+                        navigation
+                            .contextMenu { if !prompterIsPinned { Button("Home bearbeiten") { selectInlineModule(.editor) } } }
+                    }
                     switch inlineModule {
                     case .prompter:
                         MatrixPrompter(close: dismissPrompt)
@@ -453,10 +465,16 @@ struct ContentView: View {
                         ByteTools(editing: $editingTools)
                     case .media:
                         NotchHomeView(albumArtNamespace: albumArtNamespace)
-                        if showSliders { ByteSliders() }
+                    case .editor:
+                        ByteEditor { selectInlineModule(nil); coordinator.currentView = .home }
+                    case .status:
+                        if let statusApp { ByteStatusPanel(app:statusApp) }
                     case nil:
                         switch coordinator.currentView {
                         case .home:
+                            if Defaults[.showMirror] && vm.isCameraExpanded {
+                                CameraPreviewView(webcamManager:WebcamManager.shared).scaledToFit().frame(height:108)
+                            }
                             ByteHome(agentsEnabled: agentsEnabled, media: { selectInlineModule(.media) },
                                      agents: { selectInlineModule(.agents) }, tools: { selectInlineModule(.tools) },
                                      files: filesEnabled ? { coordinator.currentView = .shelf } : nil)
@@ -470,7 +488,7 @@ struct ContentView: View {
                 .transition(
                     .scale(scale: 0.8, anchor: .top)
                     .combined(with: .opacity)
-                    .animation(.smooth(duration: 0.35))
+                    .animation(.smooth(duration: 0.23))
                 )
                 .zIndex(1)
                 .allowsHitTesting(vm.notchState == .open)
@@ -486,12 +504,14 @@ struct ContentView: View {
 
     private var navigation: some View {
         HStack(spacing: 2) {
-            IslandTab(title: "Home", symbol: "house.fill", selected: inlineModule == nil && coordinator.currentView == .home) {
+            IslandTab(title: "Home", symbol: "house.fill", selected: inlineModule == nil && coordinator.currentView == .home,
+                      edit: prompterIsPinned ? nil : { selectInlineModule(.editor) }) {
                 selectInlineModule(nil)
                 coordinator.currentView = .home
             }
             IslandTab(title: "Medien", symbol: "waveform", selected: inlineModule == .media) {
                 selectInlineModule(.media)
+                if launchSpotify && !musicManager.isPlaying { MediaLaunch.open("com.spotify.client") }
             }
             if filesEnabled {
                 IslandTab(title: "Dateien", symbol: "tray", selected: inlineModule == nil && coordinator.currentView == .shelf,
@@ -511,7 +531,9 @@ struct ContentView: View {
                     selectInlineModule(.agents)
                 }
             }
-            if appsEnabled && !prompterIsPinned && inlineModule != .tools { ByteShortcuts() }
+            if appsEnabled && !prompterIsPinned && inlineModule != .tools {
+                ByteShortcuts { app in statusApp = app; selectInlineModule(.status) }
+            }
             if !prompterIsPinned {
                 Button { if inlineModule == .tools { dismissPrompt() } else { selectInlineModule(.tools) } } label: {
                     Image(systemName: inlineModule == .tools ? "xmark" : "slider.horizontal.3")
@@ -539,16 +561,24 @@ struct ContentView: View {
                 if micActive {
                     MicrophoneButton()
                 }
-                if let upcoming {
+                if let alert {
+                    Image(systemName:alert.mail ? "envelope.fill" : "bell.fill").foregroundStyle(.mint)
+                    Text(alert.source)
+                } else if let upcoming {
                     Image(systemName:"calendar").foregroundStyle(.mint)
                     Text(upcoming.title)
                 } else if showClock { Label("Timer", systemImage:"timer") } else if let event = agentActivity {
                     if liveMediaTitle != nil {
-                        ByteWave(playing:true, width:24)
-                    }
-                    Text(event.source)
-                    if agentMonitor.activeCount > 1 {
-                        Text("+\(agentMonitor.activeCount - 1)").foregroundStyle(.secondary)
+                        Button { musicManager.openMusicApp() } label: {
+                            HStack(spacing: 8) {
+                                Image(nsImage: musicManager.albumArt).resizable().scaledToFill()
+                                    .frame(width: 19, height: 19).clipShape(RoundedRectangle(cornerRadius: 4))
+                                ByteWave(playing:true, width:32, tint:Color(nsColor:musicManager.avgColor.blended(withFraction:0.5,of:.white) ?? .white))
+                            }
+                        }.buttonStyle(.plain).help(musicManager.songTitle)
+                    } else {
+                        Text(event.source)
+                        if agentMonitor.activeCount > 1 { Text("+\(agentMonitor.activeCount - 1)").foregroundStyle(.secondary) }
                     }
                 } else if let title = liveMediaTitle {
                     Image(nsImage: musicManager.albumArt)
@@ -567,11 +597,18 @@ struct ContentView: View {
             Color.clear.frame(width: vm.closedNotchSize.width - 16)
                 .accessibilityHidden(true)
             HStack(spacing: 6) {
-                if let upcoming {
+                if let alert {
+                    Text(alert.label)
+                } else if let upcoming {
                     Text(upcoming.start, style:.relative).foregroundStyle(.mint)
                     Text(upcoming.start, style:.time)
                 } else if showClock { Text(clock.label).monospacedDigit().foregroundStyle(.mint) } else if let event = agentActivity {
-                    AgentIndicator(event: event)
+                    Button { selectInlineModule(.agents); doOpen() } label: {
+                        HStack(spacing:6) {
+                            if liveMediaTitle != nil { Text(event.source).fontWeight(.semibold) }
+                            AgentIndicator(event:event)
+                        }
+                    }.buttonStyle(.plain)
                 } else if liveMediaTitle != nil {
                     ByteWave(playing: true, width: 30, tint: Color(nsColor: musicManager.avgColor.blended(withFraction: 0.48, of: .white) ?? .white))
                     IslandTransport(compact: true)
@@ -598,8 +635,12 @@ struct ContentView: View {
     }
 
     private func openActivity() {
+        if let alert, let app = NSWorkspace.shared.runningApplications.first(where: { $0.localizedName == alert.source && $0.activationPolicy == .regular }) {
+            app.activate()
+            return
+        }
         if upcoming != nil { selectInlineModule(nil); coordinator.currentView = .home } else if showClock { selectInlineModule(.tools) } else if let event = agentActivity, !vm.hideOnClosed,
-           event.needsApproval || liveMediaTitle == nil {
+           event.needsApproval || liveMediaTitle == nil || inlineModule == .agents {
             selectInlineModule(.agents)
         } else if liveMediaTitle != nil {
             selectInlineModule(.media)
@@ -863,7 +904,7 @@ struct ContentView: View {
     }
 
     private func handleUpGesture(translation: CGFloat, phase: NSEvent.Phase) {
-        guard vm.notchState == .open && !vm.isHoveringCalendar && inlineModule != .tools && inlineModule != .prompter else { return }
+        guard vm.notchState == .open && !vm.isHoveringCalendar && inlineModule != .tools && inlineModule != .prompter && inlineModule != .editor else { return }
         if inlineModule == .agents {
             if phase == .ended || phase == .cancelled { mayCloseAgents = false; gestureProgress = 0; return }
             if phase == .began { mayCloseAgents = agentsAtEnd }

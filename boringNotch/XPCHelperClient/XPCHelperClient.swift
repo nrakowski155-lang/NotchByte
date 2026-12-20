@@ -158,23 +158,25 @@ final class XPCHelperClient: NSObject {
     }
 
     @MainActor func desktop(_ pid: pid_t, _ action: String, title: String = "", artist: String = "") async -> String {
-        if AXIsProcessTrusted() {
-            return await Task.detached(priority: .utility) {
-                DesktopBridge.query(pid, action: action, title: title, artist: artist)
-            }.value
-        }
         let service = ensureRemoteService()
-        return (try? await service.withContinuation { service, continuation in
+        let response = (try? await service.withContinuation { service, continuation in
             service.desktop(pid, action: action, title: title, artist: artist) { continuation.resume(returning: $0) }
         }) ?? ""
+        guard response.isEmpty, AXIsProcessTrusted() else { return response }
+        // Never repeat a press if a trusted helper may already have handled it.
+        if action == "save" || action == "open" {
+            let helperTrusted = (try? await service.withContinuation { service, continuation in
+                service.isAccessibilityAuthorized { continuation.resume(returning:$0) }
+            }) ?? true
+            if helperTrusted { return response }
+        }
+        return await Task.detached(priority:.utility) {
+            DesktopBridge.query(pid, action:action, title:title, artist:artist)
+        }.value
     }
 
     @MainActor func openStatusMenu(pid: pid_t) async -> Bool {
-        if AXIsProcessTrusted() { return await desktop(pid,"open") == "ok" }
-        let service = ensureRemoteService()
-        return (try? await service.withContinuation { service, continuation in
-            service.openStatusMenu(pid) { continuation.resume(returning: $0) }
-        }) ?? false
+        await desktop(pid,"open") == "ok"
     }
 
     // MARK: - Keyboard Brightness

@@ -20,18 +20,78 @@ enum DesktopBridge {
         attribute(item, "AXChildren") as? [AXUIElement] ?? []
     }
 
+    static func favoriteState(_ label:String) -> String {
+        let name = label.lowercased().filter { !"“”„\"«»".contains($0) }
+        switch name {
+        case "zu lieblingssongs hinzufügen", "save to liked songs", "add to liked songs": return "no"
+        case "remove from liked songs", "aus lieblingssongs entfernen", "in lieblingssongs gespeichert", "saved to liked songs", "added to liked songs": return "yes"
+        default: return ""
+        }
+    }
+
+    static func playlistButton(_ name:String) -> Bool {
+        ["zur playlist hinzufügen","zu playlist hinzufügen","add to playlist","playlists bearbeiten","edit playlists"].contains(name.lowercased())
+    }
+
+    static func confirmed(_ result:String, after:String) -> Bool {
+        after == "yes" || (result == "pressed" && after == "playlist")
+    }
+
+    static func isStop(_ name:String, identifier:String) -> Bool {
+        ["stop response","stop generating","stop streaming","antwort stoppen","antwort abbrechen","generierung stoppen","stop generating response","antwortgenerierung stoppen","stop generation","antwort anhalten","generierung abbrechen"].contains(name)
+            || ["stop-response","stop-generating","stop-streaming","stop-response-button"].contains(identifier)
+    }
+
+    private static func badges(_ app:AXUIElement) -> String {
+        var counts = [String:Int]()
+        for list in children(app) {
+            for item in children(list) where attribute(item,"AXSubrole") as? String == "AXApplicationDockItem" {
+                guard let name = attribute(item,"AXTitle") as? String else { continue }
+                let badge = attribute(item,"AXStatusLabel") as? String ?? ""
+                counts[name] = Int(badge) ?? 0
+            }
+        }
+        guard !counts.isEmpty, let data = try? JSONEncoder().encode(counts) else { return "" }
+        return String(decoding:data,as:UTF8.self)
+    }
+
+    // Spotify exposes the checked Liked Songs row only while its picker is open.
+    private static func likedSelection(in windows:[AXUIElement]) -> String {
+        var queue = windows
+        var index = 0
+        let deadline = Date().addingTimeInterval(0.7)
+        while index < min(queue.count,450), Date() < deadline {
+            let item = queue[index]
+            index += 1
+            let role = attribute(item,"AXRole") as? String ?? ""
+            if ["AXTable","AXOutline","AXTextField","AXTextArea","AXStaticText","AXLink","AXButton"].contains(role) { continue }
+            if ["lieblingssongs","liked songs"].contains(label(item).lowercased()),
+               let value = attribute(item,"AXValue") as? NSNumber {
+                return value.boolValue ? "yes" : "no"
+            }
+            queue.append(contentsOf:children(item).prefix(80))
+        }
+        return ""
+    }
+
     static func query(_ pid: Int32, action: String, title: String, artist: String) -> String {
         guard AXIsProcessTrusted(), pid > 0,
               let id = NSRunningApplication(processIdentifier:pid)?.bundleIdentifier,
-              !id.hasPrefix("com.apple.") else { return "" }
+              (!id.hasPrefix("com.apple.") || (id == "com.apple.dock" && action == "badges")) else { return "" }
         let app = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(app, 0.18)
+        if action == "badges", id == "com.apple.dock" { return badges(app) }
         if action == "status" || action == "open" {
-            guard let bar = attribute(app,"AXExtrasMenuBar"), CFGetTypeID(bar) == AXUIElementGetTypeID(),
-                  let first = children(bar as! AXUIElement).first else { return "" }
+            guard let bar = attribute(app,"AXExtrasMenuBar"), CFGetTypeID(bar) == AXUIElementGetTypeID() else { return "" }
+            let items = children(bar as! AXUIElement)
+            let name = NSRunningApplication(processIdentifier:pid)?.localizedName ?? ""
+            guard let first = items.count == 1 ? items.first : items.first(where:{ !name.isEmpty && label($0).localizedCaseInsensitiveContains(name) }) else { return "" }
             if action == "open" { return AXUIElementPerformAction(first, kAXPressAction as CFString) == .success ? "ok" : "" }
-            return ["AXDescription","AXTitle","AXHelp","AXValue"].compactMap { attribute(first,$0) as? String }
-                .filter { !$0.isEmpty }.joined(separator:" · ")
+            var fields = [String]()
+            for key in ["AXDescription","AXTitle","AXHelp","AXValue"] {
+                if let field = attribute(first,key) as? String, !field.isEmpty, !fields.contains(field) { fields.append(field) }
+            }
+            return fields.joined(separator:" · ")
         }
         let spotify = id == "com.spotify.client" && ["saved","save"].contains(action) && !title.isEmpty
         guard spotify || (id == "com.anthropic.claudefordesktop" && action == "working") else { return "" }
@@ -39,29 +99,41 @@ enum DesktopBridge {
         guard let windows = attribute(app,"AXWindows") as? [AXUIElement] else { return "" }
         let limit = Date().addingTimeInterval(1.4)
         var queue = windows.map { ($0, false) }
+        var idle = false
         var index = 0
         while index < min(900, queue.count), Date() < limit {
             let (node, matched) = queue[index]
             index += 1
             let role = attribute(node,"AXRole") as? String ?? ""
             if ["AXStaticText","AXTextArea","AXTextField","AXLink","AXImage","AXTable","AXRow","AXOutline"].contains(role) { continue }
-            let name = label(node).lowercased()
+            let name = spotify || role == "AXButton" ? label(node).lowercased() : ""
             let current = spotify && (name.hasPrefix("aktueller titel:") || name.hasPrefix("now playing:"))
                 && name.contains(title.lowercased()) && (artist.isEmpty || name.contains(artist.lowercased()))
             if role == "AXButton" {
-                if !spotify && ["stop response","stop generating","stop streaming","antwort stoppen","antwort abbrechen","generierung stoppen","stop generating response","antwortgenerierung stoppen"].contains(name) { return "working" }
-                if matched {
-                    if (name.contains("lieblingssongs") && name.contains("hinzufügen")) || name == "save to liked songs" || name == "add to liked songs" {
-                        if action == "saved" { return "no" }
+                if !spotify {
+                    let identifier = attribute(node,"AXIdentifier") as? String ?? ""
+                    if isStop(name,identifier:identifier) { return "working" }
+                    if ["send message","send","nachricht senden","senden"].contains(name) { idle = true }
+                } else if matched {
+                    let state = favoriteState(name)
+                    if state == "no" && action == "save" {
                         return AXUIElementPerformAction(node,kAXPressAction as CFString) == .success ? "pressed" : ""
                     }
-                    if ["remove from liked songs","aus „lieblingssongs“ entfernen","in „lieblingssongs“ gespeichert","saved to liked songs","zu playlist hinzufügen","add to playlist","playlists bearbeiten","edit playlists"].contains(name) { return "yes" }
+                    if playlistButton(name) {
+                        if action == "save" {
+                            guard AXUIElementPerformAction(node,kAXPressAction as CFString) == .success else { return "" }
+                            Thread.sleep(forTimeInterval:0.25)
+                            return likedSelection(in:windows) == "yes" ? "yes" : "managing"
+                        }
+                        return "playlist"
+                    }
+                    if !state.isEmpty { return state }
                 }
                 continue
             }
             if current { queue = [(node,true)]; index = 1 }
             queue.append(contentsOf: children(node).prefix(120).map { ($0,matched || current) })
         }
-        return ""
+        return idle && index == queue.count ? "idle" : ""
     }
 }

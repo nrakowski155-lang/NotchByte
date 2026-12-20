@@ -31,10 +31,11 @@ struct InlineHUD: View {
                     default: break
                     }
                 }).frame(height: 6)
-                    .animation(reduced ? nil : .spring(response: 0.245, dampingFraction: 1, blendDuration: 0.07), value: value)
+                    .animation(reduced ? nil : .spring(response: 0.29, dampingFraction: 0.98, blendDuration: 0.10), value: value)
                 if vm.notchState == .open ? Defaults[.showOpenNotchHUDPercentage] : Defaults[.showClosedNotchHUDPercentage] {
                     Text("\(Int((value*100).rounded())) %").monospacedDigit()
-                        .contentTransition(.numericText()).frame(width: 42, alignment: .trailing)
+                        .contentTransition(.numericText(value:Double(value))).frame(width: 42, alignment: .trailing)
+                        .animation(reduced ? nil : .smooth(duration:0.19),value:value)
                 }
             }
         }
