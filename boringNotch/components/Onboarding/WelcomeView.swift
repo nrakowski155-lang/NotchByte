@@ -46,9 +46,11 @@ struct ByteSky: View {
                     for j in 0..<33 {
                         let x = Double(i)*12
                         let y = Double(j)*12
-                        let dx = x - size.width/2
+                        let dx = x - Double(size.width)/2
                         let r = hypot(dx, (y-100)*1.6)
-                        let noise = Double((i*71 + j*29 + i*j*7)%41)/41
+                        let seed: Int = i * 71 + j * 29
+                        let cell = (seed + i * j * 7) % 41
+                        let noise = Double(cell) / 41.0
                         let pulse = 0.5 + 0.5*cos(r/39 - t*1.35 + noise*1.8)
                         let fade = max(0, 1-y/345) * min(1, abs(dx)/185)
                         let s = 1.3 + noise*4.6*pulse

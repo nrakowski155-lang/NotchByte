@@ -10,7 +10,9 @@ struct MatrixCells: View {
             for row in 0..<Int(size.height / step) {
                 for column in 0..<Int(size.width / step) {
                     let density = Double(column) / max(1, Double(size.width / step))
-                    let pattern = Double((row * 41 + column * 29 + row * column * 3) % 31) / 31
+                    let seed: Int = row * 41 + column * 29
+                    let cell = (seed + row * column * 3) % 31
+                    let pattern = Double(cell) / 31.0
                     let side = 1 + 5 * density
                     context.fill(
                         Path(CGRect(x: CGFloat(column) * step, y: CGFloat(row) * step,
