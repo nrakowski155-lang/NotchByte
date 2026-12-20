@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotchByte – Deine Notch kann mehr.</title>
+<meta name="description" content="Steuere Musik, lege Dateien ab und behalte KI-Agenten im Blick. NotchByte für macOS ist kostenlos und Open Source.">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="demo.js"></script>
+</head>
+<body id="oben">
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2.3c-3.3.8-4-1.4-4-1.4-.6-1.4-1.4-1.7-1.4-1.7-1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.7.4-1.2.8-1.5-2.7-.3-5.4-1.3-5.4-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0C17.5 4.6 18.4 5 18.4 5c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.5.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3l15 9-15 9z"/></symbol>
+</svg>
+<header>
+<nav>
+<a class="brand" href="#oben"><img src="logo.svg" alt="">NotchByte</a>
+<div><a href="#demo">Demo</a><a href="#einblicke">Einblicke</a><a href="#funktionen">Funktionen</a><a href="#faq">FAQ</a></div>
+<a class="small" href="#installation">Installation <svg viewBox="0 0 24 24"><path d="M5 19L19 5M6 5h13v13"/></svg></a>
+</nav>
+</header>
+<main>
+<section class="hero">
+<a class="badge" href="https://github.com/nrakowski155-lang/NotchByte/blob/main/CHANGELOG.md">Neu in Version 2.15 <span>›</span></a>
+<h1>Deine Notch kann <em>mehr.</em></h1>
+<p>Steuere Musik, lege Dateien ab und behalte deine KI-Agenten<br class="wide"> im Blick. Direkt in der Notch deines MacBooks.</p>
+<div class="actions">
+<a class="button" href="https://github.com/nrakowski155-lang/NotchByte/releases/download/v2.12.0-preview.1/NotchByte.dmg"><svg><use href="#download"/></svg>DMG 2.12 laden</a>
+<a class="button light" href="https://github.com/nrakowski155-lang/NotchByte"><svg><use href="#git"/></svg>GitHub</a>
+</div>
+<p class="note">Mac-Vorschau 2.12 · Nicht von Apple notarisiert · <a href="#installation">Installation</a></p>
+<div id="demo" role="region" aria-label="Interaktive Demo mit Beispieldaten">
+<div class="demo-label"><strong><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>DEMO</strong>NotchByte 2.15 · Beispieldaten · Ohne Ton</div>
+<div class="mac">
+<div class="screen">
+<div class="bar" aria-hidden="true">
+<img src="logo.svg" alt=""><b>Finder</b><span>Ablage</span><span>Bearbeiten</span>
+<i></i>
+<svg viewBox="0 0 26 24"><rect x="1" y="6" width="21" height="12" rx="3"/><path stroke-width="8" stroke-linecap="butt" d="M3 12h15"/><path d="M25 10v4"/></svg>
+<svg viewBox="0 0 24 24" stroke-width="3"><path d="M2 8q10-8 20 0M6 12q6-5 12 0M10 16q2-2 4 0M12 19h0"/></svg>
+<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+<svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="4"/><rect x="2" y="14" width="20" height="7" rx="4"/><path stroke-width="4" d="M7 6.5h0m10 11h0"/></svg>
+<span>Mo. 9. Juni</span> 9:41
+</div>
+<div id="window" class="notch" role="group" aria-label="NotchByte ausprobieren">
+<img draggable="false" class="capture" src="notch-home.png" alt="">
+<div class="targets"></div>
+</div>
+</div>
+</div>
+<div class="hint">
+<button id="fold" aria-expanded="true" aria-controls="window">Notch einklappen</button>
+<p id="caption" aria-live="polite">Wähle einen Bereich direkt in der Notch.</p>
+</div>
+</div>
+</section>
+<section id="einblicke">
+<h2>So sieht NotchByte aus.</h2>
+<div class="gallery">
+<figure>
+<button class="zoom" aria-label="Module auswählen – Screenshot vergrößern" aria-haspopup="dialog"><img src="modules.png" alt="Modulauswahl mit sechs Schaltern für Musik, KI-Agenten, Teleprompter, Dateiablage, Mikrofon und App-Kürzel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg></button>
+<figcaption><h3>Module auswählen</h3>Aktiviere beim ersten Start nur die Funktionen, die du nutzen möchtest.</figcaption>
+</figure>
+<figure>
+<button class="zoom" aria-label="Home sortieren – Screenshot vergrößern" aria-haspopup="dialog"><img src="home.png" alt="Home bearbeiten mit aktiven und verfügbaren Modulen in zwei Reihen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg></button>
+<figcaption><h3>Home sortieren</h3>Halte Home gedrückt und ziehe deine wichtigsten Module nach vorn.</figcaption>
+</figure>
+<figure>
+<button class="zoom" aria-label="Ein Skript vorbereiten – Screenshot vergrößern" aria-haspopup="dialog"><img src="prompt.png" alt="Editor des Teleprompters mit Eingabefeld, Vorschau und Countdown"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg></button>
+<figcaption><h3>Ein Skript vorbereiten</h3>Öffne eine Textdatei oder tippe deinen Text direkt in den Editor. In der Vorschau kannst du den Countdown starten.</figcaption>
+</figure>
+</div>
+</section>
+<dialog id="detail" aria-labelledby="detail-title">
+<div><strong id="detail-title"></strong><button aria-label="Screenshot schließen" autofocus>×</button></div>
+<button class="magnify" aria-label="Detailansicht umschalten" aria-pressed="false"><img alt=""></button>
+</dialog>
+<section id="funktionen">
+<h2>Ein Blick nach oben.</h2>
+<div class="grid">
+<article><h3>Musik</h3>Springe zum nächsten Song oder speichere einen Favoriten. Die sieben Balken neben dem Cover bewegen sich im Takt deiner Musik.</article>
+<article><h3>Dateien</h3>Ziehe eine Datei in die Notch, wechsle das Fenster und ziehe sie ins Ziel. Per AirDrop geht sie direkt an ein anderes Gerät.</article>
+<article><h3>KI-Agenten</h3>Sieh, wann Codex oder Claude Code eine Freigabe braucht. Ein Klick bringt dich zur App, in der du entscheidest.</article>
+<article><h3>Teleprompter</h3>Lies deinen Text direkt unter der Kamera ab. Wähle ein festes Tempo oder lass den Text deiner Stimme folgen.</article>
+</div>
+</section>
+<section id="installation">
+<img src="logo.svg" alt="" width="78">
+<h2>NotchByte einrichten</h2>
+<p>Die Demo zeigt Version 2.15. Die DMG enthält die Vorschau 2.12.<br>Öffne die DMG und ziehe NotchByte in den Ordner „Programme“.<br> Starte die App von dort und wähle deine Module.</p>
+<p class="notice">Die Vorschau ist lokal signiert und nicht von Apple notarisiert. macOS kann den Start blockieren. Prüfe vor dem Öffnen die Quelle und die <a href="https://github.com/nrakowski155-lang/NotchByte/releases/tag/v2.12.0-preview.1">SHA-256-Prüfsumme</a>.</p>
+<a class="button" href="https://github.com/nrakowski155-lang/NotchByte/releases/download/v2.12.0-preview.1/NotchByte.dmg"><svg><use href="#download"/></svg>NotchByte 2.12 laden</a>
+<p class="source"><a href="https://github.com/nrakowski155-lang/NotchByte#lokal-bauen">Version 2.15 mit Xcode bauen</a></p>
+</section>
+<section id="faq">
+<h2>Häufige Fragen</h2>
+<details><summary>Was kostet NotchByte?</summary>NotchByte ist kostenlos und Open Source. Den Code und die Lizenz findest du auf GitHub.</details>
+<details><summary>Kann ich die Ansicht anpassen?</summary>Halte „Home“ gedrückt oder klicke mit der rechten Maustaste darauf. Ziehe die Module in deine Reihenfolge und blende aus, was du nicht brauchst.</details>
+<details><summary>Warum fragt die App nach Mikrofonzugriff?</summary>Im Sprachmodus gleicht der Teleprompter deine Stimme lokal mit dem Text ab. Ohne Mikrofon kannst du Zeit oder Tempo vorgeben. Die Mikrofonanzeige selbst nimmt keinen Ton auf.</details>
+<details><summary>Wie verbinde ich Codex oder Claude Code?</summary>Starte NotchByte einmal und installiere dann den passenden lokalen Hook. Die Befehle findest du in der <a href="https://github.com/nrakowski155-lang/NotchByte#agenten-verbinden">Anleitung auf GitHub</a>.</details>
+</section>
+</main>
+<footer>NotchByte · <a href="https://github.com/nrakowski155-lang/NotchByte/blob/main/LICENSE">GPL-3.0</a><a href="silk.webp" download="NotchByte-Silk.webp">Hintergrundbild</a><a href="#oben">Nach oben</a></footer>
+</body>
+</html>
