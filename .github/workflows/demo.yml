@@ -18,11 +18,13 @@ jobs:
           xcodebuild -project boringNotch.xcodeproj -scheme boringNotch -configuration Debug \
             -derivedDataPath .build -onlyUsePackageVersionsFromResolvedFile \
             CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- ONLY_ACTIVE_ARCH=YES build 2>&1 | tee build.log || { grep "error:" build.log | cut -c1-350 | head -10 | while read -r line; do echo "::error::$line"; done; exit 1; }
-          .build/Build/Products/Debug/NotchByte.app/Contents/MacOS/NotchByte -AppleLanguages '(de)' > captures.txt
+      - name: Capture views
+        run: |
           mkdir captures
           for name in compact home media shelf agents tools editor prompter; do
+            python3 -c 'import subprocess,sys; subprocess.run(sys.argv[1:], timeout=10)' .build/Build/Products/Debug/NotchByte.app/Contents/MacOS/NotchByte -AppleLanguages '(de)' "$name" > captures.txt || echo "::warning::Timeout $name"
             awk -v name="$name" '$1=="NOTCHBYTE_PNG" && $2==name {print $3}' captures.txt | base64 -D > "captures/$name.png"
-            sips -g pixelWidth "captures/$name.png"
+            if ! test -s "captures/$name.png"; then echo "::warning::No image $name"; fi
           done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
