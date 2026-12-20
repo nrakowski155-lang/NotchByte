@@ -1,0 +1,26 @@
+name: Xcode diagnostics
+on:
+  push:
+    branches: [codex/notch-demo-log]
+permissions:
+  actions: read
+jobs:
+  errors:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Summarize Xcode build failures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          export GH_REPO="${{ github.repository }}"
+          file="$RUNNER_TEMP/build.log"
+          if ! gh api --allow-escape-sequences "repos/$GH_REPO/actions/jobs/156289983338/logs" > "$file" 2> "$file.err"; then
+            echo "::error::$(head -c 190 "$file.err" | cut -d'?' -f1)"
+            exit 1
+          fi
+          echo "::notice::$(file "$file") $(wc -l < "$file")"
+          if file "$file" | grep -q gzip; then gzip -dc "$file" > "$file.txt"; else cp "$file" "$file.txt"; fi
+          LC_ALL=C grep -aEi 'error:|failed:|following build commands|Command .* failed' "$file.txt" | cut -c1-500 | tail -15 | sed "s@[^[:print:]]@@g" | while read -r line; do
+            echo "::warning::$line"
+          done
+           tail -6 "$file.txt" | cut -c1-240 | sed "s@[^[:print:]]@@g" | while read -r line; do echo "::notice::$line"; done
