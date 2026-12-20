@@ -30,9 +30,10 @@
 <h1>Deine Notch kann <em>mehr.</em></h1>
 <p>Steuere Musik, lege Dateien ab und behalte deine KI-Agenten<br class="wide"> im Blick. Direkt in der Notch deines MacBooks.</p>
 <div class="actions">
-<a class="button" href="#installation"><svg><use href="#download"/></svg>Für Mac einrichten</a>
+<a class="button" href="https://github.com/nrakowski155-lang/NotchByte/releases/download/v2.12.0-preview.1/NotchByte.dmg"><svg><use href="#download"/></svg>DMG laden</a>
 <a class="button light" href="https://github.com/nrakowski155-lang/NotchByte"><svg><use href="#git"/></svg>GitHub</a>
 </div>
+<p class="note">Mac-Vorschau · Nicht von Apple notarisiert · <a href="#installation">Installation</a></p>
 <div id="demo" aria-label="Interaktive Vorschau">
 <div class="mac">
 <div class="screen">
@@ -101,11 +102,10 @@
 <section id="installation">
 <img src="logo.svg" alt="" width="78">
 <h2>NotchByte einrichten</h2>
-<p>Du brauchst macOS 15.6 oder neuer und Xcode 26 oder neuer.<br> Lade den Quellcode von GitHub und öffne das Terminal im Projektordner.</p>
-<pre><code>xcodebuild -project boringNotch.xcodeproj \
-  -scheme boringNotch -derivedDataPath .build build
-open .build/Build/Products/Debug/NotchByte.app</code></pre>
-<a class="button" href="https://github.com/nrakowski155-lang/NotchByte#lokal-bauen"><svg><use href="#git"/></svg>Zum Projekt auf GitHub</a>
+<p>Öffne die DMG und ziehe NotchByte in den Ordner „Programme“.<br> Starte die App von dort und wähle deine Module.</p>
+<p class="notice">Die Vorschau ist lokal signiert und nicht von Apple notarisiert. macOS kann den Start blockieren. Prüfe vor dem Öffnen die Quelle und die <a href="https://github.com/nrakowski155-lang/NotchByte/releases/tag/v2.12.0-preview.1">SHA-256-Prüfsumme</a>.</p>
+<a class="button" href="https://github.com/nrakowski155-lang/NotchByte/releases/download/v2.12.0-preview.1/NotchByte.dmg"><svg><use href="#download"/></svg>NotchByte.dmg laden</a>
+<p class="source"><a href="https://github.com/nrakowski155-lang/NotchByte#lokal-bauen">Mit Xcode selbst bauen</a></p>
 </section>
 <section id="faq">
 <h2>Häufige Fragen</h2>

@@ -17,7 +17,13 @@ NotchByte erweitert die Kameraaussparung deines MacBooks um ein aufklappbares Be
 
 ## Installation
 
-Für NotchByte empfehlen wir macOS 15.6 oder neuer. Eine Anleitung zum Kompilieren mit Xcode findest du unter [Lokal bauen](#lokal-bauen).
+Für NotchByte empfehlen wir macOS 15.6 oder neuer.
+
+1. Lade [NotchByte.dmg – Vorschau für macOS](https://github.com/nrakowski155-lang/NotchByte/releases/download/v2.12.0-preview.1/NotchByte.dmg) herunter.
+2. Öffne das Image und ziehe **NotchByte** nach **Programme**.
+3. Wirf das Image aus und starte NotchByte aus dem Programme-Ordner.
+
+Diese Vorschau ist lokal signiert und nicht von Apple notarisiert. macOS kann den Start blockieren. Vergleiche die Ausgabe von `shasum -a 256 ~/Downloads/NotchByte.dmg` mit der [Prüfsumme im Release](https://github.com/nrakowski155-lang/NotchByte/releases/tag/v2.12.0-preview.1). Alternativ kannst du die App [mit Xcode bauen](#lokal-bauen).
 
 ## Erste Schritte
 
@@ -25,6 +31,8 @@ Für NotchByte empfehlen wir macOS 15.6 oder neuer. Eine Anleitung zum Kompilier
 2. Bewege den Zeiger über die Notch. Halte **Home** gedrückt oder klicke mit der rechten Maustaste darauf, um Module zu sortieren oder auszublenden.
 3. Probiere die Dateiablage aus. Ziehe eine Datei aus dem Finder in die Notch, wechsle das Fenster und ziehe die Datei aus der Ablage ins Ziel.
 4. Öffne für eine Präsentation den **Teleprompter**, füge deinen Text ein und wähle **Vorschau → Start**. Die Leertaste pausiert, **Esc** schließt die Ansicht.
+
+![NotchByte – Home bearbeiten](website/home.png)
 
 ## Berechtigungen und Datenschutz
 

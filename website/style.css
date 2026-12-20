@@ -22,7 +22,7 @@ h1{font-size:clamp(44px,6.6vw,96px);margin:22px 0 17px}
 em{font-style:normal;color:transparent;background:linear-gradient(110deg,#0087cc,#1269ff 53%,#6448ff);background-clip:text}
 p{margin:0;color:#434955}
 .hero>p{font-size:clamp(18px,1.55vw,23px);line-height:1.45;letter-spacing:-.025em}
-.actions{gap:13px;margin:29px 0 clamp(44px,6.3vh,76px)}
+.actions{gap:13px;margin:29px 0 13px}
 .button{background:#0561cf;color:white;gap:9px;font-weight:500;padding:0 24px;height:51px;letter-spacing:-.02em;width:fit-content;transition:.2s}
 .light{background:white;border:1px solid #d8dae0;color:#18181b}
 .button:hover,.small:hover,.badge:hover{filter:brightness(.93)}
@@ -70,7 +70,6 @@ h2{font-size:clamp(34px,4vw,56px);margin:18px auto 36px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:left}
 article{background:linear-gradient(140deg,#f6f9ff,#eef3ff);padding:38px;border-radius:26px;font-size:18px;color:#363c48}
 h3{font-size:28px;letter-spacing:-.04em;margin-bottom:12px;color:#15161a}
-pre{background:#15161a;color:white;overflow:auto;text-align:left;padding:22px;margin:22px auto;width:min(100%,570px);border-radius:18px;font-size:14px}
 #installation .button{margin:auto}
 details{text-align:left;margin:auto;max-width:760px;padding:18px 0;border-bottom:1px solid #ddd;color:#545862}
 summary{font-size:19px;font-weight:600;cursor:pointer;color:#191a1d}
@@ -91,7 +90,7 @@ nav div,.wide,.bar>*:not(:first-child,i){display:none}
 h1{font-size:clamp(43px,10vw,62px);text-wrap:balance;max-width:8em;margin:20px auto}
 .hero>p{font-size:17px;width:90%;max-width:460px;margin:auto}
 .button{padding:0 16px;font-size:14px;height:46px;gap:6px}
-.actions{gap:9px;margin:25px auto 40px}
+.actions{gap:9px;margin:25px auto 13px}
 .mac{width:96%;border-radius:22px 22px 0 0;padding:2px}
 .screen{height:272px;border-width:7px;border-radius:19px 19px 0 0}
 .bar{padding:0 7px;font-size:10px}
@@ -126,3 +125,9 @@ figure:last-child{grid-column:1/-1;display:grid;grid-template-columns:1.55fr 1fr
 .gallery,figure:last-child{display:block}
 figure{margin-bottom:34px}
 }
+
+.hero>.note{font-size:14px;letter-spacing:0;margin:0 auto 38px}
+.note a,#installation p a{color:#045ebd;text-decoration:underline;text-underline-offset:3px}
+.notice{max-width:570px;margin:18px auto 24px;font-size:15px}
+.source{margin-top:16px;font-size:15px}
+@media(max-width:900px){nav div{gap:15px}}
