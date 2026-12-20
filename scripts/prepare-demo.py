@@ -45,8 +45,8 @@ s+='''
 '''.replace('COVER',art)
 with (app/'boringNotchApp.swift').open('a') as f: f.write(s)
 # The runner doesn't have audio, desktop clients or a physical battery.
-replace('managers/MusicManager.swift', 'init() {\n        // Listen','init() {\n        return\n        // Listen')
-replace('ByteApps.swift', '        refresh()\n        Task {','        return\n        Task {')
+replace('managers/MusicManager.swift', 'init() {\n        // Listen','init() {\n        return;\n        // Listen')
+replace('ByteApps.swift', '        refresh()\n        Task {','        return;\n        Task {')
 replace('models/BatteryStatusViewModel.swift','        setupPowerStatus()\n        setupMonitor()', '        levelBattery = 86')
 replace('managers/VolumeManager.swift','        setupAudioListener()\n        fetchCurrentVolume()', '        return')
 replace('boringNotchApp.swift', 'for page in ["compact","home","media","shelf","agents","tools","editor","prompter"] {','for page in [CommandLine.arguments.last!] {')
@@ -57,5 +57,5 @@ replace('AgentActivity.swift','        let support = FileManager.default.urls(fo
         self.events = [demo]
         self.activity = demo
         self.activeCount = 1
-        return
+        return;
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]''')
