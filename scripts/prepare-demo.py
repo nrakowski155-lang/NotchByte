@@ -95,3 +95,17 @@ replace('boringNotchApp.swift', '        window.orderOut(nil)', '''        let r
             print("NOTCHBYTE_PNG pdf-\\(name) \\(data.base64EncodedString())")
         }
         window.orderOut(nil)''')
+replace('boringNotchApp.swift', 'private func captureViews() {', '''private final class RetinaCaptureWindow: NSWindow {
+    override var backingScaleFactor: CGFloat { 3 }
+}
+
+@MainActor private func captureViews() {''')
+replace('boringNotchApp.swift', 'let window = NSWindow(contentRect: bounds, styleMask: .borderless,', 'let window = RetinaCaptureWindow(contentRect: bounds, styleMask: .borderless,')
+replace('boringNotchApp.swift', '        let image = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(width * 3),', '''        func redraw(_ layer: CALayer) {
+            layer.contentsScale = 3
+            layer.setNeedsDisplay()
+            layer.sublayers?.forEach { redraw($0) }
+        }
+        if let layer = host.layer { redraw(layer) }
+        host.displayIfNeeded()
+        let image = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(width * 3),''')
