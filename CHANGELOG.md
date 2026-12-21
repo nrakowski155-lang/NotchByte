@@ -1,5 +1,12 @@
 # NotchByte – Änderungen
 
+## Neu in 2.16
+
+- Der Agentenreiter erscheint nur für aktive Aufgaben und Freigaben. Home zeigt App, Status und Projekt getrennt an.
+- Auch neue Drittanbieter-Apps werden automatisch auf erkennbare Generierungsaktionen geprüft.
+- Die Einführung bündelt die Anfragen für Kalender, Erinnerungen, Kamera, Mikrofon, Sprache, Systemaudio, Player und Bedienungshilfen.
+- Mitteilungen klappen innerhalb der Notch auf. Sichtbare Vorschautexte können in den Einstellungen ausgeblendet werden. NotchByte verschiebt keine Systemfenster mehr.
+
 ## Neu in 2.15
 
 - Home hat eine eigene Auswahl zum Ziehen und Sortieren. Timer, Schnellnotiz und Agenten lassen sich getrennt platzieren.

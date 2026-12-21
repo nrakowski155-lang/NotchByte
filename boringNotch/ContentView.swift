@@ -33,7 +33,7 @@ struct ContentView: View {
     @AppStorage("byteMic") private var micEnabled = true
     @AppStorage("byteApps") private var appsEnabled = true
     @Default(.boringShelf) private var filesEnabled
-    private var agentActivity: MatrixAgentEvent? { agentsEnabled ? (agentMonitor.activity ?? byteApps.claude) : nil }
+    private var agentActivity: MatrixAgentEvent? { agentsEnabled ? agentMonitor.activity : nil }
     private var micActive: Bool { micEnabled && microphone.active }
 
     @ObservedObject private var planner = ByteAgenda.shared
@@ -55,14 +55,17 @@ struct ContentView: View {
         case agents, prompter, media, editor, status
     }
 
-    private var expandedHeight: CGFloat {
+    private var inlineNotice: Bool {
+        vm.notchState == .open && alert != nil && !systemHUD && !prompterIsPinned
+    }
+
+    private var expandedHeight: CGFloat { moduleHeight + (inlineNotice ? inlineNoticeHeight : 0) }
+
+    private var moduleHeight: CGFloat {
         switch inlineModule {
         case .prompter: return expandedModuleHeight
         case .agents:
-            let missing = MatrixAgentMonitor.sources.filter { source in
-                !agentMonitor.events.contains { $0.source == source }
-            }
-            let rows = agentMonitor.events.count + missing.count + byteApps.availableAI.count
+            let rows = agentMonitor.events.count
             return min(expandedModuleHeight, 102 + CGFloat(rows) * 60)
         case .media: return openNotchSize.height
         case .editor: return 315
@@ -88,7 +91,38 @@ struct ContentView: View {
 
     private var alert: ByteAlert? {
         guard !clock.finished, upcoming == nil, agentActivity?.needsApproval != true else { return nil }
+        if Defaults[.showOnAllDisplays], byteApps.alert?.isDemo != true, let screen = vm.screenUUID, !coordinator.selectedScreenUUID.isEmpty,
+           screen != coordinator.selectedScreenUUID, NSScreen.screen(withUUID:coordinator.selectedScreenUUID) != nil { return nil }
         return byteApps.alert
+    }
+
+    @AppStorage("byteAlertPreview") private var previewAlerts = true
+    private var showingNotice: Bool {
+        vm.notchState == .closed && !vm.hideOnClosed && !systemHUD && alert != nil
+    }
+    private var noticeWidth: CGFloat { max(342,vm.closedNotchSize.width + 90) }
+
+    private func noticeView(_ notice:ByteAlert) -> some View {
+        let app = NSWorkspace.shared.runningApplications.first { $0.localizedName == notice.source }
+        return VStack(spacing:0) {
+            if vm.notchState == .closed { Color.clear.frame(height:vm.effectiveClosedNotchHeight) }
+            HStack(spacing:11) {
+                if let icon = app?.icon {
+                    Image(nsImage:icon).resizable().frame(width:33,height:33)
+                } else {
+                    Image(systemName:notice.mail ? "envelope.fill" : "bell.fill")
+                        .foregroundStyle(.mint).frame(width:33,height:33)
+                        .background(.mint.opacity(0.13),in:RoundedRectangle(cornerRadius:10))
+                }
+                VStack(alignment:.leading,spacing:3) {
+                    Text(notice.source).font(.system(size:13,weight:.semibold)).lineLimit(1)
+                    Text(previewAlerts && !notice.preview.isEmpty ? notice.preview : notice.label)
+                        .font(.system(size:12)).foregroundStyle(.white.opacity(0.78))
+                        .multilineTextAlignment(.leading).lineLimit(2).privacySensitive()
+                }
+                Spacer(minLength:0)
+            }.padding(.horizontal,12).padding(.bottom,inlineNotice ? 0 : 10).frame(height:inlineNotice ? 52 : 67)
+        }.frame(width:inlineNotice ? nil : noticeWidth).contentShape(Rectangle())
     }
 
     private var showsLiveIsland: Bool {
@@ -100,7 +134,7 @@ struct ContentView: View {
         if upcoming != nil || alert != nil { return 145 }
         if showClock { return 85 }
         if let agent = agentActivity {
-            if liveMediaTitle != nil { return max(146, CGFloat(agent.source.count * 7 + (agent.needsApproval ? 148 : 111))) }
+            if liveMediaTitle != nil { return min(196, max(130, CGFloat(agent.source.count * 7 + (agent.needsApproval ? 126 : 92)))) }
             let width: CGFloat = agent.needsApproval || agent.source.count > 6 ? 114 : 90
             return width + (micActive ? 23 : 0) + (agentMonitor.activeCount > 1 ? 20 : 0)
 
@@ -154,6 +188,7 @@ struct ContentView: View {
     }
 
     private var computedChinWidth: CGFloat {
+        if showingNotice { return noticeWidth }
         var chinWidth: CGFloat = vm.closedNotchSize.width
 
         if coordinator.sneakPeek.show && Defaults[.inlineHUD] && vm.notchState == .closed && coordinator.sneakPeek.type != .music && coordinator.sneakPeek.type != .battery { return max(260, chinWidth) }
@@ -313,6 +348,9 @@ struct ContentView: View {
         .onChange(of: agendaEnabled) { planner.reload() }
         .onChange(of: tasksEnabled) { planner.reload() }
         .onChange(of: lead) { planner.reload() }
+        .onChange(of: agentActivity == nil) { _, empty in
+            if empty && inlineModule == .agents { selectInlineModule(nil); coordinator.currentView = .home }
+        }
         .onChange(of: agentsEnabled) { if !agentsEnabled && inlineModule == .agents { selectInlineModule(nil) } }
         .onChange(of: filesEnabled, initial: true) { if !filesEnabled { coordinator.currentView = .home } }
         .onReceive(NotificationCenter.default.publisher(for: .dismissNotchPrompt)) { _ in
@@ -360,7 +398,9 @@ struct ContentView: View {
     func NotchLayout() -> some View {
         VStack(alignment: .leading) {
             VStack(alignment: .leading) {
-                if !systemHUD && coordinator.expandingView.type == .battery && coordinator.expandingView.show
+                if showingNotice, let alert {
+                    noticeView(alert).transition(.opacity.combined(with:.scale(scale:0.94,anchor:.top)))
+                } else if !systemHUD && coordinator.expandingView.type == .battery && coordinator.expandingView.show
                     && !micActive && agentActivity == nil && vm.notchState == .closed && Defaults[.showPowerStatusNotifications]
                 {
                     HStack(spacing: 0) {
@@ -413,7 +453,7 @@ struct ContentView: View {
                                 icon: $coordinator.sneakPeek.icon)
                           .frame(width: vm.notchState == .open ? nil : max(260, vm.closedNotchSize.width))
                           .transition(.opacity.combined(with: .scale(scale:0.96, anchor:.top)))
-                  } else if coordinator.sneakPeek.show {
+                  } else if coordinator.sneakPeek.show && !showingNotice {
                       if (coordinator.sneakPeek.type != .music) && (coordinator.sneakPeek.type != .battery) && !Defaults[.inlineHUD] && vm.notchState == .closed {
                           SystemEventIndicatorModifier(
                               eventType: $coordinator.sneakPeek.type,
@@ -456,6 +496,13 @@ struct ContentView: View {
               .zIndex(2)
             if vm.notchState == .open {
                 VStack(spacing: 10) {
+                    if inlineNotice, let alert {
+                        noticeView(alert)
+                            .onTapGesture {
+                                NSWorkspace.shared.runningApplications.first { $0.localizedName == alert.source && $0.activationPolicy == .regular }?.activate()
+                            }
+                            .transition(.opacity.combined(with:.move(edge:.top)))
+                    }
                     if !systemHUD {
                         navigation
                             .contextMenu { if !prompterIsPinned { Button("Home bearbeiten") { selectInlineModule(.editor) } } }
@@ -502,6 +549,7 @@ struct ContentView: View {
             }
         }
         .animation(reduceHUDMotion ? nil : .smooth(duration: systemHUD ? 0.25 : 0.34), value: systemHUD)
+        .animation(reduceHUDMotion ? nil : .smooth(duration:0.28),value:showingNotice)
         .animation(.smooth(duration: 0.3), value: showsLiveIsland)
         .animation(.smooth(duration: 0.3), value: liveWingWidth)
         .animation(.smooth(duration: 0.3), value: inlineModule)
@@ -531,9 +579,9 @@ struct ContentView: View {
                     selectInlineModule(.prompter)
                 }
             }
-            if agentsEnabled {
+            if agentsEnabled && agentActivity != nil {
                 IslandTab(title: "Agenten", symbol: "terminal", selected: inlineModule == .agents,
-                          count: agentMonitor.activeCount + (byteApps.claude == nil ? 0 : 1), attention: agentActivity?.needsApproval == true) {
+                          count: agentMonitor.activeCount, attention: agentActivity?.needsApproval == true) {
                     selectInlineModule(.agents)
                 }
             }
@@ -611,7 +659,7 @@ struct ContentView: View {
                 } else if let event = agentActivity {
                     Button { selectInlineModule(.agents); doOpen() } label: {
                         HStack(spacing:6) {
-                            if liveMediaTitle != nil { Text(event.source).fontWeight(.semibold) }
+                            if liveMediaTitle != nil { Text(event.source).fontWeight(.semibold).truncationMode(.tail) }
                             AgentIndicator(event:event)
                         }
                     }.buttonStyle(.plain)
@@ -641,7 +689,7 @@ struct ContentView: View {
     }
 
     private func openActivity() {
-        if let alert, let app = NSWorkspace.shared.runningApplications.first(where: { $0.localizedName == alert.source && $0.activationPolicy == .regular }) {
+        if vm.notchState == .closed, let alert, let app = NSWorkspace.shared.runningApplications.first(where: { $0.localizedName == alert.source && $0.activationPolicy == .regular }) {
             app.activate()
             return
         }
@@ -819,7 +867,7 @@ struct ContentView: View {
             let open = vm.notchState == .open
             // The camera cutout and menu bar can consume AppKit hover events.
             let width = open ? frame.width : min(frame.width, computedChinWidth + 2 * cornerRadiusInsets.closed.bottom)
-            let height = open ? expandedHeight : max(vm.effectiveClosedNotchHeight, 10) + (systemHUD ? 38 : 0)
+            let height = open ? expandedHeight : max(vm.effectiveClosedNotchHeight, 10) + (systemHUD ? 38 : showingNotice ? 67 : 0)
             let pointer = NSEvent.mouseLocation
             inside = abs(pointer.x - frame.midX) <= width / 2
                 && pointer.y <= frame.maxY && pointer.y >= frame.maxY - height
@@ -848,7 +896,7 @@ struct ContentView: View {
                 haptics.toggle()
             }
             
-            guard vm.notchState == .closed, !systemHUD,
+            guard vm.notchState == .closed, !systemHUD, !showingNotice,
                   Defaults[.openNotchOnHover] else { return }
             
             hoverTask = Task {
@@ -856,7 +904,7 @@ struct ContentView: View {
                 guard !Task.isCancelled else { return }
                 
                 await MainActor.run {
-                    guard self.vm.notchState == .closed, !self.systemHUD,
+                    guard self.vm.notchState == .closed, !self.systemHUD, !self.showingNotice,
                           self.pointerInsideNotch,
                           Defaults[.openNotchOnHover] else { return }
                     

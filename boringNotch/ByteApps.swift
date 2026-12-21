@@ -28,15 +28,12 @@ struct ByteApp: Identifiable {
 final class ByteApps: ObservableObject {
     static let shared = ByteApps()
     static let suggested = ["com.microsoft.OneDrive-mac","com.microsoft.OneDrive","com.openai.codex","com.openai.chat","com.anthropic.claudefordesktop","com.dropbox.Dropbox","com.google.GoogleDrive","com.tinyspeck.slackmacgap"]
-    static let assistants = ["chatgpt","codex","claude","cursor","copilot","windsurf","perplexity","ollama","lm studio","raycast","gemini","mistral","grok","deepseek","jan","opencode","antigravity","kiro","chatbox"]
     @Published private(set) var menus = [String:[StatusItem]]()
     @Published var automatic = UserDefaults.standard.object(forKey:"byteAutoMenus") as? Bool ?? true {
         didSet { UserDefaults.standard.set(automatic,forKey:"byteAutoMenus") }
     }
     @Published private(set) var status = [String:String]()
-    @Published private(set) var claude: MatrixAgentEvent?
     @Published private(set) var choices = [ByteApp]()
-    @Published private(set) var availableAI = [ByteApp]()
     @Published var pinned: [String] {
         didSet { UserDefaults.standard.set(pinned, forKey: "bytePinnedApps") }
     }
@@ -68,14 +65,13 @@ final class ByteApps: ObservableObject {
         if details != status { status = details }
     }
 
-    @Published private(set) var claudeIdle = false
     @Published private(set) var alert: ByteAlert?
     private var changes = BadgeChanges()
     private var pending = [ByteAlert]()
     private var presenting: Task<Void,Never>?
     private var badgeAccess = false
 
-    private var visibleBanners = Set<UInt>()
+    private var visibleBanners = [UInt:Bool]()
     private var recent = [String:(banner:Bool, time:Date)]()
     private var nextDockCheck = Date.distantPast
 
@@ -84,10 +80,23 @@ final class ByteApps: ObservableObject {
         recent = recent.filter { now.timeIntervalSince($0.value.time) < 5 }
         if let prior = recent[event.source], prior.banner != banner {
             recent.removeValue(forKey:event.source)
+            if banner && !event.preview.isEmpty {
+                if alert?.source == event.source { alert = event }
+                else if let i = pending.firstIndex(where:{ $0.source == event.source }) { pending[i] = event }
+            }
             return
         }
         recent[event.source] = (banner,now)
+        // Avoid retaining stale message text while other alerts are visible.
+        if !event.preview.isEmpty {
+            for i in pending.indices { pending[i].preview = "" }
+        }
         pending.append(event)
+    }
+
+    func previewNotice() {
+        enqueue(.init(source:"NotchByte",count:1,preview:"So erscheint eine neue Nachricht direkt in deiner Notch.",isDemo:true),banner:true)
+        presentAlerts()
     }
 
     private func refreshAlerts() async {
@@ -100,21 +109,20 @@ final class ByteApps: ObservableObject {
             return
         }
         if let center = NSRunningApplication.runningApplications(withBundleIdentifier:"com.apple.notificationcenterui").first {
-            let display = NSScreen.screen(withUUID:BoringViewCoordinator.shared.selectedScreenUUID) ?? NSScreen.main
-            var x = "", y = ""
-            if let display, let primary = NSScreen.screens.first, UserDefaults.standard.object(forKey:"byteMoveBanners") as? Bool ?? true {
-                x = String(Double(display.frame.midX))
-                y = String(Double(primary.frame.maxY - display.frame.maxY + max(34,display.safeAreaInsets.top + 6)))
-            }
-            let raw = await XPCHelperClient.shared.desktop(center.processIdentifier,"banners",title:x,artist:y)
+            let preview = UserDefaults.standard.object(forKey:"byteAlertPreview") as? Bool ?? true
+            let raw = await XPCHelperClient.shared.desktop(center.processIdentifier,"banners",title:preview ? "preview" : "")
             if let banners = try? JSONDecoder().decode([BannerSource].self,from:Data(raw.utf8)) {
-                if ByteSpectrum.diagnostic && !banners.isEmpty {
-                    FileHandle.standardError.write(Data("NBBANNER count=\(banners.count) aligned=\(banners.contains(where: \.aligned))\n".utf8))
+                for banner in banners {
+                    let event = ByteAlert(source:banner.source,count:1,preview:banner.preview)
+                    if let hadText = visibleBanners[banner.key] {
+                        // SwiftUI can publish a banner before its labels are populated.
+                        if !hadText && !banner.preview.isEmpty {
+                            if alert?.source == event.source { alert = event }
+                            else if let i = pending.lastIndex(where:{ $0.source == event.source }) { pending[i] = event }
+                        }
+                    } else { enqueue(event,banner:true) }
                 }
-                for banner in banners where !visibleBanners.contains(banner.key) {
-                    enqueue(.init(source:banner.source,count:1),banner:true)
-                }
-                visibleBanners = Set(banners.map(\.key))
+                visibleBanners = Dictionary(banners.map { ($0.key,!$0.preview.isEmpty) },uniquingKeysWith: { $0 || $1 })
             }
         }
         if Date() >= nextDockCheck, let dock = NSRunningApplication.runningApplications(withBundleIdentifier:"com.apple.dock").first {
@@ -125,6 +133,10 @@ final class ByteApps: ObservableObject {
                 for event in changes.update(counts) { enqueue(event,banner:false) }
             }
         }
+        presentAlerts()
+    }
+
+    private func presentAlerts() {
         pending = Array(pending.suffix(10))
         guard presenting == nil, !pending.isEmpty else { return }
         presenting = Task {
@@ -152,21 +164,7 @@ final class ByteApps: ObservableObject {
                 try? await Task.sleep(for:.milliseconds(350))
             }
         }
-        Task {
-            while !Task.isCancelled {
-                let prefs = UserDefaults.standard
-                let agentEnabled = prefs.object(forKey:"byteAgents") as? Bool ?? true
-                var state = ""
-                if agentEnabled, let running = NSRunningApplication.runningApplications(withBundleIdentifier:"com.anthropic.claudefordesktop").first {
-                    state = await XPCHelperClient.shared.desktop(running.processIdentifier,"working")
-                }
-                if claudeIdle != (state == "idle") { claudeIdle = state == "idle" }
-                if state == "working" {
-                    if claude?.working != true { claude = .init(source:"Claude",session:"desktop",event:"PreToolUse",project:"Desktop",timestamp:Date()) }
-                } else if claude != nil { claude = nil }
-                try? await Task.sleep(for:.seconds(agentEnabled && availableAI.contains(where: { $0.id == "com.anthropic.claudefordesktop" }) ? 2 : 5))
-            }
-        }
+        Task { await watchAgents() }
         if ByteSpectrum.diagnostic {
             Task {
                 try? await Task.sleep(for:.seconds(4))
@@ -179,7 +177,7 @@ final class ByteApps: ObservableObject {
                 if let player = NSRunningApplication.runningApplications(withBundleIdentifier:"com.spotify.client").first {
                     spotify = await helper.desktop(player.processIdentifier,"saved",title:song.title,artist:song.artist)
                 }
-                FileHandle.standardError.write(Data("NBSTATE menus=\(menus.count) commands=\(menus.values.flatMap { $0 }.reduce(0) { $0+$1.commands.count }) badges=\(badgeAccess) claudeIdle=\(claudeIdle) claudeWorking=\(claude != nil) ax=\(ax) keys=\(MediaKeyInterceptor.shared.listening) brightness=\(brightness != nil) menu=\(menu) player=\(spotify) calendar=\(ByteAgenda.shared.items.count)\n".utf8))
+                FileHandle.standardError.write(Data("NBSTATE menus=\(menus.count) commands=\(menus.values.flatMap { $0 }.reduce(0) { $0+$1.commands.count }) badges=\(badgeAccess) liveAgents=\(MatrixAgentMonitor.shared.events.count) ax=\(ax) keys=\(MediaKeyInterceptor.shared.listening) brightness=\(brightness != nil) menu=\(menu) player=\(spotify) calendar=\(ByteAgenda.shared.items.count)\n".utf8))
             }
         }
         let center = NSWorkspace.shared.notificationCenter
@@ -189,10 +187,47 @@ final class ByteApps: ObservableObject {
         }
     }
 
+    // A running app is only a candidate. Require an enabled generation control.
+    // Prioritize foreground and active apps and rotate the remaining windows.
+    private func watchAgents() async {
+        var cursor = 0
+        var live = [pid_t:MatrixAgentEvent]()
+        while !Task.isCancelled {
+            let enabled = UserDefaults.standard.object(forKey:"byteAgents") as? Bool ?? true
+            let workspace = NSWorkspace.shared
+            let candidates = enabled ? workspace.runningApplications.filter {
+                guard let id = $0.bundleIdentifier else { return false }
+                return !$0.isTerminated && $0.activationPolicy != .prohibited &&
+                    !id.hasPrefix("app.notchbyte.") && !id.hasPrefix("com.apple.") && $0.bundleURL?.pathExtension == "app"
+            } : []
+            let ids = Set(candidates.map(\.processIdentifier))
+            live = live.filter { ids.contains($0.key) }
+            let front = workspace.frontmostApplication?.processIdentifier
+            var batch = candidates.filter { $0.processIdentifier == front || live[$0.processIdentifier] != nil }
+            for _ in 0..<min(3,candidates.count) {
+                let app = candidates[cursor % candidates.count]
+                cursor = (cursor+1) % candidates.count
+                if !batch.contains(app) { batch.append(app) }
+            }
+            for app in batch {
+                guard let id = app.bundleIdentifier else { continue }
+                let pid = app.processIdentifier
+                let state = await XPCHelperClient.shared.desktop(pid,"working")
+                if state == "working", !app.isTerminated {
+                    if live[pid] == nil {
+                        live[pid] = .init(source:app.localizedName ?? id,session:"app:" + id,event:"PreToolUse",project:"",timestamp:Date())
+                    }
+                } else { live[pid] = nil }
+            }
+            var seen = Set<String>()
+            MatrixAgentMonitor.shared.desktopEvents = live.values.sorted { $0.timestamp < $1.timestamp }.filter { seen.insert($0.id).inserted }
+            try? await Task.sleep(for:.seconds(enabled ? 1.5 : 3))
+        }
+    }
+
     func refresh() {
         let workspace = NSWorkspace.shared
         var entries = [String:ByteApp]()
-        var ai = Set<String>()
         func add(_ id: String, _ url: URL, name: String?) {
             guard entries[id] == nil, !id.hasPrefix("com.apple."), !id.hasPrefix("app.notchbyte."),
                   url.pathExtension == "app", name != "ChatGPT Computer Use" else { return }
@@ -202,18 +237,12 @@ final class ByteApps: ObservableObject {
         for app in workspace.runningApplications {
             guard let id = app.bundleIdentifier, let url = app.bundleURL else { continue }
             add(id, url, name: app.localizedName)
-            let name = (app.localizedName ?? "").lowercased()
-            if Self.assistants.contains(name) || ["github copilot","microsoft copilot","cursor nightly","google antigravity"].contains(name) {
-                ai.insert(id)
-            }
         }
         for id in Set(pinned + Self.suggested) {
             if let url = workspace.urlForApplication(withBundleIdentifier: id) { add(id, url, name: nil) }
         }
         let updated = entries.values.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
         if updated.map(\.id) != choices.map(\.id) { choices = updated }
-        let runningAI = choices.filter { ai.contains($0.id) }
-        if runningAI.map(\.id) != availableAI.map(\.id) { availableAI = runningAI }
     }
 }
 

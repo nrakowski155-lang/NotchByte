@@ -15,7 +15,7 @@ NotchByte erweitert die Kameraaussparung deines MacBooks um ein aufklappbares Be
 | Teleprompter | Ein Skript direkt unter der Kamera ablesen und per Tempo, Dauer oder Stimme steuern |
 | System | Mikrofonaktivität und Ladestand sehen, Lautstärke und Helligkeit regeln, OneDrive-Konten prüfen und Schnellnotizen im eigenen Fenster bearbeiten |
 
-Die folgenden Installationsdateien gehören zur Vorschau 2.12. Die [Änderungen in 2.15](CHANGELOG.md) sind im Quellcode verfügbar.
+Die folgenden Installationsdateien gehören zur Vorschau 2.12. Die [Änderungen in 2.16](CHANGELOG.md) sind im Quellcode verfügbar.
 
 ## Installation
 
@@ -29,7 +29,7 @@ Diese Vorschau ist lokal signiert und nicht von Apple notarisiert. macOS kann de
 
 ## Erste Schritte
 
-1. Starte NotchByte und wähle die Funktionen, die du verwenden möchtest. Du kannst die Einführung im Menüleistensymbol erneut öffnen.
+1. Starte NotchByte und wähle die Funktionen, die du verwenden möchtest. Auf der Seite „Deine Zugriffe“ kannst du die ausgewählten Anfragen gemeinsam starten. macOS bestätigt Zugriffe einzeln. Für die Automation müssen die jeweiligen Player laufen. Du kannst die Einführung im Menüleistensymbol erneut öffnen.
 2. Bewege den Zeiger über die Notch. Halte **Home** gedrückt oder klicke mit der rechten Maustaste darauf, um Module aus „Verfügbare Funktionen“ auf Home zu ziehen, dort zu sortieren oder wieder abzulegen.
 3. Probiere die Dateiablage aus. Ziehe eine Datei aus dem Finder in die Notch, wechsle das Fenster und ziehe die Datei aus der Ablage ins Ziel.
 4. Öffne für eine Präsentation den **Teleprompter**, füge deinen Text ein und wähle **Vorschau → Start**. Die Leertaste pausiert, **Esc** schließt die Ansicht.
@@ -42,7 +42,7 @@ Diese Vorschau ist lokal signiert und nicht von Apple notarisiert. macOS kann de
 - **Mikrofon und Spracherkennung** benötigt der Sprachmodus des Teleprompters. Er verwendet ein lokales deutsches oder englisches Sprachmodell. Ohne Freigabe funktionieren Tempo und Zeit weiterhin. Die Mikrofonanzeige selbst zeichnet keinen Ton auf.
 - **Systemaudio** kann für die Live-Frequenzen eine Freigabe erfordern. Die Audiodaten werden im Arbeitsspeicher verarbeitet. Unter **Einstellungen → NotchByte → Audio** kannst du die Anzeige abschalten.
 - **Bedienungshilfen und Automation** können für App-Kürzel, Player-Steuerung und Medientasten erforderlich sein. Starte die Einrichtung der Lautstärke- und Helligkeitsanzeige unter **Einstellungen → HUDs → Zugriff anfragen**.
-- **Mitteilungen** erkennt NotchByte über zugängliche Banner und steigende Dock-Zähler. NotchByte speichert keine Nachrichtentexte. Verschiebbare macOS-Banner werden unter der Notch platziert und behalten ihre Aktionen. Das lässt sich unter Einstellungen → NotchByte → Mitteilungen abschalten. Banner können kurz oder dauerhaft rechts erscheinen, wenn macOS die Position verzögert oder sperrt.
+- **Mitteilungen** erscheinen als ausklappbare Vorschau in der Notch. NotchByte liest sichtbare Bannertexte über die Bedienungshilfen und hält sie nur vorübergehend im Arbeitsspeicher. Unter Einstellungen → NotchByte → Mitteilungen kannst du den Text ausblenden oder die Ansicht testen. Bei steigenden Dock-Zählern erscheint ein allgemeiner Hinweis. Das Systembanner bleibt unverändert und kann zusätzlich rechts erscheinen.
 - **Home und Ablage** behalten pausierte Medien standardmäßig zehn Minuten und Dateien sechs Stunden. Die Fristen sind unter Einstellungen → NotchByte anpassbar. Die Ablage löscht keine Originaldateien.
 - **App-Menüs** erscheinen über die Symbole in der Navigation. Die Automatik übernimmt erreichbare Drittanbieter-Menüs. Die Hintergrundsuche liest nur vorhandene Menüs. Bei dynamischen Menüs kann ein Klick kurz das Original öffnen, damit NotchByte dessen zugängliche Befehle übernimmt. Die App prüft die Aktion vor dem Ausführen erneut. Manche Apps unterstützen das nur teilweise.
 - **Schnellnotiz** lässt sich auf Home platzieren und öffnet sich auch über das NotchByte-Menü in der macOS-Menüleiste.
@@ -58,7 +58,7 @@ python3 scripts/agent-hooks.py install claude
 
 1. Öffne in Codex **Einstellungen → Hooks** oder im CLI `/hooks`. Prüfe die sieben NotchByte-Einträge aus `~/.codex/hooks.json` und markiere sie als vertrauenswürdig. Bis dahin überspringt Codex die Hooks, darunter die Meldung für Freigaben. Siehe [Codex-Hooks](https://learn.chatgpt.com/docs/hooks).
 2. Starte eine neue lokale Claude-Code-Sitzung. Die [Claude-Code-Hooks](https://code.claude.com/docs/en/hooks) sind in `~/.claude/settings.json` eingetragen. Gewöhnliche Claude-Chats liefern diese Ereignisse nicht.
-3. Öffne die Notch und wähle **Agenten**. Die Ansicht zeigt die letzten 24 Stunden. Nach einer Stunde ohne neue Meldung wechselt ein offener Status zu „Inaktiv“.
+3. Öffne die Notch und wähle **Agenten**. Der Reiter erscheint bei laufender Arbeit oder offenen Freigaben. Nach einer Stunde ohne neue Meldung läuft ein Sitzungsstatus ab.
 
 Der Empfänger speichert pro Sitzung nur Quelle, Ereignistyp, Zeitpunkt, Namen des Projektordners und Sitzungs-ID in `~/Library/Containers/app.notchbyte.NotchByte/Data/Library/Application Support/NotchByte/AgentEvents`. Er speichert keine Prompts, Antworten oder Werkzeugargumente. Beim Start einer Sitzung entfernt er alte Ereignisdateien.
 
@@ -68,7 +68,7 @@ Mit `python3 scripts/agent-hooks.py remove codex` oder `python3 scripts/agent-ho
 
 ### Weitere KI-Apps
 
-NotchByte erkennt laufende Desktop-Apps wie Claude, ChatGPT, Cursor, Copilot, Perplexity, Windsurf, Ollama und LM Studio. „App geöffnet“ beschreibt nur den Prozessstatus. Für konkrete Arbeitsmeldungen kannst du zusätzlich die [Gemini-CLI-Hooks](https://geminicli.com/docs/hooks/reference/) und [Cursor-Hooks](https://cursor.com/docs/agent/hooks) installieren.
+NotchByte prüft laufende Drittanbieter-Apps auf eindeutig beschriftete Schaltflächen zum Stoppen der KI-Ausgabe. Dafür sind die Bedienungshilfen erforderlich. Apps ohne solche Signale benötigen eine andere Statusquelle. Für konkrete Arbeitsmeldungen kannst du zusätzlich die [Gemini-CLI-Hooks](https://geminicli.com/docs/hooks/reference/) und [Cursor-Hooks](https://cursor.com/docs/agent/hooks) installieren.
 
 ```sh
 python3 scripts/agent-hooks.py install gemini

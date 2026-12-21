@@ -48,10 +48,15 @@ struct LiveActivityTests {
         precondition(badges.update(["Mail":0,"Chat":3]).isEmpty)
         precondition(DesktopBridge.favoriteState("Zu „Lieblingssongs“ hinzufügen") == "no")
         precondition(DesktopBridge.favoriteState("Remove from Liked Songs") == "yes")
-        let host = CGRect(x:1000,y:20,width:400,height:600)
-        let banner = CGRect(x:1020,y:40,width:344,height:60)
-        precondition(DesktopBridge.bannerPosition(window:host,banner:banner,anchor:CGPoint(x:-800,y:34)) == CGPoint(x:-992,y:14))
-        precondition(DesktopBridge.bannerPosition(window:host,banner:host,anchor:.zero) == nil)
+        let time = Date()
+        func sample(_ type:String,_ source:String = "Codex") -> MatrixAgentEvent {
+            .init(source:source,session:"test",event:type,project:"",timestamp:time)
+        }
+        let live = MatrixAgentEvent.live([sample("SessionStart"),sample("Stop"),sample("UserPromptSubmit"),
+            sample("PermissionRequest","Claude Code")],desktop:[sample("PreToolUse"),sample("PreToolUse","Other")],now:time)
+        precondition(live.count == 3 && live.first?.needsApproval == true)
+        precondition(MatrixAgentEvent.live([sample("Stop"),sample("Interrupt")],desktop:[],now:time).isEmpty)
+        precondition(MatrixAgentEvent.live([sample("PreToolUse")],desktop:[],now:time.addingTimeInterval(3601)).isEmpty)
         precondition(DesktopBridge.favoriteState("Edit playlists").isEmpty)
         precondition(DesktopBridge.favoriteState("Zu Playlist hinzufügen").isEmpty)
         precondition(DesktopBridge.playlistButton("Zur Playlist hinzufügen"))

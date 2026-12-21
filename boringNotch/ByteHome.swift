@@ -20,12 +20,6 @@ final class ByteAgenda: ObservableObject {
             .debounce(for: .milliseconds(200), scheduler: RunLoop.main)
             .sink { [weak self] _ in self?.reload() }.store(in: &subscriptions)
         Task {
-            if UserDefaults.standard.bool(forKey:"homeCalendar"), calendarAccess == .notDetermined {
-                await manager.checkCalendarAuthorization()
-            }
-            if UserDefaults.standard.bool(forKey:"homeReminders"), EKEventStore.authorizationStatus(for:.reminder) == .notDetermined {
-                await manager.checkReminderAuthorization()
-            }
             while !Task.isCancelled {
                 reload()
                 try? await Task.sleep(for: .seconds(30))
@@ -81,7 +75,7 @@ final class ByteAgenda: ObservableObject {
 struct ByteHomeSettings: View {
     @AppStorage("homeCalendar") private var calendar = false
     @AppStorage("homeReminders") private var reminders = false
-    @AppStorage("byteMoveBanners") private var moveBanners = true
+    @AppStorage("byteAlertPreview") private var previewAlerts = true
     @AppStorage("byteAlerts") private var alerts = true
     @AppStorage("byteShelfHours") private var shelfHours = 6
     @AppStorage("bytePauseMinutes") private var pauseMinutes = 10
@@ -115,8 +109,9 @@ struct ByteHomeSettings: View {
         }
         Section("Mitteilungen") {
             Toggle("App-Hinweise in der Notch",isOn:$alerts)
-            Toggle("Systembanner unter der Notch platzieren",isOn:$moveBanners).disabled(!alerts)
-            Text("Erkennt zugängliche Banner und steigende Dock-Zähler über Bedienungshilfen. Keine Nachrichtentexte. macOS kann weiterhin eigene Banner zeigen.").font(.caption).foregroundStyle(.secondary)
+            Toggle("Sichtbaren Bannertext in der Notch anzeigen",isOn:$previewAlerts).disabled(!alerts)
+            Text("Übernimmt sichtbare Vorschauen kurzzeitig über Bedienungshilfen. Texte werden nicht gespeichert. macOS kann eigene Banner zusätzlich anzeigen.").font(.caption).foregroundStyle(.secondary)
+            Button("Vorschau in der Notch testen") { ByteApps.shared.previewNotice() }.disabled(!alerts)
             Button("Mitteilungseinstellungen öffnen") {
                 if let url = URL(string:"x-apple.systempreferences:com.apple.Notifications-Settings.extension") { NSWorkspace.shared.open(url) }
             }
@@ -144,14 +139,13 @@ struct ByteHome: View {
     @AppStorage("homeShelf") private var showShelf = true
     @ObservedObject private var shelf = ShelfStateViewModel.shared
     @ObservedObject private var playback = MusicManager.shared
-    @ObservedObject private var apps = ByteApps.shared
     @ObservedObject private var monitor = MatrixAgentMonitor.shared
     @ObservedObject private var planner = ByteAgenda.shared
     @AppStorage("homeCalendar") private var calendarEnabled = false
     @AppStorage("homeMusic") private var showMusic = true
     @AppStorage("homeAgents") private var showAgents = true
     @AppStorage("homeClock") private var showClock = true
-    private var agent: MatrixAgentEvent? { agentsEnabled && showAgents ? (monitor.activity ?? apps.claude) : nil }
+    private var agent: MatrixAgentEvent? { agentsEnabled && showAgents ? monitor.activity : nil }
 
     @AppStorage("bytePauseMinutes") private var pauseMinutes = 10
     private func rows(at now:Date) -> [[HomeTile]] {
@@ -205,10 +199,13 @@ struct ByteHome: View {
             if let agent {
                 Button(action:agents) {
                     HStack(spacing:10) {
-                        AgentIndicator(event:agent).frame(width:32)
+                        AgentIcon(event:agent)
                         VStack(alignment:.leading,spacing:3) {
                             Text(agent.source).fontWeight(.medium)
-                            Text(agent.project).font(.caption).foregroundStyle(.secondary).truncationMode(.middle)
+                            HStack(spacing:4) {
+                                Text(agent.status).foregroundStyle(agent.needsApproval ? Color.orange : .mint).fixedSize()
+                                if !agent.project.isEmpty { Text("· " + agent.project).foregroundStyle(.secondary).truncationMode(.middle) }
+                            }.font(.caption)
                         }
                         Spacer(minLength:0)
                         if monitor.activeCount > 1 { Text("+\(monitor.activeCount-1)").foregroundStyle(.secondary) }

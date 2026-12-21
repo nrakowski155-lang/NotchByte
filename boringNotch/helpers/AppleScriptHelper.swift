@@ -10,7 +10,8 @@ import Foundation
 class AppleScriptHelper {
     @discardableResult
     class func execute(_ scriptText: String) async throws -> NSAppleEventDescriptor? {
-        try await withCheckedThrowingContinuation { continuation in
+        guard UserDefaults.standard.bool(forKey:"byteSetupComplete") else { throw CancellationError() }
+        return try await withCheckedThrowingContinuation { continuation in
             Task.detached(priority: .userInitiated) {
                 let script = NSAppleScript(source: scriptText)
                 var error: NSDictionary?

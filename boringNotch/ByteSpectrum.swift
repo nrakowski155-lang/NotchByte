@@ -161,6 +161,15 @@ final class ByteSpectrum: ObservableObject {
     private var centerTime = 0.0
     private var reported = -Double.infinity
     static let diagnostic = ProcessInfo.processInfo.environment["NOTCHBYTE_DIAGNOSTICS"] == "1"
+    func requestOutputAccess() async -> Bool {
+        if tap != nil { return true }
+        guard #available(macOS 14.2, *) else { return false }
+        return await Task.detached {
+            let probe = OutputTap()
+            return probe.start { _,_,_ in }
+        }.value
+    }
+
     func rendered() {
         guard Self.diagnostic, centerTime > reported else { return }
         reported = centerTime
@@ -234,11 +243,12 @@ struct ByteWave: View {
     var tint: Color = .white
     @State private var id = UUID()
     @ObservedObject private var meter = ByteSpectrum.shared
+    @AppStorage("byteSetupComplete") private var setupComplete = false
     @AppStorage("byteSpectrum") private var enabled = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        let live = playing && enabled
+        let live = playing && enabled && setupComplete
         HStack(spacing: width/18) {
             ForEach(0..<BandMeter.count, id: \.self) { i in
                 Capsule().fill(tint.opacity(0.94))

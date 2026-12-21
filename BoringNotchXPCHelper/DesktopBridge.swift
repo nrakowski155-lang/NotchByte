@@ -26,7 +26,7 @@ struct PopupRequest: Codable {
 }
 
 struct BannerSource: Codable, Hashable {
-    var aligned = false
+    var preview = ""
     let key: UInt
     let source: String
 }
@@ -67,8 +67,8 @@ enum DesktopBridge {
     }
 
     static func isStop(_ name:String, identifier:String) -> Bool {
-        ["stop response","stop generating","stop streaming","antwort stoppen","antwort abbrechen","generierung stoppen","stop generating response","antwortgenerierung stoppen","stop generation","antwort anhalten","generierung abbrechen"].contains(name)
-            || ["stop-response","stop-generating","stop-streaming","stop-response-button"].contains(identifier)
+        ["stop generation","stop generating response","stop agent","stop agent run","stop response","stop generating","stop streaming","antwort stoppen","antwort abbrechen","generierung stoppen","antwortgenerierung stoppen","antwort anhalten","generierung abbrechen"].contains(name)
+            || ["stop-agent","stop-agent-button","stop-response","stop-generating","stop-streaming","stop-response-button"].contains(identifier)
     }
 
     private static func badges(_ app:AXUIElement) -> String {
@@ -108,13 +108,6 @@ enum DesktopBridge {
         return String(decoding:data,as:UTF8.self)
     }
 
-    static func bannerPosition(window: CGRect, banner: CGRect, anchor: CGPoint) -> CGPoint? {
-        guard banner.width >= 160, banner.width <= 540, banner.height >= 30, banner.height <= 300,
-              window.insetBy(dx:-1, dy:-1).contains(banner), anchor.x.isFinite, anchor.y.isFinite else { return nil }
-        return CGPoint(x:(window.minX + anchor.x - banner.midX).rounded(),
-                       y:(window.minY + anchor.y - banner.minY).rounded())
-    }
-
     private static func frame(_ item: AXUIElement) -> CGRect? {
         guard let pos = attribute(item,"AXPosition"), let size = attribute(item,"AXSize"),
               CFGetTypeID(pos) == AXValueGetTypeID(), CFGetTypeID(size) == AXValueGetTypeID() else { return nil }
@@ -124,26 +117,11 @@ enum DesktopBridge {
         return rect
     }
 
-    private static func move(_ window: AXUIElement, to point: CGPoint) -> Bool {
-        var target = point
-        guard let value = AXValueCreate(.cgPoint,&target) else { return false }
-        return AXUIElementSetAttributeValue(window,"AXPosition" as CFString,value) == .success
-    }
-
-    private static let bannerLock = NSLock()
-    private static var placements = [UInt:(original:CGPoint, target:CGPoint, anchor:CGPoint, lastSeen:Date)]()
-
-    private static func banners(_ app:AXUIElement, anchor:CGPoint?) -> String {
-        bannerLock.lock()
-        defer { bannerLock.unlock() }
+    private static func banners(_ app:AXUIElement, preview:Bool) -> String {
         guard let windows = attribute(app,"AXWindows") as? [AXUIElement] else { return "" }
         var result = [BannerSource]()
-        let active = Set(windows.map { CFHash($0) })
-        placements = placements.filter { active.contains($0.key) }
         lazy var knownNames = Set(NSWorkspace.shared.runningApplications.compactMap(\.localizedName))
-        var next = anchor
         for window in windows.prefix(10) {
-            let key = CFHash(window)
             var queue = [window]
             var index = 0
             var groups = [AXUIElement]()
@@ -162,19 +140,12 @@ enum DesktopBridge {
                     queue.append(contentsOf:children(item).prefix(16))
                 }
             }
-            guard !panel, !groups.isEmpty else {
-                if let old = placements[key], panel || Date().timeIntervalSince(old.lastSeen) > 0.6 {
-                    if frame(window)?.origin == old.target { _ = move(window,to:old.original) }
-                    placements[key] = nil
-                }
-                continue
-            }
-            var frames = [CGRect]()
+            guard !panel else { continue }
             for group in groups {
-                if let rect = frame(group) { frames.append(rect) }
                 let identifier = attribute(group,"AXIdentifier") as? String ?? ""
                 let id = UUID(uuidString:identifier) == nil ? CFHash(group) : CFHash(identifier as CFString)
                 var source: String?
+                var lines = [String]()
                 var nodes = children(group)
                 var i = 0
                 while i < min(24,nodes.count) {
@@ -183,24 +154,18 @@ enum DesktopBridge {
                     let role = attribute(child,"AXRole") as? String
                     if role == "AXImage" {
                         let name = label(child)
-                        if knownNames.contains(name) { source = name; break }
+                        if knownNames.contains(name) { source = name }
+                    } else if preview && role == "AXStaticText" && lines.count < 4,
+                              attribute(child,"AXHidden") as? Bool != true, let rect = frame(child),
+                              let bounds = frame(group), rect.intersects(bounds),
+                              let value = attribute(child,"AXValue") as? String {
+                        let text = String(value.prefix(200)).trimmingCharacters(in:.whitespacesAndNewlines)
+                        if !text.isEmpty && !lines.contains(text) { lines.append(text) }
                     } else if role == "AXGroup" { nodes.append(contentsOf:children(child).prefix(12)) }
                 }
-                result.append(.init(key:id,source:source ?? "Mitteilungen"))
-            }
-            guard let target = next, let top = frames.min(by: { $0.minY < $1.minY }),
-                  let rect = frame(window), let point = bannerPosition(window:rect,banner:top,anchor:target) else { continue }
-            if abs(top.midX-target.x) <= 2 && abs(top.minY-target.y) <= 2 {
-                result[result.count-groups.count].aligned = true
-            }
-            let old = placements[key]
-            // Some macOS versions report the old child frame during a window animation.
-            let positioned = old?.target == rect.origin
-            let destination = positioned && old?.anchor == target ? rect.origin : point
-            if rect.origin == destination || move(window,to:destination) {
-                let original = positioned ? (old?.original ?? rect.origin) : rect.origin
-                placements[key] = (original,destination,target,Date())
-                next?.y += (frames.map(\.maxY).max() ?? top.maxY) - top.minY + 6
+                if source == nil, let first = lines.first, knownNames.contains(first) { source = first }
+                let text = lines.filter { $0 != source }.joined(separator:" · ")
+                result.append(.init(preview:String(text.prefix(240)),key:id,source:source ?? "Mitteilungen"))
             }
         }
         return encoded(result)
@@ -367,8 +332,7 @@ enum DesktopBridge {
         AXUIElementSetMessagingTimeout(app, 0.18)
         if action == "badges", id == "com.apple.dock" { return badges(app) }
         if action == "banners", id == "com.apple.notificationcenterui" {
-            let target = Double(title).flatMap { x in Double(artist).map { CGPoint(x:x,y:$0) } }
-            return banners(app,anchor:target)
+            return banners(app,preview:title == "preview")
         }
         guard !id.hasPrefix("com.apple."), !id.hasPrefix("app.notchbyte.") else { return "" }
         if ["menus","performMenu","popup"].contains(action) {
@@ -393,10 +357,12 @@ enum DesktopBridge {
             return encoded(items.enumerated().map { menu($0.element,index:$0.offset,drive:drive,owner:owner).0 })
         }
         let spotify = id == "com.spotify.client" && ["saved","save"].contains(action) && !title.isEmpty
-        guard spotify || (id == "com.anthropic.claudefordesktop" && action == "working") else { return "" }
-        AXUIElementSetAttributeValue(app,"AXManualAccessibility" as CFString,kCFBooleanTrue)
+        guard spotify || action == "working" else { return "" }
+        if spotify || id == "com.anthropic.claudefordesktop" {
+            AXUIElementSetAttributeValue(app,"AXManualAccessibility" as CFString,kCFBooleanTrue)
+        }
         guard let windows = attribute(app,"AXWindows") as? [AXUIElement] else { return "" }
-        let limit = Date().addingTimeInterval(1.4)
+        let limit = Date().addingTimeInterval(spotify || id == "com.anthropic.claudefordesktop" ? 1.4 : 0.28)
         var queue = windows.map { ($0, false) }
         var idle = false
         var index = 0
@@ -411,7 +377,8 @@ enum DesktopBridge {
             if role == "AXButton" {
                 if !spotify {
                     let identifier = attribute(node,"AXIdentifier") as? String ?? ""
-                    if isStop(name,identifier:identifier) { return "working" }
+                    if isStop(name,identifier:identifier.lowercased()), attribute(node,"AXEnabled") as? Bool != false,
+                       attribute(node,"AXHidden") as? Bool != true { return "working" }
                     if ["send message","send","nachricht senden","senden"].contains(name) { idle = true }
                 } else if matched {
                     let state = favoriteState(name)

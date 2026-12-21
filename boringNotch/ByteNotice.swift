@@ -17,6 +17,8 @@ struct ByteNotice {
 struct ByteAlert: Equatable {
     let source: String
     let count: Int
+    var preview = ""
+    var isDemo = false
     var mail: Bool { ["mail","outlook","microsoft outlook","spark","airmail","thunderbird","gmail"].contains(source.lowercased()) }
     var label: String {
         if mail { return count == 1 ? "Neue E-Mail" : "\(count) neue E-Mails" }

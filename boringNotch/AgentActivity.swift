@@ -46,7 +46,21 @@ struct MatrixAgentEvent: Decodable, Identifiable, Equatable, Sendable {
         return 0
     }
 
+    static func live(_ sessions:[Self], desktop:[Self], now:Date) -> [Self] {
+        var items = sessions.filter { ($0.working || $0.needsApproval) && $0.priority(at:now) > 0 }
+        let sources = Set(items.map { $0.source.lowercased() })
+        items += desktop.filter { $0.working && !sources.contains($0.source.lowercased()) }
+        return items.sorted {
+            if $0.needsApproval != $1.needsApproval { return $0.needsApproval }
+            if $0.timestamp != $1.timestamp { return $0.timestamp > $1.timestamp }
+            return $0.id < $1.id
+        }
+    }
+
     @MainActor var client: NSRunningApplication? {
+        if session.hasPrefix("app:") {
+            return NSRunningApplication.runningApplications(withBundleIdentifier:String(session.dropFirst(4))).first
+        }
         guard let bundle = ["Codex": "com.openai.codex", "Claude Code": "com.anthropic.claudefordesktop",
                             "Cursor": "com.todesktop.230313mzl4w4u92"][source] else { return nil }
         return NSRunningApplication.runningApplications(withBundleIdentifier: bundle).first
@@ -182,7 +196,7 @@ actor AgentEventReader {
 @MainActor
 final class MatrixAgentMonitor: ObservableObject {
     static let shared = MatrixAgentMonitor()
-    static let sources = ["Codex", "Claude Code"]
+    var desktopEvents = [MatrixAgentEvent]()
     @Published private(set) var events: [MatrixAgentEvent] = []
     @Published private(set) var activity: MatrixAgentEvent?
     @Published private(set) var activeCount = 0
@@ -200,8 +214,8 @@ final class MatrixAgentMonitor: ObservableObject {
                 let now = Date()
                 let enabled = UserDefaults.standard.object(forKey: "byteAgents") as? Bool ?? true
                 let recent = enabled ? await reader.read(at: now) : []
-                let live = recent.filter { $0.priority(at: now) > 0 }
-                if events != recent { events = recent }
+                let live = enabled ? MatrixAgentEvent.live(recent,desktop:desktopEvents,now:now) : []
+                if events != live { events = live }
                 if activity != live.first { activity = live.first }
                 if activeCount != live.count { activeCount = live.count }
                 try? await Task.sleep(for: .seconds(1))

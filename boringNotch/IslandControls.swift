@@ -120,6 +120,16 @@ struct AgentIndicator: View {
     }
 }
 
+struct AgentIcon: View {
+    let event: MatrixAgentEvent
+    var body: some View {
+        Group {
+            if let icon = event.client?.icon { Image(nsImage:icon).resizable().scaledToFit() }
+            else { Image(systemName:"terminal").font(.title3) }
+        }.frame(width:32,height:32).accessibilityHidden(true)
+    }
+}
+
 struct MatrixAgentView: View {
     @Binding var atEnd: Bool
     @State private var viewport: CGFloat = 0
@@ -130,30 +140,7 @@ struct MatrixAgentView: View {
     var body: some View {
         ScrollView {
             LazyVStack(spacing: 5) {
-                ForEach(monitor.events) { event in
-                    row(source: event.source, event: event)
-                }
-                ForEach(apps.availableAI) { app in
-                    Button(action: app.open) {
-                        HStack(spacing: 12) {
-                            Image(nsImage: app.icon).resizable().frame(width: 34,height: 34)
-                            Text(app.name).font(.headline)
-                            Spacer()
-                            if app.id == "com.anthropic.claudefordesktop", let event = apps.claude {
-                                AgentIndicator(event:event)
-                            } else if app.id == "com.anthropic.claudefordesktop" {
-                                Text(apps.claudeIdle ? "Bereit" : "Status unbekannt").foregroundStyle(.secondary)
-                            } else { Text("App geöffnet").foregroundStyle(.secondary) }
-                            Image(systemName:"arrow.up.right").font(.caption)
-                        }.padding(.horizontal,14).frame(height:55)
-                         .background(.white.opacity(0.066),in: RoundedRectangle(cornerRadius:14))
-                    }.buttonStyle(.plain)
-                }
-                ForEach(MatrixAgentMonitor.sources, id: \.self) { source in
-                    if !monitor.events.contains(where: { $0.source == source }) {
-                        row(source: source, event: nil)
-                    }
-                }
+                ForEach(monitor.events) { event in row(event) }
             }
             .padding(.vertical, 4)
             .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named("agentScroll")).maxY } action: { y in
@@ -169,49 +156,23 @@ struct MatrixAgentView: View {
         .scrollIndicators(.automatic)
     }
 
-    private func row(source: String, event: MatrixAgentEvent?) -> some View {
-        let client = event?.client
-        return Button {
-            client?.activate()
-        } label: {
-            HStack(spacing: 12) {
-                Image(systemName: source == "Codex" ? "chevron.left.forwardslash.chevron.right" : "asterisk")
-                    .font(.system(size: 15, weight: .semibold))
-                    .frame(width: 34, height: 34)
-                    .background(.white.opacity(0.09), in: RoundedRectangle(cornerRadius: 10))
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(source).font(.system(size: 14, weight: .semibold))
-                    if let event {
-                        HStack(spacing: 5) {
-                            if !event.project.isEmpty {
-                                Text(event.project).lineLimit(1).truncationMode(.middle)
-                                Text("·")
-                            }
-                            Text(event.timestamp, style: .time).monospacedDigit()
-                        }
-                        .font(.system(size: 12))
-                        .foregroundStyle(.secondary)
+    private func row(_ event:MatrixAgentEvent) -> some View {
+        let client = event.client
+        return Button { client?.activate() } label: {
+            HStack(spacing:10) {
+                AgentIcon(event:event)
+                VStack(alignment:.leading,spacing:3) {
+                    Text(event.source).font(.system(size:13,weight:.semibold)).lineLimit(1)
+                    if !event.project.isEmpty {
+                        Text(event.project).font(.caption).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
                     }
                 }
-                Spacer(minLength: 8)
-                if let event {
-                    AgentIndicator(event: event)
-                    if client != nil {
-                        Image(systemName: "arrow.up.right").font(.caption).foregroundStyle(.secondary)
-                    }
-                } else {
-                    Text("Wartet auf Sitzung").font(.system(size: 12)).foregroundStyle(.secondary)
-                }
-            }
-            .padding(.horizontal, 14)
-            .frame(height: 55)
-            .background(.white.opacity(0.066), in: RoundedRectangle(cornerRadius: 14))
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .allowsHitTesting(client != nil)
-        .accessibilityRemoveTraits(client == nil ? .isButton : [])
-        .help(client.map { "\($0.localizedName ?? source) anzeigen" } ?? source)
+                Spacer(minLength:6)
+                AgentIndicator(event:event)
+            }.padding(.horizontal,12).frame(height:55)
+                .background(.white.opacity(0.07),in:RoundedRectangle(cornerRadius:14))
+                .contentShape(Rectangle())
+        }.buttonStyle(.plain).allowsHitTesting(client != nil)
     }
 }
 
