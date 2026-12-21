@@ -1,5 +1,13 @@
 # NotchByte – Änderungen
 
+## Neu in 2.17
+
+- Die Einstellungen haben eine gruppierte Seitenleiste mit Suche, ein veränderbares Fenster und eine eigene Seite für Zugriffe.
+- Home enthält den Karteneditor, die Dauer für pausierte Medien und einen Timer mit wählbarem Signalton und Hörprobe.
+- Einzelne Menüleisten-Apps lassen sich bei aktiver automatischer Erkennung ausblenden.
+- Kalender und Aufgaben fragen beim Aufrufen der Einstellungen keine Zugriffe mehr an. Die Auswahl der Listen und die Vorlaufzeit für Termine stehen zusammen.
+- Die Anzeige für Lautstärke und Helligkeit zeigt nur passende Optionen. Ein Wechsel der Anzeige behält die gewählten Farben und Effekte.
+
 ## Neu in 2.16
 
 - Der Agentenreiter erscheint nur für aktive Aufgaben und Freigaben. Home zeigt App, Status und Projekt getrennt an.

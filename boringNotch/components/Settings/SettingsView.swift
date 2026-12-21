@@ -14,127 +14,166 @@ import Sparkle
 import SwiftUI
 import SwiftUIIntrospect
 
-struct SettingsView: View {
-    @AppStorage("byteLaunchSpotify") var launchSpotify = false
-    @State private var selectedTab = "NotchByte"
-    @State private var accentColorUpdateTrigger = UUID()
+private enum PreferencePage: String, CaseIterable, Identifiable {
+    case home = "Home", features = "Funktionen", general = "Allgemein", appearance = "Darstellung"
+    case media = "Medien", calendar = "Kalender & Aufgaben", shelf = "Dateiablage", apps = "Menüleisten-Apps"
+    case notices = "Mitteilungen", hud = "Lautstärke & Helligkeit", battery = "Batterie"
+    case shortcuts = "Tastaturkürzel", permissions = "Zugriffe", advanced = "Erweitert", about = "Über NotchByte"
+    var id: String { rawValue }
 
+    var info: (icon:String, color:Color, words:String) {
+        switch self {
+        case .home: ("house.fill",.teal,"Anordnung Reihenfolge Bearbeiten Timer Dauer Klang Ton Notiz Uhr")
+        case .features: ("square.grid.2x2.fill",.indigo,"Agenten KI Codex Claude Mikrofon Teleprompter Musik App-Kürzel Dateiablage")
+        case .general: ("gearshape.fill",.gray,"Start Login Anmelden Menüleiste Hover Maus Gesten Bildschirm Display Monitor Höhe Größe")
+        case .appearance: ("paintbrush.fill",.purple,"Kamera Spiegel Animation Lottie Cover Spektrum Tabs Farbe")
+        case .media: ("play.fill",.pink,"Musik Spotify Apple Music Wiedergabe Pause Audio Frequenzen Zeitkorrektur Bluetooth Lyrics Lautstärke")
+        case .calendar: ("calendar",.red,"Erinnerungen Listen Termine Ereignisse Meetings Vorlauf Hinweise")
+        case .shelf: ("tray.fill",.blue,"Dateien Entfernen Frist Stunden Drag Drop Teilen AirDrop")
+        case .apps: ("menubar.rectangle",.indigo,"OneDrive ChatGPT App-Kürzel Symbole automatisch ausblenden")
+        case .notices: ("bell.fill",.red,"Benachrichtigungen Vorschau Nachricht Banner Mail Hinweise")
+        case .hud: ("sun.max.fill",.orange,"HUDs Ton Medientasten Display Prozent Balken")
+        case .battery: ("battery.100",.green,"Akku Strom Ladezustand Prozent")
+        case .shortcuts: ("keyboard.fill",.gray,"Tasten Hotkeys Shortcuts Tastenkombination")
+        case .permissions: ("hand.raised.fill",.blue,"Zugriff Berechtigungen Datenschutz Freigabe Bedienungshilfen Kamera Mikrofon Spracherkennung Systemaudio Automation")
+        case .advanced: ("slider.horizontal.3",.gray,"Akzentfarbe Schatten Ecken Fenster Sperrbildschirm Bildschirmaufnahme")
+        case .about: ("info.circle.fill",.teal,"Version GitHub Lizenz Onboarding Einrichtung")
+        }
+    }
+
+    static let groups: [(String,[Self])] = [
+        ("NotchByte",[.home,.features,.general,.appearance]),
+        ("Inhalte",[.media,.calendar,.shelf,.apps,.notices]),
+        ("System",[.hud,.battery,.shortcuts,.permissions,.advanced,.about])
+    ]
+    func matches(_ text:String) -> Bool {
+        let terms = rawValue + " " + info.words
+        return text.split(whereSeparator:\.isWhitespace).allSatisfy { terms.localizedStandardContains(String($0)) }
+    }
+}
+
+struct SettingsView: View {
+    @AppStorage("byteSettingsPage") private var selection:PreferencePage = .home
+    @State private var query = ""
+    @FocusState private var searching:Bool
+    @State private var accentColorUpdateTrigger = UUID()
+    @State private var requesting = false
     let updaterController: SPUStandardUpdaterController?
 
     init(updaterController: SPUStandardUpdaterController? = nil) {
         self.updaterController = updaterController
     }
 
+    private var results:[PreferencePage] { PreferencePage.allCases.filter { $0.matches(query) } }
+    private var page:PreferencePage {
+        if query.isEmpty || results.contains(selection) { return selection }
+        return results.first(where:{ $0.rawValue.localizedStandardContains(query) }) ?? results.first ?? selection
+    }
+
     var body: some View {
         NavigationSplitView {
-            List(selection: $selectedTab) {
-                NavigationLink(value: "NotchByte") {
-                    Label { Text("NotchByte") } icon: { Image("ByteMenu").renderingMode(.template) }
-                }
-                NavigationLink(value: "General") {
-                    Label("General", systemImage: "gear")
-                }
-                NavigationLink(value: "Appearance") {
-                    Label("Appearance", systemImage: "eye")
-                }
-                NavigationLink(value: "Media") {
-                    Label("Media", systemImage: "play.laptopcomputer")
-                }
-                NavigationLink(value: "Calendar") {
-                    Label("Calendar", systemImage: "calendar")
-                }
-                NavigationLink(value: "HUD") {
-                    Label("HUDs", systemImage: "dial.medium.fill")
-                }
-                NavigationLink(value: "Battery") {
-                    Label("Battery", systemImage: "battery.100.bolt")
-                }
-//                NavigationLink(value: "Downloads") {
-//                    Label("Downloads", systemImage: "square.and.arrow.down")
-//                }
-                NavigationLink(value: "Shelf") {
-                    Label("Shelf", systemImage: "books.vertical")
-                }
-                NavigationLink(value: "Shortcuts") {
-                    Label("Shortcuts", systemImage: "keyboard")
-                }
-                // NavigationLink(value: "Extensions") {
-                //     Label("Extensions", systemImage: "puzzlepiece.extension")
-                // }
-                NavigationLink(value: "Advanced") {
-                    Label("Advanced", systemImage: "gearshape.2")
-                }
-                NavigationLink(value: "About") {
-                    Label("About", systemImage: "info.circle")
-                }
+            VStack(spacing:4) {
+                HStack(spacing:6) {
+                    Image(systemName:"magnifyingglass").foregroundStyle(.secondary)
+                    TextField("Einstellungen suchen",text:$query).textFieldStyle(.plain).disabled(requesting)
+                        .focused($searching).onSubmit {
+                            if !results.isEmpty { selection = page; query = ""; searching = false }
+                        }
+                    if !query.isEmpty {
+                        Button { query = "" } label: { Image(systemName:"xmark.circle.fill") }
+                            .buttonStyle(.plain).foregroundStyle(.secondary).accessibilityLabel("Suche löschen")
+                    }
+                }.disabled(requesting).padding(.horizontal,9).frame(height:30)
+                    .background(.secondary.opacity(0.1),in:RoundedRectangle(cornerRadius:9))
+                    .padding(.horizontal,12).padding(.top,8)
+                List(selection:Binding<PreferencePage?>(get:{ results.isEmpty ? nil : page },set:{ value in
+                    if let value { selection = value }
+                })) {
+                    ForEach(PreferencePage.groups,id:\.0) { group in
+                        let pages = group.1.filter { $0.matches(query) }
+                        if !pages.isEmpty {
+                            Section(group.0) {
+                                ForEach(pages) { item in
+                                    HStack(spacing:8) {
+                                        Image(systemName:item.info.icon).font(.system(size:12,weight:.semibold))
+                                            .foregroundStyle(.white).frame(width:23,height:23)
+                                            .background(item.info.color.gradient,in:RoundedRectangle(cornerRadius:6))
+                                        Text(item.rawValue).lineLimit(1).minimumScaleFactor(0.86)
+                                    }.padding(.vertical,1).tag(item)
+                                }
+                            }
+                        }
+                    }
+                }.listStyle(.sidebar).disabled(requesting)
             }
-            .listStyle(SidebarListStyle())
-            .tint(.effectiveAccent)
-            .toolbar(removing: .sidebarToggle)
-            .navigationSplitViewColumnWidth(200)
+            .navigationSplitViewColumnWidth(min:216,ideal:231,max:265)
+            .toolbar(removing:.sidebarToggle)
+            .background {
+                Button("Suchen") { searching = true }.keyboardShortcut("f",modifiers:.command)
+                    .frame(width:0,height:0).clipped().opacity(0).accessibilityHidden(true)
+            }
         } detail: {
             Group {
-                switch selectedTab {
-                case "NotchByte":
-                    Form {
-                        Section {
-                            HStack {
-                                Image("ByteLogo").resizable().frame(width: 64,height:64)
-                                Text("NotchByte").font(.title2.bold())
-                                Spacer()
-                                Button("Einrichten …") { ByteSetup.shared.show() }
-                            }
-                            ByteModules().padding(.vertical, 6)
-                            Toggle("Spotify beim Öffnen von Medien starten, wenn nichts läuft", isOn: $launchSpotify)
-                        }
-                        ByteHomeSettings()
-                        ByteAppSettings()
-                    }.navigationTitle("NotchByte")
-                case "General":
-                    GeneralSettings()
-                case "Appearance":
-                    Appearance()
-                case "Media":
-                    Media()
-                case "Calendar":
-                    CalendarSettings()
-                case "HUD":
-                    HUD()
-                case "Battery":
-                    Charge()
-                case "Shelf":
-                    Shelf()
-                case "Shortcuts":
-                    Shortcuts()
-                case "Extensions":
-                    GeneralSettings()
-                case "Advanced":
-                    Advanced()
-                case "About":
-                    About()
-                default:
-                    GeneralSettings()
+                if results.isEmpty {
+                    ContentUnavailableView.search(text:query)
+                } else {
+                    detail(page).id(page).navigationTitle(page.rawValue)
                 }
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }.frame(maxWidth:.infinity,maxHeight:.infinity)
         }
         .navigationSplitViewStyle(.balanced)
-        .toolbar(removing: .sidebarToggle)
-        .toolbar {
-            ToolbarItem(placement: .principal) {
-                Text("")
-                    .frame(width: 0, height: 0)
-                    .accessibilityHidden(true)
-            }
-        }
+        .toolbar(removing:.sidebarToggle)
         .formStyle(.grouped)
-        .frame(width: 700)
-        .background(Color(NSColor.windowBackgroundColor))
+        .frame(minWidth:790,idealWidth:866,minHeight:540,idealHeight:695)
         .tint(.effectiveAccent)
         .id(accentColorUpdateTrigger)
         .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("AccentColorChanged"))) { _ in
             accentColorUpdateTrigger = UUID()
         }
+    }
+
+    @ViewBuilder private func detail(_ page:PreferencePage) -> some View {
+        switch page {
+        case .home: ByteHomeSettings()
+        case .features:
+            Form {
+                Section {
+                    ByteModules().padding(.vertical,4)
+                } header: { Text("Funktionen der Notch") }
+                footer: { Text("Agenten erscheinen nur während der Arbeit oder bei einer offenen Freigabe. Die Anordnung der Karten änderst du unter Home.") }
+                Section {
+                    shortcut(.permissions,"Zugriffe prüfen")
+                    shortcut(.home,"Home anpassen")
+                }
+            }
+        case .general: GeneralSettings()
+        case .appearance: Appearance()
+        case .media: Media()
+        case .calendar: CalendarSettings()
+        case .shelf: Shelf()
+        case .apps: Form { ByteAppSettings() }
+        case .notices: Form { NoticeSettings() }
+        case .hud: HUD()
+        case .battery: Charge()
+        case .shortcuts: Shortcuts()
+        case .permissions:
+            Form {
+                Section { BytePermissions(busy:$requesting,embedded:true).padding(.vertical,4) }
+                Section { Button("Einrichtung wiederholen …") { ByteSetup.shared.show() }.disabled(requesting) }
+            }
+        case .advanced: Advanced()
+        case .about: About()
+        }
+    }
+
+    private func shortcut(_ item:PreferencePage,_ title:String) -> some View {
+        Button { query = ""; selection = item } label: {
+            HStack {
+                Label(title,systemImage:item.info.icon)
+                Spacer()
+                Image(systemName:"chevron.right").foregroundStyle(.secondary)
+            }.contentShape(Rectangle())
+        }.buttonStyle(.plain)
     }
 }
 
@@ -143,7 +182,6 @@ struct GeneralSettings: View {
         guard let uuid = screen.displayUUID else { return nil }
         return (uuid, screen.localizedName)
     }
-    @EnvironmentObject var vm: BoringViewModel
     @ObservedObject var coordinator = BoringViewCoordinator.shared
 
     @Default(.mirrorShape) var mirrorShape
@@ -183,7 +221,7 @@ struct GeneralSettings: View {
                         Text(screen.name).tag(screen.uuid as String?)
                     }
                 }
-                .onChange(of: NSScreen.screens) {
+                .onReceive(NotificationCenter.default.publisher(for:NSApplication.didChangeScreenParametersNotification)) { _ in
                     screens = NSScreen.screens.compactMap { screen in
                         guard let uuid = screen.displayUUID else { return nil }
                         return (uuid, screen.localizedName)
@@ -274,12 +312,6 @@ struct GeneralSettings: View {
 
             gestureControls()
         }
-        .toolbar {
-            Button("Quit app") {
-                NSApp.terminate(self)
-            }
-            .controlSize(.extraLarge)
-        }
         .accentColor(.effectiveAccent)
         .navigationTitle("General")
         .onChange(of: openNotchOnHover) {
@@ -297,8 +329,6 @@ struct GeneralSettings: View {
             }
                 .disabled(!openNotchOnHover)
             if enableGestures {
-                Toggle("Change media with horizontal gestures", isOn: .constant(false))
-                    .disabled(true)
                 Defaults.Toggle(key: .closeGestureEnabled) {
                     Text("Close gesture")
                 }
@@ -315,14 +345,9 @@ struct GeneralSettings: View {
                 }
             }
         } header: {
-            HStack {
-                Text("Gesture control")
-                customBadge(text: "Beta")
-            }
+            Text("Gesten")
         } footer: {
-            Text(
-                "Two-finger swipe up on notch to close, two-finger swipe down on notch to open when **Open notch on hover** option is disabled"
-            )
+            Text("Mit zwei Fingern nach oben schließen. Wenn das Öffnen per Maus deaktiviert ist, öffnet ein Wisch nach unten die Notch.")
             .multilineTextAlignment(.trailing)
             .foregroundStyle(.secondary)
             .font(.caption)
@@ -381,11 +406,6 @@ struct Charge: View {
                 }
             } header: {
                 Text("Battery Information")
-            }
-        }
-        .onAppear {
-            Task { @MainActor in
-                await XPCHelperClient.shared.isAccessibilityAuthorized()
             }
         }
         .accentColor(.effectiveAccent)
@@ -474,7 +494,7 @@ struct Charge: View {
 //}
 
 struct HUD: View {
-    @EnvironmentObject var vm: BoringViewModel
+    @Default(.showOpenNotchHUD) private var showOpenHUD
     @Default(.inlineHUD) var inlineHUD
     @Default(.enableGradient) var enableGradient
     @Default(.optionKeyAction) var optionKeyAction
@@ -489,8 +509,8 @@ struct HUD: View {
             Section {
                 Toggle("Lautstärke und Helligkeit in der Notch", isOn: $hudReplacement)
                     .toggleStyle(.switch)
-                if !accessibilityAuthorized {
-                    Text("Ohne Zugriff kann zusätzlich das Apple-HUD erscheinen. Prüfe unter Datenschutz & Sicherheit die Freigabe für NotchByte unter „Umgehen von Schutzfunktionen für System und Apps“ oder „Bedienungshilfen“.")
+                if hudReplacement && !accessibilityAuthorized {
+                    Text("Erlaube NotchByte den Zugriff auf die Bedienungshilfen, damit die Medientasten die Notch steuern.")
                         .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                     HStack {
                         Button(checking ? "Prüfe …" : "Zugriff anfragen") {
@@ -498,7 +518,7 @@ struct HUD: View {
                             Task {
                                 accessibilityAuthorized = await XPCHelperClient.shared.ensureAccessibilityAuthorization(promptIfNeeded: true)
                                 checking = false
-                                if !accessibilityAuthorized { openPrivacy() }
+                                if hudReplacement && !accessibilityAuthorized { openPrivacy() }
                             }
                         }.disabled(checking).buttonStyle(.borderedProminent)
                         Button("Systemeinstellungen", action: openPrivacy)
@@ -506,7 +526,7 @@ struct HUD: View {
                 } else if hudReplacement && !interceptor.listening {
                     Text("Die Medientasten sind noch nicht verbunden. Prüfe den Zugriff oder starte NotchByte neu.")
                     Button("Erneut verbinden") { Task { await interceptor.start() } }
-                } else {
+                } else if hudReplacement {
                     Label(interceptor.listening ? "Medientasten verbunden" : "Zugriff erlaubt", systemImage:"checkmark.circle.fill")
                         .foregroundStyle(.green)
                 }
@@ -523,72 +543,39 @@ struct HUD: View {
                 }
             }
 
-            Section {
-                Picker("Option key behaviour", selection: $optionKeyAction) {
-                    ForEach(OptionKeyAction.allCases) { opt in
-                        Text(opt.rawValue).tag(opt)
-                    }
-                }
-                
-                Picker("Progress bar style", selection: $enableGradient) {
-                    Text("Hierarchical")
-                        .tag(false)
-                    Text("Gradient")
-                        .tag(true)
-                }
-                Defaults.Toggle(key: .systemEventIndicatorShadow) {
-                    Text("Enable glowing effect")
-                }
-                Defaults.Toggle(key: .systemEventIndicatorUseAccent) {
-                    Text("Tint progress bar with accent color")
-                }
-            } header: {
-                Text("General")
-            }
-            .disabled(!hudReplacement)
-            
-            Section {
-                Defaults.Toggle(key: .showOpenNotchHUD) {
-                    Text("Show HUD in open notch")
-                }
-                Defaults.Toggle(key: .showOpenNotchHUDPercentage) {
-                    Text("Show percentage")
-                }
-                .disabled(!Defaults[.showOpenNotchHUD])
-            } header: {
-                HStack {
-                    Text("Open Notch")
-                    customBadge(text: "Beta")
-                }
-            }
-            .disabled(!hudReplacement)
-            
-            Section {
-                Picker("HUD style", selection: $inlineHUD) {
-                    Text("Default")
-                        .tag(false)
-                    Text("Notch · ausfahren")
-                        .tag(true)
-                }
-                .onChange(of: Defaults[.inlineHUD]) {
-                    if Defaults[.inlineHUD] {
-                        withAnimation {
-                            Defaults[.systemEventIndicatorShadow] = false
-                            Defaults[.enableGradient] = false
+            if hudReplacement {
+                Section("Geschlossene Notch") {
+                    Picker("Anzeige",selection:$inlineHUD) {
+                        Text("In der Notch").tag(true)
+                        Text("Separater Balken").tag(false)
+                    }.pickerStyle(.segmented)
+                    Defaults.Toggle(key:.showClosedNotchHUDPercentage) { Text("Prozentwert anzeigen") }
+                    if !inlineHUD {
+                        Picker("Balken",selection:$enableGradient) {
+                            Text("Einfarbig").tag(false)
+                            Text("Verlauf").tag(true)
                         }
+                        Defaults.Toggle(key:.systemEventIndicatorUseAccent) { Text("Akzentfarbe verwenden") }
+                        Defaults.Toggle(key:.systemEventIndicatorShadow) { Text("Leuchteffekt") }
                     }
                 }
-                
-                Defaults.Toggle(key: .showClosedNotchHUDPercentage) {
-                    Text("Show percentage")
+                Section("Geöffnete Notch") {
+                    Defaults.Toggle(key:.showOpenNotchHUD) { Text("Auch bei geöffneter Notch anzeigen") }
+                    if showOpenHUD {
+                        Defaults.Toggle(key:.showOpenNotchHUDPercentage) { Text("Prozentwert anzeigen") }
+                    }
                 }
-            } header: {
-                Text("Closed Notch")
+                Section("Tastatur") {
+                    Picker("Mit gedrückter Wahltaste (⌥)",selection:$optionKeyAction) {
+                        Text("Systemeinstellungen öffnen").tag(OptionKeyAction.openSettings)
+                        Text("Anzeige einblenden").tag(OptionKeyAction.showHUD)
+                        Text("Keine Aktion").tag(OptionKeyAction.none)
+                    }
+                }
             }
-            .disabled(!Defaults[.hudReplacement])
         }
         .accentColor(.effectiveAccent)
-        .navigationTitle("HUDs")
+        .navigationTitle("Lautstärke & Helligkeit")
         .task {
             while !Task.isCancelled {
                 accessibilityAuthorized = await XPCHelperClient.shared.isAccessibilityAuthorized()
@@ -605,6 +592,7 @@ struct HUD: View {
 }
 
 struct Media: View {
+    @AppStorage("byteLaunchSpotify") private var launchSpotify = false
     @Default(.waitInterval) var waitInterval
     @Default(.mediaController) var mediaController
     @ObservedObject var coordinator = BoringViewCoordinator.shared
@@ -617,6 +605,7 @@ struct Media: View {
     var body: some View {
         Form {
             Section {
+                Toggle("Bei leerer Wiedergabe Spotify öffnen",isOn:$launchSpotify)
                 Picker("Music Source", selection: $mediaController) {
                     ForEach(availableMediaControllers) { controller in
                         Text(controller.rawValue).tag(controller)
@@ -644,9 +633,7 @@ struct Media: View {
                         .foregroundColor(.blue)  // Ensures it's visibly a link
                     }
                 } else {
-                    Text(
-                        "'Now Playing' was the only option on previous versions and works with all media apps."
-                    )
+                    Text("Mit „Now Playing“ folgt die Notch der aktuellen Wiedergabe auf dem Mac.")
                     .foregroundStyle(.secondary)
                     .font(.caption)
                 }
@@ -690,6 +677,7 @@ struct Media: View {
                 Text("Media playback live activity")
             }
             
+            MediaAudioSettings()
             Section {
                 MusicSlotConfigurationView()
                 Defaults.Toggle(key: .enableLyrics) {
@@ -707,7 +695,7 @@ struct Media: View {
             }
         }
         .accentColor(.effectiveAccent)
-        .navigationTitle("Media")
+        .navigationTitle("Medien")
     }
 
     // Only show controller options that are available on this macOS version
@@ -721,123 +709,69 @@ struct Media: View {
 }
 
 struct CalendarSettings: View {
-    @ObservedObject private var calendarManager = CalendarManager.shared
-    @AppStorage("homeCalendar") var showCalendar = false
-    @AppStorage("homeReminders") var showTasks = false
+    @ObservedObject private var manager = CalendarManager.shared
+    @AppStorage("homeCalendar") private var calendar = false
+    @AppStorage("homeReminders") private var tasks = false
+    @AppStorage("byteLead") private var lead = 5
+    @State private var calendarAccess = EKEventStore.authorizationStatus(for:.event)
+    @State private var taskAccess = EKEventStore.authorizationStatus(for:.reminder)
+
+    private func refresh() async {
+        calendarAccess = EKEventStore.authorizationStatus(for:.event)
+        taskAccess = EKEventStore.authorizationStatus(for:.reminder)
+        await manager.reloadCalendarAndReminderLists()
+        ByteAgenda.shared.reload()
+    }
+
+    @ViewBuilder private func lists(_ reminders:Bool) -> some View {
+        let access = reminders ? taskAccess : calendarAccess
+        let sources = reminders ? manager.reminderLists : manager.eventCalendars
+        if access == .fullAccess {
+            if sources.isEmpty { Text("Keine Listen verfügbar").foregroundStyle(.secondary) }
+            ForEach(sources,id:\.id) { source in
+                Toggle(isOn:Binding(get:{ manager.getCalendarSelected(source) },set:{ enabled in
+                    Task { await manager.setCalendarSelected(source,isSelected:enabled); ByteAgenda.shared.reload() }
+                })) {
+                    HStack { Circle().fill(Color(nsColor:source.color)).frame(width:9,height:9); Text(source.title) }
+                }
+            }
+        } else {
+            Button(access == .notDetermined ? "Zugriff anfragen …" : "In Systemeinstellungen öffnen …") {
+                if access == .notDetermined {
+                    Task {
+                        if reminders { await manager.checkReminderAuthorization() }
+                        else { await manager.checkCalendarAuthorization() }
+                        await refresh()
+                    }
+                } else {
+                    let pane = reminders ? "Reminders" : "Calendars"
+                    if let url = URL(string:"x-apple.systempreferences:com.apple.preference.security?Privacy_" + pane) { NSWorkspace.shared.open(url) }
+                }
+            }
+        }
+    }
 
     var body: some View {
         Form {
-            Toggle("Kalender auf Home", isOn:$showCalendar).onChange(of:showCalendar) { _, flag in
-                Task {
-                    if flag { await calendarManager.checkCalendarAuthorization() }
-                    ByteAgenda.shared.reload()
-                }
-            }
-            Toggle("Erinnerungen auf Home",isOn:$showTasks).onChange(of:showTasks) { _, flag in
-                Task {
-                    if flag { await calendarManager.checkReminderAuthorization() }
-                    ByteAgenda.shared.reload()
-                }
-            }
-            Section(header: Text("Calendars")) {
-                if calendarManager.calendarAuthorizationStatus != .fullAccess {
-                    Text("Calendar access is denied. Please enable it in System Settings.")
-                        .foregroundColor(.red)
-                        .multilineTextAlignment(.center)
-                        .padding()
-                    Button("Open Calendar Settings") {
-                        if let settingsURL = URL(
-                            string:
-                                "x-apple.systempreferences:com.apple.preference.security?Privacy_Calendars"
-                        ) {
-                            NSWorkspace.shared.open(settingsURL)
-                        }
-                    }
-                } else {
-                    List {
-                        ForEach(calendarManager.eventCalendars, id: \.id) { calendar in
-                            Toggle(
-                                isOn: Binding(
-                                    get: { calendarManager.getCalendarSelected(calendar) },
-                                    set: { isSelected in
-                                        Task {
-                                            await calendarManager.setCalendarSelected(
-                                                calendar, isSelected: isSelected)
-                                        }
-                                    }
-                                )
-                            ) {
-                                Text(calendar.title)
-                            }
-                            .accentColor(lighterColor(from: calendar.color))
-                            .disabled(!showCalendar)
-                        }
+            Section("Auf Home") {
+                Toggle("Nächsten Termin anzeigen",isOn:$calendar)
+                Toggle("Offene Aufgabe anzeigen",isOn:$tasks)
+                if calendar {
+                    Picker("Vor dem Termin erinnern",selection:$lead) {
+                        Text("Aus").tag(0)
+                        ForEach([1,5,10,15,30],id:\.self) { Text("\($0) Min. vorher").tag($0) }
                     }
                 }
             }
-            Section(header: Text("Reminders")) {
-                if calendarManager.reminderAuthorizationStatus != .fullAccess {
-                    Text("Reminder access is denied. Please enable it in System Settings.")
-                        .foregroundColor(.red)
-                        .multilineTextAlignment(.center)
-                        .padding()
-                    Button("Open Reminder Settings") {
-                        if let settingsURL = URL(
-                            string:
-                                "x-apple.systempreferences:com.apple.preference.security?Privacy_Reminders"
-                        ) {
-                            NSWorkspace.shared.open(settingsURL)
-                        }
-                    }
-                } else {
-                    List {
-                        ForEach(calendarManager.reminderLists, id: \.id) { calendar in
-                            Toggle(
-                                isOn: Binding(
-                                    get: { calendarManager.getCalendarSelected(calendar) },
-                                    set: { isSelected in
-                                        Task {
-                                            await calendarManager.setCalendarSelected(
-                                                calendar, isSelected: isSelected)
-                                        }
-                                    }
-                                )
-                            ) {
-                                Text(calendar.title)
-                            }
-                            .accentColor(lighterColor(from: calendar.color))
-                            .disabled(!showTasks)
-                        }
-                    }
-                }
-            }
+            if calendar { Section("Kalender") { lists(false) } }
+            if tasks { Section("Erinnerungslisten") { lists(true) } }
         }
-        .accentColor(.effectiveAccent)
-        .navigationTitle("Calendar")
-        .onAppear {
-            Task {
-                await calendarManager.checkCalendarAuthorization()
-                await calendarManager.checkReminderAuthorization()
-            }
-        }
+        .task { await refresh() }
+        .onReceive(NotificationCenter.default.publisher(for:NSApplication.didBecomeActiveNotification)) { _ in Task { await refresh() } }
+        .onChange(of:calendar) { ByteAgenda.shared.reload() }
+        .onChange(of:tasks) { ByteAgenda.shared.reload() }
+        .onChange(of:lead) { ByteAgenda.shared.reload() }
     }
-}
-
-func lighterColor(from nsColor: NSColor, amount: CGFloat = 0.14) -> Color {
-    let srgb = nsColor.usingColorSpace(.sRGB) ?? nsColor
-    var (r, g, b, a): (CGFloat, CGFloat, CGFloat, CGFloat) = (0,0,0,0)
-    srgb.getRed(&r, green: &g, blue: &b, alpha: &a)
-
-    func lighten(_ c: CGFloat) -> CGFloat {
-        let increased = c + (1.0 - c) * amount
-        return min(max(increased, 0), 1)
-    }
-
-    let nr = lighten(r)
-    let ng = lighten(g)
-    let nb = lighten(b)
-
-    return Color(red: Double(nr), green: Double(ng), blue: Double(nb), opacity: Double(a))
 }
 
 struct About: View {
@@ -849,7 +783,8 @@ struct About: View {
                 .foregroundStyle(.secondary)
             Link("GitHub · Lizenzen und Quellcode", destination: URL(string:"https://github.com/nrakowski155-lang/NotchByte")!)
             Button("Einrichtung wiederholen") { ByteSetup.shared.show() }
-        }.navigationTitle("NotchByte")
+            Button("NotchByte beenden") { NSApp.terminate(nil) }
+        }.navigationTitle("Über NotchByte")
     }
 }
 
@@ -872,8 +807,9 @@ struct Shelf: View {
         Form {
             Section {
                 Defaults.Toggle(key: .boringShelf) {
-                    Text("Enable shelf")
+                    Text("Dateiablage aktivieren")
                 }
+                ShelfRetentionSettings()
                 Defaults.Toggle(key: .openShelfByDefault) {
                     Text("Open shelf by default if items are present")
                 }
@@ -958,7 +894,7 @@ struct Shelf: View {
             }
         }
         .accentColor(.effectiveAccent)
-        .navigationTitle("Shelf")
+        .navigationTitle("Dateiablage")
     }
 }
 
@@ -1109,7 +1045,6 @@ struct Appearance: View {
     @Default(.customVisualizers) var customVisualizers
     @Default(.selectedVisualizer) var selectedVisualizer
 
-    @State private var selectedListVisualizer: CustomVisualizer? = nil
     @State private var isPresented: Bool = false
     @State private var name: String = ""
     @State private var url: String = ""
@@ -1141,181 +1076,60 @@ struct Appearance: View {
                     }
                 }
             } header: {
-                Text("Media")
+                Text("Medien")
             }
 
-            Section {
-                Toggle(
-                    "Use music visualizer spectrogram",
-                    isOn: $useMusicVisualizer.animation()
-                )
-                .disabled(true)
-                if !useMusicVisualizer {
-                    if customVisualizers.count > 0 {
-                        Picker(
-                            "Selected animation",
-                            selection: $selectedVisualizer
-                        ) {
-                            ForEach(
-                                customVisualizers,
-                                id: \.self
-                            ) { visualizer in
-                                Text(visualizer.name)
-                                    .tag(visualizer)
-                            }
-                        }
-                    } else {
-                        HStack {
-                            Text("Selected animation")
-                            Spacer()
-                            Text("No custom animation available")
-                                .foregroundStyle(.secondary)
-                        }
+            Section("Animation bei Wiedergabe") {
+                Picker("In der kompakten Notch",selection:Binding<CustomVisualizer?>(
+                    get:{ useMusicVisualizer ? nil : selectedVisualizer },
+                    set:{ choice in
+                        useMusicVisualizer = choice == nil
+                        if let choice { selectedVisualizer = choice }
+                    }
+                )) {
+                    Text("Audiofrequenzen").tag(nil as CustomVisualizer?)
+                    ForEach(customVisualizers,id:\.UUID) { animation in
+                        Text(animation.name).tag(Optional(animation))
                     }
                 }
-            } header: {
                 HStack {
-                    Text("Custom music live activity animation")
-                    customBadge(text: "Coming soon")
+                    Button("Animation hinzufügen …") {
+                        name = ""; url = ""; speed = 1; isPresented = true
+                    }
+                    if !useMusicVisualizer, let active = selectedVisualizer {
+                        Button("Aus Auswahl entfernen",role:.destructive) {
+                            customVisualizers.removeAll { $0.UUID == active.UUID }
+                            selectedVisualizer = nil
+                            useMusicVisualizer = true
+                        }
+                    }
                 }
             }
-
-            Section {
-                List {
-                    ForEach(customVisualizers, id: \.self) { visualizer in
-                        HStack {
-                            LottieView(
-                                url: visualizer.url, speed: visualizer.speed,
-                                loopMode: .loop
-                            )
-                            .frame(width: 30, height: 30, alignment: .center)
-                            Text(visualizer.name)
-                            Spacer(minLength: 0)
-                            if selectedVisualizer == visualizer {
-                                Text("selected")
-                                    .font(.caption)
-                                    .fontWeight(.medium)
-                                    .foregroundStyle(.secondary)
-                                    .padding(.trailing, 8)
-                            }
-                        }
-                        .buttonStyle(PlainButtonStyle())
-                        .padding(.vertical, 2)
-                        .background(
-                            selectedListVisualizer != nil
-                                ? selectedListVisualizer == visualizer
-                                    ? Color.effectiveAccent : Color.clear : Color.clear,
-                            in: RoundedRectangle(cornerRadius: 5)
-                        )
-                        .contentShape(Rectangle())
-                        .onTapGesture {
-                            if selectedListVisualizer == visualizer {
-                                selectedListVisualizer = nil
-                                return
-                            }
-                            selectedListVisualizer = visualizer
-                        }
+            .sheet(isPresented:$isPresented) {
+                VStack(alignment:.leading,spacing:16) {
+                    Text("Animation hinzufügen").font(.title2.bold())
+                    TextField("Name",text:$name)
+                    TextField("HTTPS-Adresse einer Lottie-Datei",text:$url)
+                    Text("Die Animation wird von der angegebenen Adresse geladen.").font(.caption).foregroundStyle(.secondary)
+                    HStack {
+                        Text("Tempo")
+                        Slider(value:$speed,in:0.25...2,step:0.25)
+                        Text("\(speed,specifier:"%.2f")×").monospacedDigit()
                     }
-                }
-                .safeAreaPadding(
-                    EdgeInsets(top: 5, leading: 0, bottom: 5, trailing: 0)
-                )
-                .frame(minHeight: 120)
-                .actionBar {
-                    HStack(spacing: 5) {
-                        Button {
-                            name = ""
-                            url = ""
-                            speed = 1.0
-                            isPresented.toggle()
-                        } label: {
-                            Image(systemName: "plus")
-                                .foregroundStyle(.secondary)
-                                .contentShape(Rectangle())
-                        }
-                        Divider()
-                        Button {
-                            if selectedListVisualizer != nil {
-                                let visualizer = selectedListVisualizer!
-                                selectedListVisualizer = nil
-                                customVisualizers.remove(
-                                    at: customVisualizers.firstIndex(of: visualizer)!)
-                                if visualizer == selectedVisualizer && customVisualizers.count > 0 {
-                                    selectedVisualizer = customVisualizers[0]
-                                }
-                            }
-                        } label: {
-                            Image(systemName: "minus")
-                                .foregroundStyle(.secondary)
-                                .contentShape(Rectangle())
-                        }
+                    HStack {
+                        Spacer()
+                        Button("Abbrechen") { isPresented = false }.keyboardShortcut(.cancelAction)
+                        Button("Hinzufügen") {
+                            guard let address = animationURL else { return }
+                            let animation = CustomVisualizer(UUID:UUID(),name:name.trimmingCharacters(in:.whitespacesAndNewlines),url:address,speed:speed)
+                            customVisualizers.append(animation)
+                            selectedVisualizer = animation
+                            useMusicVisualizer = false
+                            isPresented = false
+                        }.keyboardShortcut(.defaultAction)
+                         .disabled(name.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty || animationURL == nil)
                     }
-                }
-                .controlSize(.small)
-                .buttonStyle(PlainButtonStyle())
-                .overlay {
-                    if customVisualizers.isEmpty {
-                        Text("No custom visualizer")
-                            .foregroundStyle(Color(.secondaryLabelColor))
-                            .padding(.bottom, 22)
-                    }
-                }
-                .sheet(isPresented: $isPresented) {
-                    VStack(alignment: .leading) {
-                        Text("Add new visualizer")
-                            .font(.largeTitle.bold())
-                            .padding(.vertical)
-                        TextField("Name", text: $name)
-                        TextField("Lottie JSON URL", text: $url)
-                        HStack {
-                            Text("Speed")
-                            Spacer(minLength: 80)
-                            Text("\(speed, specifier: "%.1f")s")
-                                .multilineTextAlignment(.trailing)
-                                .foregroundStyle(.secondary)
-                            Slider(value: $speed, in: 0...2, step: 0.1)
-                        }
-                        .padding(.vertical)
-                        HStack {
-                            Button {
-                                isPresented.toggle()
-                            } label: {
-                                Text("Cancel")
-                                    .frame(maxWidth: .infinity, alignment: .center)
-                            }
-
-                            Button {
-                                let visualizer: CustomVisualizer = .init(
-                                    UUID: UUID(),
-                                    name: name,
-                                    url: URL(string: url)!,
-                                    speed: speed
-                                )
-
-                                if !customVisualizers.contains(visualizer) {
-                                    customVisualizers.append(visualizer)
-                                }
-
-                                isPresented.toggle()
-                            } label: {
-                                Text("Add")
-                                    .frame(maxWidth: .infinity, alignment: .center)
-                            }
-                            .buttonStyle(BorderedProminentButtonStyle())
-                        }
-                    }
-                    .textFieldStyle(RoundedBorderTextFieldStyle())
-                    .controlSize(.extraLarge)
-                    .padding()
-                }
-            } header: {
-                HStack(spacing: 0) {
-                    Text("Custom vizualizers (Lottie)")
-                    if !Defaults[.customVisualizers].isEmpty {
-                        Text(" – \(Defaults[.customVisualizers].count)")
-                            .foregroundStyle(.secondary)
-                    }
-                }
+                }.frame(width:370).padding(24)
             }
 
             Section {
@@ -1340,6 +1154,12 @@ struct Appearance: View {
         }
         .accentColor(.effectiveAccent)
         .navigationTitle("Appearance")
+    }
+
+    private var animationURL:URL? {
+        guard let address = URL(string:url.trimmingCharacters(in:.whitespacesAndNewlines)),
+              address.scheme == "https", address.host?.isEmpty == false else { return nil }
+        return address
     }
 
     func checkVideoInput() -> Bool {
@@ -1508,13 +1328,6 @@ struct Advanced: View {
                 Text("Window Appearance")
             }
             
-            Section("NotchByte") {
-                HStack {
-                    Image("ByteLogo").resizable().frame(width: 54,height:54)
-                    Text("NotchByte").font(.headline)
-                }
-            }
-
             Section {
                 Defaults.Toggle(key: .extendHoverArea) {
                     Text("Extend hover area")
@@ -1631,7 +1444,7 @@ struct Shortcuts: View {
             Section {
                 KeyboardShortcuts.Recorder("Toggle Sneak Peek:", name: .toggleSneakPeek)
             } header: {
-                Text("Media")
+                Text("Medien")
             } footer: {
                 Text(
                     "Sneak Peek shows the media title and artist under the notch for a few seconds."

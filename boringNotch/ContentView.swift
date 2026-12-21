@@ -158,6 +158,8 @@ struct ContentView: View {
     @Namespace var albumArtNamespace
 
     @Default(.useMusicVisualizer) var useMusicVisualizer
+    @Default(.selectedVisualizer) private var selectedVisualizer
+    @Default(.coloredSpectrogram) private var coloredSpectrogram
 
     @Default(.showNotHumanFace) var showNotHumanFace
 
@@ -602,6 +604,16 @@ struct ContentView: View {
         .background(.white.opacity(0.075), in: Capsule())
     }
 
+    @ViewBuilder private func compactWave(_ width:CGFloat) -> some View {
+        if !useMusicVisualizer,let animation = selectedVisualizer {
+            LottieView(url:animation.url,speed:animation.speed,loopMode:.loop)
+                .id(animation.UUID).frame(width:width,height:19).clipped().allowsHitTesting(false)
+        } else {
+            let tint = musicManager.avgColor.blended(withFraction:0.5,of:.white) ?? .white
+            ByteWave(playing:true,width:width,tint:coloredSpectrogram ? Color(nsColor:tint) : .white)
+        }
+    }
+
     private var liveIsland: some View {
         HStack(spacing: 0) {
             HStack(spacing: 5) {
@@ -623,7 +635,7 @@ struct ContentView: View {
                             HStack(spacing: 8) {
                                 Image(nsImage: musicManager.albumArt).resizable().scaledToFill()
                                     .frame(width: 19, height: 19).clipShape(RoundedRectangle(cornerRadius: 4))
-                                ByteWave(playing:true, width:32, tint:Color(nsColor:musicManager.avgColor.blended(withFraction:0.5,of:.white) ?? .white))
+                                compactWave(32)
                             }
                         }.buttonStyle(.plain).help(musicManager.songTitle)
                     } else {
@@ -664,7 +676,7 @@ struct ContentView: View {
                         }
                     }.buttonStyle(.plain)
                 } else if liveMediaTitle != nil {
-                    ByteWave(playing: true, width: 30, tint: Color(nsColor: musicManager.avgColor.blended(withFraction: 0.48, of: .white) ?? .white))
+                    compactWave(30)
                     IslandTransport(compact: true)
                 } else if charging {
                     Text("\(Int(batteryModel.levelBattery)) %")

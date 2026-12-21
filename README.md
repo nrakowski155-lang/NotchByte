@@ -15,7 +15,7 @@ NotchByte erweitert die Kameraaussparung deines MacBooks um ein aufklappbares Be
 | Teleprompter | Ein Skript direkt unter der Kamera ablesen und per Tempo, Dauer oder Stimme steuern |
 | System | Mikrofonaktivität und Ladestand sehen, Lautstärke und Helligkeit regeln, OneDrive-Konten prüfen und Schnellnotizen im eigenen Fenster bearbeiten |
 
-Die folgenden Installationsdateien gehören zur Vorschau 2.12. Die [Änderungen in 2.16](CHANGELOG.md) sind im Quellcode verfügbar.
+Die folgenden Installationsdateien gehören zur Vorschau 2.12. Die [Änderungen in 2.17](CHANGELOG.md) sind im Quellcode verfügbar.
 
 ## Installation
 
@@ -36,14 +36,18 @@ Diese Vorschau ist lokal signiert und nicht von Apple notarisiert. macOS kann de
 
 ![NotchByte – Home bearbeiten](website/home.png)
 
+## Einstellungen
+
+Über die Suche in der Seitenleiste findest du Funktionen auch nach Stichwörtern wie „Spotify“, „Timer“ oder „OneDrive“. Unter **Home** kannst du die Karten anordnen, die Timerdauer einstellen und Signaltöne vorhören. Unter **Menüleisten-Apps** lassen sich einzelne Apps ausblenden, während neue Apps weiter automatisch erkannt werden. Unter **Zugriffe** kannst du die Berechtigungen jederzeit erneut prüfen.
+
 ## Berechtigungen und Datenschutz
 
 - **Kalender und Erinnerungen** benötigen jeweils Zugriff auf die ausgewählten Daten. Beide Module sind anfangs ausgeschaltet.
 - **Mikrofon und Spracherkennung** benötigt der Sprachmodus des Teleprompters. Er verwendet ein lokales deutsches oder englisches Sprachmodell. Ohne Freigabe funktionieren Tempo und Zeit weiterhin. Die Mikrofonanzeige selbst zeichnet keinen Ton auf.
-- **Systemaudio** kann für die Live-Frequenzen eine Freigabe erfordern. Die Audiodaten werden im Arbeitsspeicher verarbeitet. Unter **Einstellungen → NotchByte → Audio** kannst du die Anzeige abschalten.
-- **Bedienungshilfen und Automation** können für App-Kürzel, Player-Steuerung und Medientasten erforderlich sein. Starte die Einrichtung der Lautstärke- und Helligkeitsanzeige unter **Einstellungen → HUDs → Zugriff anfragen**.
-- **Mitteilungen** erscheinen als ausklappbare Vorschau in der Notch. NotchByte liest sichtbare Bannertexte über die Bedienungshilfen und hält sie nur vorübergehend im Arbeitsspeicher. Unter Einstellungen → NotchByte → Mitteilungen kannst du den Text ausblenden oder die Ansicht testen. Bei steigenden Dock-Zählern erscheint ein allgemeiner Hinweis. Das Systembanner bleibt unverändert und kann zusätzlich rechts erscheinen.
-- **Home und Ablage** behalten pausierte Medien standardmäßig zehn Minuten und Dateien sechs Stunden. Die Fristen sind unter Einstellungen → NotchByte anpassbar. Die Ablage löscht keine Originaldateien.
+- **Systemaudio** kann für die Live-Frequenzen eine Freigabe erfordern. Die Audiodaten werden im Arbeitsspeicher verarbeitet. Unter **Einstellungen → Medien → Audio** kannst du die Anzeige abschalten.
+- **Bedienungshilfen und Automation** können für App-Kürzel, Player-Steuerung und Medientasten erforderlich sein. Starte die Einrichtung der Lautstärke- und Helligkeitsanzeige unter **Einstellungen → Lautstärke & Helligkeit → Zugriff anfragen**.
+- **Mitteilungen** erscheinen als ausklappbare Vorschau in der Notch. NotchByte liest sichtbare Bannertexte über die Bedienungshilfen und hält sie nur vorübergehend im Arbeitsspeicher. Unter Einstellungen → Mitteilungen kannst du den Text ausblenden oder die Ansicht testen. Bei steigenden Dock-Zählern erscheint ein allgemeiner Hinweis. Das Systembanner bleibt unverändert und kann zusätzlich rechts erscheinen.
+- **Home und Ablage** behalten pausierte Medien standardmäßig zehn Minuten und Dateien sechs Stunden. Die Fristen sind in den Einstellungen unter Home und Dateiablage anpassbar. Die Ablage löscht keine Originaldateien.
 - **App-Menüs** erscheinen über die Symbole in der Navigation. Die Automatik übernimmt erreichbare Drittanbieter-Menüs. Die Hintergrundsuche liest nur vorhandene Menüs. Bei dynamischen Menüs kann ein Klick kurz das Original öffnen, damit NotchByte dessen zugängliche Befehle übernimmt. Die App prüft die Aktion vor dem Ausführen erneut. Manche Apps unterstützen das nur teilweise.
 - **Schnellnotiz** lässt sich auf Home platzieren und öffnet sich auch über das NotchByte-Menü in der macOS-Menüleiste.
 

@@ -211,8 +211,9 @@ private enum BytePermission: String, CaseIterable {
     }
 }
 
-private struct BytePermissions: View {
+struct BytePermissions: View {
     @Binding var busy:Bool
+    var embedded = false
     @State private var status = [BytePermission:String]()
     @State private var selected = Set(BytePermission.allCases.filter { item in
         let prefs = UserDefaults.standard
@@ -279,18 +280,18 @@ private struct BytePermissions: View {
                 Text(item.detail).font(.system(size:11)).foregroundStyle(.secondary)
             }
         }.padding(.horizontal,10).frame(height:45)
-            .background(.white.opacity(0.065),in:RoundedRectangle(cornerRadius:10))
+            .background(Color.secondary.opacity(0.08),in:RoundedRectangle(cornerRadius:10))
     }
     var body: some View {
         VStack(spacing:10) {
-            Text("Deine Zugriffe").font(.system(size:27,weight:.bold))
+            if !embedded { Text("Deine Zugriffe").font(.system(size:27,weight:.bold)) }
             Text("Wähle die Funktionen aus. macOS fragt jeden Zugriff einzeln ab.").foregroundStyle(.secondary)
             LazyVGrid(columns:[.init(.flexible()),.init(.flexible())],spacing:6) {
                 ForEach(permissions,id:\.self) { item in row(item) }
             }.disabled(busy)
             Button(busy ? "Zugriffe werden geprüft …" : "Auswahl anfragen (\(pending.count))",action:request)
                 .buttonStyle(.borderedProminent).tint(.mint).disabled(busy || pending.isEmpty)
-        }.frame(width:590).multilineTextAlignment(.leading)
+        }.frame(width:embedded ? nil : 590).multilineTextAlignment(.leading)
             .task { await check() }
             .onReceive(NotificationCenter.default.publisher(for:NSApplication.didBecomeActiveNotification)) { _ in
                 if !busy { Task { await check() } }

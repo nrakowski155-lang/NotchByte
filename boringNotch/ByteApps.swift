@@ -32,6 +32,9 @@ final class ByteApps: ObservableObject {
     @Published var automatic = UserDefaults.standard.object(forKey:"byteAutoMenus") as? Bool ?? true {
         didSet { UserDefaults.standard.set(automatic,forKey:"byteAutoMenus") }
     }
+    @Published var hiddenApps = Set(UserDefaults.standard.stringArray(forKey:"byteHiddenApps") ?? []) {
+        didSet { UserDefaults.standard.set(hiddenApps.sorted(),forKey:"byteHiddenApps") }
+    }
     @Published private(set) var status = [String:String]()
     @Published private(set) var choices = [ByteApp]()
     @Published var pinned: [String] {
@@ -40,7 +43,7 @@ final class ByteApps: ObservableObject {
     private var observers = Set<AnyCancellable>()
     var selected: [ByteApp] {
         let ids = automatic ? pinned.filter { menus[$0] != nil } + menus.keys.filter { !pinned.contains($0) }.sorted() : pinned
-        return ids.compactMap { id in choices.first { $0.id == id } }
+        return ids.filter { !automatic || !hiddenApps.contains($0) }.compactMap { id in choices.first { $0.id == id } }
     }
 
     private func scanMenus() async {
@@ -281,29 +284,59 @@ struct ByteShortcuts: View {
 
 struct ByteAppSettings: View {
     @ObservedObject var apps = ByteApps.shared
+    @AppStorage("byteApps") private var enabled = true
+    @State private var search = ""
     var body: some View {
-        Section("App-Kürzel") {
-            Toggle("Menüleisten-Apps automatisch übernehmen",isOn:$apps.automatic)
-            Text("Zeigt die zugänglichen Symbole laufender Drittanbieter-Apps. In der Notch horizontal scrollen, um weitere Apps zu sehen. Befehle erscheinen, wenn die App sie über Bedienungshilfen bereitstellt.").font(.caption).foregroundStyle(.secondary)
-            if !apps.automatic {
-            ForEach(apps.choices) { app in
-                Toggle(isOn: Binding(get: { apps.pinned.contains(app.id) }, set: { enabled in
-                    apps.pinned.removeAll { $0 == app.id }
-                    if enabled { apps.pinned.append(app.id) }
-                })) {
-                    HStack { Image(nsImage: app.icon).resizable().frame(width: 20,height: 20); Text(app.name) }
+        Section {
+            Toggle("App-Symbole in der Notch",isOn:$enabled)
+            if enabled { Toggle("Neue Apps automatisch hinzufügen",isOn:$apps.automatic) }
+        } footer: {
+            Text(apps.automatic ? "Schalte einzelne Apps aus, um sie auch nach dem nächsten Start auszublenden." : "Wähle die Apps, die in der Notch erscheinen sollen.")
+        }
+        if enabled {
+            let candidates = apps.choices.filter { !apps.automatic || apps.menus[$0.id] != nil || apps.hiddenApps.contains($0.id) }
+            let shown = candidates.filter { search.isEmpty || $0.name.localizedStandardContains(search) }
+            Section {
+                if candidates.count > 6 || !search.isEmpty {
+                    TextField("Apps filtern",text:$search)
                 }
-            }
-            }
+                if shown.isEmpty { Text(search.isEmpty ? "Keine zugänglichen Menüs gefunden" : "Keine passende App").foregroundStyle(.secondary) }
+                ForEach(shown) { app in
+                    Toggle(isOn:Binding(get:{
+                        apps.automatic ? !apps.hiddenApps.contains(app.id) : apps.pinned.contains(app.id)
+                    },set:{ visible in
+                        if apps.automatic {
+                            if visible { apps.hiddenApps.remove(app.id) } else { apps.hiddenApps.insert(app.id) }
+                        } else {
+                            apps.pinned.removeAll { $0 == app.id }
+                            if visible { apps.pinned.append(app.id) }
+                        }
+                    })) {
+                        HStack(spacing:9) {
+                            Image(nsImage:app.icon).resizable().frame(width:24,height:24)
+                            Text(app.name)
+                            if let count = apps.menus[app.id]?.count, count > 1 { Text("\(count) Menüs").font(.caption).foregroundStyle(.secondary) }
+                        }
+                    }
+                }
+                if apps.automatic && !apps.hiddenApps.isEmpty {
+                    Button("Alle ausgeblendeten Apps einblenden") { apps.hiddenApps.removeAll() }
+                }
+            } header: { Text(apps.automatic ? "Erkannte Apps" : "Manuelle Auswahl") }
         }
     }
 }
 
-
 @MainActor
 final class ByteTimer: ObservableObject {
     static let shared = ByteTimer()
-    private lazy var bell = NSDataAsset(name:"ByteChime").flatMap { NSSound(data:$0.data) } ?? NSSound(named:"Hero")
+    private var bell:NSSound?
+    func playSound(_ choice:String) {
+        bell?.stop()
+        guard choice != "off" else { return }
+        bell = choice == "ByteChime" ? NSDataAsset(name:"ByteChime").flatMap { NSSound(data:$0.data) } : NSSound(named:NSSound.Name(choice))
+        if bell?.play() != true { NSSound.beep() }
+    }
     @Published private(set) var duration = 0
     var fraction:Double { duration == 0 ? 0 : Double(seconds)/Double(duration) }
     @Published private(set) var seconds = 0
@@ -330,8 +363,7 @@ final class ByteTimer: ObservableObject {
             guard !Task.isCancelled else { return }
             running = false
             finished = true
-            if let bell { bell.stop(); bell.play() }
-            else { NSSound.beep() }
+            playSound(UserDefaults.standard.string(forKey:"byteTimerSound") ?? "ByteChime")
             try? await Task.sleep(for:.seconds(20))
             if !Task.isCancelled { finished = false }
         }

@@ -50,7 +50,7 @@ enum HomeTile: String, CaseIterable {
     var info: (key:String, title:String, icon:String, enabled:Bool) {
         switch self {
         case .music: ("homeMusic","Medien","music.note",true)
-        case .activity: ("homeAgents","Agents","terminal",true)
+        case .activity: ("homeAgents","Agenten","terminal",true)
         case .clock: ("homeClock","Timer","timer",true)
         case .notes: ("homeNotes","Notiz","square.and.pencil",false)
         case .calendar: ("homeCalendar","Kalender","calendar",false)

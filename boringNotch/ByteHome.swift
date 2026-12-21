@@ -73,58 +73,89 @@ final class ByteAgenda: ObservableObject {
 }
 
 struct ByteHomeSettings: View {
-    @AppStorage("homeCalendar") private var calendar = false
-    @AppStorage("homeReminders") private var reminders = false
-    @AppStorage("byteAlertPreview") private var previewAlerts = true
-    @AppStorage("byteAlerts") private var alerts = true
-    @AppStorage("byteShelfHours") private var shelfHours = 6
+    @AppStorage("byteMinutes") private var minutes = 15
+    @AppStorage("byteTimerSound") private var sound = "ByteChime"
+    @AppStorage("homeClock") private var timer = true
     @AppStorage("bytePauseMinutes") private var pauseMinutes = 10
-    @AppStorage("byteLead") private var lead = 5
-    @AppStorage("byteAudioOffset") private var offset = 0.0
-    @AppStorage("byteSpectrum") private var spectrum = true
 
     var body: some View {
-        Section("Home · Reihenfolge und Sichtbarkeit") {
-            ByteEditor(done:nil)
-            Picker("Pausierte Medien auf Home",selection:$pauseMinutes) {
-                Text("Sofort ausblenden").tag(0)
-                ForEach([2,5,10,15,30,60],id:\.self) { Text("\($0) Minuten").tag($0) }
+        Form {
+            Section {
+                ByteEditor(done:nil)
+                    .padding(16)
+                    .background(Color(white:0.065),in:RoundedRectangle(cornerRadius:19,style:.continuous))
+                    .environment(\.colorScheme,.dark)
+                    .padding(.vertical,4)
+            } footer: {
+                Text("Medien, Agenten, Aufgaben und Dateien erscheinen, sobald Inhalte vorhanden sind. Zum Bearbeiten kannst du auch Home in der Notch gedrückt halten.")
             }
-            Picker("Dateien aus der Ablage entfernen",selection:$shelfHours) {
-                Text("Nie automatisch").tag(0)
-                ForEach([2,4,6,12,24,48],id:\.self) { Text("Nach \($0) Stunden").tag($0) }
-            }.onChange(of:shelfHours) { ShelfStateViewModel.shared.expireFiles() }
-            Text("Originaldateien bleiben erhalten. Die Frist gilt auch für bereits abgelegte Dateien.").font(.caption).foregroundStyle(.secondary)
-            Text("Halte Home in der Notch gedrückt, um die Anordnung direkt zu ändern. Medien, Agenten, Aufgaben und Dateien erscheinen nur bei vorhandenen Inhalten.").font(.caption).foregroundStyle(.secondary)
-            if calendar {
-                Picker("Terminhinweis in der Notch", selection: $lead) {
-                    Text("Aus").tag(0)
-                    ForEach([1, 5, 10, 15, 30], id: \.self) { Text("\($0) Min. vorher").tag($0) }
+            Section("Wiedergabe") {
+                Picker("Nach einer Pause sichtbar bleiben",selection:$pauseMinutes) {
+                    Text("Sofort ausblenden").tag(0)
+                    ForEach([2,5,10,15,30,60],id:\.self) { Text("\($0) Minuten").tag($0) }
                 }
             }
-            if calendar || reminders {
-                Text("Home verwendet die unter Kalender ausgewählten Listen für die nächsten sieben Tage. Bei verweigertem Zugriff kannst du die Freigabe in Datenschutz & Sicherheit ändern.")
-                    .foregroundStyle(.secondary).font(.callout)
+            if timer {
+                Section("Timer") {
+                    Stepper("Dauer · \(minutes) Min.",value:$minutes,in:1...180)
+                    Picker("Signalton",selection:$sound) {
+                        Text("NotchByte").tag("ByteChime")
+                        ForEach(["Hero","Ping","Glass","Submarine"],id:\.self) { Text($0) }
+                        Text("Kein Ton").tag("off")
+                    }
+                    Button { ByteTimer.shared.playSound(sound) } label: {
+                        Label("Ton anhören",systemImage:"speaker.wave.2")
+                    }.disabled(sound == "off")
+                }
             }
         }
-        Section("Mitteilungen") {
-            Toggle("App-Hinweise in der Notch",isOn:$alerts)
-            Toggle("Sichtbaren Bannertext in der Notch anzeigen",isOn:$previewAlerts).disabled(!alerts)
-            Text("Übernimmt sichtbare Vorschauen kurzzeitig über Bedienungshilfen. Texte werden nicht gespeichert. macOS kann eigene Banner zusätzlich anzeigen.").font(.caption).foregroundStyle(.secondary)
-            Button("Vorschau in der Notch testen") { ByteApps.shared.previewNotice() }.disabled(!alerts)
-            Button("Mitteilungseinstellungen öffnen") {
+    }
+}
+
+struct ShelfRetentionSettings: View {
+    @AppStorage("byteShelfHours") private var shelfHours = 6
+    var body: some View {
+        Picker("Dateien aus der Ablage entfernen",selection:$shelfHours) {
+            Text("Nie automatisch").tag(0)
+            ForEach([2,4,6,12,24,48],id:\.self) { Text("Nach \($0) Stunden").tag($0) }
+        }.onChange(of:shelfHours) { ShelfStateViewModel.shared.expireFiles() }
+        Text("Originaldateien bleiben erhalten. Die Frist gilt auch für bereits abgelegte Dateien.").font(.caption).foregroundStyle(.secondary)
+    }
+}
+
+struct NoticeSettings: View {
+    @AppStorage("byteAlertPreview") private var previewAlerts = true
+    @AppStorage("byteAlerts") private var alerts = true
+    var body: some View {
+        Section {
+            Toggle("Mitteilungen in der Notch",isOn:$alerts)
+            if alerts {
+                Toggle("Sichtbaren Bannertext übernehmen",isOn:$previewAlerts)
+                Button("Vorschau in der Notch testen") { ByteApps.shared.previewNotice() }
+            }
+        } footer: {
+            Text("NotchByte speichert keine Nachrichtentexte. macOS kann seine eigenen Banner zusätzlich anzeigen.")
+        }
+        Section("macOS") {
+            Button("Mitteilungseinstellungen öffnen …") {
                 if let url = URL(string:"x-apple.systempreferences:com.apple.Notifications-Settings.extension") { NSWorkspace.shared.open(url) }
             }
         }
-        Section("Audio") {
-            Toggle("Live-Frequenzen des Systemtons", isOn: $spectrum)
+    }
+}
+
+struct MediaAudioSettings: View {
+    @AppStorage("byteAudioOffset") private var offset = 0.0
+    @AppStorage("byteSpectrum") private var spectrum = true
+    var body: some View {
+        Section {
+            Toggle("Live-Frequenzen des Systemtons",isOn:$spectrum)
             if spectrum {
                 Stepper("Zeitkorrektur · \(Int(offset)) ms",value:$offset,in:-200...250,step:10)
-                Text("Positiv verschiebt die Balken nach hinten. Bei 0 ms gilt die automatische Korrektur.").font(.caption).foregroundStyle(.secondary)
+                if offset != 0 { Button("Automatische Korrektur verwenden") { offset = 0 } }
             }
-            Text("Benötigt Zugriff auf Systemaudio. Die Messung läuft nur bei Wiedergabe mit sichtbarer Anzeige. Ohne Signal bleiben die Balken ruhig.")
-                .font(.callout).foregroundStyle(.secondary)
-        }
+        } header: { Text("Audio") }
+        footer: { Text("Positive Werte verzögern die Balken. Bei 0 ms gleicht NotchByte die Ausgabelatenz automatisch aus.") }
     }
 }
 
