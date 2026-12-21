@@ -35,13 +35,23 @@
 <p class="app-status"><strong>NotchByte ist noch in der Demo-Phase.</strong> Einzelne Funktionen können fehlen oder sich ändern.</p>
 <div class="actions">
 <a class="button" href="https://github.com/nrakowski155-lang/NotchByte/releases/download/v2.18.1/NotchByte.dmg"><svg><use href="#download"/></svg>Demo laden</a>
-<a class="button light" href="https://github.com/nrakowski155-lang/NotchByte"><svg><use href="#git"/></svg>GitHub</a>
+<a class="button light" href="#demo"><svg><use href="#play"/></svg>Im Web testen</a>
 </div>
 <p class="note">macOS · DMG 2.18.1 · Nicht von Apple notarisiert · <a href="#installation">Installation</a></p>
 <div id="demo" role="region" aria-label="Interaktive Demo mit Beispieldaten">
-<div class="demo-label"><strong><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>DEMO</strong>NotchByte 2.15 · Beispieldaten · Ohne Ton</div>
+<div class="demo-label"><strong><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>DEMO</strong>NotchByte 2.18.1 · Beispieldaten · Ohne Ton</div>
 <div class="mac">
 <div class="screen">
+<div class="desktop">
+<div class="dock" aria-hidden="true">
+<svg viewBox="0 0 24 24"><path d="M4 8h16v10H4z M4 8l8 6 8-6"/></svg>
+<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 7-2 7-6 3 2-7z"/></svg>
+<svg viewBox="0 0 24 24"><path d="M5 8h14M5 12h14M5 16h9"/></svg>
+<img src="logo.svg?v=2.18.1" alt="">
+<svg viewBox="0 0 24 24"><path d="M9 17V6l10-2v11M9 10l10-2"/><ellipse cx="6" cy="17" rx="3" ry="2"/><ellipse cx="16" cy="15" rx="3" ry="2"/></svg>
+<svg viewBox="0 0 24 24"><path d="M5 6l6 6-6 6m8 0h6"/></svg>
+<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></svg>
+</div>
 <div class="bar" aria-hidden="true">
 <img src="logo.svg?v=2.18.1" alt=""><b>Finder</b><span>Ablage</span><span>Bearbeiten</span>
 <i></i>
@@ -49,7 +59,7 @@
 <svg viewBox="0 0 24 24" stroke-width="3"><path d="M2 8q10-8 20 0M6 12q6-5 12 0M10 16q2-2 4 0M12 19h0"/></svg>
 <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
 <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="4"/><rect x="2" y="14" width="20" height="7" rx="4"/><path stroke-width="4" d="M7 6.5h0m10 11h0"/></svg>
-<span>Mo. 9. Juni</span> 9:41
+<span>Mo. 9. Juni</span><time>9:41</time>
 </div>
 <div id="window" class="notch" role="group" aria-label="NotchByte ausprobieren">
 <img draggable="false" class="capture" src="notch-home.png" alt="">
@@ -57,8 +67,12 @@
 </div>
 </div>
 </div>
+</div>
 <div class="hint">
+<div class="demo-controls">
+<button id="focus-demo" aria-controls="window" aria-pressed="true" hidden>Ganzer Mac</button>
 <button id="fold" aria-expanded="true" aria-controls="window">Notch einklappen</button>
+</div>
 <p id="caption" aria-live="polite">Wähle einen Bereich direkt in der Notch.</p>
 </div>
 </div>
@@ -68,7 +82,7 @@
 <div class="gallery">
 <figure>
 <button class="zoom" aria-label="Module auswählen – Screenshot vergrößern" aria-haspopup="dialog"><img src="modules.png" alt="Modulauswahl mit sechs Schaltern für Musik, KI-Agenten, Teleprompter, Dateiablage, Mikrofon und App-Kürzel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg></button>
-<figcaption><h3>Module auswählen</h3>Aktiviere beim ersten Start nur die Funktionen, die du nutzen möchtest.</figcaption>
+<figcaption><h3>Module auswählen</h3>Wähle deine Funktionen beim ersten Start aus. In den Einstellungen kannst du die Reiter per Drag &amp; Drop sortieren.</figcaption>
 </figure>
 <figure>
 <button class="zoom" aria-label="Home sortieren – Screenshot vergrößern" aria-haspopup="dialog"><img src="home.png" alt="Home bearbeiten mit aktiven und verfügbaren Modulen in zwei Reihen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg></button>
@@ -87,16 +101,18 @@
 <section id="funktionen">
 <h2>Ein Blick nach oben.</h2>
 <div class="grid">
-<article><h3>Musik</h3>Springe zum nächsten Song oder speichere einen Favoriten. Die sieben Balken neben dem Cover bewegen sich im Takt deiner Musik.</article>
-<article><h3>Dateien</h3>Ziehe eine Datei in die Notch, wechsle das Fenster und ziehe sie ins Ziel. Per AirDrop geht sie direkt an ein anderes Gerät.</article>
-<article><h3>KI-Agenten</h3>Sieh, wann Codex oder Claude Code eine Freigabe braucht. Ein Klick bringt dich zur App, in der du entscheidest.</article>
-<article><h3>Teleprompter</h3>Lies deinen Text direkt unter der Kamera ab. Wähle ein festes Tempo oder lass den Text deiner Stimme folgen.</article>
+<article><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path class="level" style="--i:0" d="M3 10v4"/><path class="level" style="--i:1" d="M6 7v10"/><path class="level" style="--i:2" d="M9 4v16"/><path class="level" style="--i:3" d="M12 8v8"/><path class="level" style="--i:4" d="M15 5v14"/><path class="level" style="--i:5" d="M18 9v6"/><path class="level" style="--i:6" d="M21 11v2"/></svg><h3>Musik</h3>Wechsle den Titel, spule vor oder speichere einen Favoriten. Die Balken neben dem Cover folgen deiner Musik.</article>
+<article><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/><path class="lift" d="M12 16V3m-5 5 5-5 5 5"/></svg><h3>Dateien</h3>Kopiere Dateien direkt von Home, indem du sie in ein anderes Fenster ziehst. Fürs Teilen kannst du zwei Ziele festlegen.</article>
+<article><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m6 9 3 3-3 3"/><path class="blink" d="M12 15h5"/></svg><h3>KI-Agenten</h3>Sieh aktive Aufgaben und offene Freigaben direkt in der Notch. Im optionalen Protokoll kannst du die Ereignisse mit Uhrzeit nachlesen.</article>
+<article><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18M3 20h18"/><g class="lines"><path d="M6 9h12M6 13h12M6 17h7"/></g></svg><h3>Teleprompter</h3>Lies dein Skript direkt unter der Kamera ab. Lege Tempo oder Dauer fest oder lass den Text deiner Stimme folgen.</article>
+<article><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path class="blink" d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4"/></svg><h3>Mikrofon</h3>Der Punkt in der Notch zeigt an, wenn ein Mikrofoneingang aktiv ist. Mit einem Klick siehst du die beteiligten Apps.</article>
+<article><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 0v3m6 3 2-2"/><path class="hand" d="M12 14V9"/></svg><h3>Home & Timer</h3>Sortiere deine Karten, sieh den nächsten Termin und starte einen Timer. Den Signalton kannst du in den Einstellungen vorab anhören.</article>
 </div>
 </section>
 <section id="installation">
 <img src="logo.svg?v=2.18.1" alt="" width="78">
 <h2>Mac-Demo installieren</h2>
-<p><strong>Auch die Mac-App ist eine Demo.</strong><br>Der Download enthält Version 2.18.1 für Apple Silicon und Intel. Die interaktive Vorschau auf dieser Seite zeigt Version 2.15.<br>Öffne die DMG und ziehe NotchByte in den Ordner „Programme“.<br> Starte die App von dort und wähle deine Module.</p>
+<p><strong>Auch die Mac-App ist eine Demo.</strong><br>Der Download enthält Version 2.18.1 für Apple Silicon und Intel. Die Web-Demo zeigt ausgewählte Funktionen mit Beispieldaten.<br>Öffne die DMG und ziehe NotchByte in den Ordner „Programme“.<br> Starte die App von dort und wähle deine Module.</p>
 <p class="notice">Die Mac-Demo ist lokal signiert und nicht von Apple notarisiert. macOS kann den Start blockieren. Prüfe vor dem Öffnen die Quelle und die <a href="https://github.com/nrakowski155-lang/NotchByte/releases/download/v2.18.1/SHA256SUMS.txt">SHA-256-Prüfsumme</a>.</p>
 <a class="button" href="https://github.com/nrakowski155-lang/NotchByte/releases/download/v2.18.1/NotchByte.dmg"><svg><use href="#download"/></svg>Demo 2.18.1 laden (DMG)</a>
 <p class="source"><a href="https://github.com/nrakowski155-lang/NotchByte#lokal-bauen">Version 2.18.1 mit Xcode bauen</a></p>
@@ -109,6 +125,6 @@
 <details><summary>Wie verbinde ich Codex oder Claude Code?</summary>Starte NotchByte einmal und installiere dann den passenden lokalen Hook. Die Befehle findest du in der <a href="https://github.com/nrakowski155-lang/NotchByte#agenten-verbinden">Anleitung auf GitHub</a>.</details>
 </section>
 </main>
-<footer>NotchByte · <a href="https://github.com/nrakowski155-lang/NotchByte/blob/main/LICENSE">GPL-3.0</a><a href="silk.webp" download="NotchByte-Silk.webp">Hintergrundbild</a><a href="#oben">Nach oben</a></footer>
+<footer><a href="https://github.com/nrakowski155-lang/NotchByte">GitHub</a> · <a href="https://github.com/nrakowski155-lang/NotchByte/blob/main/LICENSE">GPL-3.0</a><a href="silk.webp" download="NotchByte-Silk.webp">Hintergrundbild</a><a href="#oben">Nach oben</a></footer>
 </body>
 </html>
