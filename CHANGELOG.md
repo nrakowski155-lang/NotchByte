@@ -1,5 +1,15 @@
 # NotchByte – Änderungen
 
+## Neu in 2.18.3
+
+- Beim Laden dynamischer Menüs bleibt die Notch im Vordergrund. Auf macOS ab 15.2 werden die Bildschirme parallel erfasst.
+- NotchByte behält unveränderte Menüeinträge bis zu drei Minuten pro Konto im Arbeitsspeicher.
+
+## Neu in 2.18.2
+
+- Dynamische Menüs werden erst nach dem Abdecken der Bildschirme geladen. Die Freigabe dafür ist im Onboarding und unter „Zugriffe“ zu finden.
+- Unter „Menüleisten-Apps“ führt ein eigener Button zur macOS-Menüleiste.
+
 ## Neu in 2.18.1
 
 - Das neue NotchByte-Logo erscheint auf der Website, auf GitHub, im Finder, in der Menüleiste, in der Notch, im Onboarding und in den Einstellungen.

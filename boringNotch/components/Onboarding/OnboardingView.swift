@@ -126,6 +126,7 @@ private enum BytePermission: String, CaseIterable {
     case speech = "Spracherkennung"
     case camera = "Kamera"
     case audio = "Systemaudio"
+    case screen = "Bildschirmaufnahme"
     case spotify = "Spotify"
     case music = "Apple Music"
     case access = "Bedienungshilfen"
@@ -137,6 +138,7 @@ private enum BytePermission: String, CaseIterable {
         case .microphone: "Im Teleprompter mitlesen"
         case .speech: "Text deiner Stimme anpassen"
         case .camera: "Spiegel in der Notch"
+        case .screen: "App-Menüs kurz lokal abdecken"
         case .audio: "Frequenzen der Wiedergabe"
         case .spotify,.music: "Wiedergabe steuern"
         case .access: "HUDs, Agenten, Menüs und Hinweise"
@@ -150,7 +152,7 @@ private enum BytePermission: String, CaseIterable {
         case .microphone: "Microphone"
         case .speech: "SpeechRecognition"
         case .camera: "Camera"
-        case .audio: "ScreenCapture"
+        case .audio,.screen: "ScreenCapture"
         case .music,.spotify: "Automation"
         case .access: "Accessibility"
         }
@@ -175,6 +177,10 @@ private enum BytePermission: String, CaseIterable {
             return result == -1743 || ask ? "Einstellungen" : "Offen"
         }
         switch self {
+        case .screen:
+            if CGPreflightScreenCaptureAccess() { return "Erlaubt" }
+            if ask { return CGRequestScreenCaptureAccess() ? "Erlaubt" : "Einstellungen" }
+            return "Offen"
         case .access:
             let helper = XPCHelperClient.shared
             if await helper.isAccessibilityAuthorized() { return "Erlaubt" }
@@ -218,6 +224,7 @@ struct BytePermissions: View {
     @State private var selected = Set(BytePermission.allCases.filter { item in
         let prefs = UserDefaults.standard
         switch item {
+        case .screen: return prefs.object(forKey:"byteApps") as? Bool ?? true
         case .camera: return false
         case .microphone,.speech: return prefs.object(forKey:"bytePrompt") as? Bool ?? true
         case .audio,.music,.spotify: return prefs.object(forKey:"musicLiveActivityEnabled") as? Bool ?? true

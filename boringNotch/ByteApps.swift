@@ -46,6 +46,8 @@ final class ByteApps: ObservableObject {
         return ids.filter { !automatic || !hiddenApps.contains($0) }.compactMap { id in choices.first { $0.id == id } }
     }
 
+    var menuCache = StatusMenuCache()
+
     private func scanMenus() async {
         if automatic { refresh() }
         let candidates = automatic ? choices : selected
@@ -78,11 +80,12 @@ final class ByteApps: ObservableObject {
                 }
             }
         }
+        menuCache.prune(next.values.flatMap { $0 })
         if next != menus {
             menus = next
             if ByteSpectrum.diagnostic {
                 let drive = next.filter { $0.key.lowercased().contains("onedrive") }.values.flatMap { $0 }
-                FileHandle.standardError.write(Data("NBMENUS apps=\(next.count) items=\(next.values.flatMap { $0 }.count) drive=\(drive.count)\n".utf8))
+                FileHandle.standardError.write(Data("NBMENUS canva=\(next.keys.contains { $0.lowercased().contains("canva") }) apps=\(next.count) items=\(next.values.flatMap { $0 }.count) drive=\(drive.count)\n".utf8))
             }
         }
         if details != status { status = details }
@@ -314,6 +317,16 @@ struct ByteAppSettings: View {
             Text(apps.automatic ? "Schalte einzelne Apps aus, um sie auch nach dem nächsten Start auszublenden." : "Wähle die Apps, die in der Notch erscheinen sollen.")
         }
         if enabled {
+            Section {
+                Button("Menüleiste in macOS öffnen …") {
+                    if let url = URL(string:"x-apple.systempreferences:com.apple.ControlCenter-Settings.extension") {
+                        NSWorkspace.shared.open(url)
+                    }
+                }
+                Button("Bildschirmaufnahme für dynamische Menüs …") { MenuCover.requestAccess() }
+                    .disabled(CGPreflightScreenCaptureAccess())
+            } header: { Text("Originalsymbole") }
+            footer: { Text("Öffne in macOS die Menüleistensteuerung und schalte dort die Originalsymbole aus. Die Auswahl unten steuert die Notch. Für dynamische Menüs deckt NotchByte jeden Bildschirm kurz mit seinem aktuellen Bild ab. Die Bilder bleiben nur im Arbeitsspeicher.") }
             let candidates = apps.choices.filter { !apps.automatic || apps.menus[$0.id] != nil || apps.hiddenApps.contains($0.id) }
             let shown = candidates.filter { search.isEmpty || $0.name.localizedStandardContains(search) }
             Section {

@@ -8,6 +8,15 @@ struct StatusCommand: Codable, Equatable, Identifiable {
     let enabled: Bool
     let checked: Bool
     var id: [Int] { path }
+
+    // Some AX descriptions repeat the same status for each nested label.
+    // Keep the original value untouched for command identity verification.
+    var displayTitle:String {
+        let parts = title.components(separatedBy:", ")
+        guard let first = parts.first, !first.isEmpty, parts.count > 1,
+              parts.allSatisfy({ $0 == first }) else { return title }
+        return first
+    }
 }
 
 struct StatusItem: Codable, Equatable, Identifiable {
@@ -225,7 +234,11 @@ enum DesktopBridge {
         let show = (actions as? [String] ?? []).contains("AXShowMenu") ? "AXShowMenu" : "AXPress"
         guard role(extra) == "AXMenuBarItem" else { return "unavailable" }
         // A menu tracking loop can keep the AX call pending until dismissal.
+        // Start observing the popup promptly instead of waiting for the
+        // tracking loop to return. Never retry a timed-out press.
+        AXUIElementSetMessagingTimeout(extra,0.04)
         let error = AXUIElementPerformAction(extra,show as CFString)
+        AXUIElementSetMessagingTimeout(extra,0.18)
         guard error == .success || error == .cannotComplete else { return "unavailable" }
         var panel:AXUIElement?
         var menu:AXUIElement?
@@ -246,8 +259,8 @@ enum DesktopBridge {
             return nil
         }
         var entries = [(StatusCommand,AXUIElement)]()
-        for _ in 0..<18 {
-            Thread.sleep(forTimeInterval:0.035)
+        for attempt in 0..<23 {
+            if attempt > 0 { Thread.sleep(forTimeInterval:attempt < 6 ? 0.012 : 0.033) }
             menu = findMenu(extra)
             if menu == nil {
                 panel = windows().first { w in
@@ -511,4 +524,32 @@ final class ByteMediaTaps {
         ports.removeAll()
     }
     deinit { clear() }
+}
+
+// Only cache top-level controls. A command always resolves against the live
+// menu, including its enabled state, before the helper presses anything.
+struct StatusMenuCache {
+    private struct Entry {
+        let item:StatusItem
+        let date:Date
+        let commands:[StatusCommand]
+    }
+    private static let lifetime:TimeInterval = 180
+    private var entries = [String:Entry]()
+
+    mutating func record(_ commands:[StatusCommand], for item:StatusItem, now:Date = Date()) {
+        entries[item.id] = commands.isEmpty ? nil : Entry(item:item,date:now,commands:commands)
+    }
+
+    func commands(for item:StatusItem, now:Date = Date()) -> [StatusCommand]? {
+        guard let entry = entries[item.id], entry.item == item,
+              (0..<Self.lifetime).contains(now.timeIntervalSince(entry.date)) else { return nil }
+        return entry.commands
+    }
+
+    mutating func prune(_ current:[StatusItem], now:Date = Date()) {
+        entries = entries.filter { _,entry in
+            current.contains(entry.item) && (0..<Self.lifetime).contains(now.timeIntervalSince(entry.date))
+        }
+    }
 }

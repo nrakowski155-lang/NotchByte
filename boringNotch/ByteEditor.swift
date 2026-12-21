@@ -1,5 +1,6 @@
 import Defaults
 import SwiftUI
+import ScreenCaptureKit
 
 struct ByteEditor: View {
     let done: (() -> Void)?
@@ -185,18 +186,26 @@ struct ByteStatusPanel: View {
     @State private var route = [StatusCommand]()
     @State private var busy = false
     @State private var failure = false
+    @State private var needsAccess = false
 
     private func load(_ item:StatusItem, path:[StatusCommand]) async {
-        guard !busy,let data = try? JSONEncoder().encode(PopupRequest(index:item.index,route:path)) else { return }
+        guard !busy, !Task.isCancelled, let data = try? JSONEncoder().encode(PopupRequest(index:item.index,route:path)) else { return }
         busy = true
         defer { busy = false }
-        let raw = await XPCHelperClient.shared.desktop(item.pid,"popup",title:item.name,artist:String(decoding:data,as:UTF8.self))
+        if path.isEmpty { apps.menuCache.record([],for:item) }
+        let raw = await MenuCover.read(item,request:String(decoding:data,as:UTF8.self))
         guard !Task.isCancelled, apps.menus[app.id]?.contains(where:{ $0.id == item.id }) == true else { return }
+        needsAccess = raw == "permission"
+        if needsAccess { popup = []; failure = false; return }
         if let entries = try? JSONDecoder().decode([StatusCommand].self,from:Data(raw.utf8)) {
+            if path.isEmpty { apps.menuCache.record(entries,for:item) }
             popup = entries
             route = path
             failure = entries.isEmpty
-        } else { failure = raw != "ok" }
+        } else {
+            apps.menuCache.record([],for:item)
+            failure = raw != "ok"
+        }
     }
     private func run(_ item:StatusItem,_ entry:StatusCommand) async {
         if item.commands.isEmpty { await load(item,path:route + [entry]); return }
@@ -221,33 +230,202 @@ struct ByteStatusPanel: View {
                     Spacer()
                     if busy { ProgressView().controlSize(.small) }
                     if item.commands.isEmpty {
-                        Button { Task { await load(item,path:[]) } } label: { Image(systemName:route.isEmpty ? "arrow.clockwise" : "chevron.left") }
+                        Button {
+                            if !route.isEmpty, let cached = apps.menuCache.commands(for:item) {
+                                route = []; popup = cached; failure = false
+                            } else { Task { await load(item,path:[]) } }
+                        } label: { Image(systemName:route.isEmpty ? "arrow.clockwise" : "chevron.left") }
                             .disabled(busy).help(route.isEmpty ? "Menü aktualisieren" : "Zurück")
                     }
                 }
                 if !item.detail.isEmpty { Text(item.detail).font(.caption).foregroundStyle(.secondary).lineLimit(2).frame(maxWidth:.infinity,alignment:.leading) }
                 ScrollView {
                     VStack(spacing:2) {
+                        if item.commands.isEmpty && popup.isEmpty {
+                            if let folder = item.folder {
+                                Button { NSWorkspace.shared.open(URL(fileURLWithPath:folder)) } label: {
+                                    Label("Ordner öffnen",systemImage:"folder").frame(maxWidth:.infinity,alignment:.leading)
+                                }.buttonStyle(.plain)
+                            } else if !app.isDrive {
+                                Button { app.open() } label: {
+                                    Label("App öffnen",systemImage:"arrow.up.forward.app").frame(maxWidth:.infinity,alignment:.leading)
+                                }.buttonStyle(.plain)
+                            }
+                        }
                         ForEach(item.commands.isEmpty ? popup : item.commands) { entry in
                             Button { Task { await run(item,entry) } } label: {
                                 HStack {
-                                    Text(entry.title).lineLimit(2).multilineTextAlignment(.leading)
+                                    Text(entry.displayTitle).lineLimit(2).multilineTextAlignment(.leading)
                                     Spacer()
                                     if entry.checked { Image(systemName:"checkmark").foregroundStyle(.mint) }
                                 }.padding(.horizontal,10).frame(minHeight:30).background(.white.opacity(0.07),in:RoundedRectangle(cornerRadius:8))
                             }.buttonStyle(.plain).disabled(busy || !entry.enabled)
                         }
-                        if failure {
+                        if needsAccess && item.commands.isEmpty {
+                            Text("Damit das Originalmenü verborgen bleibt, benötigt NotchByte die Bildschirmaufnahme.").font(.caption).foregroundStyle(.secondary)
+                            Button("Bildschirmaufnahme erlauben …") { MenuCover.requestAccess() }
+                        } else if failure {
                             Text("Menü geändert oder nicht zugänglich. Bitte aktualisieren.").foregroundStyle(.secondary).font(.caption)
-                            if let folder = item.folder { Button("Ordner öffnen") { NSWorkspace.shared.open(URL(fileURLWithPath:folder)) } }
                         }
                     }
                 }.id(route.count)
             } else { Text("Kein erreichbares Menü für \(app.name)").foregroundStyle(.secondary) }
         }.task(id:item?.id) {
-            popup = []; route = []; failure = false
+            popup = []; route = []; failure = false; needsAccess = false
             if let item { selected = item.id }
-            if let item, item.commands.isEmpty { await load(item,path:[]) }
+            if let item, item.commands.isEmpty {
+                if let cached = apps.menuCache.commands(for:item) {
+                    popup = cached
+                    if ByteSpectrum.diagnostic { FileHandle.standardError.write(Data("NBCOVER cached\n".utf8)) }
+                }
+                else { await load(item,path:[]) }
+            }
         }.padding(.horizontal,12).frame(height:218)
+    }
+}
+
+
+/// One local still per display for the duration of a user-initiated menu read.
+/// No stream, files, persistence or capture during discovery.
+@MainActor
+enum MenuCover {
+    private static var loading = false
+    private static func screenID(_ screen:NSScreen) -> CGDirectDisplayID? {
+        (screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber)?.uint32Value
+    }
+
+    private static func snapshots(_ frames:[CGDirectDisplayID:CGRect]) async throws -> [CGDirectDisplayID:CGImage] {
+        // A rectangle capture uses Quartz coordinates (including negative origins).
+        // It avoids enumerating all shareable windows on recent systems.
+        if #available(macOS 15.2,*) {
+            return try await withThrowingTaskGroup(of:(CGDirectDisplayID,CGImage).self) { group in
+                for id in frames.keys {
+                    let rect = CGDisplayBounds(id)
+                    guard !rect.isEmpty else { return [:] }
+                    group.addTask {
+                        let image = try await SCScreenshotManager.captureImage(in:rect)
+                        return (id,image)
+                    }
+                }
+                var result = [CGDirectDisplayID:CGImage]()
+                for try await (id,image) in group { result[id] = image }
+                return result
+            }
+        }
+        let content = try await SCShareableContent.excludingDesktopWindows(false,onScreenWindowsOnly:true)
+        var result = [CGDirectDisplayID:CGImage]()
+        for (id,frame) in frames {
+            guard let display = content.displays.first(where:{ $0.displayID == id }) else { return [:] }
+            let filter = SCContentFilter(display:display,excludingWindows:[])
+            if #available(macOS 14.2,*) { filter.includeMenuBar = true }
+            let config = SCStreamConfiguration()
+            config.width = Int(frame.width * CGFloat(filter.pointPixelScale))
+            config.height = Int(frame.height * CGFloat(filter.pointPixelScale))
+            config.showsCursor = false
+            result[id] = try await SCScreenshotManager.captureImage(contentFilter:filter,configuration:config)
+        }
+        return result
+    }
+
+    private static func layout() -> [CGDirectDisplayID:CGRect] {
+        var result = [CGDirectDisplayID:CGRect]()
+        for screen in NSScreen.screens {
+            guard let id = screenID(screen) else { return [:] }
+            result[id] = screen.frame
+        }
+        return result
+    }
+
+    static func requestAccess() {
+        if !CGPreflightScreenCaptureAccess(), !CGRequestScreenCaptureAccess(),
+           let url = URL(string:"x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture") {
+            NSWorkspace.shared.open(url)
+        }
+    }
+
+    static func read(_ item:StatusItem, request:String) async -> String {
+        guard CGPreflightScreenCaptureAccess() else { return "permission" }
+        guard !loading, !Task.isCancelled else { return "busy" }
+        loading = true
+        defer { loading = false }
+        let frames = layout()
+        guard !frames.isEmpty else { return "unavailable" }
+        do {
+            let started = ProcessInfo.processInfo.systemUptime
+            let captures = try await snapshots(frames)
+            guard captures.count == frames.count, layout() == frames else { return "unavailable" }
+            let captured = ProcessInfo.processInfo.systemUptime
+            var panels = [NSPanel]()
+            for (id,frame) in frames {
+                try Task.checkCancellation()
+                guard let image = captures[id],
+                      let screen = NSScreen.screens.first(where: { screenID($0) == id }) else { return "unavailable" }
+                // NSWindow's screen initializer takes local coordinates. setFrame uses global points.
+                let bounds = NSRect(origin:.zero,size:frame.size)
+                let panel = NSPanel(contentRect:bounds,styleMask:[.borderless,.nonactivatingPanel],
+                                    backing:.buffered,defer:false,screen:screen)
+                panel.isReleasedWhenClosed = false
+                panel.hidesOnDeactivate = false
+                panel.isOpaque = false
+                panel.backgroundColor = .clear
+                panel.colorSpace = screen.colorSpace
+                panel.ignoresMouseEvents = false
+                panel.hasShadow = false
+                panel.animationBehavior = .none
+                panel.collectionBehavior = [.canJoinAllSpaces,.fullScreenAuxiliary,.stationary,.ignoresCycle]
+                panel.level = NSWindow.Level(rawValue:NSWindow.Level.popUpMenu.rawValue + 1)
+                panel.sharingType = .none
+                panel.isExcludedFromWindowsMenu = true
+                panel.setFrame(frame,display:false)
+                // Keep pixels in the original color space. A prepared layer-backed
+                // image view avoids an empty backing store on the secondary display.
+                let view = NSImageView(frame:bounds)
+                view.imageScaling = .scaleAxesIndependently
+                view.image = NSImage(cgImage:image,size:bounds.size)
+                view.wantsLayer = true
+                panel.contentView = view
+                panel.displayIfNeeded()
+                guard panel.frame == frame, panel.screen.map(screenID) == id else { return "unavailable" }
+                panels.append(panel)
+            }
+            guard layout() == frames else { return "unavailable" }
+            try Task.checkCancellation()
+            let notchWindows = NSApp.windows.compactMap { $0 as? BoringNotchSkyLightWindow }
+                .filter { $0.isVisible }.map { ($0,$0.level) }
+            // Keep the live Notch interactive while the menu is being read.
+            let restore = {
+                for panel in panels { panel.orderOut(nil); panel.contentView = nil }
+                for (window,level) in notchWindows { window.level = level }
+            }
+            CATransaction.begin()
+            CATransaction.setDisableActions(true)
+            for (window,_) in notchWindows { window.level = NSWindow.Level(rawValue:NSWindow.Level.popUpMenu.rawValue + 2) }
+            for panel in panels { panel.orderFrontRegardless(); panel.display() }
+            CATransaction.commit()
+            CATransaction.flush()
+            // Bound the cover even if an XPC connection stops responding.
+            let watchdog = Task { @MainActor in
+                do { try await Task.sleep(for:.seconds(3)) } catch { return }
+                restore()
+            }
+            defer {
+                watchdog.cancel()
+                restore()
+            }
+            try await Task.sleep(for:.milliseconds(20))
+            guard frames == layout(), panels.allSatisfy({ $0.isVisible }) else { return "unavailable" }
+            // Finish cleanup even if the SwiftUI view was dismissed mid-request.
+            let lookup = ProcessInfo.processInfo.systemUptime
+            let result = await Task { @MainActor in
+                let raw = await XPCHelperClient.shared.desktop(item.pid,"popup",title:item.name,artist:request)
+                try? await Task.sleep(for:.milliseconds(85))
+                return raw
+            }.value
+            if ByteSpectrum.diagnostic {
+                let count = (try? JSONDecoder().decode([StatusCommand].self,from:Data(result.utf8)))?.count ?? 0
+                FileHandle.standardError.write(Data("NBCOVER capture=\(Int((captured-started)*1000)) lookup=\(Int((ProcessInfo.processInfo.systemUptime-lookup)*1000)) ms=\(Int((ProcessInfo.processInfo.systemUptime-started)*1000)) displays=\(panels.count) controls=\(count) visible=\(panels.allSatisfy { $0.isVisible })\n".utf8))
+            }
+            return result
+        } catch { return "unavailable" }
     }
 }
