@@ -39,6 +39,58 @@ function button(label, box, action) {
 }
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+// A single, interruptible move from the complete Mac display to its top edge.
+const demo = document.querySelector('#demo');
+const cameraButton = document.querySelector('#focus-demo');
+const smallScreen = matchMedia('(max-width:1024px)');
+let introObserver;
+let introTimer;
+function frameDesktop(overview) {
+  clearTimeout(introTimer);
+  demo.classList.toggle('overview', overview);
+  cameraButton.textContent = overview ? 'Zur Notch' : 'Ganzer Mac';
+  cameraButton.setAttribute('aria-pressed', String(!overview));
+}
+function focusNotch() {
+  introObserver?.disconnect();
+  frameDesktop(false);
+}
+function setupCamera() {
+  introObserver?.disconnect();
+  demo.classList.remove('camera-ready');
+  cameraButton.hidden = !smallScreen.matches;
+  const intro = smallScreen.matches && !reduceMotion.matches && 'IntersectionObserver' in window;
+  frameDesktop(intro);
+  if (!intro) return;
+  introObserver = new IntersectionObserver(([entry]) => {
+    clearTimeout(introTimer);
+    if (entry.intersectionRatio < .72) return;
+    demo.classList.add('camera-ready');
+    introTimer = setTimeout(focusNotch, 1050);
+  }, {threshold:[0,.72]});
+  introObserver.observe(screenArea);
+}
+cameraButton.onclick = () => {
+  introObserver?.disconnect();
+  demo.classList.add('camera-ready');
+  frameDesktop(!demo.classList.contains('overview'));
+};
+screenArea.addEventListener('click', event => {
+  if (demo.classList.contains('overview')) {
+    event.stopPropagation();
+    focusNotch();
+  }
+}, true);
+demo.addEventListener('focusin', e => {
+  if (notch.contains(e.target) && e.target.matches(':focus-visible')) focusNotch();
+});
+fold.addEventListener('click', focusNotch);
+document.querySelectorAll('a[href="#demo"]').forEach(link => link.addEventListener('click', setupCamera));
+smallScreen.addEventListener('change', setupCamera);
+reduceMotion.addEventListener('change', setupCamera);
+setupCamera();
+
 const compactClip = 'inset(0 13% 91% round 0 0 14px 14px)';
 const openClip = 'inset(0 0 0 round 0 0 24px 24px)';
 
@@ -48,6 +100,7 @@ function openView(name) {
   const animate = old !== name && !reduceMotion.matches;
   const closing = animate && name === 'compact';
   const previous = closing ? capture.cloneNode() : null;
+  notch.getAnimations().forEach(animation => animation.cancel());
   page = name;
   targets.replaceChildren();
   capture.src = images[page].src;
@@ -73,7 +126,21 @@ function openView(name) {
     notch.animate([{clipPath:compactClip},{clipPath:openClip}],
       {duration:360, easing:'cubic-bezier(.2,.85,.25,1)'});
   } else if (animate) {
-    capture.animate([{opacity:.76},{opacity:1}], {duration:180, easing:'ease-out'});
+    const order = ['home','media','shelf','prompter','agents','editor'];
+    const direction = Math.sign(order.indexOf(name) - order.indexOf(old));
+    const heights = {home:227, media:220, shelf:220, prompter:340, agents:162, editor:296};
+    const edge = Math.min(heights[old], heights[name]) / 3.6;
+    notch.animate([
+      {clipPath:'inset(0 0 ' + (100-edge) + '% round 0 0 24px 24px)',opacity:.78},
+      {clipPath:openClip,opacity:1}
+    ], {duration:355, easing:'cubic-bezier(.16,.85,.25,1)'});
+    const tab = targets.querySelector('.tab[aria-pressed=true]');
+    tab?.animate([{transform:'translateX(' + direction * -10 + 'px)',backgroundColor:'#ffffff30'},
+      {transform:'translateX(0)'}], {duration:300,easing:'ease-out'});
+    for (const control of targets.querySelectorAll('.script,.agent-card,.timer-panel,.art,.palette')) {
+      control.animate([{opacity:0,translate:direction * 8 + 'px 0'},{opacity:1,translate:'0 0'}],
+        {duration:275,easing:'cubic-bezier(.2,.8,.25,1)'});
+    }
   }
 }
 
@@ -83,7 +150,7 @@ screenArea.onclick = e => {
   const bounds = notch.getBoundingClientRect();
   const x = (e.clientX - bounds.left) * 640 / bounds.width;
   const y = (e.clientY - bounds.top) * 360 / bounds.height;
-  const heights = {home:227, media:220, shelf:220, editor:296, agents:222};
+  const heights = {home:227, media:220, shelf:220, editor:296, agents:162};
   if (x < 19 || x > 621 || y > heights[page]) openView('compact');
 };
 document.addEventListener('keydown', e => {
@@ -134,7 +201,7 @@ function refreshMusic() {
     }
   }
   const [title, artist] = tracks[track];
-  if (page === 'home') {
+  if (page === 'home' || page === 'media') {
     const wave = targets.querySelector('.frequency');
     if (wave) {
       wave.classList.toggle('paused', !playing);
@@ -393,6 +460,12 @@ function render() {
     return;
   }
   const header = 32;
+  if (page === 'home') {
+    const logo = place(document.createElement('img'),31,8,16,16);
+    logo.alt = '';
+    logo.src = 'menu.svg';
+    logo.className = 'menu-logo';
+  }
   navigation(tabEdges[page], header + 10);
   button('Notch schließen', [232,0,176,header], () => openView('compact'));
   button('Home bearbeiten', [507,0,33,header], () => openView('editor'));
@@ -406,8 +479,8 @@ function render() {
       media();
       break;
     case 'shelf':
-      showShelf([163,86,446,122]);
-      button('Teilen', [32,86,120,122], () => {
+      showShelf([173,86,436,122]);
+      button('AirDrop', [32,86,130,122], () => {
         caption.textContent = 'Auf deinem Mac öffnet sich hier das Teilen-Menü mit AirDrop. Die Demo versendet keine Dateien.';
       });
       break;
@@ -427,15 +500,12 @@ function render() {
       button('Codex', [32,90,576,54], () => {
         caption.textContent = 'Codex arbeitet am Projekt NotchByte. Freigaben erteilst du direkt in Codex.';
       });
-      button('Claude Code', [32,150,576,54], () => {
-        caption.textContent = 'Claude Code wartet auf eine Sitzung. Die App erkennt neue Sitzungen über lokale Hooks.';
-      });
       break;
   }
   refreshMusic();
 }
 
-const activeDefaults = ['Medien','Agents','Timer','Dateien'];
+const activeDefaults = ['Medien','Agenten','Timer','Dateien'];
 const available = ['Kalender','Aufgaben','Notiz'];
 const modules = [...activeDefaults, ...available];
 const enabled = new Set(activeDefaults);
@@ -520,7 +590,7 @@ function editor() {
 function home() {
   // Music occupies a full row. The two compact controls share the other row.
   const order = [...enabled];
-  const compact = order.filter(name => name === 'Agents' || name === 'Timer');
+  const compact = order.filter(name => name === 'Agenten' || name === 'Timer');
   const musicBelow = compact.length && order.indexOf(compact[0]) < order.indexOf('Medien');
   const row = musicBelow ? 86 : 159;
   const y = musicBelow ? 149 : 86;
@@ -546,10 +616,10 @@ function home() {
   const timerFirst = compact[0] === 'Timer';
   const agentX = timerFirst ? 323 : 41;
   const timerX = timerFirst ? 41 : 323;
-  if (enabled.has('Agents')) {
+  if (enabled.has('Agenten')) {
     const agent = button('Codex · NotchByte', [agentX,row,276,56], () => openView('agents'));
     agent.className = 'agent-card';
-    agent.innerHTML = '<span>Codex<small>NotchByte</small></span><strong>Arbeitet</strong>';
+    agent.style.backgroundImage = 'url("' + images.home.src + '")';
   } else placeholder('Agenten', [agentX-2,row-1,280,58]);
   if (enabled.has('Timer')) timerControls(timerX, row);
   else placeholder('Timer', [timerX-2,row-1,280,58]);
@@ -567,6 +637,9 @@ function media() {
   button('Agenten öffnen', [28,0,110,32], () => openView('agents'));
   mediaInfo([36,91,112,112], [165,94,226,39], [441,97,30,30]);
   transport(252,170,42,36);
+  const wave = place(document.createElement('div'),383,102,51,21);
+  wave.className = 'frequency';
+  wave.setAttribute('aria-hidden', 'true');
   for (const label of ['Vorheriger Titel', 'Nächster Titel']) {
     const skip = targets.querySelector('[aria-label="' + label + '"]');
     skip.className = 'skip';
@@ -613,6 +686,7 @@ if ('IntersectionObserver' in window) {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       reveals.unobserve(entry.target);
+      entry.target.classList.add('visible');
       if (!reduceMotion.matches) {
         entry.target.animate([{opacity:.35,transform:'translateY(14px)'},{opacity:1,transform:'none'}],
           {duration:500,easing:'cubic-bezier(.2,.8,.2,1)'});
