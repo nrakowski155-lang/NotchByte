@@ -13,25 +13,28 @@ import UniformTypeIdentifiers
 struct FileShareView: View {
     @EnvironmentObject private var vm: BoringViewModel
     @StateObject private var quickShare = QuickShareService.shared
-    @Default(.quickShareProvider) var quickShareProvider: String
+    let providerID:String
+    let compact:Bool
+    @State private var targeted = false
 
     @State private var hostView: NSView?
     @State private var interactionNonce: UUID = .init()
     @State private var isProcessing = false
     
     private var selectedProvider: QuickShareProvider {
-        quickShare.availableProviders.first(where: { $0.id == quickShareProvider }) ?? QuickShareProvider(id: "System Share Menu", imageData: nil, supportsRawText: true)
+        quickShare.availableProviders.first(where: { $0.id == providerID }) ?? QuickShareProvider(id: "System Share Menu", imageData: nil, supportsRawText: true)
     }
 
     var body: some View {
         dropArea
             .background(NSViewHost(view: $hostView))
-            .onDrop(of: [.fileURL, .url, .utf8PlainText, .plainText, .data, .image], isTargeted: $vm.dropZoneTargeting) { providers in
+            .onDrop(of: [.fileURL, .url, .utf8PlainText, .plainText, .data, .image], isTargeted: $targeted) { providers in
                 interactionNonce = .init()
                 vm.dropEvent = true
                 Task { await handleDrop(providers) }
                 return true
             }
+            .onChange(of:targeted) { vm.dropZoneTargeting = targeted }
             .onTapGesture {
                 Task {
                     await handleClick()
@@ -48,7 +51,7 @@ struct FileShareView: View {
                 .overlay(
                     RoundedRectangle(cornerRadius: 12)
                         .stroke(
-                            vm.dropZoneTargeting
+                            targeted
                                 ? Color.accentColor.opacity(0.9)
                                 : Color.white.opacity(0.1),
                             style: StrokeStyle(lineWidth: 3, lineCap: .round, dash: [10])
@@ -56,41 +59,17 @@ struct FileShareView: View {
                 )
                 .shadow(color: Color.black.opacity(0.6), radius: 6, x: 0, y: 2)
 
-            // Content
-            VStack(spacing: 5) {
-                ZStack {
-                    Circle()
-                        .fill(Color.white.opacity(
-                            vm.dropZoneTargeting ? 0.11 : 0.09
-                        ))
-                        .frame(width: 55, height: 55)
-                    Image(systemName: "square.and.arrow.up")
-                    Group {
-                        if let imgData = selectedProvider.imageData, let nsImg = NSImage(data: imgData) {
-                            Image(nsImage: nsImg)
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
-                        } else {
-                            Image(systemName: "square.and.arrow.up")
-                        }
-                    }
-                    .frame(width: 34, height: 34)
-                        .foregroundStyle(
-                            vm.dropZoneTargeting ? Color.accentColor : Color.gray
-                        )
-                        .scaleEffect(
-                            vm.dropZoneTargeting ? 1.06 : 1.0
-                        )
-                        .animation(.spring(response: 0.36, dampingFraction: 0.7), value: vm.dropZoneTargeting)
-                }
+            let layout = compact ? AnyLayout(HStackLayout(spacing:6)) : AnyLayout(VStackLayout(spacing:7))
+            layout {
+                Group {
+                    if let data = selectedProvider.imageData, let image = NSImage(data:data) {
+                        Image(nsImage:image).resizable().scaledToFit()
+                    } else { Image(systemName:"square.and.arrow.up").resizable().scaledToFit() }
+                }.frame(width:compact ? 20 : 32,height:compact ? 20 : 32)
+                Text(selectedProvider.displayTitle).font(compact ? .caption : .headline)
+                    .lineLimit(1).minimumScaleFactor(0.75)
+            }.padding(.horizontal,6).foregroundStyle(targeted ? Color.mint : Color.white)
 
-                Text(selectedProvider.id)
-                    .font(.system(.headline, design: .rounded))
-                    .foregroundColor(.white.opacity(0.8))
-
-            }
-            .padding(18)
-            
             // Loading overlay
             if isProcessing || quickShare.isPickerOpen {
                 RoundedRectangle(cornerRadius: 12)

@@ -197,6 +197,7 @@ actor AgentEventReader {
 final class MatrixAgentMonitor: ObservableObject {
     static let shared = MatrixAgentMonitor()
     var desktopEvents = [MatrixAgentEvent]()
+    @Published private(set) var history: [MatrixAgentEvent] = []
     @Published private(set) var events: [MatrixAgentEvent] = []
     @Published private(set) var activity: MatrixAgentEvent?
     @Published private(set) var activeCount = 0
@@ -215,11 +216,26 @@ final class MatrixAgentMonitor: ObservableObject {
                 let enabled = UserDefaults.standard.object(forKey: "byteAgents") as? Bool ?? true
                 let recent = enabled ? await reader.read(at: now) : []
                 let live = enabled ? MatrixAgentEvent.live(recent,desktop:desktopEvents,now:now) : []
+                let log = UserDefaults.standard.bool(forKey:"byteAgentLogs")
+                    ? MatrixAgentEvent.journal(history,live:live) : []
+                if history != log { history = log }
                 if events != live { events = live }
                 if activity != live.first { activity = live.first }
                 if activeCount != live.count { activeCount = live.count }
                 try? await Task.sleep(for: .seconds(1))
             }
         }
+    }
+}
+
+extension MatrixAgentEvent {
+    static func journal(_ previous:[Self], live:[Self]) -> [Self] {
+        let ids = Set(live.map(\.id))
+        let retained = previous.filter { ids.contains($0.id) }
+        let fresh = live.filter { entry in
+            guard let last = retained.first(where:{ $0.id == entry.id }) else { return true }
+            return entry.event != last.event || (entry.timestamp != last.timestamp && entry.event != "UserPromptSubmit")
+        }
+        return Array((fresh + retained).prefix(40))
     }
 }

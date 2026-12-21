@@ -6,10 +6,14 @@
 //
 
 import SwiftUI
+import Defaults
 import AppKit
 
 struct ShelfView: View {
     @EnvironmentObject var vm: BoringViewModel
+    @Default(.quickShareProvider) private var primary
+    @Default(.secondQuickShareProvider) private var secondary
+    @ObservedObject private var services = QuickShareService.shared
     @StateObject var tvm = ShelfStateViewModel.shared
     @StateObject var selection = ShelfSelectionModel.shared
     @StateObject private var quickLookService = QuickLookService()
@@ -17,9 +21,11 @@ struct ShelfView: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            FileShareView()
-                .aspectRatio(1, contentMode: .fit)
-                .environmentObject(vm)
+            let pair = !secondary.isEmpty && primary != secondary && services.availableProviders.contains { $0.id == secondary }
+            VStack(spacing:6) {
+                FileShareView(providerID:primary,compact:pair)
+                if pair { FileShareView(providerID:secondary,compact:true) }
+            }.frame(width:130)
             panel
                 .onDrop(of: [.fileURL, .url, .utf8PlainText, .plainText, .data], isTargeted: $vm.dragDetectorTargeting) { providers in
                     handleDrop(providers: providers)

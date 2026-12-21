@@ -5,22 +5,40 @@ import CoreAudio
 // Observe input stream activity, without opening a recording stream.
 enum AudioInputActivity {
     static func runningProcesses() -> Set<pid_t> {
-        var address = AudioObjectPropertyAddress(
-            mSelector: kAudioHardwarePropertyProcessObjectList,
-            mScope: kAudioObjectPropertyScopeGlobal, mElement: kAudioObjectPropertyElementMain
-        )
-        let system = AudioObjectID(kAudioObjectSystemObject)
-        var size: UInt32 = 0
-        guard AudioObjectGetPropertyDataSize(system, &address, 0, nil, &size) == noErr, size > 0 else { return [] }
-        var objects = [AudioObjectID](repeating: 0, count: Int(size) / MemoryLayout<AudioObjectID>.size)
-        guard AudioObjectGetPropertyData(system, &address, 0, nil, &size, &objects) == noErr else { return [] }
+        let objects = ids(kAudioHardwarePropertyProcessObjectList,on:AudioObjectID(kAudioObjectSystemObject))
         var result = Set<pid_t>()
         for object in objects {
             guard property(kAudioProcessPropertyIsRunningInput, on: object) == 1,
                   let pid = property(kAudioProcessPropertyPID, on: object), pid > 0 else { continue }
+            // MediaRemoteUIService can keep the running flag without any input device.
+            let devices = ids(kAudioProcessPropertyDevices,on:object,scope:kAudioObjectPropertyScopeInput)
+            guard devices.contains(where: isMicrophoneInUse) else { continue }
             result.insert(pid_t(bitPattern: pid))
         }
         return result
+    }
+
+    static func hasInput(transport:UInt32?, running:Bool, activeStream:Bool) -> Bool {
+        guard let transport, running, activeStream else { return false }
+        return transport != kAudioDeviceTransportTypeVirtual && transport != kAudioDeviceTransportTypeAggregate
+    }
+
+    private static func isMicrophoneInUse(_ device:AudioObjectID) -> Bool {
+        let streams = ids(kAudioDevicePropertyStreams,on:device,scope:kAudioObjectPropertyScopeInput)
+        return hasInput(transport:property(kAudioDevicePropertyTransportType,on:device),
+                        running:property(kAudioDevicePropertyDeviceIsRunningSomewhere,on:device) == 1,
+                        activeStream:streams.contains { property(kAudioStreamPropertyIsActive,on:$0) == 1 })
+    }
+
+    private static func ids(_ selector:AudioObjectPropertySelector, on object:AudioObjectID,
+                            scope:AudioObjectPropertyScope = kAudioObjectPropertyScopeGlobal) -> [AudioObjectID] {
+        var address = AudioObjectPropertyAddress(mSelector:selector,mScope:scope,mElement:kAudioObjectPropertyElementMain)
+        var size:UInt32 = 0
+        guard AudioObjectGetPropertyDataSize(object,&address,0,nil,&size) == noErr, size > 0 else { return [] }
+        let stride = MemoryLayout<AudioObjectID>.stride
+        var values = [AudioObjectID](repeating:0,count:Int(size)/stride)
+        guard AudioObjectGetPropertyData(object,&address,0,nil,&size,&values) == noErr else { return [] }
+        return Array(values.prefix(Int(size)/stride))
     }
 
     private static func property(_ selector: AudioObjectPropertySelector, on object: AudioObjectID) -> UInt32? {
@@ -42,7 +60,7 @@ final class MicrophoneActivity: ObservableObject {
 
     private init() {
         let queue = DispatchQueue(label: "app.notchbyte.input", qos: .utility)
-        observer = Timer.publish(every: 0.8, on: .main, in: .common)
+        observer = Timer.publish(every: 0.3, on: .main, in: .common)
             .autoconnect()
             .prepend(Date())
             .receive(on: queue)

@@ -140,7 +140,16 @@ struct MatrixAgentView: View {
     var body: some View {
         ScrollView {
             LazyVStack(spacing: 5) {
-                ForEach(monitor.events) { event in row(event) }
+                ForEach(monitor.events) { event in
+                    row(event)
+                    ForEach(Array(monitor.history.filter { $0.id == event.id }.prefix(8).enumerated()),id:\.offset) { _,entry in
+                        HStack {
+                            Text(entry.timestamp,format:.dateTime.hour().minute().second()).monospacedDigit()
+                            Text(entry.event)
+                            Spacer()
+                        }.font(.caption).foregroundStyle(.secondary).padding(.leading,32)
+                    }
+                }
             }
             .padding(.vertical, 4)
             .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named("agentScroll")).maxY } action: { y in
@@ -178,21 +187,13 @@ struct MatrixAgentView: View {
 
 struct MicrophoneButton: View {
     @ObservedObject private var microphone = MicrophoneActivity.shared
-    var showName = false
     @State private var details = false
 
     var body: some View {
         Button(action: { details.toggle() }) {
-            HStack(spacing: 5) {
-                Image(systemName: "mic.fill").font(.system(size: 12, weight: .medium))
-                if showName {
-                    Text(microphone.names.joined(separator:", "))
-                        .font(.system(size: 11, weight: .medium)).lineLimit(1)
-                }
-            }
-            .foregroundStyle(.orange)
-            .frame(minWidth: 19, minHeight: 20)
-            .contentShape(Rectangle())
+            Image(systemName:"mic.fill").font(.system(size:11,weight:.semibold))
+                .foregroundStyle(.black).frame(width:19,height:19)
+                .background(.orange,in:Circle()).frame(width:23,height:23).contentShape(Circle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(microphone.detail)

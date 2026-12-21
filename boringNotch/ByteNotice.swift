@@ -44,7 +44,25 @@ enum ByteRetention {
     }
 }
 
-enum HomeTile: String, CaseIterable {
+protocol ByteTile: CaseIterable, RawRepresentable, Hashable where RawValue == String, AllCases == [Self] {
+    var info: (key:String, title:String, icon:String, enabled:Bool) { get }
+}
+
+enum NotchSlot: String, ByteTile {
+    case home, media, files, prompt, agents, apps
+    var info: (key:String, title:String, icon:String, enabled:Bool) {
+        switch self {
+        case .home: ("","Home","house.fill",true)
+        case .media: ("byteMediaTab","Medien","waveform",true)
+        case .files: ("boringShelf","Dateien","tray",true)
+        case .prompt: ("bytePrompt","Prompter","text.alignleft",true)
+        case .agents: ("byteAgents","Agenten","terminal",true)
+        case .apps: ("byteApps","Apps","square.grid.2x2",true)
+        }
+    }
+}
+
+enum HomeTile: String, ByteTile {
     case music, activity, clock, calendar, files, reminders, notes
 
     var info: (key:String, title:String, icon:String, enabled:Bool) {
@@ -59,15 +77,18 @@ enum HomeTile: String, CaseIterable {
         }
     }
 
-    static func placing(_ tile:HomeTile, in active:[HomeTile], enabled:Bool, before:HomeTile?) -> String {
+}
+
+extension ByteTile {
+    static func placing(_ tile:Self, in active:[Self], enabled:Bool, before:Self?) -> String {
         var list = active.filter { $0 != tile }
         if enabled { list.insert(tile,at:before.flatMap { list.firstIndex(of:$0) } ?? list.count) }
         return list.map(\.rawValue).joined(separator:",")
     }
 
-    static func sorted(_ order: String) -> [HomeTile] {
-        var seen = Set<HomeTile>()
-        let saved = order.split(separator:",").compactMap { HomeTile(rawValue:String($0)) }
+    static func sorted(_ order: String) -> [Self] {
+        var seen = Set<Self>()
+        let saved = order.split(separator:",").compactMap { Self(rawValue:String($0)) }
         return (saved + allCases).filter { seen.insert($0).inserted }
     }
 }

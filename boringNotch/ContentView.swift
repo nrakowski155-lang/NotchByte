@@ -28,6 +28,8 @@ struct ContentView: View {
     @ObservedObject private var microphone = MicrophoneActivity.shared
     @ObservedObject private var shelf = ShelfStateViewModel.shared
     @State private var inlineModule: InlineModule?
+    @AppStorage("byteTabs") private var tabOrder = ""
+    @AppStorage("byteMediaTab") private var mediaTab = true
     @AppStorage("bytePrompt") private var promptEnabled = true
     @AppStorage("byteAgents") private var agentsEnabled = true
     @AppStorage("byteMic") private var micEnabled = true
@@ -66,7 +68,7 @@ struct ContentView: View {
         case .prompter: return expandedModuleHeight
         case .agents:
             let rows = agentMonitor.events.count
-            return min(expandedModuleHeight, 102 + CGFloat(rows) * 60)
+            return min(expandedModuleHeight, 102 + CGFloat(rows) * 60 + CGFloat(agentMonitor.history.count) * 22)
         case .media: return openNotchSize.height
         case .editor: return 315
         case .status: return 318
@@ -142,7 +144,7 @@ struct ContentView: View {
         if let title = liveMediaTitle {
             return min(148, max(86, 34 + CGFloat(title.count) * 6))
         }
-        return micActive ? 88 : 67
+        return micActive && !charging && !hasFiles ? 30 : 67
     }
 
     @State private var hoverTask: Task<Void, Never>?
@@ -368,7 +370,7 @@ struct ContentView: View {
         .environmentObject(vm)
         .onChange(of: vm.anyDropZoneTargeting) { _, isTargeted in
             anyDropDebounceTask?.cancel()
-            guard inlineModule != .editor else { return }
+            guard inlineModule != .editor, !ShelfSelectionModel.shared.isDragging else { return }
 
             if isTargeted {
                 if !prompterIsPinned {
@@ -560,35 +562,47 @@ struct ContentView: View {
 
     private var navigation: some View {
         HStack(spacing: 2) {
-            IslandTab(title: "Home", symbol: "house.fill", selected: inlineModule == nil && coordinator.currentView == .home,
-                      edit: prompterIsPinned ? nil : { selectInlineModule(.editor) }) {
-                selectInlineModule(nil)
-                coordinator.currentView = .home
-            }
-            IslandTab(title: "Medien", symbol: "waveform", selected: inlineModule == .media) {
-                selectInlineModule(.media)
-                if launchSpotify && !musicManager.isPlaying { MediaLaunch.open("com.spotify.client") }
-            }
-            if filesEnabled {
-                IslandTab(title: "Dateien", symbol: "tray", selected: inlineModule == nil && coordinator.currentView == .shelf,
-                          count: shelf.items.count) {
-                    selectInlineModule(nil)
-                    coordinator.currentView = .shelf
+            ForEach(NotchSlot.sorted(tabOrder),id:\.self) { slot in
+                switch slot {
+                case .home:
+                    IslandTab(title: "Home", symbol: "house.fill", selected: inlineModule == nil && coordinator.currentView == .home,
+                              edit: prompterIsPinned ? nil : { selectInlineModule(.editor) }) {
+                        selectInlineModule(nil)
+                        coordinator.currentView = .home
+                    }
+                case .media:
+                    if mediaTab {
+                        IslandTab(title: "Medien", symbol: "waveform", selected: inlineModule == .media) {
+                            selectInlineModule(.media)
+                            if launchSpotify && !musicManager.isPlaying { MediaLaunch.open("com.spotify.client") }
+                        }
+                    }
+                case .files:
+                    if filesEnabled {
+                        IslandTab(title: "Dateien", symbol: "tray", selected: inlineModule == nil && coordinator.currentView == .shelf,
+                                  count: shelf.items.count) {
+                            selectInlineModule(nil)
+                            coordinator.currentView = .shelf
+                        }
+                    }
+                case .prompt:
+                    if promptEnabled {
+                        IslandTab(title: "Teleprompter", symbol: "text.alignleft", selected: prompterIsPinned) {
+                            selectInlineModule(.prompter)
+                        }
+                    }
+                case .agents:
+                    if agentsEnabled && agentActivity != nil {
+                        IslandTab(title: "Agenten", symbol: "terminal", selected: inlineModule == .agents,
+                                  count: agentMonitor.activeCount, attention: agentActivity?.needsApproval == true) {
+                            selectInlineModule(.agents)
+                        }
+                    }
+                case .apps:
+                    if appsEnabled && !prompterIsPinned {
+                        ByteShortcuts { app in statusApp = app; selectInlineModule(.status) }
+                    }
                 }
-            }
-            if promptEnabled {
-                IslandTab(title: "Teleprompter", symbol: "text.alignleft", selected: prompterIsPinned) {
-                    selectInlineModule(.prompter)
-                }
-            }
-            if agentsEnabled && agentActivity != nil {
-                IslandTab(title: "Agenten", symbol: "terminal", selected: inlineModule == .agents,
-                          count: agentMonitor.activeCount, attention: agentActivity?.needsApproval == true) {
-                    selectInlineModule(.agents)
-                }
-            }
-            if appsEnabled && !prompterIsPinned {
-                ByteShortcuts { app in statusApp = app; selectInlineModule(.status) }
             }
             if prompterIsPinned {
                 Button(action: dismissPrompt) {
@@ -647,11 +661,9 @@ struct ContentView: View {
                         .resizable().aspectRatio(contentMode: .fill)
                         .frame(width: 17, height: 17).clipShape(RoundedRectangle(cornerRadius: 4))
                     Text(title).truncationMode(.tail)
-                } else if micActive {
-                    Text("Mikrofon")
                 } else if charging {
                     Image(systemName: "bolt.fill").foregroundStyle(.mint)
-                } else {
+                } else if hasFiles {
                     Image(systemName: "tray.fill")
                 }
             }
@@ -682,8 +694,6 @@ struct ContentView: View {
                     Text("\(Int(batteryModel.levelBattery)) %")
                 } else if hasFiles {
                     Text(shelf.items.count == 1 ? "1 Datei" : "\(shelf.items.count) Dateien")
-                } else {
-                    Text("Aktiv").foregroundStyle(.orange)
                 }
             }
             .frame(width: liveWingWidth)

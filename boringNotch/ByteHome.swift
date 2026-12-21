@@ -160,6 +160,7 @@ struct MediaAudioSettings: View {
 }
 
 struct ByteHome: View {
+    @StateObject private var previews = QuickLookService()
     @AppStorage("byteOrder") private var order = ""
     let agentsEnabled: Bool
     let media: () -> Void
@@ -259,18 +260,23 @@ struct ByteHome: View {
             }
         case .calendar: calendar
         case .files:
-            if let file = shelf.items.last, let files {
-                Button(action:files) {
-                    HStack(spacing:10) {
-                        Image(nsImage:file.icon).resizable().frame(width:32,height:32)
-                        VStack(alignment:.leading,spacing:3) {
-                            Text(file.displayName).fontWeight(.medium).truncationMode(.middle)
-                            Text("Ablage · \(shelf.items.count)").foregroundStyle(.secondary).font(.caption)
+            if let files {
+                HStack(spacing:8) {
+                    ScrollView(.horizontal,showsIndicators:true) {
+                        LazyHStack(spacing:5) {
+                            ForEach(shelf.items.reversed()) { item in
+                                ShelfItemView(item:item,compact:true)
+                                    .environmentObject(previews).frame(width:171,height:44)
+                                    .help(item.displayName)
+                            }
                         }
-                        Spacer(minLength:0)
-                        Image(systemName:"chevron.right").font(.caption2).foregroundStyle(.tertiary)
-                    }.homeCard()
-                }.help(file.displayName)
+                    }.frame(height:52)
+                    Button(action:files) {
+                        Label("\(shelf.items.count)",systemImage:"tray")
+                            .font(.caption.monospacedDigit()).padding(7)
+                            .background(.white.opacity(0.08),in:Capsule())
+                    }.help("Alle Dateien öffnen")
+                }.homeCard()
             }
         case .reminders:
             if let item = planner.items.first(where: { $0.calendar.isReminder }) {
@@ -362,7 +368,7 @@ struct ByteHome: View {
 }
 
 private extension HomeTile {
-    var compact: Bool { self != .music }
+    var compact: Bool { self != .music && self != .files }
 }
 
 private extension View {

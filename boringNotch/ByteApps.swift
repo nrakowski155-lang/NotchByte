@@ -52,19 +52,39 @@ final class ByteApps: ObservableObject {
         var next = [String:[StatusItem]]()
         var details = [String:String]()
         if UserDefaults.standard.object(forKey:"byteApps") as? Bool ?? true {
-            for app in candidates {
-                for running in NSRunningApplication.runningApplications(withBundleIdentifier:app.id) {
-                    let raw = await XPCHelperClient.shared.desktop(running.processIdentifier,"menus")
-                    guard let items = try? JSONDecoder().decode([StatusItem].self,from:Data(raw.utf8)), !items.isEmpty else { continue }
-                    next[app.id,default:[]].append(contentsOf:items)
+            // A slow accessibility provider must not delay every other menu.
+            let processes = candidates.flatMap { app in
+                NSRunningApplication.runningApplications(withBundleIdentifier:app.id).map { (app.id,$0.processIdentifier) }
+            }
+            await withTaskGroup(of:(String,[StatusItem]).self) { group in
+                var pending = processes.makeIterator()
+                func enqueue(_ process:(String,pid_t)) {
+                    group.addTask {
+                        let raw = await XPCHelperClient.shared.desktop(process.1,"menus")
+                        let items = try? JSONDecoder().decode([StatusItem].self,from:Data(raw.utf8))
+                        return (process.0,items ?? [])
+                    }
                 }
+                for _ in 0..<4 { if let process = pending.next() { enqueue(process) } }
+                for await (id,items) in group {
+                    if !items.isEmpty { next[id,default:[]].append(contentsOf:items) }
+                    if let process = pending.next() { enqueue(process) }
+                }
+            }
+            for app in candidates {
                 if let list = next[app.id] {
                     next[app.id] = list.sorted { $0.name == $1.name ? $0.id < $1.id : $0.name < $1.name }
                     details[app.id] = next[app.id]?.map { [$0.name,$0.detail].filter { !$0.isEmpty }.joined(separator:" · ") }.joined(separator:"\n")
                 }
             }
         }
-        if next != menus { menus = next }
+        if next != menus {
+            menus = next
+            if ByteSpectrum.diagnostic {
+                let drive = next.filter { $0.key.lowercased().contains("onedrive") }.values.flatMap { $0 }
+                FileHandle.standardError.write(Data("NBMENUS apps=\(next.count) items=\(next.values.flatMap { $0 }.count) drive=\(drive.count)\n".utf8))
+            }
+        }
         if details != status { status = details }
     }
 
@@ -170,7 +190,7 @@ final class ByteApps: ObservableObject {
         Task { await watchAgents() }
         if ByteSpectrum.diagnostic {
             Task {
-                try? await Task.sleep(for:.seconds(4))
+                try? await Task.sleep(for:.seconds(10))
                 let helper = XPCHelperClient.shared
                 let ax = await helper.isAccessibilityAuthorized()
                 let brightness = await helper.currentScreenBrightness()
@@ -180,7 +200,7 @@ final class ByteApps: ObservableObject {
                 if let player = NSRunningApplication.runningApplications(withBundleIdentifier:"com.spotify.client").first {
                     spotify = await helper.desktop(player.processIdentifier,"saved",title:song.title,artist:song.artist)
                 }
-                FileHandle.standardError.write(Data("NBSTATE menus=\(menus.count) commands=\(menus.values.flatMap { $0 }.reduce(0) { $0+$1.commands.count }) badges=\(badgeAccess) liveAgents=\(MatrixAgentMonitor.shared.events.count) ax=\(ax) keys=\(MediaKeyInterceptor.shared.listening) brightness=\(brightness != nil) menu=\(menu) player=\(spotify) calendar=\(ByteAgenda.shared.items.count)\n".utf8))
+                FileHandle.standardError.write(Data("NBSTATE menus=\(menus.count) items=\(menus.values.flatMap { $0 }.count) drive=\(menus.filter { $0.key.lowercased().contains("onedrive") }.values.flatMap { $0 }.count) commands=\(menus.values.flatMap { $0 }.reduce(0) { $0+$1.commands.count }) badges=\(badgeAccess) liveAgents=\(MatrixAgentMonitor.shared.events.count) ax=\(ax) keys=\(MediaKeyInterceptor.shared.listening) brightness=\(brightness != nil) menu=\(menu) player=\(spotify) calendar=\(ByteAgenda.shared.items.count)\n".utf8))
             }
         }
         let center = NSWorkspace.shared.notificationCenter

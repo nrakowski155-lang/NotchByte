@@ -27,51 +27,35 @@ final class MediaKeyInterceptor: NSObject, ByteHUDClient, ObservableObject {
     private var audioPlayer: AVAudioPlayer?
     
     private let hold = ByteKeyHold()
-    private var localTap: CFMachPort?
-    private var localSource: CFRunLoopSource?
+    private let taps = ByteMediaTaps()
     private var displayAvailable = false
     private var observing: Task<Void,Never>?
 
     @MainActor private func fallbackTap() -> Bool {
         guard AXIsProcessTrusted() else { return false }
-        if let localTap { CGEvent.tapEnable(tap:localTap,enable:true); return CGEvent.tapIsEnabled(tap:localTap) }
-        func create(_ level:CGEventTapLocation) -> CFMachPort? {
-            CGEvent.tapCreate(tap:level,place:.headInsertEventTap,options:.defaultTap,
-            eventsOfInterest:CGEventMask(1 << 14),callback:{ _,kind,event,_ in
-                let listener = MediaKeyInterceptor.shared
-                if kind == .tapDisabledByTimeout || kind == .tapDisabledByUserInput {
-                    listener.hold.stop()
-                    if let tap = listener.localTap { CGEvent.tapEnable(tap:tap,enable:true) }
-                    return Unmanaged.passUnretained(event)
-                }
-                guard let key = NSEvent(cgEvent:event), key.type == .systemDefined, key.subtype.rawValue == 8,
-                      let type = NXKeyType(rawValue:(key.data1 >> 16) & 0xffff) else { return Unmanaged.passUnretained(event) }
-                let flags = key.modifierFlags
-                if (type == .brightnessUp || type == .brightnessDown) && !listener.displayAvailable && !flags.contains(.command) {
-                    return Unmanaged.passUnretained(event)
-                }
-                let phase = key.data1 & 0xff00
-                guard phase == 0x0a00 || phase == 0x0b00 else { return Unmanaged.passUnretained(event) }
-                listener.hold.update(type.rawValue,down:phase == 0x0a00,repeatable:type != .mute && (!flags.contains(.option) || flags.contains(.shift))) {
-                    listener.handleMediaKey(type.rawValue,option:flags.contains(.option),shift:flags.contains(.shift),command:flags.contains(.command))
-                }
-                return nil
-            },userInfo:nil)
+        return taps.install(context:nil) { _,kind,event,_ in
+            let listener = MediaKeyInterceptor.shared
+            if kind == .tapDisabledByTimeout || kind == .tapDisabledByUserInput {
+                listener.hold.stop()
+                listener.taps.enable()
+                return Unmanaged.passUnretained(event)
+            }
+            guard let press = ByteMediaPress(kind,event),
+                  let type = NXKeyType(rawValue:press.code) else { return Unmanaged.passUnretained(event) }
+            let flags = press.flags
+            if (type == .brightnessUp || type == .brightnessDown) && !listener.displayAvailable && !flags.contains(.command) {
+                return Unmanaged.passUnretained(event)
+            }
+            listener.hold.update(type.rawValue,down:press.down,repeatable:type != .mute && (!flags.contains(.option) || flags.contains(.shift))) {
+                listener.handleMediaKey(type.rawValue,option:flags.contains(.option),shift:flags.contains(.shift),command:flags.contains(.command))
+            }
+            return nil
         }
-        guard let tap = create(.cghidEventTap) ?? create(.cgSessionEventTap), let source = CFMachPortCreateRunLoopSource(nil,tap,0) else { return false }
-        localTap = tap
-        localSource = source
-        CFRunLoopAddSource(CFRunLoopGetMain(),source,.commonModes)
-        CGEvent.tapEnable(tap:tap,enable:true)
-        return CGEvent.tapIsEnabled(tap:tap)
     }
 
     @MainActor private func clearLocal() {
         hold.stop()
-        if let localSource { CFRunLoopRemoveSource(CFRunLoopGetMain(),localSource,.commonModes) }
-        if let localTap { CFMachPortInvalidate(localTap) }
-        localTap = nil
-        localSource = nil
+        taps.clear()
     }
 
     // Follow macOS changes even when the user has not granted event interception.
@@ -102,6 +86,7 @@ final class MediaKeyInterceptor: NSObject, ByteHUDClient, ObservableObject {
     @MainActor func start() async {
         guard Defaults[.hudReplacement] else { return }
         let ready = await XPCHelperClient.shared.setHUDEnabled(true)
+        if !ready { displayAvailable = await XPCHelperClient.shared.currentScreenBrightness() != nil }
         if Defaults[.hudReplacement] {
             if ready { clearLocal() }
             listening = ready || fallbackTap()

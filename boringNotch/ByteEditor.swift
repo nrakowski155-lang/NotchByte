@@ -1,3 +1,4 @@
+import Defaults
 import SwiftUI
 
 struct ByteEditor: View {
@@ -10,8 +11,6 @@ struct ByteEditor: View {
     @AppStorage("homeReminders") private var reminders = false
     @AppStorage("homeShelf") private var files = true
     @AppStorage("homeNotes") private var notes = false
-    @State private var target: HomeTile?
-    @State private var lane: Bool?
     private func binding(_ tile:HomeTile) -> Binding<Bool> {
         switch tile {
         case .music: $music
@@ -43,19 +42,49 @@ struct ByteEditor: View {
         }
     }
 
-    private func accept(_ values:[String], active:Bool, before:HomeTile? = nil) -> Bool {
-        guard let value = values.first, let tile = HomeTile.allCases.first(where:{ value == "notchbyte.home." + $0.rawValue }) else { return false }
-        place(tile,enabled:active,before:before)
+    var body: some View {
+        VStack(spacing:7) {
+            HStack {
+                Text("Home bearbeiten").font(.headline)
+                Spacer()
+                Button("Reihenfolge zurücksetzen") { order = "" }.disabled(order.isEmpty)
+                if let done { Button("Fertig",action:done).buttonStyle(.borderedProminent).tint(.mint) }
+            }
+            TileStrips(title:"Auf Home",prefix:"notchbyte.home.",active:active,fixed:nil,binding:binding,move:place)
+            Text("Ziehen zum Anordnen · Klicken zum Hinzufügen oder Entfernen").font(.caption).foregroundStyle(.secondary)
+        }.controlSize(.small).padding(.horizontal,done == nil ? 0 : 10)
+    }
+}
+
+private struct TileStrips<Tile:ByteTile>: View {
+    let title:String
+    let prefix:String
+    let active:[Tile]
+    let fixed:Tile?
+    let binding:(Tile) -> Binding<Bool>
+    let move:(Tile,Bool,Tile?) -> Void
+
+    var body: some View {
+        strip(true)
+        strip(false)
+    }
+
+    @State private var target: Tile?
+    @State private var lane: Bool?
+    private func accept(_ values:[String], active:Bool, before:Tile? = nil) -> Bool {
+        guard let value = values.first, let tile = Tile.allCases.first(where:{ value == prefix + $0.rawValue }) else { return false }
+        guard active || tile != fixed else { return false }
+        move(tile,active,before)
         return true
     }
 
     private func strip(_ enabled:Bool) -> some View {
-        let tiles = enabled ? active : HomeTile.allCases.filter { !binding($0).wrappedValue }
+        let tiles = enabled ? active : Tile.allCases.filter { !binding($0).wrappedValue }
         return VStack(alignment:.leading,spacing:4) {
-            Text(enabled ? "Auf Home" : "Verfügbare Funktionen").font(.caption.weight(.medium)).foregroundStyle(.secondary)
+            Text(enabled ? title : "Verfügbare Funktionen").font(.caption.weight(.medium)).foregroundStyle(.secondary)
             HStack(spacing:4) {
                 ForEach(tiles,id:\.self) { tile in
-                    Button { place(tile,enabled:!enabled) } label: {
+                    Button { if tile != fixed { move(tile,!enabled,nil) } } label: {
                         VStack(spacing:4) {
                             Image(systemName:tile.info.icon).font(.system(size:15,weight:.medium)).frame(height:18)
                             Text(tile.info.title).font(.system(size:10,weight:.medium)).lineLimit(1).minimumScaleFactor(0.7)
@@ -64,22 +93,22 @@ struct ByteEditor: View {
                             .background(enabled ? Color.mint.opacity(0.13) : Color.secondary.opacity(0.12),in:RoundedRectangle(cornerRadius:10))
                             .overlay(alignment:.leading) { if target == tile { Capsule().fill(.mint).frame(width:3) } }
                     }.buttonStyle(.plain)
-                    .help(enabled ? "Von Home entfernen" : "Zu Home hinzufügen")
-                    .draggable("notchbyte.home." + tile.rawValue)
+                    .help(tile == fixed ? "Home verschieben" : enabled ? "Entfernen" : "Hinzufügen")
+                    .draggable(prefix + tile.rawValue)
                     .dropDestination(for:String.self) { values,point in
-                        var before:HomeTile? = enabled ? tile : nil
+                        var before:Tile? = enabled ? tile : nil
                         if enabled,let i = tiles.firstIndex(of:tile),let value = values.first,
-                           let from = tiles.firstIndex(where:{value == "notchbyte.home." + $0.rawValue}), from < i {
+                           let from = tiles.firstIndex(where:{value == prefix + $0.rawValue}), from < i {
                             before = tiles.dropFirst(i+1).first
                         }
                         return accept(values,active:enabled,before:before)
                     } isTargeted: { target = $0 ? tile : nil }
                     .contextMenu {
                         if enabled,let i = tiles.firstIndex(of:tile) {
-                            Button("Nach links") { place(tile,enabled:true,before:tiles[max(0,i-1)]) }.disabled(i == 0)
-                            Button("Nach rechts") { place(tile,enabled:true,before:tiles.dropFirst(i+2).first) }.disabled(i+1 == tiles.count)
+                            Button("Nach links") { move(tile,true,tiles[max(0,i-1)]) }.disabled(i == 0)
+                            Button("Nach rechts") { move(tile,true,tiles.dropFirst(i+2).first) }.disabled(i+1 == tiles.count)
                         }
-                        Button(enabled ? "Entfernen" : "Hinzufügen") { place(tile,enabled:!enabled) }
+                        if tile != fixed { Button(enabled ? "Entfernen" : "Hinzufügen") { move(tile,!enabled,nil) } }
                     }
                 }
                 if tiles.isEmpty {
@@ -94,18 +123,57 @@ struct ByteEditor: View {
         }
     }
 
+}
+
+struct NotchEditor: View {
+    @AppStorage("byteTabs") private var order = ""
+    @AppStorage("byteMediaTab") private var media = true
+    @AppStorage("bytePrompt") private var prompt = true
+    @AppStorage("byteAgents") private var agents = true
+    @AppStorage("byteApps") private var apps = true
+    @AppStorage("byteMic") private var mic = true
+    @AppStorage("byteAgentLogs") private var logs = false
+    @AppStorage("musicLiveActivityEnabled") private var music = true
+    @Default(.boringShelf) private var files
+
+    private func binding(_ slot:NotchSlot) -> Binding<Bool> {
+        switch slot {
+        case .home: .constant(true)
+        case .media: $media
+        case .files: $files
+        case .prompt: $prompt
+        case .agents: $agents
+        case .apps: $apps
+        }
+    }
+
     var body: some View {
-        VStack(spacing:7) {
-            HStack {
-                Text("Home bearbeiten").font(.headline)
-                Spacer()
+        let active = NotchSlot.sorted(order).filter { binding($0).wrappedValue }
+        Form {
+            Section {
+                VStack(spacing:10) {
+                    TileStrips(title:"In der Notch",prefix:"notchbyte.tabs.",active:active,fixed:.home,binding:binding) { slot,on,before in
+                        withAnimation(.smooth(duration:0.22)) {
+                            order = NotchSlot.placing(slot,in:active,enabled:on,before:before)
+                            binding(slot).wrappedValue = on
+                        }
+                    }
+                }.padding(.vertical,4)
                 Button("Reihenfolge zurücksetzen") { order = "" }.disabled(order.isEmpty)
-                if let done { Button("Fertig",action:done).buttonStyle(.borderedProminent).tint(.mint) }
+            } header: { Text("Funktionen der Notch") }
+            footer: { Text("Ziehe zum Sortieren oder klicke zum Ein- und Ausschalten. Home bleibt verfügbar. Agenten erscheinen nur bei Aktivität oder ausstehender Freigabe.") }
+            Section("Live-Anzeigen") {
+                Toggle("Musik bei Wiedergabe",isOn:$music)
+                Toggle("Symbol bei aktivem Mikrofon",isOn:$mic)
             }
-            strip(true)
-            strip(false)
-            Text("Ziehen zum Anordnen · Klicken zum Hinzufügen oder Entfernen").font(.caption).foregroundStyle(.secondary)
-        }.controlSize(.small).padding(.horizontal,done == nil ? 0 : 10)
+            if agents {
+                Section {
+                    Toggle("Ereignisprotokoll im Agenten-Reiter",isOn:$logs)
+                } footer: { Text("Zeigt erkannte Statuswechsel mit Uhrzeit. Ohne Gesprächsinhalte und nur für laufende Sitzungen.") }
+            }
+        }.onChange(of:files) {
+            NotificationCenter.default.post(name:.expandedDragDetectionChanged,object:nil)
+        }
     }
 }
 
@@ -123,6 +191,7 @@ struct ByteStatusPanel: View {
         busy = true
         defer { busy = false }
         let raw = await XPCHelperClient.shared.desktop(item.pid,"popup",title:item.name,artist:String(decoding:data,as:UTF8.self))
+        guard !Task.isCancelled, apps.menus[app.id]?.contains(where:{ $0.id == item.id }) == true else { return }
         if let entries = try? JSONDecoder().decode([StatusCommand].self,from:Data(raw.utf8)) {
             popup = entries
             route = path
@@ -139,7 +208,7 @@ struct ByteStatusPanel: View {
     }
     var body: some View {
         let items = apps.menus[app.id] ?? []
-        let item = items.first(where:{ $0.id == selected }) ?? items.first
+        let item = selected.isEmpty ? items.first : items.first(where:{ $0.id == selected })
         VStack(spacing:7) {
             if let item {
                 HStack {
@@ -177,6 +246,7 @@ struct ByteStatusPanel: View {
             } else { Text("Kein erreichbares Menü für \(app.name)").foregroundStyle(.secondary) }
         }.task(id:item?.id) {
             popup = []; route = []; failure = false
+            if let item { selected = item.id }
             if let item, item.commands.isEmpty { await load(item,path:[]) }
         }.padding(.horizontal,12).frame(height:218)
     }

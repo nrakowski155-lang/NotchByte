@@ -15,8 +15,7 @@ class BoringNotchXPCHelper: NSObject, BoringNotchXPCHelperProtocol {
     
     deinit { stopHUD() }
     weak var client: NSXPCConnection?
-    private var tap: CFMachPort?
-    private var source: CFRunLoopSource?
+    private let taps = ByteMediaTaps()
     private let hold = ByteKeyHold()
     private var canAdjustDisplay = false
     private var displayObserver: NSObjectProtocol?
@@ -29,10 +28,7 @@ class BoringNotchXPCHelper: NSObject, BoringNotchXPCHelperProtocol {
         hold.stop()
         if let displayObserver { NotificationCenter.default.removeObserver(displayObserver) }
         displayObserver = nil
-        if let source { CFRunLoopRemoveSource(CFRunLoopGetMain(), source, .commonModes) }
-        if let tap { CFMachPortInvalidate(tap) }
-        source = nil
-        tap = nil
+        taps.clear()
     }
 
     func setHUDEnabled(_ enabled: Bool, reply: @escaping (Bool) -> Void) {
@@ -42,56 +38,45 @@ class BoringNotchXPCHelper: NSObject, BoringNotchXPCHelperProtocol {
                 reply(!enabled)
                 return
             }
-            if self.tap == nil {
+            if !taps.installed {
                 self.checkDisplay()
                 self.displayObserver = NotificationCenter.default.addObserver(
                     forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
                 ) { [weak self] _ in self?.checkDisplay() }
                 let owner = Unmanaged.passUnretained(self).toOpaque()
-                for level in [CGEventTapLocation.cghidEventTap, .cgSessionEventTap] where self.tap == nil {
-                    self.tap = CGEvent.tapCreate(tap: level, place: .headInsertEventTap,
-                        options: .defaultTap, eventsOfInterest: CGEventMask(1 << 14),
-                        callback: { _, kind, event, context in
-                            guard let context else { return Unmanaged.passUnretained(event) }
-                            let helper = Unmanaged<BoringNotchXPCHelper>.fromOpaque(context).takeUnretainedValue()
-                            if kind == .tapDisabledByTimeout || kind == .tapDisabledByUserInput {
-                                helper.hold.stop()
-                                if let tap = helper.tap { CGEvent.tapEnable(tap: tap, enable: true) }
-                                return Unmanaged.passUnretained(event)
-                            }
-                            guard let key = NSEvent(cgEvent: event), key.type == .systemDefined,
-                                  key.subtype.rawValue == 8,
-                                  let proxy = helper.client?.remoteObjectProxy as? ByteHUDClient else {
-                                return Unmanaged.passUnretained(event)
-                            }
-                            let code = (key.data1 >> 16) & 0xffff
-                            guard [0,1,2,3,7,21,22].contains(code) else { return Unmanaged.passUnretained(event) }
-                            let phase = key.data1 & 0xff00
-                            guard phase == 0x0a00 || phase == 0x0b00 else { return Unmanaged.passUnretained(event) }
-                            let flags = key.modifierFlags
-                            if (code == 2 || code == 3) && !flags.contains(.command) && !helper.canAdjustDisplay {
-                                helper.checkDisplay()
-                                if !helper.canAdjustDisplay {
-                                    helper.hold.stop()
-                                    return Unmanaged.passUnretained(event)
-                                }
-                            }
-                            helper.hold.update(code,down:phase == 0x0a00,repeatable:code != 7 && (!flags.contains(.option) || flags.contains(.shift))) {
-                                proxy.handleMediaKey(code, option:flags.contains(.option), shift:flags.contains(.shift), command:flags.contains(.command))
-                            }
-                            return nil
-                        }, userInfo: owner)
+                let ready = taps.install(context:owner) { _,kind,event,context in
+                    guard let context else { return Unmanaged.passUnretained(event) }
+                    let helper = Unmanaged<BoringNotchXPCHelper>.fromOpaque(context).takeUnretainedValue()
+                    if kind == .tapDisabledByTimeout || kind == .tapDisabledByUserInput {
+                        helper.hold.stop()
+                        helper.taps.enable()
+                        return Unmanaged.passUnretained(event)
+                    }
+                    guard let press = ByteMediaPress(kind,event),
+                          [0,1,2,3,7,21,22].contains(press.code),
+                          let proxy = helper.client?.remoteObjectProxy as? ByteHUDClient else {
+                        return Unmanaged.passUnretained(event)
+                    }
+                    let code = press.code
+                    let flags = press.flags
+                    if (code == 2 || code == 3) && !flags.contains(.command) && !helper.canAdjustDisplay {
+                        helper.checkDisplay()
+                        if !helper.canAdjustDisplay {
+                            helper.hold.stop()
+                            return Unmanaged.passUnretained(event)
+                        }
+                    }
+                    helper.hold.update(code,down:press.down,repeatable:code != 7 && (!flags.contains(.option) || flags.contains(.shift))) {
+                        proxy.handleMediaKey(code, option:flags.contains(.option), shift:flags.contains(.shift), command:flags.contains(.command))
+                    }
+                    return nil
                 }
-                guard let tap = self.tap, let source = CFMachPortCreateRunLoopSource(nil, tap, 0) else {
-                    self.stopHUD()
-                    reply(false)
-                    return
-                }
-                self.source = source
-                CFRunLoopAddSource(CFRunLoopGetMain(), source, .commonModes)
-                CGEvent.tapEnable(tap: tap, enable: true)
+                if !ready { stopHUD() }
+                reply(ready)
+            } else {
+                checkDisplay()
+                reply(taps.enable())
             }
-            reply(self.tap.map { CGEvent.tapIsEnabled(tap: $0) } ?? false)
         }
     }
 

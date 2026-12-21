@@ -10,12 +10,12 @@ NotchByte erweitert die Kameraaussparung deines MacBooks um ein aufklappbares Be
 | --- | --- |
 | Home | Module sortieren, den Timer bedienen und neben der Ablage den nächsten Termin sehen |
 | Musik | Titel wechseln, spulen und Favoriten speichern. Cover und Live-Frequenzen erscheinen neben der Kamera. |
-| Dateien | Dateien zwischen Fenstern parken, wieder herausziehen oder per AirDrop teilen |
+| Dateien | Dateien zwischen Fenstern parken, direkt von Home kopieren oder über bis zu zwei Ziele teilen |
 | KI-Agenten | Aktive Sitzungen und offene Freigaben verfolgen. Entscheidungen triffst du im jeweiligen Client. |
 | Teleprompter | Ein Skript direkt unter der Kamera ablesen und per Tempo, Dauer oder Stimme steuern |
 | System | Mikrofonaktivität und Ladestand sehen, Lautstärke und Helligkeit regeln, OneDrive-Konten prüfen und Schnellnotizen im eigenen Fenster bearbeiten |
 
-Die folgenden Installationsdateien gehören zur Vorschau 2.12. Die [Änderungen in 2.17](CHANGELOG.md) sind im Quellcode verfügbar.
+Die folgenden Installationsdateien gehören zur Vorschau 2.12. Die [Änderungen in 2.18](CHANGELOG.md) sind im Quellcode verfügbar.
 
 ## Installation
 
@@ -38,7 +38,7 @@ Diese Vorschau ist lokal signiert und nicht von Apple notarisiert. macOS kann de
 
 ## Einstellungen
 
-Über die Suche in der Seitenleiste findest du Funktionen auch nach Stichwörtern wie „Spotify“, „Timer“ oder „OneDrive“. Unter **Home** kannst du die Karten anordnen, die Timerdauer einstellen und Signaltöne vorhören. Unter **Menüleisten-Apps** lassen sich einzelne Apps ausblenden, während neue Apps weiter automatisch erkannt werden. Unter **Zugriffe** kannst du die Berechtigungen jederzeit erneut prüfen.
+Über die Suche in der Seitenleiste findest du Funktionen auch nach Stichwörtern wie „Spotify“, „Timer“ oder „OneDrive“. Unter **Funktionen** ziehst du die Reiter in deine Wunschreihenfolge und aktivierst bei Bedarf das lokale Ereignisprotokoll laufender Agenten. Unter **Home** kannst du die Karten anordnen, die Timerdauer einstellen und Signaltöne vorhören. Unter **Menüleisten-Apps** lassen sich einzelne Apps ausblenden, während neue Apps weiter automatisch erkannt werden. Unter **Zugriffe** kannst du die Berechtigungen jederzeit erneut prüfen.
 
 ## Berechtigungen und Datenschutz
 

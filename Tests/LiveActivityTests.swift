@@ -1,3 +1,4 @@
+import CoreAudio
 import Foundation
 
 // Run with scripts/test-live-activity.sh. No access to real conversations or players.
@@ -24,6 +25,25 @@ struct LiveActivityTests {
 
     static func main() async throws {
         checkKeyRepeat()
+        precondition(AudioInputActivity.hasInput(transport:kAudioDeviceTransportTypeBuiltIn,running:true,activeStream:true))
+        precondition(!AudioInputActivity.hasInput(transport:kAudioDeviceTransportTypeVirtual,running:true,activeStream:true))
+        precondition(!AudioInputActivity.hasInput(transport:kAudioDeviceTransportTypeUSB,running:false,activeStream:true))
+        precondition(!AudioInputActivity.hasInput(transport:kAudioDeviceTransportTypeUSB,running:true,activeStream:false))
+        precondition(ByteMediaPress.brightness(144,alternate:false) == 2)
+        precondition(ByteMediaPress.brightness(145,alternate:false) == 3)
+        precondition(ByteMediaPress.brightness(107,alternate:true) == 3)
+        precondition(ByteMediaPress.brightness(113,alternate:true) == 2)
+        for key:Int64 in [0,107,113,120,122] { precondition(ByteMediaPress.brightness(key,alternate:false) == nil) }
+        precondition(NotchSlot.sorted("apps,apps,bad,media") == [.apps,.media,.home,.files,.prompt,.agents])
+        precondition(NotchSlot.placing(.home,in:[.home,.files],enabled:true,before:nil) == "files,home")
+        let logEvents = (0..<45).map { i in
+            MatrixAgentEvent(source:"Codex",session:"s",event:"PreToolUse",project:"test",timestamp:Date(timeIntervalSince1970:Double(i)))
+        }
+        let history = logEvents.reduce([MatrixAgentEvent]()) { MatrixAgentEvent.journal($0,live:[$1]) }
+        precondition(history.count == 40 && history.first == logEvents.last)
+        precondition(MatrixAgentEvent.journal(history,live:[logEvents[44]]) == history)
+        precondition(MatrixAgentEvent.journal(history,live:[]).isEmpty)
+        print("Notch ordering, log deduplication, limit and cleanup passed.")
         let visible: [HomeTile] = [.music,.files,.clock]
         precondition(HomeTile.placing(.clock,in:visible,enabled:true,before:.music) == "clock,music,files")
         precondition(HomeTile.placing(.notes,in:visible,enabled:true,before:.clock) == "music,files,notes,clock")

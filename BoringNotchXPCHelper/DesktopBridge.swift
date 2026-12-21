@@ -434,3 +434,81 @@ final class ByteKeyHold {
         RunLoop.main.add(tick,forMode:.common)
     }
 }
+
+// Some keyboards deliver system-defined keys only after HID translation.
+// A consumed event never reaches the next tap. Both share the same hold state.
+struct ByteMediaPress {
+    let code:Int
+    let down:Bool
+    let flags:NSEvent.ModifierFlags
+
+    static func brightness(_ key:Int64, alternate:Bool) -> Int? {
+        switch key {
+        case 144: return 2
+        case 145: return 3
+        case 113 where alternate: return 2
+        case 107 where alternate: return 3
+        default: return nil
+        }
+    }
+
+    init?(_ kind:CGEventType, _ event:CGEvent) {
+        if kind == .keyDown || kind == .keyUp {
+            let key = event.getIntegerValueField(.keyboardEventKeycode)
+            var alternate = false
+            if key == 107 || key == 113 {
+                guard event.flags.intersection([.maskControl,.maskCommand,.maskAlternate,.maskShift]).isEmpty else { return nil }
+                let prefs = UserDefaults.standard.persistentDomain(forName:"com.apple.symbolichotkeys")
+                let shortcuts = prefs?["AppleSymbolicHotKeys"] as? [String:Any]
+                let entry = shortcuts?[key == 107 ? "53" : "54"] as? [String:Any]
+                let value = entry?["value"] as? [String:Any]
+                alternate = entry?["enabled"] as? Bool == true && value?["parameters"] as? [Int] == [65535,Int(key),0]
+            }
+            guard let mapped = Self.brightness(key,alternate:alternate) else { return nil }
+            code = mapped
+            down = kind == .keyDown
+            flags = NSEvent.ModifierFlags(rawValue:UInt(event.flags.rawValue))
+        } else {
+            guard let key = NSEvent(cgEvent:event), key.type == .systemDefined, key.subtype.rawValue == 8 else { return nil }
+            let phase = key.data1 & 0xff00
+            guard phase == 0x0a00 || phase == 0x0b00 else { return nil }
+            code = (key.data1 >> 16) & 0xffff
+            down = phase == 0x0a00
+            flags = key.modifierFlags
+        }
+    }
+}
+
+final class ByteMediaTaps {
+    private var ports: [(CFMachPort, CFRunLoopSource)] = []
+    var installed: Bool { !ports.isEmpty }
+
+    func install(context:UnsafeMutableRawPointer?, callback:CGEventTapCallBack) -> Bool {
+        if installed { return enable() }
+        for level in [CGEventTapLocation.cghidEventTap, .cgSessionEventTap] {
+            guard let tap = CGEvent.tapCreate(tap:level,place:.headInsertEventTap,options:.defaultTap,
+                eventsOfInterest:CGEventMask((1 << 14) | (1 << 10) | (1 << 11)),callback:callback,userInfo:context) else { continue }
+            guard let source = CFMachPortCreateRunLoopSource(nil,tap,0) else {
+                CFMachPortInvalidate(tap)
+                continue
+            }
+            ports.append((tap,source))
+            CFRunLoopAddSource(CFRunLoopGetMain(),source,.commonModes)
+        }
+        return enable()
+    }
+
+    @discardableResult func enable() -> Bool {
+        for (tap,_) in ports { CGEvent.tapEnable(tap:tap,enable:true) }
+        return ports.contains { CGEvent.tapIsEnabled(tap:$0.0) }
+    }
+
+    func clear() {
+        for (tap,source) in ports {
+            CFRunLoopRemoveSource(CFRunLoopGetMain(),source,.commonModes)
+            CFMachPortInvalidate(tap)
+        }
+        ports.removeAll()
+    }
+    deinit { clear() }
+}

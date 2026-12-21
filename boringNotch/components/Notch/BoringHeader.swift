@@ -25,7 +25,7 @@ struct BoringHeader: View {
         HStack(spacing: 0) {
             HStack(spacing: 7) {
                 if micEnabled && microphone.active {
-                    MicrophoneButton(showName: !showTransport && monitor.activity == nil)
+                    MicrophoneButton()
                 }
                 if showTransport && (music.isPlaying || !music.songTitle.isEmpty) {
                     IslandTransport()

@@ -12,6 +12,7 @@ import Defaults
 import QuickLook
 
 struct ShelfItemView: View {
+    let compact: Bool
     let item: ShelfItem
     @EnvironmentObject var vm: BoringViewModel
     @ObservedObject var selection = ShelfSelectionModel.shared
@@ -24,7 +25,8 @@ struct ShelfItemView: View {
     private var isSelected: Bool { viewModel.isSelected }
     private var shouldHideDuringDrag: Bool { selection.isDragging && selection.isSelected(item.id) && false }
     
-    init(item: ShelfItem) {
+    init(item: ShelfItem, compact:Bool = false) {
+        self.compact = compact
         self.item = item
         _viewModel = StateObject(wrappedValue: ShelfItemViewModel(item: item))
     }
@@ -32,12 +34,18 @@ struct ShelfItemView: View {
     var body: some View {
         ZStack {
             if !shouldHideDuringDrag {
-                VStack(alignment: .center, spacing: 2) {
-                    iconView
-                    textView
+                Group {
+                    if compact {
+                        HStack(spacing:8) {
+                            iconView
+                            Text(item.displayName).font(.system(size:12,weight:.medium))
+                                .lineLimit(1).truncationMode(.middle).frame(maxWidth:.infinity,alignment:.leading)
+                        }.padding(.horizontal,6).frame(width:161,height:42)
+                    } else {
+                        VStack(alignment:.center,spacing:2) { iconView; textView }
+                            .frame(width:105).padding(.vertical,10)
+                    }
                 }
-                .frame(width: 105)
-                .padding(.vertical, 10)
                 .padding(.horizontal, 5)
                 .background(backgroundView)
                 .contentShape(Rectangle())
@@ -98,8 +106,8 @@ struct ShelfItemView: View {
         Image(nsImage: viewModel.thumbnail ?? item.icon)
             .resizable()
             .aspectRatio(contentMode: .fit)
-            .frame(width: 56, height: 56)
-            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .frame(width: compact ? 30 : 56, height: compact ? 30 : 56)
+            .clipShape(RoundedRectangle(cornerRadius: compact ? 6 : 12))
             .shadow(color: .black.opacity(0.15), radius: 3, x: 0, y: 2)
     }
 
@@ -325,21 +333,10 @@ private struct DraggableClickHandler<Content: View>: NSViewRepresentable {
         // MARK: - NSDraggingSource
         
         func draggingSession(_ session: NSDraggingSession, sourceOperationMaskFor context: NSDraggingContext) -> NSDragOperation {
-            // When copyOnDrag is enabled, only allow copy operations
-            if Defaults[.copyOnDrag] {
-                return [.copy]
-            }
-            
-            switch context {
-            case .outsideApplication:
-                return [.copy, .move]
-            case .withinApplication:
-                return [.copy, .move, .generic]
-            @unknown default:
-                return [.copy]
-            }
+            // The shelf references original files. Never grant a destination permission to move them.
+            return .copy
         }
-        
+
         func draggingSession(_ session: NSDraggingSession, willBeginAt screenPoint: NSPoint) {
             ShelfSelectionModel.shared.beginDrag()
         }
@@ -365,7 +362,7 @@ private struct DraggableClickHandler<Content: View>: NSViewRepresentable {
         }
         
         func ignoreModifierKeys(for session: NSDraggingSession) -> Bool {
-            return false
+            return true
         }
     }
 }

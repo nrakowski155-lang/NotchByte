@@ -1,5 +1,16 @@
 # NotchByte – Änderungen
 
+## Neu in 2.18
+
+- Auf Home sind alle abgelegten Dateien horizontal erreichbar. Beim Herausziehen bietet NotchByte nur Kopieren an. Die Ablage selbst verweist weiter auf die Originale.
+- Unter Dateiablage stehen bis zu zwei verschiedene Schnellteilziele zur Wahl.
+- Unter Funktionen lassen sich die Reiter per Drag & Drop anordnen. Home bleibt erreichbar. Die doppelten Links zu Home und Zugriffe entfallen.
+- Das optionale Ereignisprotokoll zeigt beobachtete Agentenereignisse mit Uhrzeit. Es bleibt im Arbeitsspeicher und wird beim Ende der Aktivität geleert.
+- Ein rundes Symbol zeigt aktive physische Mikrofoneingänge. Prozesse ohne Eingabegerät lösen es nicht mehr aus. Ein Klick zeigt die beteiligten Apps.
+- NotchByte prüft Medientasten auf Geräte- und Sitzungsebene und erkennt separate Helligkeitstasten. Bei fehlender Steuerungsmöglichkeit übernimmt weiterhin macOS.
+- Bei einem verschwindenden Menüleisteneintrag wechselt die Ansicht nicht mehr automatisch in ein anderes Konto.
+- Ein schlichtes N dient vorläufig als Logo.
+
 ## Neu in 2.17
 
 - Die Einstellungen haben eine gruppierte Seitenleiste mit Suche, ein veränderbares Fenster und eine eigene Seite für Zugriffe.

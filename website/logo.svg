@@ -1,27 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <defs>
-    <linearGradient id="sunset" x1=".15" y1="0" x2=".72" y2="1">
-      <stop stop-color="#ffce76"/><stop offset=".44" stop-color="#ff8739"/>
-      <stop offset=".77" stop-color="#ff5823"/><stop offset="1" stop-color="#f63828"/>
-    </linearGradient>
-    <linearGradient id="edge" x2=".2" y2="1">
-      <stop stop-color="#fff5c3"/><stop offset=".5" stop-color="#ff9344"/><stop offset="1" stop-color="#cb261b"/>
-    </linearGradient>
-    <linearGradient id="island" x2=".12" y2="1">
-      <stop stop-color="#3c302e"/><stop offset=".62" stop-color="#161317"/><stop offset="1" stop-color="#08070c"/>
-    </linearGradient>
-    <radialGradient id="orb" cx=".28" cy=".2" r=".82">
-      <stop stop-color="#fffbd6"/><stop offset=".42" stop-color="#ffd173"/>
-      <stop offset=".78" stop-color="#ff883b"/><stop offset="1" stop-color="#ff502c"/>
-    </radialGradient>
-    <filter id="shadow" x="-35%" y="-60%" width="170%" height="230%">
-      <feGaussianBlur stdDeviation="3"/>
-    </filter>
-  </defs>
-  <rect x="10.5" y="12" width="107" height="107" rx="24" fill="#260800" opacity=".19" filter="url(#shadow)"/>
-  <rect x="10.5" y="10.5" width="107" height="107" rx="24" fill="url(#sunset)" stroke="url(#edge)" stroke-width="1"/>
-  <rect x="23" y="49" width="82" height="40" rx="20" fill="#8b1904" opacity=".55" filter="url(#shadow)"/>
-  <rect x="22" y="43.5" width="84" height="41" rx="20.5" fill="url(#island)" stroke="#ffb278" stroke-width=".6"/>
-  <circle cx="43" cy="64" r="11.5" fill="url(#orb)"/>
-  <path d="M68 61v6m6-11v16m6-20v24m6-17v10m6-13v16" fill="none" stroke="#fff4e8" stroke-linecap="round" stroke-width="3.5"/>
+  <title>NotchByte Platzhalter</title>
+  <rect x="10" y="10" width="108" height="108" rx="26" fill="#222328"/>
+  <path d="M43 88V40l42 48V40" stroke="white" fill="none" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>

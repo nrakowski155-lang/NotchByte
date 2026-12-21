@@ -135,17 +135,7 @@ struct SettingsView: View {
     @ViewBuilder private func detail(_ page:PreferencePage) -> some View {
         switch page {
         case .home: ByteHomeSettings()
-        case .features:
-            Form {
-                Section {
-                    ByteModules().padding(.vertical,4)
-                } header: { Text("Funktionen der Notch") }
-                footer: { Text("Agenten erscheinen nur während der Arbeit oder bei einer offenen Freigabe. Die Anordnung der Karten änderst du unter Home.") }
-                Section {
-                    shortcut(.permissions,"Zugriffe prüfen")
-                    shortcut(.home,"Home anpassen")
-                }
-            }
+        case .features: NotchEditor()
         case .general: GeneralSettings()
         case .appearance: Appearance()
         case .media: Media()
@@ -166,15 +156,7 @@ struct SettingsView: View {
         }
     }
 
-    private func shortcut(_ item:PreferencePage,_ title:String) -> some View {
-        Button { query = ""; selection = item } label: {
-            HStack {
-                Label(title,systemImage:item.info.icon)
-                Spacer()
-                Image(systemName:"chevron.right").foregroundStyle(.secondary)
-            }.contentShape(Rectangle())
-        }.buttonStyle(.plain)
-    }
+
 }
 
 struct GeneralSettings: View {
@@ -792,13 +774,10 @@ struct Shelf: View {
     
     @Default(.shelfTapToOpen) var shelfTapToOpen: Bool
     @Default(.quickShareProvider) var quickShareProvider
+    @Default(.secondQuickShareProvider) private var secondary
     @Default(.expandedDragDetection) var expandedDragDetection: Bool
     @StateObject private var quickShareService = QuickShareService.shared
 
-    private var selectedProvider: QuickShareProvider? {
-        quickShareService.availableProviders.first(where: { $0.id == quickShareProvider })
-    }
-    
     init() {
         Task { await QuickShareService.shared.discoverAvailableProviders() }
     }
@@ -822,9 +801,7 @@ struct Shelf: View {
                         object: nil
                     )
                 }
-                Defaults.Toggle(key: .copyOnDrag) {
-                    Text("Copy items on drag")
-                }
+                Text("Beim Herausziehen wird eine Kopie erstellt. Das Original bleibt am bisherigen Ort.").font(.caption).foregroundStyle(.secondary)
                 Defaults.Toggle(key: .autoRemoveShelfItems) {
                     Text("Remove from shelf after dragging")
                 }
@@ -836,62 +813,22 @@ struct Shelf: View {
             }
             
             Section {
-                Picker("Quick Share Service", selection: $quickShareProvider) {
-                    ForEach(quickShareService.availableProviders, id: \.id) { provider in
-                        HStack {
-                            Group {
-                                if let imgData = provider.imageData, let nsImg = NSImage(data: imgData) {
-                                    Image(nsImage: nsImg)
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
-                                } else {
-                                    Image(systemName: "square.and.arrow.up")
-                                }
-                            }
-                            .frame(width: 16, height: 16)
-                            .foregroundColor(.accentColor)
-                            Text(provider.id)
-                        }
-                        .tag(provider.id)
+                let options = quickShareService.availableProviders
+                Picker("Erstes Ziel",selection:$quickShareProvider) {
+                    if !options.contains(where:{ $0.id == quickShareProvider }) { Text("Teilen …").tag(quickShareProvider) }
+                    ForEach(options) { Text($0.displayTitle).tag($0.id) }
+                }.onChange(of:quickShareProvider) {
+                    if secondary == quickShareProvider { secondary = "" }
+                }
+                Picker("Zweites Ziel",selection:$secondary) {
+                    Text("Keines").tag("")
+                    ForEach(options.filter { $0.id != quickShareProvider }) { Text($0.displayTitle).tag($0.id) }
+                    if !secondary.isEmpty && !options.contains(where:{ $0.id == secondary }) {
+                        Text(secondary + " · nicht verfügbar").tag(secondary)
                     }
                 }
-                .pickerStyle(.menu)
-                
-                if let selectedProvider = selectedProvider {
-                    HStack {
-                        Group {
-                            if let imgData = selectedProvider.imageData, let nsImg = NSImage(data: imgData) {
-                                Image(nsImage: nsImg)
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fit)
-                            } else {
-                                Image(systemName: "square.and.arrow.up")
-                            }
-                        }
-                        .frame(width: 16, height: 16)
-                        .foregroundColor(.accentColor)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Currently selected: \(selectedProvider.id)")
-                                .font(.caption)
-                                .foregroundColor(.secondary)
-                            Text("Files dropped on the shelf will be shared via this service")
-                                .font(.caption2)
-                                .foregroundColor(.secondary)
-                        }
-                    }
-                    .padding(.vertical, 4)
-                }
-                // Providers are always enabled; user can pick default service above.
-                
-            } header: {
-                HStack {
-                    Text("Quick Share")
-                }
-            } footer: {
-                Text("Choose which service to use when sharing files from the shelf. Click the shelf button to select files, or drag files onto it to share immediately.")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-            }
+            } header: { Text("Schnellteilen") }
+            footer: { Text("Ziehe Dateien auf eines der Ziele oder klicke es an, um Dateien auszuwählen.") }
         }
         .accentColor(.effectiveAccent)
         .navigationTitle("Dateiablage")

@@ -14,6 +14,7 @@ struct QuickShareProvider: Identifiable, Hashable, Sendable {
     var id: String
     var imageData: Data?
     var supportsRawText: Bool
+    var displayTitle:String { id == "System Share Menu" ? "Teilen …" : id }
 }
 
 class QuickShareService: ObservableObject {
@@ -45,7 +46,9 @@ class QuickShareService: ObservableObject {
             "Test Text" as NSString
         ]
 
-        let services = await finder.findApplicableServices(for: testItems)
+        let common = await finder.findApplicableServices(for:testItems)
+        let files = NSSharingService.sharingServices(forItems:[Bundle.main.bundleURL])
+        let services = common + files + [NSSharingService(named:.sendViaAirDrop)].compactMap { $0 }
 
         var providers: [QuickShareProvider] = []
 
@@ -54,7 +57,7 @@ class QuickShareService: ObservableObject {
             let imgData = svc.image.tiffRepresentation
             let supportsRawText = svc.canPerform(withItems: ["Test Text"])
             let provider = QuickShareProvider(id: title, imageData: imgData, supportsRawText: supportsRawText)
-            if !providers.contains(provider) {
+            if !providers.contains(where:{ $0.id == title }) {
                 providers.append(provider)
                 cachedServices[title] = svc
             }
@@ -198,14 +201,3 @@ private class SharingServiceDelegate: NSObject {}
 }
 
 // MARK: - App Storage Extension for Provider Selection
-
-extension QuickShareProvider {
-    static var defaultProvider: QuickShareProvider {
-        let svc = QuickShareService.shared
-
-        if let airdrop = svc.availableProviders.first(where: { $0.id == "AirDrop" }) {
-            return airdrop
-        }
-        return svc.availableProviders.first ?? QuickShareProvider(id: "System Share Menu", imageData: nil, supportsRawText: true)
-    }
-}
