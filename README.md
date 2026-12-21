@@ -1,8 +1,10 @@
+<a href="https://nrakowski155-lang.github.io/NotchByte/"><img src="website/logo.png" width="104" height="104" alt="NotchByte – zur Website"></a>
+
 # NotchByte
 
 NotchByte erweitert die Kameraaussparung deines MacBooks um ein aufklappbares Bedienfeld. Bewege den Zeiger an den oberen Bildschirmrand, um die Wiedergabe zu steuern, Dateien abzulegen oder den nächsten Termin zu sehen. Wenn du das Feld schließt, bleiben laufende Aktivitäten neben der Kamera sichtbar.
 
-[Installation](#installation) · [Agenten verbinden](#agenten-verbinden) · [Lokal bauen](#lokal-bauen) · [Änderungen](CHANGELOG.md)
+[Website](https://nrakowski155-lang.github.io/NotchByte/) · [Installation](#installation) · [Agenten verbinden](#agenten-verbinden) · [Lokal bauen](#lokal-bauen) · [Änderungen](CHANGELOG.md)
 
 ## Funktionen
 
@@ -15,7 +17,7 @@ NotchByte erweitert die Kameraaussparung deines MacBooks um ein aufklappbares Be
 | Teleprompter | Ein Skript direkt unter der Kamera ablesen und per Tempo, Dauer oder Stimme steuern |
 | System | Mikrofonaktivität und Ladestand sehen, Lautstärke und Helligkeit regeln, OneDrive-Konten prüfen und Schnellnotizen im eigenen Fenster bearbeiten |
 
-Die folgenden Installationsdateien gehören zur Vorschau 2.12. Die [Änderungen in 2.18](CHANGELOG.md) sind im Quellcode verfügbar.
+Die folgenden Installationsdateien gehören zur Vorschau 2.12. Die [Änderungen in 2.18.1](CHANGELOG.md) sind im Quellcode verfügbar.
 
 ## Installation
 

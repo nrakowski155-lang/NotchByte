@@ -1,5 +1,9 @@
 # NotchByte – Änderungen
 
+## Neu in 2.18.1
+
+- Das neue NotchByte-Logo erscheint auf der Website, auf GitHub, im Finder, in der Menüleiste, in der Notch, im Onboarding und in den Einstellungen.
+
 ## Neu in 2.18
 
 - Auf Home sind alle abgelegten Dateien horizontal erreichbar. Beim Herausziehen bietet NotchByte nur Kopieren an. Die Ablage selbst verweist weiter auf die Originale.
