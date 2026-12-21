@@ -553,3 +553,15 @@ struct StatusMenuCache {
         }
     }
 }
+
+// Require a quiet interval across several refreshes. Bound the wait for actions
+// that intentionally open a new window, such as preferences.
+struct MenuDismissalGate {
+    private var quietSince:TimeInterval?
+    mutating func finished(elapsed:TimeInterval, clear:Bool) -> Bool {
+        if elapsed >= 0.65 { return true }
+        guard clear else { quietSince = nil; return false }
+        if quietSince == nil { quietSince = elapsed }
+        return elapsed >= 0.18 && elapsed - (quietSince ?? elapsed) >= 0.065
+    }
+}

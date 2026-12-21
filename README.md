@@ -1,10 +1,10 @@
-<a href="https://nrakowski155-lang.github.io/NotchByte/"><img src="website/logo.png" width="104" height="104" alt="NotchByte – zur Website"></a>
+<a href="https://notchbyte-1c66a.web.app/"><img src="website/public/logo.png" width="104" height="104" alt="NotchByte – zur Website"></a>
 
 # NotchByte
 
 NotchByte erweitert die Kameraaussparung deines MacBooks um ein aufklappbares Bedienfeld. Bewege den Zeiger an den oberen Bildschirmrand, um die Wiedergabe zu steuern, Dateien abzulegen oder den nächsten Termin zu sehen. Wenn du das Feld schließt, bleiben laufende Aktivitäten neben der Kamera sichtbar.
 
-[Website](https://nrakowski155-lang.github.io/NotchByte/) · [Installation](#installation) · [Agenten verbinden](#agenten-verbinden) · [Lokal bauen](#lokal-bauen) · [Änderungen](CHANGELOG.md)
+[Website](https://notchbyte-1c66a.web.app/) · [Installation](#installation) · [Agenten verbinden](#agenten-verbinden) · [Lokal bauen](#lokal-bauen) · [Änderungen](CHANGELOG.md)
 
 ## Funktionen
 
@@ -17,17 +17,17 @@ NotchByte erweitert die Kameraaussparung deines MacBooks um ein aufklappbares Be
 | Teleprompter | Ein Skript direkt unter der Kamera ablesen und per Tempo, Dauer oder Stimme steuern |
 | System | Mikrofonaktivität und Ladestand sehen, Lautstärke und Helligkeit regeln, OneDrive-Konten prüfen und Schnellnotizen im eigenen Fenster bearbeiten |
 
-Die [Vorschau 2.18.1](https://github.com/nrakowski155-lang/NotchByte/releases/tag/v2.18.1) enthält das neue Logo und alle [aktuellen Funktionen](CHANGELOG.md).
+Die [Vorschau 2.18.3](https://github.com/nrakowski155-lang/NotchByte/releases/tag/v2.18.3) enthält das neue Logo und alle [aktuellen Funktionen](CHANGELOG.md).
 
 ## Installation
 
 Für NotchByte empfehlen wir macOS 15.6 oder neuer.
 
-1. Lade [NotchByte.dmg – Vorschau 2.18.1 für macOS](https://github.com/nrakowski155-lang/NotchByte/releases/download/v2.18.1/NotchByte.dmg) herunter.
-2. Öffne das Image und ziehe **NotchByte** nach **Programme**.
-3. Wirf das Image aus und starte NotchByte aus dem Programme-Ordner.
+1. Lade [NotchByte.zip](https://github.com/nrakowski155-lang/NotchByte/releases/download/v2.18.3/NotchByte.zip) oder [NotchByte.dmg](https://github.com/nrakowski155-lang/NotchByte/releases/download/v2.18.3/NotchByte.dmg) herunter. Beide enthalten Build 287 für Apple Silicon und Intel.
+2. Entpacke die ZIP-Datei oder öffne das Image und ziehe **NotchByte** nach **Programme**.
+3. Starte die App aus dem Programme-Ordner. Den automatischen Start findest du unter **Einstellungen → Allgemein**.
 
-Diese Vorschau ist lokal signiert und nicht von Apple notarisiert. macOS kann den Start blockieren. Vergleiche die Ausgabe von `shasum -a 256 ~/Downloads/NotchByte.dmg` mit der [Prüfsumme im Release](https://github.com/nrakowski155-lang/NotchByte/releases/tag/v2.18.1). Alternativ kannst du die App [mit Xcode bauen](#lokal-bauen).
+Die Vorschau ist mit einem Entwicklungszertifikat signiert und nicht von Apple notarisiert. macOS kann den Start blockieren. Vergleiche die Ausgabe von `shasum -a 256 ~/Downloads/NotchByte.zip` oder `shasum -a 256 ~/Downloads/NotchByte.dmg` mit den [Prüfsummen im Release](https://github.com/nrakowski155-lang/NotchByte/releases/download/v2.18.3/SHA256SUMS.txt). Alternativ kannst du die App [mit Xcode bauen](#lokal-bauen).
 
 ## Erste Schritte
 
@@ -36,7 +36,7 @@ Diese Vorschau ist lokal signiert und nicht von Apple notarisiert. macOS kann de
 3. Probiere die Dateiablage aus. Ziehe eine Datei aus dem Finder in die Notch, wechsle das Fenster und ziehe die Datei aus der Ablage ins Ziel.
 4. Öffne für eine Präsentation den **Teleprompter**, füge deinen Text ein und wähle **Vorschau → Start**. Die Leertaste pausiert, **Esc** schließt die Ansicht.
 
-![NotchByte – Home bearbeiten](website/home.png)
+![NotchByte – Home bearbeiten](website/public/home.png)
 
 ## Einstellungen
 
@@ -103,11 +103,13 @@ Auf dem Mac prüft `scripts/test-live-activity.sh` unter anderem Medieninformati
 
 ## Produktwebseite und Logo
 
-Die deutsche Produktseite liegt in `website/`. Starte sie im Projektordner mit
-`python3 -m http.server 3000 --bind 127.0.0.1 --directory website`.
+Die deutsche Produktseite liegt in `website/public/`. Starte sie im Projektordner mit
+`python3 -m http.server 3000 --bind 127.0.0.1 --directory website/public`.
 Die Vorschau verwendet Beispieldaten und spielt keinen Ton ab.
 
-`website/logo.svg` ist die Vorlage für das App-Symbol, `scripts/menu.svg` für die
+Veröffentliche die statische Website mit `cd website && firebase deploy --only hosting --project notchbyte-1c66a`. Nur der Inhalt von `public/` wird ausgeliefert. Die Konfiguration liegt in `website/firebase.json` und `website/.firebaserc`.
+
+`website/public/logo.svg` ist die Vorlage für das App-Symbol, `scripts/menu.svg` für die
 einfarbige Menüleiste. Mit Inkscape 1.x und `python3 scripts/draw-icon.py` lassen
 sich die PNGs in den Größen des Xcode-Assetkatalogs neu erzeugen.
 

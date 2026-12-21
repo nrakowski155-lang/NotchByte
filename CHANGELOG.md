@@ -2,6 +2,8 @@
 
 ## Neu in 2.18.3
 
+- Build 287 zeigt den von macOS gemeldeten Autostart-Status. Bei fehlender Zuordnung oder ausstehender Freigabe führt ein Button direkt zu den Anmeldeobjekten.
+- Beim Aktualisieren wartet NotchByte auf die sichtbare Abdeckung und prüft beim Schließen, ob das Originalfenster noch angezeigt wird.
 - Beim Laden dynamischer Menüs bleibt die Notch im Vordergrund. Auf macOS ab 15.2 werden die Bildschirme parallel erfasst.
 - NotchByte behält unveränderte Menüeinträge bis zu drei Minuten pro Konto im Arbeitsspeicher.
 

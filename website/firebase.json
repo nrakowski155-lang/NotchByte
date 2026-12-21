@@ -1,0 +1,13 @@
+{
+  "hosting": {
+    "site": "notchbyte-1c66a",
+    "public": "public",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "headers": [
+      {
+        "source": "**/*.@(html|js|css)",
+        "headers": [{"key": "Cache-Control", "value": "public, max-age=0, must-revalidate"}]
+      }
+    ]
+  }
+}

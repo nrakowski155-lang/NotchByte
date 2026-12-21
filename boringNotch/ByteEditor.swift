@@ -343,6 +343,28 @@ enum MenuCover {
         }
     }
 
+    // WindowServer can still be compositing a closing popover after its AX
+    // element disappears. Inspect window IDs only, never titles or contents.
+    private static func onScreenWindows(pid:pid_t) -> Set<Int>? {
+        guard let rows = CGWindowListCopyWindowInfo([.optionOnScreenOnly,.excludeDesktopElements],
+                                                     kCGNullWindowID) as? [[String:Any]] else { return nil }
+        return Set(rows.compactMap { row -> Int? in
+            guard row[kCGWindowOwnerPID as String] as? Int32 == pid else { return nil }
+            return row[kCGWindowNumber as String] as? Int
+        })
+    }
+
+    private static func waitForDismissal(pid:pid_t, previous:Set<Int>) async {
+        var gate = MenuDismissalGate()
+        let start = ProcessInfo.processInfo.systemUptime
+        while true {
+            let elapsed = ProcessInfo.processInfo.systemUptime - start
+            let clear = onScreenWindows(pid:pid)?.isSubset(of:previous) == true
+            if gate.finished(elapsed:elapsed,clear:clear) { return }
+            try? await Task.sleep(for:.milliseconds(16))
+        }
+    }
+
     static func read(_ item:StatusItem, request:String) async -> String {
         guard CGPreflightScreenCaptureAccess() else { return "permission" }
         guard !loading, !Task.isCancelled else { return "busy" }
@@ -412,13 +434,21 @@ enum MenuCover {
                 watchdog.cancel()
                 restore()
             }
-            try await Task.sleep(for:.milliseconds(20))
-            guard frames == layout(), panels.allSatisfy({ $0.isVisible }) else { return "unavailable" }
+            let ids = Set(panels.map { $0.windowNumber })
+            // Wait for all displays to be composited before sending AXPress.
+            for _ in 0..<10 {
+                try await Task.sleep(for:.milliseconds(16))
+                if ids.isSubset(of:onScreenWindows(pid:getpid()) ?? []) { break }
+            }
+            try await Task.sleep(for:.milliseconds(34))
+            guard frames == layout(), panels.allSatisfy({ $0.isVisible }),
+                  ids.isSubset(of:onScreenWindows(pid:getpid()) ?? []),
+                  let previous = onScreenWindows(pid:item.pid) else { return "unavailable" }
             // Finish cleanup even if the SwiftUI view was dismissed mid-request.
             let lookup = ProcessInfo.processInfo.systemUptime
             let result = await Task { @MainActor in
                 let raw = await XPCHelperClient.shared.desktop(item.pid,"popup",title:item.name,artist:request)
-                try? await Task.sleep(for:.milliseconds(85))
+                await waitForDismissal(pid:item.pid,previous:previous)
                 return raw
             }.value
             if ByteSpectrum.diagnostic {

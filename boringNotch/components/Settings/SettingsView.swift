@@ -9,7 +9,7 @@ import AVFoundation
 import Defaults
 import EventKit
 import KeyboardShortcuts
-import LaunchAtLogin
+import ServiceManagement
 import Sparkle
 import SwiftUI
 import SwiftUIIntrospect
@@ -159,6 +159,74 @@ struct SettingsView: View {
 
 }
 
+private struct LoginItemSetting: View {
+    @State private var status = SMAppService.mainApp.status
+    @State private var changing = false
+    @State private var errorText: String?
+
+    private func refresh() {
+        status = SMAppService.mainApp.status
+        if status == .enabled { errorText = nil }
+    }
+
+    private func change(_ enabled:Bool) {
+        guard !changing else { return }
+        changing = true
+        errorText = nil
+        Task { @MainActor in
+            defer { changing = false }
+            let service = SMAppService.mainApp
+            do {
+                if enabled {
+                    if service.status == .requiresApproval {
+                        SMAppService.openSystemSettingsLoginItems()
+                    } else if service.status != .enabled {
+                        try service.register()
+                    }
+                } else if service.status != .notRegistered {
+                    try await service.unregister()
+                }
+            } catch {
+                errorText = error.localizedDescription
+            }
+            refresh()
+            for _ in 0..<8 where (status == .enabled) != enabled && status != .requiresApproval {
+                try? await Task.sleep(for:.milliseconds(125))
+                refresh()
+            }
+            if (status == .enabled) == enabled { errorText = nil }
+            else if status != .requiresApproval && errorText == nil {
+                errorText = "macOS hat die Änderung nicht übernommen."
+            }
+        }
+    }
+
+    var body: some View {
+        VStack(alignment:.leading,spacing:6) {
+            if status == .notFound || status == .requiresApproval || errorText != nil {
+                Button("Bei der Anmeldung öffnen …") {
+                    SMAppService.openSystemSettingsLoginItems()
+                }
+                Text(status == .requiresApproval
+                    ? "Erlaube NotchByte unter „Bei der Anmeldung öffnen“."
+                    : "Öffne die Anmeldeobjekte in den Systemeinstellungen. Füge NotchByte aus „Programme“ mit + hinzu oder entferne es mit −.")
+                    .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
+                if let errorText {
+                    Text(errorText).font(.caption).foregroundStyle(.secondary)
+                }
+            } else {
+                Toggle("Launch at login",isOn:Binding(get:{ status == .enabled },set:change))
+                    .disabled(changing)
+            }
+        }
+        .onAppear { refresh() }
+        .onReceive(NotificationCenter.default.publisher(for:NSApplication.didBecomeActiveNotification)) { _ in refresh() }
+        .onReceive(Timer.publish(every:2,on:.main,in:.common).autoconnect()) { _ in
+            if !changing { refresh() }
+        }
+    }
+}
+
 struct GeneralSettings: View {
     @State private var screens: [(uuid: String, name: String)] = NSScreen.screens.compactMap { screen in
         guard let uuid = screen.displayUUID else { return nil }
@@ -190,7 +258,7 @@ struct GeneralSettings: View {
                     Text("Show menu bar icon")
                 }
                 .tint(.effectiveAccent)
-                LaunchAtLogin.Toggle("Launch at login")
+                LoginItemSetting()
                 Defaults.Toggle(key: .showOnAllDisplays) {
                     Text("Show on all displays")
                 }

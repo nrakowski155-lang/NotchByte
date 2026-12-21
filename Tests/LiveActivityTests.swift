@@ -25,6 +25,14 @@ struct LiveActivityTests {
 
     static func main() async throws {
         checkKeyRepeat()
+        var gate = MenuDismissalGate()
+        precondition(!gate.finished(elapsed:0,clear:true))
+        precondition(!gate.finished(elapsed:0.085,clear:true))
+        precondition(!gate.finished(elapsed:0.17,clear:false))
+        precondition(!gate.finished(elapsed:0.18,clear:true))
+        precondition(gate.finished(elapsed:0.26,clear:true))
+        precondition(gate.finished(elapsed:0.66,clear:false))
+        print("Menu dismissal timing and delayed window cleanup passed.")
         precondition(AudioInputActivity.hasInput(transport:kAudioDeviceTransportTypeBuiltIn,running:true,activeStream:true))
         precondition(!AudioInputActivity.hasInput(transport:kAudioDeviceTransportTypeVirtual,running:true,activeStream:true))
         precondition(!AudioInputActivity.hasInput(transport:kAudioDeviceTransportTypeUSB,running:false,activeStream:true))
