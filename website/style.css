@@ -21,7 +21,25 @@ body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 -apple-syste
 a,button{color:inherit;text-decoration:none;cursor:pointer}
 button{border:none;background:none;padding:0;font:inherit}
 svg{width:1.2em;height:1.2em;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-header{position:relative;z-index:1}
+/* Keep anchor targets and keyboard focus below the persistent navigation. */
+html{--header-height:76px;scroll-padding-top:calc(var(--header-height) + 10px)}
+header{position:sticky;top:0;z-index:10}
+/* The two masks soften the text first, then dissolve it into the page. */
+header:before,header:after{
+  content:"";position:absolute;inset:0 0 -24px;pointer-events:none;
+  -webkit-mask-image:var(--fade);mask-image:var(--fade);
+}
+header:before{
+  --fade:linear-gradient(black 60%,transparent);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+header:after{
+  --fade:linear-gradient(black 28%,rgba(0,0,0,.92) 51%,transparent 94%);
+  background:linear-gradient(var(--page) 25%,transparent 100%);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+}
+nav{position:relative;z-index:1}
+header nav{height:var(--header-height)}
 nav,footer{width:min(90%,1120px);margin:auto;display:flex;align-items:center;justify-content:space-between;height:76px;font-size:14px}
 nav div,.brand,.button,.actions,.badge,.bar,.hint{display:flex;align-items:center;justify-content:center}
 nav div{gap:30px;font-weight:500}
@@ -85,8 +103,8 @@ footer a:nth-child(3){margin-left:auto;margin-right:1em}
 .bar span:nth-child(4){display:none}
 .bar span:last-of-type{display:none}
 @media(max-width:740px){
-nav{height:64px}
-nav div,.wide,.bar>*:not(:first-child,i){display:none}
+html{--header-height:60px}
+.wide,.bar>*:not(:first-child,i){display:none}
 .brand{font-size:18px}
 .brand img{width:32px}
 .small{font-size:13px}
@@ -409,19 +427,34 @@ figure{margin-bottom:34px}
              linear-gradient(transparent,black 24% 62%,transparent);
   mask-composite:intersect;
 }
+nav div{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  background:var(--ink);color:var(--page);padding:17px 30px 19px;
+  border-radius:0 0 24px 24px;
+}
+nav div:before,nav div:after{
+  content:"";position:absolute;top:0;right:100%;width:17px;aspect-ratio:1;
+  background:radial-gradient(circle at 0 100%,transparent 69%,var(--ink) 72%);
+}
+nav div:after{right:auto;left:100%;transform:scaleX(-1)}
+nav div a:hover{color:inherit;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:740px){
+  header nav{width:96%}
+  nav div{padding:0 16px;gap:14px;font-size:13px;border-radius:0 0 18px 18px}
+  nav div a{display:flex;align-items:center;min-height:44px}
+  nav div:before,nav div:after{width:12px}
+  .brand,nav .small{display:flex;align-items:center;justify-content:center;width:42px;height:42px;font-size:0;gap:0;padding:0}
+  .brand img{width:28px}
+  nav .small{background:var(--soft);color:var(--ink);border:1px solid var(--rule)}
+  .small svg{margin:0;width:18px;height:18px}
+}
+@media(max-width:399px){
+  nav div{gap:10px;padding:0 12px;font-size:12px}
+}
+@media(max-width:359px){
+  nav div{gap:8px;padding:0 10px}
+}
 @media(min-width:741px){
-  nav{position:relative}
-  nav div{
-    position:absolute;top:0;left:50%;transform:translateX(-50%);
-    background:var(--ink);color:var(--page);padding:17px 30px 19px;
-    border-radius:0 0 24px 24px;
-  }
-  nav div:before,nav div:after{
-    content:"";position:absolute;top:0;right:100%;width:17px;aspect-ratio:1;
-    background:radial-gradient(circle at 0 100%,transparent 69%,var(--ink) 72%);
-  }
-  nav div:after{right:auto;left:100%;transform:scaleX(-1)}
-  nav div a:hover{color:inherit;text-decoration:underline;text-underline-offset:5px}
   .small{background:var(--page);color:var(--ink);border:1px solid var(--ring)}
 }
 .button,.small,#fold,#focus-demo{font-weight:600}
