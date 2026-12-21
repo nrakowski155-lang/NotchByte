@@ -177,6 +177,15 @@ function changeTrack(step) {
   track = (track + step + tracks.length) % tracks.length;
   position = 0;
   refreshMusic();
+  if (!reduceMotion.matches) {
+    const cover = targets.querySelector('.art');
+    cover?.getAnimations().forEach(animation => animation.cancel());
+    cover?.animate([
+      {transform:'translateX(' + step * 14 + '%) scale(.86)',opacity:.45},
+      {transform:'translateX(0) scale(1.035)',opacity:1,offset:.7},
+      {transform:'none'}
+    ], {duration:390,easing:'cubic-bezier(.22,.75,.22,1)'});
+  }
 }
 
 function transport(x, y, spacing, size) {
@@ -255,10 +264,14 @@ function mediaInfo(cover, info, heart) {
   image.alt = '';
   image.src = 'sunset.webp';
   place(document.createElement('div'), ...info).className = 'now';
-  button('Favorit', heart, () => {
+  button('Favorit', heart, event => {
     if (favorites.has(track)) favorites.delete(track);
     else favorites.add(track);
     refreshMusic();
+    if (favorites.has(track) && !reduceMotion.matches) {
+      event.currentTarget.animate([{scale:'.78'},{scale:'1.28',offset:.4},{scale:'1'}],
+        {duration:320,easing:'ease-out'});
+    }
   }).className = 'heart';
 }
 
@@ -687,11 +700,54 @@ if ('IntersectionObserver' in window) {
       if (!entry.isIntersecting) continue;
       reveals.unobserve(entry.target);
       entry.target.classList.add('visible');
+      if (entry.target.matches('.signal,.transfer')) continue;
       if (!reduceMotion.matches) {
         entry.target.animate([{opacity:.35,transform:'translateY(14px)'},{opacity:1,transform:'none'}],
           {duration:500,easing:'cubic-bezier(.2,.8,.2,1)'});
       }
     }
-  });
-  document.querySelectorAll('figure,article,#installation h2,#faq h2').forEach(item => reveals.observe(item));
+  }, {threshold:.12});
+  document.querySelectorAll('figure,article,.signal,.transfer,#installation h2,#faq h2').forEach(item => reveals.observe(item));
 }
+
+
+// One moving rule follows the current section without moving the links.
+const navStrip = document.querySelector('nav div');
+const marker = navStrip.appendChild(document.createElement('span'));
+marker.className = 'marker';
+marker.setAttribute('aria-hidden', 'true');
+const sections = Array.from(navStrip.querySelectorAll('a'), link => ({
+  link, section: document.querySelector(link.hash)
+}));
+let activeLink = null;
+let pendingFrame = false;
+function updateMarker() {
+  pendingFrame = false;
+  const line = Math.min(220, innerHeight * .4);
+  const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  const current = sections.find(({section}) => {
+    const rect = section.getBoundingClientRect();
+    return rect.top <= line && rect.bottom > line;
+  });
+  const link = atEnd ? sections[sections.length-1].link : current?.link;
+  if (activeLink !== link) {
+    activeLink?.removeAttribute('aria-current');
+    link?.setAttribute('aria-current','location');
+    activeLink = link;
+  }
+  marker.style.opacity = link ? '1' : '0';
+  if (!link) return;
+  const width = Math.round(link.offsetWidth * .65);
+  marker.style.width = width + 'px';
+  marker.style.transform = 'translateX(' + (link.offsetLeft + (link.offsetWidth-width)/2) + 'px)';
+}
+function scheduleMarker() {
+  if (pendingFrame) return;
+  pendingFrame = true;
+  requestAnimationFrame(updateMarker);
+}
+window.addEventListener('scroll', scheduleMarker, {passive:true});
+window.addEventListener('resize', scheduleMarker);
+window.addEventListener('load', scheduleMarker);
+document.querySelector('#faq').addEventListener('toggle', scheduleMarker, true);
+scheduleMarker();
