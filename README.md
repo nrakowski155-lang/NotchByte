@@ -17,17 +17,17 @@ NotchByte erweitert die Kameraaussparung deines MacBooks um ein aufklappbares Be
 | Teleprompter | Ein Skript direkt unter der Kamera ablesen und per Tempo, Dauer oder Stimme steuern |
 | System | Mikrofonaktivität und Ladestand sehen, Lautstärke und Helligkeit regeln, OneDrive-Konten prüfen und Schnellnotizen im eigenen Fenster bearbeiten |
 
-Die folgenden Installationsdateien gehören zur Vorschau 2.12. Die [Änderungen in 2.18.1](CHANGELOG.md) sind im Quellcode verfügbar.
+Die [Vorschau 2.18.1](https://github.com/nrakowski155-lang/NotchByte/releases/tag/v2.18.1) enthält das neue Logo und alle [aktuellen Funktionen](CHANGELOG.md).
 
 ## Installation
 
 Für NotchByte empfehlen wir macOS 15.6 oder neuer.
 
-1. Lade [NotchByte.dmg – Vorschau für macOS](https://github.com/nrakowski155-lang/NotchByte/releases/download/v2.12.0-preview.1/NotchByte.dmg) herunter.
+1. Lade [NotchByte.dmg – Vorschau 2.18.1 für macOS](https://github.com/nrakowski155-lang/NotchByte/releases/download/v2.18.1/NotchByte.dmg) herunter.
 2. Öffne das Image und ziehe **NotchByte** nach **Programme**.
 3. Wirf das Image aus und starte NotchByte aus dem Programme-Ordner.
 
-Diese Vorschau ist lokal signiert und nicht von Apple notarisiert. macOS kann den Start blockieren. Vergleiche die Ausgabe von `shasum -a 256 ~/Downloads/NotchByte.dmg` mit der [Prüfsumme im Release](https://github.com/nrakowski155-lang/NotchByte/releases/tag/v2.12.0-preview.1). Alternativ kannst du die App [mit Xcode bauen](#lokal-bauen).
+Diese Vorschau ist lokal signiert und nicht von Apple notarisiert. macOS kann den Start blockieren. Vergleiche die Ausgabe von `shasum -a 256 ~/Downloads/NotchByte.dmg` mit der [Prüfsumme im Release](https://github.com/nrakowski155-lang/NotchByte/releases/tag/v2.18.1). Alternativ kannst du die App [mit Xcode bauen](#lokal-bauen).
 
 ## Erste Schritte
 
