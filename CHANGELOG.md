@@ -2,6 +2,15 @@
 
 ## Neu in 2.18.3
 
+### Build 288
+
+- Menüs unterstützen mehrere Ebenen und Statusinformationen, etwa die Synchronisierungsaktivität in OneDrive.
+- Die Schnellzugriffe für Spotify, Apple Music, Amazon Music und YouTube Music sind einzeln wählbar.
+- NotchByte blendet Musiktasten bei erkannten Videos aus. Die Automatik lässt sich deaktivieren.
+- Die Audioanzeige misst die Energie pro Frequenzband und aktualisiert die gleich breiten Balken häufiger.
+
+### Build 287
+
 - Build 287 zeigt den von macOS gemeldeten Autostart-Status. Bei fehlender Zuordnung oder ausstehender Freigabe führt ein Button direkt zu den Anmeldeobjekten.
 - Beim Aktualisieren wartet NotchByte auf die sichtbare Abdeckung und prüft beim Schließen, ob das Originalfenster noch angezeigt wird.
 - Beim Laden dynamischer Menüs bleibt die Notch im Vordergrund. Auf macOS ab 15.2 werden die Bildschirme parallel erfasst.

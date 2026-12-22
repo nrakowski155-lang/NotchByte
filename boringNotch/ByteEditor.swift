@@ -184,6 +184,7 @@ struct ByteStatusPanel: View {
     @State private var selected = ""
     @State private var popup = [StatusCommand]()
     @State private var route = [StatusCommand]()
+    @State private var history = [[StatusCommand]]()
     @State private var busy = false
     @State private var failure = false
     @State private var needsAccess = false
@@ -199,6 +200,7 @@ struct ByteStatusPanel: View {
         if needsAccess { popup = []; failure = false; return }
         if let entries = try? JSONDecoder().decode([StatusCommand].self,from:Data(raw.utf8)) {
             if path.isEmpty { apps.menuCache.record(entries,for:item) }
+            if path.isEmpty { history = [] } else { history.append(popup) }
             popup = entries
             route = path
             failure = entries.isEmpty
@@ -209,6 +211,7 @@ struct ByteStatusPanel: View {
     }
     private func run(_ item:StatusItem,_ entry:StatusCommand) async {
         if item.commands.isEmpty { await load(item,path:route + [entry]); return }
+        if entry.submenu != nil { route.append(entry); return }
         guard let data = try? JSONEncoder().encode(entry) else { return }
         busy = true
         defer { busy = false }
@@ -229,16 +232,20 @@ struct ByteStatusPanel: View {
                     } else { Text(item.name).fontWeight(.semibold) }
                     Spacer()
                     if busy { ProgressView().controlSize(.small) }
-                    if item.commands.isEmpty {
+                    if item.commands.isEmpty || !route.isEmpty {
                         Button {
-                            if !route.isEmpty, let cached = apps.menuCache.commands(for:item) {
-                                route = []; popup = cached; failure = false
+                            if !route.isEmpty {
+                                route.removeLast()
+                                if let parent = history.popLast() { popup = parent }
+                                failure = false
                             } else { Task { await load(item,path:[]) } }
                         } label: { Image(systemName:route.isEmpty ? "arrow.clockwise" : "chevron.left") }
                             .disabled(busy).help(route.isEmpty ? "Menü aktualisieren" : "Zurück")
                     }
                 }
-                if !item.detail.isEmpty { Text(item.detail).font(.caption).foregroundStyle(.secondary).lineLimit(2).frame(maxWidth:.infinity,alignment:.leading) }
+                if let parent = route.last {
+                    Text(parent.displayTitle).font(.caption.bold()).lineLimit(1).frame(maxWidth:.infinity,alignment:.leading)
+                } else if !item.detail.isEmpty { Text(item.detail).font(.caption).foregroundStyle(.secondary).lineLimit(2).frame(maxWidth:.infinity,alignment:.leading) }
                 ScrollView {
                     VStack(spacing:2) {
                         if item.commands.isEmpty && popup.isEmpty {
@@ -252,14 +259,22 @@ struct ByteStatusPanel: View {
                                 }.buttonStyle(.plain)
                             }
                         }
-                        ForEach(item.commands.isEmpty ? popup : item.commands) { entry in
-                            Button { Task { await run(item,entry) } } label: {
-                                HStack {
-                                    Text(entry.displayTitle).lineLimit(2).multilineTextAlignment(.leading)
-                                    Spacer()
-                                    if entry.checked { Image(systemName:"checkmark").foregroundStyle(.mint) }
-                                }.padding(.horizontal,10).frame(minHeight:30).background(.white.opacity(0.07),in:RoundedRectangle(cornerRadius:8))
-                            }.buttonStyle(.plain).disabled(busy || !entry.enabled)
+                        ForEach(item.commands.isEmpty ? popup : StatusCommand.level(item.commands,route:route)) { entry in
+                            if entry.informational == true {
+                                Text(entry.displayTitle).font(.callout).foregroundStyle(.secondary)
+                                    .fixedSize(horizontal:false,vertical:true)
+                                    .frame(maxWidth:.infinity,alignment:.leading)
+                                    .padding(.horizontal,10).padding(.vertical,4)
+                            } else {
+                                Button { Task { await run(item,entry) } } label: {
+                                    HStack {
+                                        Text(entry.displayTitle).lineLimit(2).multilineTextAlignment(.leading)
+                                        Spacer()
+                                        if entry.submenu != nil { Image(systemName:"chevron.right").font(.caption).foregroundStyle(.secondary) }
+                                        if entry.checked { Image(systemName:"checkmark").foregroundStyle(.mint) }
+                                    }.padding(.horizontal,10).frame(minHeight:30).background(.white.opacity(0.07),in:RoundedRectangle(cornerRadius:8))
+                                }.buttonStyle(.plain).disabled(busy || !entry.enabled)
+                            }
                         }
                         if needsAccess && item.commands.isEmpty {
                             Text("Damit das Originalmenü verborgen bleibt, benötigt NotchByte die Bildschirmaufnahme.").font(.caption).foregroundStyle(.secondary)
@@ -271,7 +286,7 @@ struct ByteStatusPanel: View {
                 }.id(route.count)
             } else { Text("Kein erreichbares Menü für \(app.name)").foregroundStyle(.secondary) }
         }.task(id:item?.id) {
-            popup = []; route = []; failure = false; needsAccess = false
+            popup = []; route = []; history = []; failure = false; needsAccess = false
             if let item { selected = item.id }
             if let item, item.commands.isEmpty {
                 if let cached = apps.menuCache.commands(for:item) {

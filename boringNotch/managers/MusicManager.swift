@@ -34,6 +34,7 @@ class MusicManager: ObservableObject {
     @Published var albumArt: NSImage = defaultImage
     @Published private(set) var pausedAt: Date?
     @Published var isPlaying = false
+    @Published private(set) var video = false
     @Published var album: String = ""
     @Published var isPlayerIdle: Bool = true
     @Published var animations: BoringAnimations = .init()
@@ -182,6 +183,7 @@ class MusicManager: ObservableObject {
     // MARK: - Update Methods
     @MainActor
     private func updateFromPlaybackState(_ state: PlaybackState) {
+        if video != state.video { video = state.video }
         // Check for playback state changes (playing/paused)
         if state.isPlaying != self.isPlaying {
             NSLog("Playback state changed: \(state.isPlaying ? "Playing" : "Paused")")

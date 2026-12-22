@@ -574,7 +574,7 @@ struct ContentView: View {
                     if mediaTab {
                         IslandTab(title: "Medien", symbol: "waveform", selected: inlineModule == .media) {
                             selectInlineModule(.media)
-                            if launchSpotify && !musicManager.isPlaying { MediaLaunch.open("com.spotify.client") }
+                            if launchSpotify && !musicManager.isPlaying { MediaLaunch.spotify.open() }
                         }
                     }
                 case .files:

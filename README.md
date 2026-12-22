@@ -17,17 +17,17 @@ NotchByte erweitert die Kameraaussparung deines MacBooks um ein aufklappbares Be
 | Teleprompter | Ein Skript direkt unter der Kamera ablesen und per Tempo, Dauer oder Stimme steuern |
 | System | Mikrofonaktivität und Ladestand sehen, Lautstärke und Helligkeit regeln, OneDrive-Konten prüfen und Schnellnotizen im eigenen Fenster bearbeiten |
 
-Die [Vorschau 2.18.3](https://github.com/nrakowski155-lang/NotchByte/releases/tag/v2.18.3) enthält das neue Logo und alle [aktuellen Funktionen](CHANGELOG.md).
+Die [Vorschau 2.18.3 · Build 288](https://github.com/nrakowski155-lang/NotchByte/releases/tag/v2.18.3-build.288) enthält das neue Logo und alle [aktuellen Funktionen](CHANGELOG.md).
 
 ## Installation
 
 Für NotchByte empfehlen wir macOS 15.6 oder neuer.
 
-1. Lade [NotchByte.zip](https://github.com/nrakowski155-lang/NotchByte/releases/download/v2.18.3/NotchByte.zip) oder [NotchByte.dmg](https://github.com/nrakowski155-lang/NotchByte/releases/download/v2.18.3/NotchByte.dmg) herunter. Beide enthalten Build 287 für Apple Silicon und Intel.
+1. Lade [NotchByte.zip](https://github.com/nrakowski155-lang/NotchByte/releases/download/v2.18.3-build.288/NotchByte.zip) oder [NotchByte.dmg](https://github.com/nrakowski155-lang/NotchByte/releases/download/v2.18.3-build.288/NotchByte.dmg) herunter. Beide enthalten Build 288 für Apple Silicon und Intel.
 2. Entpacke die ZIP-Datei oder öffne das Image und ziehe **NotchByte** nach **Programme**.
 3. Starte die App aus dem Programme-Ordner. Den automatischen Start findest du unter **Einstellungen → Allgemein**.
 
-Die Vorschau ist mit einem Entwicklungszertifikat signiert und nicht von Apple notarisiert. macOS kann den Start blockieren. Vergleiche die Ausgabe von `shasum -a 256 ~/Downloads/NotchByte.zip` oder `shasum -a 256 ~/Downloads/NotchByte.dmg` mit den [Prüfsummen im Release](https://github.com/nrakowski155-lang/NotchByte/releases/download/v2.18.3/SHA256SUMS.txt). Alternativ kannst du die App [mit Xcode bauen](#lokal-bauen).
+Die Vorschau ist mit einem Entwicklungszertifikat signiert und nicht von Apple notarisiert. macOS kann den Start blockieren. Vergleiche die Ausgabe von `shasum -a 256 ~/Downloads/NotchByte.zip` oder `shasum -a 256 ~/Downloads/NotchByte.dmg` mit den [Prüfsummen im Release](https://github.com/nrakowski155-lang/NotchByte/releases/download/v2.18.3-build.288/SHA256SUMS.txt). Alternativ kannst du die App [mit Xcode bauen](#lokal-bauen).
 
 ## Erste Schritte
 

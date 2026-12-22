@@ -642,6 +642,8 @@ struct HUD: View {
 }
 
 struct Media: View {
+    @AppStorage("byteAdaptiveVideo") private var adaptive = true
+    @AppStorage("byteShowHeart") private var heart = true
     @AppStorage("byteLaunchSpotify") private var launchSpotify = false
     @Default(.waitInterval) var waitInterval
     @Default(.mediaController) var mediaController
@@ -655,7 +657,19 @@ struct Media: View {
     var body: some View {
         Form {
             Section {
+                Toggle("Videosteuerung automatisch anpassen",isOn:$adaptive)
+                Toggle("Favoritenherz anzeigen",isOn:$heart)
                 Toggle("Bei leerer Wiedergabe Spotify öffnen",isOn:$launchSpotify)
+            } header: {
+                Text("Wiedergabe")
+            } footer: {
+                Text("Bei Videos entfallen Herz, Zufallswiedergabe und Wiederholung. Browser ohne Album- oder Typangabe werden als Video behandelt.")
+            }
+            Section {
+                MediaShortcutsSettings()
+            } header: { Text("Schnellzugriff im Medien-Reiter") }
+              footer: { Text("Ohne installierte App öffnet sich der Dienst im Browser.") }
+            Section {
                 Picker("Music Source", selection: $mediaController) {
                     ForEach(availableMediaControllers) { controller in
                         Text(controller.rawValue).tag(controller)

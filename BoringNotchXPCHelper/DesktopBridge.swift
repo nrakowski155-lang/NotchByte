@@ -7,7 +7,19 @@ struct StatusCommand: Codable, Equatable, Identifiable {
     let title: String
     let enabled: Bool
     let checked: Bool
+    var submenu: [StatusCommand]? = nil
+    var informational: Bool? = nil
     var id: [Int] { path }
+
+    static func level(_ commands:[StatusCommand], route:[StatusCommand]) -> [StatusCommand] {
+        var current = commands
+        for parent in route {
+            guard let branch = current.first(where:{ $0.path == parent.path && $0.title == parent.title && $0.enabled }),
+                  let children = branch.submenu else { return [] }
+            current = children
+        }
+        return current
+    }
 
     // Some AX descriptions repeat the same status for each nested label.
     // Keep the original value untouched for command identity verification.
@@ -201,32 +213,39 @@ enum DesktopBridge {
             AXUIElementPerformAction(element,action as CFString) == .success
         }
         func role(_ e:AXUIElement) -> String { attribute(e,"AXRole") as? String ?? "" }
-        func controls(_ root:AXUIElement) -> [(StatusCommand,AXUIElement)] {
+        func controls(_ root:AXUIElement, details:Bool = false) -> [(StatusCommand,AXUIElement)] {
             var list = [(StatusCommand,AXUIElement)]()
-            var budget = 100
-            func walk(_ node:AXUIElement,_ path:[Int],_ parents:[String]) {
-                guard path.count < 10 else { return }
-                for (i,c) in children(node).prefix(70).enumerated() {
+            var budget = 320
+            func walk(_ node:AXUIElement,_ path:[Int]) {
+                guard path.count < 24 else { return }
+                for (i,c) in children(node).prefix(320).enumerated() {
                     guard budget > 0 else { return }
                     budget -= 1
                     let r = role(c), key = path + [i]
-                    if ["AXGroup","AXScrollArea","AXList","AXRow","AXToolbar","AXMenu","AXTable"].contains(r) {
-                        walk(c,key,parents)
+                    if ["AXGroup","AXScrollArea","AXList","AXRow","AXToolbar","AXMenu","AXTable","AXSplitGroup","AXOutline","AXCell","AXWebArea","AXScrollView"].contains(r) {
+                        walk(c,key)
+                    } else if details && r == "AXStaticText" {
+                        // Only the user-selected detail popover. Never include
+                        // text fields, document windows or background snapshots.
+                        let text = (attribute(c,"AXValue") as? String ?? label(c))
+                            .trimmingCharacters(in:.whitespacesAndNewlines)
+                        if !text.isEmpty && !list.contains(where:{ $0.0.title == text }) {
+                            list.append((.init(path:key,title:String(text.prefix(500)),
+                                enabled:false,checked:false,informational:true),c))
+                        }
                     } else if ["AXButton","AXMenuButton","AXMenuItem","AXPopUpButton","AXCheckBox","AXLink","AXSwitch"].contains(r) {
                         let name = label(c).trimmingCharacters(in:.whitespacesAndNewlines)
                         guard !name.isEmpty else { continue }
-                        if r == "AXMenuItem", children(c).contains(where:{role($0) == "AXMenu"}) {
-                            walk(c,key,parents + [name])
-                            continue
-                        }
+                        let branch = children(c).contains(where:{ role($0) == "AXMenu" }) ||
+                            ["AXMenuButton","AXPopUpButton"].contains(r)
                         let mark = attribute(c,"AXMenuItemMarkChar") as? String ?? ""
                         let checked = !mark.isEmpty || (["AXCheckBox","AXSwitch"].contains(r) && attribute(c,"AXValue") as? Bool == true)
-                        list.append((.init(path:key,title:(parents+[name]).joined(separator:" › "),
-                            enabled:attribute(c,"AXEnabled") as? Bool != false,checked:checked),c))
+                        list.append((.init(path:key,title:name,
+                            enabled:attribute(c,"AXEnabled") as? Bool != false,checked:checked,submenu:branch ? [] : nil),c))
                     }
                 }
             }
-            walk(root,[],[])
+            walk(root,[])
             return list
         }
         var actions:CFArray?
@@ -242,19 +261,29 @@ enum DesktopBridge {
         guard error == .success || error == .cannotComplete else { return "unavailable" }
         var panel:AXUIElement?
         var menu:AXUIElement?
-        var completed = false
+        var opened = [AXUIElement]()
+        var popovers = [AXUIElement]()
+        func remember(_ element:AXUIElement) {
+            if role(element) == "AXMenu" {
+                if !opened.contains(element) { opened.append(element) }
+            } else if !popovers.contains(element) { popovers.append(element) }
+        }
         defer {
-            if let menu { _ = perform(menu,"AXCancel") }
-            if !completed, let panel, windows().contains(panel) {
-                if drive { _ = perform(extra,"AXPress") }
-                else if !perform(panel,"AXCancel"), windows().contains(panel) { _ = perform(extra,"AXPress") }
+            for m in opened.reversed() { _ = perform(m,"AXCancel") }
+            for w in popovers.reversed() where windows().contains(w) {
+                if drive && w == panel {
+                    _ = perform(extra,"AXPress")
+                } else if !perform(w,"AXCancel"), windows().contains(w) {
+                    if w == panel { _ = perform(extra,"AXPress") }
+                    else { _ = perform(w,"AXClose") }
+                }
             }
         }
         func findMenu(_ e:AXUIElement,_ depth:Int = 0) -> AXUIElement? {
-            guard depth < 5 else { return nil }
+            guard depth < 12 else { return nil }
             for child in children(e).prefix(24) {
                 if role(child) == "AXMenu" { return child }
-                if role(child) == "AXGroup", let m = findMenu(child,depth+1) { return m }
+                if ["AXGroup","AXToolbar","AXScrollArea"].contains(role(child)), let m = findMenu(child,depth+1) { return m }
             }
             return nil
         }
@@ -271,27 +300,80 @@ enum DesktopBridge {
                 }
             }
             if let root = menu ?? panel {
+                remember(root)
                 entries = controls(root)
                 if !entries.isEmpty { break }
             }
         }
-        guard !entries.isEmpty else { return "unavailable" }
+        guard !entries.isEmpty, var root = menu ?? panel else { return "unavailable" }
+        // Some extras publish a detached menu only through the focused item.
+        func focusedMenu() -> AXUIElement? {
+            var value = attribute(app,"AXFocusedUIElement")
+            for _ in 0..<12 {
+                guard let object = value, CFGetTypeID(object) == AXUIElementGetTypeID() else { break }
+                let node = object as! AXUIElement
+                if role(node) == "AXMenu" { return node }
+                value = attribute(node,"AXParent")
+            }
+            return nil
+        }
+        let deadline = ProcessInfo.processInfo.systemUptime + 1.65
         for (i,target) in request.route.enumerated() {
-            guard target.enabled, let button = entries.first(where:{ $0.0 == target })?.1 else { return "stale" }
+            guard ProcessInfo.processInfo.systemUptime < deadline,
+                  target.enabled, let button = entries.first(where:{ $0.0 == target })?.1 else { return "stale" }
+            let previous = windows()
+            let priorMenus = opened
+            let kind = role(button)
+            let nested = children(button).first { role($0) == "AXMenu" }
+            var next = nested.map { controls($0) } ?? []
+            if let nested, !next.isEmpty {
+                // An already readable submenu needs no click on the parent.
+                remember(nested)
+                root = nested
+                entries = next
+                continue
+            }
+            AXUIElementSetMessagingTimeout(button,0.06)
             let pressed = AXUIElementPerformAction(button,kAXPressAction as CFString)
+            AXUIElementSetMessagingTimeout(button,0.18)
             guard pressed == .success || pressed == .cannotComplete else { return "failed" }
-            if menu != nil { menu = nil; return "ok" }
-            guard let panel else { return "failed" }
-            for _ in 0..<10 {
-                Thread.sleep(forTimeInterval:0.03)
-                if !windows().contains(panel) { break }
-                if let m = findMenu(panel) ?? findMenu(button) { menu = m; break }
+            let limit = min(deadline,ProcessInfo.processInfo.systemUptime + 0.48)
+            repeat {
+                Thread.sleep(forTimeInterval:0.018)
+                let current = windows()
+                let transient = current.first { w in
+                    guard !previous.contains(w), !existing.contains(w) else { return false }
+                    let sub = attribute(w,"AXSubrole") as? String ?? ""
+                    return role(w) == "AXMenu" || ["AXPopover","AXFloatingWindow"].contains(sub) ||
+                        (drive && sub == "AXSystemDialog" && (frame(w)?.width ?? 999) <= 640)
+                }
+                if let transient, role(transient) != "AXMenu" { remember(transient) }
+                let candidates = [findMenu(button),focusedMenu(),findMenu(root),findMenu(extra),transient]
+                if let child = candidates.compactMap({$0}).first(where:{ $0 != root && !priorMenus.contains($0) }) {
+                    remember(child)
+                    next = controls(child,details:popovers.contains(child))
+                    if !next.isEmpty { root = child; break }
+                }
+                // A custom popover may navigate by replacing its own controls.
+                if current.contains(root), kind == "AXButton", popovers.contains(root) {
+                    let updated = controls(root,details:true)
+                    if !updated.isEmpty, !updated.contains(where:{ $0.0.title == target.title }),
+                       updated.contains(where:{ row in !entries.contains(where:{ $0.0.title == row.0.title }) }) {
+                        next = updated
+                        break
+                    }
+                }
+            } while ProcessInfo.processInfo.systemUptime < limit
+            guard !next.isEmpty else {
+                return i == request.route.count-1 && target.submenu == nil && pressed == .success ? "ok" : "failed"
             }
-            guard let menu else {
-                completed = true
-                return i == request.route.count-1 && pressed == .success ? "ok" : "failed"
-            }
-            entries = controls(menu)
+            entries = next
+        }
+        if !request.route.isEmpty, popovers.contains(root) {
+            // Give custom panels time to populate their status labels.
+            Thread.sleep(forTimeInterval:0.065)
+            let detail = controls(root,details:true)
+            if !detail.isEmpty { entries = detail }
         }
         return encoded(entries.map { $0.0 })
     }
@@ -313,26 +395,35 @@ enum DesktopBridge {
         let name = lines.first ?? owner
         var commands = [StatusCommand]()
         var match: AXUIElement?
+        var needsLiveMenu = false
         var visited = 0
         let deadline = Date().addingTimeInterval(0.65)
-        func walk(_ node:AXUIElement, path:[Int], parents:[String]) {
-            guard path.count < 12 else { return }
+        func walk(_ node:AXUIElement, path:[Int]) {
+            guard path.count < 48 else { return }
             for (i,child) in children(node).prefix(100).enumerated() {
                 guard visited < 180, Date() < deadline else { return }
                 visited += 1
                 let role = attribute(child,"AXRole") as? String
                 let next = path + [i]
-                if role == "AXMenu" { walk(child,path:next,parents:parents); continue }
+                if role == "AXMenu" { walk(child,path:next); continue }
                 guard role == "AXMenuItem", let title = attribute(child,"AXTitle") as? String, !title.isEmpty else { continue }
-                if !children(child).isEmpty { walk(child,path:next,parents:parents + [title]); continue }
-                let entry = StatusCommand(path:next,title:(parents + [title]).joined(separator:" › "),
+                let start = commands.count
+                let branch = children(child).contains { attribute($0,"AXRole") as? String == "AXMenu" }
+                if branch { walk(child,path:next) }
+                let nested = Array(commands[start...])
+                commands.removeSubrange(start...)
+                let entry = StatusCommand(path:next,title:title,
                     enabled:attribute(child,"AXEnabled") as? Bool == true,
-                    checked:!(attribute(child,"AXMenuItemMarkChar") as? String ?? "").isEmpty)
+                    checked:!(attribute(child,"AXMenuItemMarkChar") as? String ?? "").isEmpty,submenu:branch ? nested : nil)
+                if branch && entry.enabled && nested.isEmpty { needsLiveMenu = true }
                 commands.append(entry)
-                if entry.enabled && entry == target && name == expected { match = child }
+                if !branch && entry.enabled && entry == target && name == expected { match = child }
             }
         }
-        walk(item,path:[index],parents:[])
+        walk(item,path:[index])
+        // Lazy submenus only materialize during menu tracking. Use the covered
+        // live route for this extra instead of presenting dead-end branches.
+        if needsLiveMenu { commands.removeAll(); match = nil }
         let snapshot = StatusItem(pid:pid,index:index,name:name,detail:lines.dropFirst().joined(separator:" · "),
                                   commands:commands,folder:drive ? driveFolder(name) : nil)
         return (snapshot,match)
@@ -355,7 +446,7 @@ enum DesktopBridge {
             let owner = process.localizedName ?? id
             if action == "popup" {
                 guard let request = try? JSONDecoder().decode(PopupRequest.self,from:Data(artist.utf8)),
-                      request.route.count <= 2, items.indices.contains(request.index) else { return "stale" }
+                      items.indices.contains(request.index) else { return "stale" }
                 let extra = items[request.index]
                 let current = menu(extra,index:request.index,drive:drive,owner:owner).0
                 guard current.name == title, current.commands.isEmpty else { return "stale" }

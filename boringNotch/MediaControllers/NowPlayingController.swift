@@ -258,6 +258,7 @@ struct NowPlayingUpdate: Codable {
         result.title = payload.title ?? ""
         result.artist = payload.artist ?? ""
         result.album = payload.album ?? ""
+        result.video = payload.isVideo(source:source)
         result.duration = max(0, payload.duration ?? 0)
         result.currentTime = max(0, payload.elapsedTime ?? 0)
         if result.duration > 0 { result.currentTime = min(result.currentTime, result.duration) }
@@ -295,6 +296,37 @@ struct NowPlayingPayload: Codable {
     let parentApplicationBundleIdentifier: String?
     let bundleIdentifier: String?
     let volume: Double?
+    let mediaType: MediaHint?
+    let contentItemIdentifier: MediaHint?
+
+    // The adapter can send numbers as well as strings. Unknown metadata
+    // must not discard the entire playback update.
+    struct MediaHint: Codable {
+        let value:String
+        init(from decoder:Decoder) throws {
+            let item = try decoder.singleValueContainer()
+            value = (try? item.decode(String.self))?.lowercased() ?? ""
+        }
+        func encode(to encoder:Encoder) throws {
+            var item = encoder.singleValueContainer()
+            try item.encode(value)
+        }
+    }
+
+    func isVideo(source:String) -> Bool {
+        let apps = (source + " " + (bundleIdentifier ?? "")).lowercased()
+        let kind = mediaType?.value ?? ""
+        let host = URL(string:contentItemIdentifier?.value ?? "")?.host?.lowercased() ?? ""
+        if host == "music.youtube.com" || host.hasPrefix("music.amazon.") { return false }
+        if host == "youtube.com" || host.hasSuffix(".youtube.com") || host == "youtu.be" { return true }
+        if kind.contains("video") { return true }
+        if ["spotify","amazon.music","amazonmusic","apple.music","youtube-music","youtubemusic","pear-desktop"].contains(where:apps.contains) { return false }
+        let name = (title ?? "").lowercased()
+        if name.hasSuffix(" - youtube music") || kind.contains("music") { return false }
+        if name.hasSuffix(" - youtube") || ["youtube","quicktimeplayer","apple.tv","netflix"].contains(where:apps.contains) { return true }
+        let browser = ["safari","chrome","chromium","firefox","brave","arc.browser","thebrowser","edgemac","vivaldi","opera","company.thebrowser"].contains(where:apps.contains)
+        return browser && (album ?? "").isEmpty && !kind.contains("audio")
+    }
 }
 
 actor JSONLinesPipeHandler {

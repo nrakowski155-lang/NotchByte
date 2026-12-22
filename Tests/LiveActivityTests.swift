@@ -66,6 +66,12 @@ struct LiveActivityTests {
             precondition(!ByteRetention.expired(placed,seconds:0,now:placed.addingTimeInterval(Double(seconds))))
         }
         let command = StatusCommand(path:[1,0,2],title:"Test",enabled:true,checked:false)
+        let third = StatusCommand(path:[3],title:"Tief",enabled:true,checked:false,submenu:[command])
+        let secondMenu = StatusCommand(path:[1],title:"Mehr",enabled:true,checked:false,submenu:[third])
+        let firstMenu = StatusCommand(path:[2],title:"Extras",enabled:true,checked:false,submenu:[secondMenu])
+        let tree = try JSONDecoder().decode([StatusCommand].self,from:JSONEncoder().encode([firstMenu]))
+        precondition(StatusCommand.level(tree,route:[firstMenu,secondMenu,third]) == [command])
+        precondition(StatusCommand.level(tree,route:[firstMenu,third]).isEmpty)
         let duplicate = StatusCommand(path:[0],title:"OK, OK, OK",enabled:true,checked:false)
         precondition(duplicate.displayTitle == "OK" && duplicate.title == "OK, OK, OK")
         precondition(StatusCommand(path:[0],title:"A, B",enabled:true,checked:false).displayTitle == "A, B")
@@ -129,14 +135,25 @@ struct LiveActivityTests {
                 else { precondition(bins.firstIndex(of: bins.max()!) == expected) }
             }
         }
+        for rate in [44100.0,48000.0] {
+            let analyzer = BandMeter(rate:rate)
+            var mix = [CGFloat]()
+            for i in 0..<2048 {
+                let t = 2 * Double.pi * Double(i) / rate
+                let sample = 0.12 * sin(110*t) + 0.06 * sin(11000*t)
+                if let frame = analyzer.append(Float(sample)) { mix = frame }
+            }
+            precondition(abs(mix[1]-mix[6]) < 0.06 && mix[3] < 0.1)
+            print("Bass / treble mix at",rate,mix[1],mix[6])
+        }
         print("Spectrum: silence, 88 Hz, 1 kHz and 7 kHz passed at both sample rates.")
         let transient = BandMeter(rate: 48000)
         var frames = [[CGFloat]]()
         for i in 0..<5120 {
             if let frame = transient.append(i == 2047 ? 1 : 0) { frames.append(frame) }
         }
-        precondition(frames.count == 4)
-        precondition(frames[1].max()! > 0 && frames[3].max()! == 0)
+        precondition(frames.count == 7)
+        precondition(frames[1].max()! > 0 && frames[4].max()! == 0)
         var envelope = SpectrumEnvelope()
         let peak = [CGFloat](repeating: 1, count: BandMeter.count)
         let silent = peak.map { _ in CGFloat.zero }
@@ -221,6 +238,12 @@ struct LiveActivityTests {
         func snapshot(_ json: String) throws -> PlaybackState {
             try JSONDecoder().decode(NowPlayingUpdate.self, from: Data(json.utf8)).snapshot(now: now)
         }
+        let video = try snapshot(#"{"payload":{"bundleIdentifier":"com.google.Chrome","mediaType":2,"title":"Test - YouTube"}}"#)
+        let song = try snapshot(#"{"payload":{"bundleIdentifier":"com.google.Chrome","contentItemIdentifier":"https://music.youtube.com/watch?v=test"}}"#)
+        let amazon = try snapshot(#"{"payload":{"bundleIdentifier":"com.amazon.music","contentItemIdentifier":123}}"#)
+        let clip = try snapshot(#"{"payload":{"bundleIdentifier":"com.apple.Safari","mediaType":"Video","album":"Channel"}}"#)
+        precondition(video.video && clip.video && !song.video && !amazon.video)
+        print("Nested menus, browser video and music services passed.")
         let music = try snapshot("""
         {"payload":{"title":"Äther","artist":"Nova","duration":320,"playing":true,"playbackRate":1.5,
           "elapsedTime":50,"timestamp":"2024-01-01T00:00:00.500Z","artworkData":"AQI=",

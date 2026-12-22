@@ -296,6 +296,8 @@ struct ByteHome: View {
         }
     }
 
+    @AppStorage("byteAdaptiveVideo") private var adaptiveVideo = true
+    @AppStorage("byteShowHeart") private var showHeart = true
     private var music: some View {
         let color = Color(nsColor:playback.avgColor.blended(withFraction:0.46,of:.white) ?? .white)
         return HStack(spacing:12) {
@@ -321,7 +323,7 @@ struct ByteHome: View {
                     else { Text("Pausiert").font(.caption).foregroundStyle(.secondary) }
                 }.contentShape(Rectangle())
             }
-            FavoriteControlButton()
+            if showHeart && !(adaptiveVideo && playback.video) { FavoriteControlButton() }
             IslandTransport().fixedSize()
         }.padding(.horizontal,11).frame(height:66)
             .background(LinearGradient(colors:[color.opacity(0.20),.white.opacity(0.055)],startPoint:.leading,endPoint:.trailing),in:RoundedRectangle(cornerRadius:16))

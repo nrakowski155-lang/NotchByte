@@ -133,6 +133,10 @@ struct MusicControlsView: View {
     @State private var sliderValue: Double = 0
     @State private var dragging: Bool = false
     @State private var lastDragged: Date = .distantPast
+    @AppStorage("byteAdaptiveVideo") private var adaptive = true
+    @AppStorage("byteShowHeart") private var heart = true
+    private var video:Bool { adaptive && musicManager.video }
+    private var titleHeart:Bool { heart && !video && !activeSlots.contains(.favorite) }
     @Default(.musicControlSlots) private var slotConfig
     @Default(.musicControlSlotLimit) private var slotLimit
 
@@ -148,9 +152,9 @@ struct MusicControlsView: View {
         GeometryReader { geo in
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 10) {
-                    songInfo(width: max(1,geo.size.width - (activeSlots.contains(.favorite) ? 58 : 96)))
+                    songInfo(width: max(1,geo.size.width - (titleHeart ? 96 : 58)))
                     ByteWave(playing: musicManager.isPlaying, tint: Color(nsColor: musicManager.avgColor.blended(withFraction: 0.48, of: .white) ?? .white))
-                    if !activeSlots.contains(.favorite) { FavoriteControlButton() }
+                    if titleHeart { FavoriteControlButton() }
                 }
                 if musicManager.songDuration > 0 {
                     musicSlider
@@ -176,7 +180,7 @@ struct MusicControlsView: View {
                 frameWidth: width
             )
             .fontWeight(.medium)
-            if Defaults[.enableLyrics] {
+            if !video && Defaults[.enableLyrics] {
                 TimelineView(.animation(minimumInterval: 0.25)) { timeline in
                     let currentElapsed: Double = {
                         guard musicManager.isPlaying else { return musicManager.elapsedTime }
@@ -248,7 +252,10 @@ struct MusicControlsView: View {
         )
         let padded = slotConfig.padded(to: sanitizedLimit, filler: .none)
         let result = Array(padded.prefix(sanitizedLimit))
-        return result
+        return result.filter { slot in
+            if slot == .favorite && !heart { return false }
+            return !video || ![.favorite,.shuffle,.repeatMode].contains(slot)
+        }
     }
 
     @ViewBuilder
@@ -473,34 +480,102 @@ struct VolumeControlView: View {
 
 // MARK: - Main View
 
-enum MediaLaunch {
-    @MainActor static func open(_ id: String) {
-        if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier:id) {
-            NSWorkspace.shared.openApplication(at:url, configuration:.init())
+enum MediaLaunch:String,CaseIterable,Identifiable {
+    case spotify = "Spotify", music = "Apple Music", amazon = "Amazon Music", youtube = "YouTube Music"
+    var id:String { rawValue }
+    var key:String { "byteShortcut." + rawValue }
+    var defaultVisible:Bool { self == .spotify || self == .music }
+    var bundles:[String] {
+        switch self {
+        case .spotify: ["com.spotify.client"]
+        case .music: ["com.apple.Music"]
+        case .amazon: ["com.amazon.music","com.amazon.Music","com.amazon.Amazon-Music"]
+        case .youtube: ["com.github.th-ch.youtube-music","com.github.pear-devs.pear-desktop"]
         }
+    }
+    @MainActor var installed:URL? {
+        if let app = bundles.lazy.compactMap({ NSWorkspace.shared.urlForApplication(withBundleIdentifier:$0) }).first {
+            return app
+        }
+        // Support alternate desktop builds with a different bundle identifier.
+        guard self == .amazon || self == .youtube else { return nil }
+        let app = URL(fileURLWithPath:"/Applications").appendingPathComponent(rawValue + ".app")
+        return FileManager.default.fileExists(atPath:app.path) ? app : nil
+    }
+    var website:String {
+        switch self {
+        case .spotify: "https://open.spotify.com/"
+        case .music: "https://music.apple.com/"
+        case .amazon: "https://music.amazon.com/"
+        case .youtube: "https://music.youtube.com/"
+        }
+    }
+    @MainActor func open() {
+        if let installed { NSWorkspace.shared.openApplication(at:installed,configuration:.init()) }
+        else if let url = URL(string:website) { NSWorkspace.shared.open(url) }
+    }
+}
+
+struct MediaShortcuts: View {
+    @AppStorage("byteShortcut.Spotify") private var spotify = true
+    @AppStorage("byteShortcut.Apple Music") private var music = true
+    @AppStorage("byteShortcut.Amazon Music") private var amazon = false
+    @AppStorage("byteShortcut.YouTube Music") private var youtube = false
+    private var visible:[MediaLaunch] {
+        MediaLaunch.allCases.filter { service in
+            switch service {
+            case .spotify: spotify
+            case .music: music
+            case .amazon: amazon
+            case .youtube: youtube
+            }
+        }
+    }
+    var body:some View {
+        if !visible.isEmpty {
+            VStack(spacing:4) {
+                ForEach(visible) { service in
+                    let url = service.installed
+                    Button { service.open() } label: {
+                        HStack(spacing:6) {
+                            if let url {
+                                Image(nsImage:NSWorkspace.shared.icon(forFile:url.path)).resizable().frame(width:17,height:17)
+                            } else {
+                                Image(systemName:service == .youtube ? "play.circle.fill" : "music.note").frame(width:17)
+                            }
+                            Text(service.rawValue).font(.system(size:12,weight:.medium)).lineLimit(1).minimumScaleFactor(0.82)
+                            Spacer(minLength:0)
+                            Image(systemName:"arrow.up.right").font(.caption2).foregroundStyle(.secondary)
+                        }.padding(.horizontal,8).frame(width:138,height:visible.count > 3 ? 26 : 32)
+                            .background(.white.opacity(0.08),in:RoundedRectangle(cornerRadius:9))
+                    }.buttonStyle(.plain).help(url == nil ? "Im Browser öffnen" : "App öffnen")
+                }
+            }
+        }
+    }
+}
+
+struct MediaShortcutsSettings:View {
+    var body:some View {
+        ForEach(MediaLaunch.allCases) { ShortcutToggle(service:$0) }
+    }
+    private struct ShortcutToggle:View {
+        let service:MediaLaunch
+        @AppStorage private var visible:Bool
+        init(service:MediaLaunch) {
+            self.service = service
+            _visible = AppStorage(wrappedValue:service.defaultVisible,service.key)
+        }
+        var body:some View { Toggle(service.rawValue,isOn:$visible) }
     }
 }
 
 struct NotchHomeView: View {
     let albumArtNamespace: Namespace.ID
     var body: some View {
-        HStack(spacing:16) {
+        HStack(spacing:12) {
             MusicPlayerView(albumArtNamespace: albumArtNamespace)
-            VStack(spacing:6) {
-                ForEach(["com.spotify.client","com.apple.Music"],id:\.self) { id in
-                    if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier:id) {
-                        Button { MediaLaunch.open(id) } label: {
-                            HStack(spacing:6) {
-                                Image(nsImage:NSWorkspace.shared.icon(forFile:url.path)).resizable().frame(width:21,height:21)
-                                Text(id == "com.spotify.client" ? "Spotify" : "Musik").lineLimit(1).minimumScaleFactor(0.9)
-                                Spacer()
-                                Image(systemName:"arrow.up.right").font(.caption2).foregroundStyle(.secondary)
-                            }.padding(.horizontal,9).frame(width:124,height:35)
-                                .background(.white.opacity(0.08),in:RoundedRectangle(cornerRadius:10))
-                        }.buttonStyle(.plain)
-                    }
-                }
-            }
+            MediaShortcuts()
         }
     }
 }

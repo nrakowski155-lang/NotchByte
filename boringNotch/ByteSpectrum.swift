@@ -7,7 +7,8 @@ import SwiftUI
 final class BandMeter {
     static let edges = [30, 75, 185, 460, 1150, 2900, 7200, 18000]
     static let count = edges.count - 1
-    static let hop = 1024
+    static let hop = 512
+    static let halfWindow = n / 2
     private static let n = 2048
     private let fft = try? vDSP.DiscreteFourierTransform(count: n, direction: .forward, transformType: .complexComplex, ofType: Float.self)
     private let window = vDSP.window(ofType: Float.self, usingSequence: .hanningNormalized, count: n, isHalfWindow: false)
@@ -27,7 +28,7 @@ final class BandMeter {
         history[cursor] = sample
         cursor += 1
         guard cursor == Self.n else { return nil }
-        // Half-overlap keeps transients at window boundaries audible to the meter.
+        // 75% overlap keeps transients at window boundaries audible to the meter.
         vDSP.multiply(history, window, result: &input)
         cursor = Self.n - Self.hop
         for i in 0..<cursor { history[i] = history[i + Self.hop] }
@@ -36,11 +37,13 @@ final class BandMeter {
         return (0..<Self.count).map { band in
             var power: Float = 0
             for i in cuts[band]..<cuts[band+1] {
-                power = max(power, real[i]*real[i] + imag[i]*imag[i])
+                power += real[i]*real[i] + imag[i]*imag[i]
             }
-            let db = 10 * log10f(max(1e-10, power)) - 20 * log10f(Float(Self.n)/4)
-            let boost: Float = band == 0 ? 4 : band == 1 ? 2 : 0
-            return CGFloat(max(0, min(1, (db + boost + 62)/62)))
+            // Sum energy across each logarithmic band. Compensate the
+            // normalized Hann window and gently lift quiet upper harmonics.
+            let db = 10 * log10f(max(1e-12, power * 4 / Float(Self.n * Self.n)))
+            let presence = Float(band) * 1.5 * min(1, max(0, (-db - 12) / 22))
+            return CGFloat(max(0, min(1, (db + presence + 62) / 62)))
         }
     }
 }
@@ -51,7 +54,7 @@ struct SpectrumEnvelope {
     mutating func update(_ targets: [CGFloat], elapsed: Double) {
         for i in levels.indices {
             let delta = targets[i] - levels[i]
-            let time = delta > 0 ? 0.012 : 0.155
+            let time = delta > 0 ? 0.013 : 0.175
             levels[i] += delta * CGFloat(1 - exp(-elapsed / time))
             if levels[i] < 0.005 { levels[i] = 0 }
         }
@@ -127,9 +130,10 @@ private final class OutputTap {
                 let r = right.append(second?[i] ?? samples[i*stride + min(1, stride-1)])
                 if let l, let r {
                     let step = Double(BandMeter.hop) / rate
+                    let windowAge = Double(BandMeter.halfWindow) / rate
                     let center = stamp.pointee.mFlags.contains(.hostTimeValid)
-                        ? Double(AudioConvertHostTimeToNanos(stamp.pointee.mHostTime)) * 1e-9 + Double(i + 1) / rate - step
-                        : ProcessInfo.processInfo.systemUptime - step
+                        ? Double(AudioConvertHostTimeToNanos(stamp.pointee.mHostTime)) * 1e-9 + Double(i + 1) / rate - windowAge
+                        : ProcessInfo.processInfo.systemUptime - windowAge
                     emit(zip(l,r).map { max($0,$1) }, center, step)
                 }
             }
@@ -245,17 +249,24 @@ struct ByteWave: View {
     @ObservedObject private var meter = ByteSpectrum.shared
     @AppStorage("byteSetupComplete") private var setupComplete = false
     @AppStorage("byteSpectrum") private var enabled = true
+    @Environment(\.displayScale) private var scale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         let live = playing && enabled && setupComplete
-        HStack(spacing: width/18) {
+        let count = CGFloat(BandMeter.count)
+        let pixels = max(count, (width * scale).rounded())
+        let bar = max(1, (pixels / (count * 1.55)).rounded(.down))
+        let pitch = (pixels - bar) / (count - 1)
+        ZStack(alignment: .leading) {
             ForEach(0..<BandMeter.count, id: \.self) { i in
+                let h = live ? meter.bands[i] * min(19 - bar / scale, width / 2) : 0
                 Capsule().fill(tint.opacity(0.94))
-                    .frame(height: 2 + (live ? meter.bands[i] * min(17,width/2) : 0))
+                    .frame(width: bar / scale, height: bar / scale + h)
+                    .offset(x: (CGFloat(i) * pitch).rounded() / scale)
             }
-        }.frame(width: width, height: 19)
-            .animation(reduceMotion ? nil : .spring(response: 0.095, dampingFraction: 0.88, blendDuration: 0.025), value: meter.bands)
+        }.frame(width: width, height: 19, alignment: .leading)
+            .animation(reduceMotion ? nil : .spring(response: 0.125, dampingFraction: 0.92, blendDuration: 0.04), value: meter.bands)
             .onChange(of: live, initial: true) { _, on in meter.listen(id, active: on) }
             .onChange(of: meter.bands) { if live && ByteSpectrum.diagnostic { meter.rendered() } }
             .onDisappear { meter.listen(id, active: false) }
