@@ -1,0 +1,27 @@
+name: NotchByte Store
+on:
+  pull_request:
+    paths: ['Store/catalog.json']
+  push:
+    branches: [main]
+    paths: ['Store/catalog.json']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Validate contributions against the base branch
+        if: github.event_name == 'pull_request'
+        run: |
+          git show HEAD^1:Store/validate.py > "$RUNNER_TEMP/validate.py"
+          git show HEAD^1:Store/catalog.json > "$RUNNER_TEMP/base.json"
+          python3 -I "$RUNNER_TEMP/validate.py" Store/catalog.json "$RUNNER_TEMP/base.json"
+      - name: Check published catalog
+        if: github.event_name == 'push'
+        run: python3 -I Store/validate.py

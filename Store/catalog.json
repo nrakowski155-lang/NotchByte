@@ -1,0 +1,8 @@
+[
+  {"id":"notchbyte.focus","version":1,"title":"Fokus","author":"NotchByte","kind":"timer","value":"25"},
+  {"id":"notchbyte.break","version":1,"title":"Kurze Pause","author":"NotchByte","kind":"timer","value":"5"},
+  {"id":"notchbyte.summary","version":1,"title":"Kurzfassung","author":"NotchByte","kind":"prompt","value":"Fasse den folgenden Inhalt in drei klaren Stichpunkten zusammen. Hebe offene Fragen hervor."},
+  {"id":"notchbyte.translate","version":1,"title":"Übersetzen","author":"NotchByte","kind":"prompt","value":"Übersetze den folgenden Text in natürliches Englisch. Behalte Tonfall und Formatierung bei."},
+  {"id":"notchbyte.wikipedia","version":1,"title":"Wikipedia","author":"NotchByte","kind":"web","value":"https://de.wikipedia.org/"},
+  {"id":"notchbyte.calendar","version":1,"title":"Google Kalender","author":"NotchByte","kind":"web","value":"https://calendar.google.com/"}
+]
