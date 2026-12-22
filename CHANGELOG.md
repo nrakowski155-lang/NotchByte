@@ -2,6 +2,12 @@
 
 ## Neu in 2.18.3
 
+### Build 289
+
+- Unter Einstellungen → Funktionen kannst du Kurzbefehle und KI-Chat unabhängig voneinander aktivieren und verschieben.
+- Hefte Apple-Kurzbefehle an und starte sie direkt in der Notch. „Neu“ öffnet den Editor von Apple.
+- Der lokale KI-Chat unterstützt getrennte Unterhaltungen und das Stoppen laufender Antworten. Er benötigt macOS 26 oder neuer und ein verfügbares Apple-Intelligence-Modell. Verläufe bleiben bis zum Deaktivieren oder Beenden im Arbeitsspeicher.
+
 ### Build 288
 
 - Menüs unterstützen mehrere Ebenen und Statusinformationen, etwa die Synchronisierungsaktivität in OneDrive.

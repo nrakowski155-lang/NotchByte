@@ -80,6 +80,25 @@ class BoringNotchXPCHelper: NSObject, BoringNotchXPCHelperProtocol {
         }
     }
 
+    func listAppleShortcuts(reply: @escaping (String?) -> Void) {
+        DispatchQueue.global(qos:.userInitiated).async {
+            let process = Process()
+            process.executableURL = URL(fileURLWithPath:"/usr/bin/shortcuts")
+            process.arguments = ["list","--show-identifiers"]
+            let pipe = Pipe()
+            process.standardOutput = pipe
+            process.standardError = FileHandle.nullDevice
+            process.standardInput = FileHandle.nullDevice
+            do { try process.run() } catch { reply(nil); return }
+            DispatchQueue.global().asyncAfter(deadline:.now()+12) {
+                if process.isRunning { process.terminate() }
+            }
+            let data = pipe.fileHandleForReading.readDataToEndOfFile()
+            process.waitUntilExit()
+            reply(process.terminationStatus == 0 ? String(data:data,encoding:.utf8) : nil)
+        }
+    }
+
     func desktop(_ pid: Int32, action: String, title: String, artist: String, reply: @escaping (String) -> Void) {
         DispatchQueue.global(qos: .utility).async {
             reply(DesktopBridge.query(pid, action:action, title:title, artist:artist))

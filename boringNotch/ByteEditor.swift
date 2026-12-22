@@ -131,6 +131,8 @@ struct NotchEditor: View {
     @AppStorage("byteMediaTab") private var media = true
     @AppStorage("bytePrompt") private var prompt = true
     @AppStorage("byteAgents") private var agents = true
+    @AppStorage("byteChat") private var chat = false
+    @AppStorage("byteShortcuts") private var shortcuts = false
     @AppStorage("byteApps") private var apps = true
     @AppStorage("byteMic") private var mic = true
     @AppStorage("byteAgentLogs") private var logs = false
@@ -144,6 +146,8 @@ struct NotchEditor: View {
         case .files: $files
         case .prompt: $prompt
         case .agents: $agents
+        case .chat: $chat
+        case .shortcuts: $shortcuts
         case .apps: $apps
         }
     }
@@ -163,6 +167,16 @@ struct NotchEditor: View {
                 Button("Reihenfolge zurücksetzen") { order = "" }.disabled(order.isEmpty)
             } header: { Text("Funktionen der Notch") }
             footer: { Text("Ziehe zum Sortieren oder klicke zum Ein- und Ausschalten. Home bleibt verfügbar. Agenten erscheinen nur bei Aktivität oder ausstehender Freigabe.") }
+            if chat {
+                Section("KI-Chat") {
+                    Text("Verwendet Apple Intelligence auf diesem Mac ab macOS 26. Chats bleiben bis zum Deaktivieren oder Beenden im Arbeitsspeicher.").font(.callout)
+                }
+            }
+            if shortcuts {
+                Section("Apple Kurzbefehle") {
+                    AppleShortcutPanel(editing:true)
+                }
+            }
             Section("Live-Anzeigen") {
                 Toggle("Musik bei Wiedergabe",isOn:$music)
                 Toggle("Symbol bei aktivem Mikrofon",isOn:$mic)

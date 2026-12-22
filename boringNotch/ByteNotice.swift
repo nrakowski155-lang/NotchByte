@@ -49,7 +49,7 @@ protocol ByteTile: CaseIterable, RawRepresentable, Hashable where RawValue == St
 }
 
 enum NotchSlot: String, ByteTile {
-    case home, media, files, prompt, agents, apps
+    case home, media, files, prompt, agents, apps, shortcuts, chat
     var info: (key:String, title:String, icon:String, enabled:Bool) {
         switch self {
         case .home: ("","Home","house.fill",true)
@@ -57,6 +57,8 @@ enum NotchSlot: String, ByteTile {
         case .files: ("boringShelf","Dateien","tray",true)
         case .prompt: ("bytePrompt","Prompter","text.alignleft",true)
         case .agents: ("byteAgents","Agenten","terminal",true)
+        case .chat: ("byteChat","KI-Chat","sparkles",false)
+        case .shortcuts: ("byteShortcuts","Kurzbefehle","square.stack.3d.up.fill",false)
         case .apps: ("byteApps","Apps","square.grid.2x2",true)
         }
     }
@@ -95,4 +97,28 @@ extension ByteTile {
 
 enum ByteCountdown {
     static func angle(_ remaining:Double) -> Double { 360 * min(1,max(0,remaining)) }
+}
+
+struct AppleShortcut: Identifiable, Equatable {
+    let id:UUID
+    let name:String
+
+    static func parse(_ output:String) -> [Self] {
+        var seen = Set<UUID>()
+        return output.split(whereSeparator: { $0.isNewline }).compactMap { line in
+            guard line.last == ")", let start = line.range(of:" (",options:.backwards),
+                  let id = UUID(uuidString:String(line[start.upperBound..<line.index(before:line.endIndex)])),
+                  !line[..<start.lowerBound].isEmpty, seen.insert(id).inserted else { return nil }
+            return Self(id:id,name:String(line[..<start.lowerBound]))
+        }
+    }
+
+    var runURL:URL? {
+        var parts = URLComponents()
+        parts.scheme = "shortcuts"
+        parts.host = "run-shortcut"
+        parts.queryItems = [URLQueryItem(name:"name",value:name)]
+        parts.percentEncodedQuery = parts.percentEncodedQuery?.replacingOccurrences(of:"+",with:"%2B")
+        return parts.url
+    }
 }

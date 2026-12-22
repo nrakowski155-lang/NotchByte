@@ -10,6 +10,7 @@ import Foundation
 /// The protocol that this service will vend as its API. This protocol will also need to be visible to the process hosting the service.
 @objc protocol BoringNotchXPCHelperProtocol {
     func setHUDEnabled(_ enabled: Bool, reply: @escaping (Bool) -> Void)
+    func listAppleShortcuts(reply: @escaping (String?) -> Void)
     func desktop(_ pid: Int32, action: String, title: String, artist: String, reply: @escaping (String) -> Void)
     func isAccessibilityAuthorized(with reply: @escaping (Bool) -> Void)
     func requestAccessibilityAuthorization()

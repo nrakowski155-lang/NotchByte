@@ -96,6 +96,8 @@
 		C0DE20000000000000000004 /* ByteApps.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE20000000000000000003 /* ByteApps.swift */; };
 		C0DE20000000000000000084 /* ByteSpectrum.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE20000000000000000083 /* ByteSpectrum.swift */; };
 		C0DE20000000000000000082 /* ByteHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE20000000000000000081 /* ByteHome.swift */; };
+		C0DE21000000000000000102 /* AppleShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE21000000000000000101 /* AppleShortcuts.swift */; };
+		C0DE21000000000000000104 /* NotchChat.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE21000000000000000103 /* NotchChat.swift */; };
 		C0DE20000000000000000096 /* ByteEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE20000000000000000095 /* ByteEditor.swift */; };
 		C0DE20000000000000000094 /* ByteNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE20000000000000000093 /* ByteNotice.swift */; };
 		C0DE20000000000000000092 /* DesktopBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE20000000000000000091 /* DesktopBridge.swift */; };
@@ -275,6 +277,8 @@
 		C0DE20000000000000000003 /* ByteApps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ByteApps.swift; sourceTree = "<group>"; };
 		C0DE20000000000000000083 /* ByteSpectrum.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ByteSpectrum.swift; sourceTree = "<group>"; };
 		C0DE20000000000000000081 /* ByteHome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ByteHome.swift; sourceTree = "<group>"; };
+		C0DE21000000000000000101 /* AppleShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleShortcuts.swift; sourceTree = "<group>"; };
+		C0DE21000000000000000103 /* NotchChat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchChat.swift; sourceTree = "<group>"; };
 		C0DE20000000000000000095 /* ByteEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ByteEditor.swift; sourceTree = "<group>"; };
 		C0DE20000000000000000093 /* ByteNotice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ByteNotice.swift; sourceTree = "<group>"; };
 		C0DE20000000000000000091 /* DesktopBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ../BoringNotchXPCHelper/DesktopBridge.swift; sourceTree = "<group>"; };
@@ -603,6 +607,8 @@
 				C0DE20000000000000000003 /* ByteApps.swift */,
 				C0DE20000000000000000083 /* ByteSpectrum.swift */,
 				C0DE20000000000000000081 /* ByteHome.swift */,
+				C0DE21000000000000000101 /* AppleShortcuts.swift */,
+				C0DE21000000000000000103 /* NotchChat.swift */,
 				C0DE20000000000000000095 /* ByteEditor.swift */,
 				C0DE20000000000000000093 /* ByteNotice.swift */,
 				C0DE20000000000000000091 /* DesktopBridge.swift */,
@@ -1022,6 +1028,8 @@
 				C0DE20000000000000000004 /* ByteApps.swift in Sources */,
 				C0DE20000000000000000084 /* ByteSpectrum.swift in Sources */,
 				C0DE20000000000000000082 /* ByteHome.swift in Sources */,
+				C0DE21000000000000000102 /* AppleShortcuts.swift in Sources */,
+				C0DE21000000000000000104 /* NotchChat.swift in Sources */,
 				C0DE20000000000000000096 /* ByteEditor.swift in Sources */,
 				C0DE20000000000000000094 /* ByteNotice.swift in Sources */,
 				C0DE20000000000000000092 /* DesktopBridge.swift in Sources */,
@@ -1082,7 +1090,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 288;
+				CURRENT_PROJECT_VERSION = 289;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = BoringNotchXPCHelper/Info.plist;
@@ -1107,7 +1115,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 288;
+				CURRENT_PROJECT_VERSION = 289;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = BoringNotchXPCHelper/Info.plist;
@@ -1261,7 +1269,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 288;
+				CURRENT_PROJECT_VERSION = 289;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"boringNotch/Preview Content\"";
 				DEVELOPMENT_TEAM = "";
@@ -1316,7 +1324,7 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 288;
+				CURRENT_PROJECT_VERSION = 289;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"boringNotch/Preview Content\"";
 				DEVELOPMENT_TEAM = "";

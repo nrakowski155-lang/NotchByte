@@ -42,7 +42,7 @@ struct LiveActivityTests {
         precondition(ByteMediaPress.brightness(107,alternate:true) == 3)
         precondition(ByteMediaPress.brightness(113,alternate:true) == 2)
         for key:Int64 in [0,107,113,120,122] { precondition(ByteMediaPress.brightness(key,alternate:false) == nil) }
-        precondition(NotchSlot.sorted("apps,apps,bad,media") == [.apps,.media,.home,.files,.prompt,.agents])
+        precondition(NotchSlot.sorted("apps,apps,bad,media") == [.apps,.media,.home,.files,.prompt,.agents,.shortcuts,.chat])
         precondition(NotchSlot.placing(.home,in:[.home,.files],enabled:true,before:nil) == "files,home")
         let logEvents = (0..<45).map { i in
             MatrixAgentEvent(source:"Codex",session:"s",event:"PreToolUse",project:"test",timestamp:Date(timeIntervalSince1970:Double(i)))
@@ -65,6 +65,13 @@ struct LiveActivityTests {
             precondition(ByteRetention.expired(placed,seconds:seconds,now:placed.addingTimeInterval(Double(seconds))))
             precondition(!ByteRetention.expired(placed,seconds:0,now:placed.addingTimeInterval(Double(seconds))))
         }
+        let shortcutID = UUID()
+        let row = "Umbenennen (A+B) & #1 (\(shortcutID))"
+        let parsed = AppleShortcut.parse([row,"invalid",row].joined(separator:"\n"))
+        precondition(parsed.count == 1 && parsed[0].id == shortcutID)
+        let url = URLComponents(url:parsed[0].runURL!,resolvingAgainstBaseURL:false)!
+        precondition(url.host == "run-shortcut" && url.queryItems?.first?.value == "Umbenennen (A+B) & #1")
+        precondition(!NotchSlot.shortcuts.info.enabled && !NotchSlot.chat.info.enabled)
         let command = StatusCommand(path:[1,0,2],title:"Test",enabled:true,checked:false)
         let third = StatusCommand(path:[3],title:"Tief",enabled:true,checked:false,submenu:[command])
         let secondMenu = StatusCommand(path:[1],title:"Mehr",enabled:true,checked:false,submenu:[third])

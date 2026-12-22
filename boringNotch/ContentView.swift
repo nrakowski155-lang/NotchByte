@@ -31,6 +31,8 @@ struct ContentView: View {
     @AppStorage("byteTabs") private var tabOrder = ""
     @AppStorage("byteMediaTab") private var mediaTab = true
     @AppStorage("bytePrompt") private var promptEnabled = true
+    @AppStorage("byteChat") private var chatEnabled = false
+    @AppStorage("byteShortcuts") private var shortcutsEnabled = false
     @AppStorage("byteAgents") private var agentsEnabled = true
     @AppStorage("byteMic") private var micEnabled = true
     @AppStorage("byteApps") private var appsEnabled = true
@@ -54,7 +56,7 @@ struct ContentView: View {
     @State private var statusApp: ByteApp?
     private var showClock: Bool { (clock.running || clock.finished) && agentActivity?.needsApproval != true }
     private enum InlineModule {
-        case agents, prompter, media, editor, status
+        case agents, prompter, media, editor, status, shortcuts, chat
     }
 
     private var inlineNotice: Bool {
@@ -71,6 +73,8 @@ struct ContentView: View {
             return min(expandedModuleHeight, 102 + CGFloat(rows) * 60 + CGFloat(agentMonitor.history.count) * 22)
         case .media: return openNotchSize.height
         case .editor: return 315
+        case .chat: return 354
+        case .shortcuts: return 295
         case .status: return 318
         case nil: return coordinator.currentView == .home ? homeHeaderHeight + min(homeHeight,homeLimit) : openNotchSize.height
         }
@@ -283,13 +287,13 @@ struct ContentView: View {
                             }
                     }
                     .onReceive(NotificationCenter.default.publisher(for: .sharingDidFinish)) { _ in
-                        if vm.notchState == .open && !prompterIsPinned && !isHovering && !vm.isBatteryPopoverActive {
+                        if vm.notchState == .open && !prompterIsPinned && inlineModule != .chat && !isHovering && !vm.isBatteryPopoverActive {
                             hoverTask?.cancel()
                             hoverTask = Task {
                                 try? await Task.sleep(for: .milliseconds(100))
                                 guard !Task.isCancelled else { return }
                                 await MainActor.run {
-                                    if self.vm.notchState == .open && !self.prompterIsPinned && !self.isHovering && !self.vm.isBatteryPopoverActive && !SharingStateManager.shared.preventNotchClose {
+                                    if self.vm.notchState == .open && !self.prompterIsPinned && self.inlineModule != .chat && !self.isHovering && !self.vm.isBatteryPopoverActive && !SharingStateManager.shared.preventNotchClose {
                                         self.vm.close()
                                     }
                                 }
@@ -303,7 +307,7 @@ struct ContentView: View {
                         }
                     }
                     .onChange(of: vm.isBatteryPopoverActive) {
-                        if !vm.isBatteryPopoverActive && !prompterIsPinned && !isHovering && vm.notchState == .open && !SharingStateManager.shared.preventNotchClose {
+                        if !vm.isBatteryPopoverActive && !prompterIsPinned && inlineModule != .chat && !isHovering && vm.notchState == .open && !SharingStateManager.shared.preventNotchClose {
                             hoverTask?.cancel()
                             hoverTask = Task {
                                 try? await Task.sleep(for: .milliseconds(100))
@@ -355,6 +359,13 @@ struct ContentView: View {
         .onChange(of: agentActivity == nil) { _, empty in
             if empty && inlineModule == .agents { selectInlineModule(nil); coordinator.currentView = .home }
         }
+        .onChange(of: chatEnabled) {
+            if !chatEnabled {
+                if inlineModule == .chat { selectInlineModule(nil) }
+                if #available(macOS 26, *) { NotchChats.shared.reset() }
+            }
+        }
+        .onChange(of: shortcutsEnabled) { if !shortcutsEnabled && inlineModule == .shortcuts { selectInlineModule(nil) } }
         .onChange(of: agentsEnabled) { if !agentsEnabled && inlineModule == .agents { selectInlineModule(nil) } }
         .onChange(of: filesEnabled, initial: true) { if !filesEnabled { coordinator.currentView = .home } }
         .onReceive(NotificationCenter.default.publisher(for: .dismissNotchPrompt)) { _ in
@@ -391,7 +402,7 @@ struct ContentView: View {
                 }
 
                 vm.dropEvent = false
-                if !prompterIsPinned && !pointerInsideNotch && !SharingStateManager.shared.preventNotchClose {
+                if !prompterIsPinned && inlineModule != .chat && !pointerInsideNotch && !SharingStateManager.shared.preventNotchClose {
                     vm.close()
                 }
             }
@@ -514,6 +525,14 @@ struct ContentView: View {
                     switch inlineModule {
                     case .prompter:
                         MatrixPrompter(close: dismissPrompt)
+                    case .chat:
+                        if #available(macOS 26, *) {
+                            NotchChatPanel { selectInlineModule(nil); coordinator.currentView = .home }
+                        } else {
+                            Text("Der lokale KI-Chat benötigt macOS 26 und Apple Intelligence.")
+                        }
+                    case .shortcuts:
+                        AppleShortcutPanel(editing:false)
                     case .agents:
                         MatrixAgentView(atEnd: $agentsAtEnd)
                     case .media:
@@ -596,6 +615,18 @@ struct ContentView: View {
                         IslandTab(title: "Agenten", symbol: "terminal", selected: inlineModule == .agents,
                                   count: agentMonitor.activeCount, attention: agentActivity?.needsApproval == true) {
                             selectInlineModule(.agents)
+                        }
+                    }
+                case .chat:
+                    if chatEnabled && !prompterIsPinned {
+                        IslandTab(title:"KI-Chat",symbol:"sparkles",selected:inlineModule == .chat) {
+                            selectInlineModule(.chat)
+                        }
+                    }
+                case .shortcuts:
+                    if shortcutsEnabled && !prompterIsPinned {
+                        IslandTab(title:"Kurzbefehle",symbol:"square.stack.3d.up.fill",selected:inlineModule == .shortcuts) {
+                            selectInlineModule(.shortcuts)
                         }
                     }
                 case .apps:
@@ -728,7 +759,7 @@ struct ContentView: View {
         mayCloseAgents = false
         inlineModule = module
         guard let window = vm.notchWindow as? BoringNotchSkyLightWindow else { return }
-        window.acceptsNotchKeyboardInput = module == .prompter
+        window.acceptsNotchKeyboardInput = module == .prompter || module == .chat
         if window.acceptsNotchKeyboardInput {
             window.makeKeyAndOrderFront(nil)
         } else if window.isKeyWindow {
@@ -945,7 +976,7 @@ struct ContentView: View {
                         self.isHovering = false
                     }
                     
-                    if self.vm.notchState == .open && !self.prompterIsPinned && !self.vm.isBatteryPopoverActive && !SharingStateManager.shared.preventNotchClose {
+                    if self.vm.notchState == .open && !self.prompterIsPinned && self.inlineModule != .chat && !self.vm.isBatteryPopoverActive && !SharingStateManager.shared.preventNotchClose {
                         self.vm.close()
                     }
                 }
@@ -979,7 +1010,7 @@ struct ContentView: View {
     }
 
     private func handleUpGesture(translation: CGFloat, phase: NSEvent.Phase) {
-        guard !(inlineModule == nil && coordinator.currentView == .home && homeHeight > homeLimit), vm.notchState == .open && !vm.isHoveringCalendar && inlineModule != .prompter && inlineModule != .editor && inlineModule != .status else { return }
+        guard !(inlineModule == nil && coordinator.currentView == .home && homeHeight > homeLimit), vm.notchState == .open && !vm.isHoveringCalendar && inlineModule != .prompter && inlineModule != .editor && inlineModule != .status && inlineModule != .shortcuts && inlineModule != .chat else { return }
         if inlineModule == .agents {
             if phase == .ended || phase == .cancelled { mayCloseAgents = false; gestureProgress = 0; return }
             if phase == .began { mayCloseAgents = agentsAtEnd }

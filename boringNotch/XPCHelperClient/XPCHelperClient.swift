@@ -157,6 +157,13 @@ final class XPCHelperClient: NSObject {
         }) ?? false
     }
 
+    @MainActor func listAppleShortcuts() async -> String? {
+        let service = ensureRemoteService()
+        return try? await service.withContinuation { service, continuation in
+            service.listAppleShortcuts { continuation.resume(returning:$0) }
+        }
+    }
+
     @MainActor func desktop(_ pid: pid_t, _ action: String, title: String = "", artist: String = "") async -> String {
         let service = ensureRemoteService()
         let response = (try? await service.withContinuation { service, continuation in
